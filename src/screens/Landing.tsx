@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { Fragment, useEffect, useState } from "react";
 import { loc, rungs } from "../../shared/curriculum";
 import { getHealth, type Health } from "../engines";
 import { bm, uiLang, t, tr, trf } from "../i18n";
@@ -252,14 +252,145 @@ const RESEARCH: { what: Two; cite: string; url?: string }[] = [
   },
 ];
 
-const COMPARE: { name: string; note?: Two; listens: Two; malay: Two; parent: Two; url?: string }[] = [
-  { name: "Baca Kuat", note: { ms: "Boleh digunakan sekarang di pautan ini, tanpa log masuk", en: "Ready to use now at this link, no sign-in" }, listens: { ms: "Ya", en: "Yes" }, malay: { ms: "Ya", en: "Yes" }, parent: { ms: "Ya, untuk ibu bapa, penjaga dan guru", en: "Yes, for parents, carers and teachers" } },
-  { name: "Duolingo", note: { ms: "Tiada kursus Bahasa Melayu; ada Bahasa Indonesia (disemak 8 Disember 2026)", en: "No Malay course; it has Indonesian (checked 8 December 2026)" }, listens: { ms: "Latihan bertutur", en: "Speaking exercises" }, malay: { ms: "Tidak", en: "No" }, parent: { ms: "Untuk pelajar kursusnya", en: "For learners of its courses" }, url: "https://www.duolingo.com/courses/all" },
-  { name: "Learn Malay (Beginners), BNR Languages", note: { ms: "Contoh kursus belajar Bahasa Melayu di App Store: 4.7 daripada 106 penilaian di Malaysia (8 Disember 2026); kursus kosa kata dan frasa untuk melancong, belajar dan bekerja", en: "An example of the App Store's learn-Malay courses: 4.7 from 106 ratings in Malaysia (8 December 2026); a vocabulary and phrase course for travel, study and work" }, listens: { ms: "Tidak disebut dalam senarainya", en: "Not in its listing" }, malay: { ms: "Sebagai bahasa baharu, untuk orang yang sudah boleh membaca", en: "As a new language, for people who can already read" }, parent: { ms: "Bukan untuk kanak-kanak", en: "Not for children" }, url: "https://apps.apple.com/my/app/id6473058602" },
-  { name: "Google Read Along", listens: { ms: "Ya", en: "Yes" }, malay: { ms: "Tidak", en: "No" }, parent: { ms: "Tidak", en: "No" }, url: "https://support.google.com/readalong/answer/12281788?hl=en" },
-  { name: "Microsoft Reading Coach", listens: { ms: "Ya", en: "Yes" }, malay: { ms: "Teks boleh ditampal", en: "Text can be pasted in" }, parent: { ms: "Latihan perkataan", en: "Word practice" }, url: "https://support.microsoft.com/en-us/education/learning-accelerators/reading-coach-language-settings" },
-  { name: "Cikgu ILMU", note: { ms: "YTL", en: "YTL" }, listens: { ms: "Tidak", en: "No" }, malay: { ms: "Ya", en: "Yes" }, parent: { ms: "Menerangkan kerja rumah", en: "Explains homework" }, url: "https://www.ilmu.ai/cikguilmu" },
+type Mark = "yes" | "part" | "no";
+type Cell = [Mark, Two];
+
+/** "How it compares", Apple-style: Baca Kuat first, then products the reader picks. Sourced from each product's own pages. */
+const PRODUCTS: { id: string; name: string; short: string; url?: string; note?: Two; who: Two; listens: Cell; malay: Cell; next: Cell }[] = [
+  {
+    id: "bacakuat",
+    name: "Baca Kuat",
+    short: "Baca Kuat",
+    note: { ms: "Boleh digunakan sekarang di pautan ini, tanpa log masuk", en: "Ready to use now at this link, no sign-in" },
+    who: { ms: "Kanak-kanak Tahun Satu yang belajar membaca Bahasa Melayu", en: "Year One children learning to read Bahasa Melayu" },
+    listens: ["yes", { ms: "Model pertuturan ILMU, yang dibina untuk pertuturan Malaysia, mendengar setiap perkataan", en: "ILMU's speech model, built for Malaysian speech, listens to every word" }],
+    malay: ["yes", { ms: "14 tahap, daripada huruf hingga petikan pendek", en: "14 levels, from letters to short passages" }],
+    next: ["yes", { ms: "Nota untuk ibu bapa dalam 4 bahasa, dan ulang kaji berjarak", en: "A note for parents in 4 languages, and spaced review" }],
+  },
+  {
+    id: "bnr",
+    name: "Learn Malay (Beginners), BNR Languages",
+    short: "Learn Malay (BNR)",
+    url: "https://apps.apple.com/my/app/id6473058602",
+    note: { ms: "App Store: 4.7 daripada 106 penilaian di Malaysia (8 Disember 2026)", en: "App Store: 4.7 from 106 ratings in Malaysia (8 December 2026)" },
+    who: { ms: "Orang yang belajar Bahasa Melayu sebagai bahasa baharu, untuk melancong, belajar dan bekerja", en: "People learning Malay as a new language, for travel, study and work" },
+    listens: ["no", { ms: "Tidak disebut dalam senarainya", en: "Not in its listing" }],
+    malay: ["part", { ms: "Sebagai bahasa baharu, untuk orang yang sudah boleh membaca", en: "As a new language, for people who can already read" }],
+    next: ["no", { ms: "Tidak disebut dalam senarainya", en: "Not in its listing" }],
+  },
+  {
+    id: "duolingo",
+    name: "Duolingo",
+    short: "Duolingo",
+    url: "https://www.duolingo.com/courses/all",
+    note: { ms: "Disemak 8 Disember 2026", en: "Checked 8 December 2026" },
+    who: { ms: "Pelajar kursus bahasanya", en: "Learners of its language courses" },
+    listens: ["part", { ms: "Latihan bertutur", en: "Speaking exercises" }],
+    malay: ["no", { ms: "Tiada kursus Bahasa Melayu; ada Bahasa Indonesia", en: "No Malay course; it has Indonesian" }],
+    next: ["part", { ms: "Untuk pelajar kursusnya", en: "For learners of its courses" }],
+  },
+  {
+    id: "readalong",
+    name: "Google Read Along",
+    short: "Google Read Along",
+    url: "https://support.google.com/readalong/answer/12281788?hl=en",
+    who: { ms: "Kanak-kanak yang belajar membaca", en: "Children learning to read" },
+    listens: ["yes", { ms: "Ya", en: "Yes" }],
+    malay: ["no", { ms: "Tidak", en: "No" }],
+    next: ["no", { ms: "Tidak", en: "No" }],
+  },
+  {
+    id: "readingcoach",
+    name: "Microsoft Reading Coach",
+    short: "Microsoft Reading Coach",
+    url: "https://support.microsoft.com/en-us/education/learning-accelerators/reading-coach-language-settings",
+    who: { ms: "Murid yang berlatih membaca", en: "Students practising reading" },
+    listens: ["yes", { ms: "Ya", en: "Yes" }],
+    malay: ["part", { ms: "Teks boleh ditampal", en: "Text can be pasted in" }],
+    next: ["part", { ms: "Latihan perkataan", en: "Word practice" }],
+  },
+  {
+    id: "cikguilmu",
+    name: "Cikgu ILMU",
+    short: "Cikgu ILMU",
+    url: "https://www.ilmu.ai/cikguilmu",
+    note: { ms: "YTL", en: "YTL" },
+    who: { ms: "Murid yang perlukan penerangan kerja rumah", en: "Students who need homework explained" },
+    listens: ["no", { ms: "Tidak", en: "No" }],
+    malay: ["yes", { ms: "Ya", en: "Yes" }],
+    next: ["part", { ms: "Menerangkan kerja rumah", en: "Explains homework" }],
+  },
 ];
+
+const CMP_ROWS: { key: "listens" | "malay" | "next"; label: Two }[] = [
+  { key: "listens", label: { ms: "Mendengar anak membaca dengan kuat", en: "Listens to a child reading aloud" } },
+  { key: "malay", label: { ms: "Bahasa Melayu", en: "Bahasa Melayu" } },
+  { key: "next", label: { ms: "Menunjukkan apa yang perlu dilatih seterusnya", en: "Shows what to practise next" } },
+];
+
+function MarkIcon({ m }: { m: Mark }) {
+  const label = m === "yes" ? tr("Yes", "Ya") : m === "part" ? tr("Partly", "Sebahagian") : tr("No", "Tidak");
+  return (
+    <span className={`cmp-mark ${m}`} role="img" aria-label={label}>
+      {m === "yes" ? <Icon.tick /> : m === "part" ? <i /> : <b />}
+    </span>
+  );
+}
+
+/** Baca Kuat in the first column; the other columns each have a picker, like Apple's "compare models". Two columns on a phone, three on a laptop. */
+function Compare() {
+  const [picks, setPicks] = useState<string[]>(["bnr", "readalong"]);
+  const us = PRODUCTS[0];
+  const cols = [us, ...picks.map((id) => PRODUCTS.find((p) => p.id === id) ?? PRODUCTS[1])];
+  return (
+    <div className="panel cmp-wrap">
+      <div className="cmp">
+        {cols.map((p, i) => (
+          <div key={`h${i}`} className={`cmp-head ${i === 0 ? "us" : ""} ${i === 2 ? "c3" : ""}`}>
+            {i === 0 ? (
+              <p className="cmp-name">{p.name}</p>
+            ) : (
+              <label className="cmp-pick">
+                <span className="sr-only">{tr("Compare with", "Bandingkan dengan")}</span>
+                <select value={p.id} onChange={(e) => setPicks((x) => x.map((v, j) => (j === i - 1 ? e.target.value : v)))}>
+                  {PRODUCTS.slice(1).map((o) => (
+                    <option key={o.id} value={o.id}>{o.short}</option>
+                  ))}
+                </select>
+                <Icon.chev />
+              </label>
+            )}
+            {i > 0 && p.short !== p.name && <p className="cmp-full">{p.name}</p>}
+            {p.note && <p className="cmp-note">{L(p.note)}</p>}
+            {p.url && (
+              <a className="cmp-src" href={p.url} target="_blank" rel="noopener noreferrer">
+                {tr("Source", "Sumber")} ↗
+              </a>
+            )}
+          </div>
+        ))}
+        <p className="cmp-label">{L({ ms: "Untuk siapa", en: "Who it is for" })}</p>
+        {cols.map((p, i) => (
+          <p key={`w${i}`} className={`cmp-cell who ${i === 0 ? "us" : ""} ${i === 2 ? "c3" : ""}`}>{L(p.who)}</p>
+        ))}
+        {CMP_ROWS.map((r) => (
+          <Fragment key={r.key}>
+            <p className="cmp-label">{L(r.label)}</p>
+            {cols.map((p, i) => (
+              <div key={`${r.key}${i}`} className={`cmp-cell ${i === 0 ? "us" : ""} ${i === 2 ? "c3" : ""}`}>
+                <MarkIcon m={p[r.key][0]} />
+                <span>{L(p[r.key][1])}</span>
+              </div>
+            ))}
+          </Fragment>
+        ))}
+      </div>
+      <p className="cmp-legend tiny">
+        <MarkIcon m="yes" /> {tr("Yes", "Ya")} <MarkIcon m="part" /> {tr("Partly", "Sebahagian")} <MarkIcon m="no" /> {tr("No", "Tidak")}
+      </p>
+    </div>
+  );
+}
 
 const WHO: { art: string; title: Two; body: Two }[] = [
   { art: "book", title: { ms: "Kanak-kanak Tahun Satu", en: "Year One children" }, body: { ms: "Berumur 5 hingga 8 tahun dan masih belajar membaca. Setiap arahan disebut, satu perkara setiap skrin, gambar sebelum perkataan.", en: "Aged 5 to 8 and still learning to read. Every instruction is spoken, one thing per screen, pictures before words." } },
@@ -518,39 +649,11 @@ export function Landing() {
           </div>
         </section>
 
-        {/* How it compares: one plain table, sourced rows only */}
+        {/* How it compares: Apple-style, Baca Kuat against products the reader picks; sourced cells only */}
         <section className="sec">
           <div className="inner">
             <Head strong={{ ms: "Bagaimana ia berbeza.", en: "How it compares." }} soft={{ ms: "Kursus \"belajar Bahasa Melayu\" di gedung aplikasi mengajar Bahasa Melayu sebagai bahasa baharu kepada orang yang sudah boleh membaca. Antara yang kami semak, tiada satu pun untuk kanak-kanak yang belajar membaca, dan tiada satu pun mendengar pelajarnya bercakap. Baca Kuat untuk kanak-kanak Tahun Satu yang belajar membaca, dan ia mendengar.", en: "The app stores' \"learn Malay\" courses teach Malay as a new language to people who can already read. Of those we checked, none is for a child learning to read, and none listens to the learner speak. Baca Kuat is for a Year One child learning to read, and it listens." }} />
-            <div className="panel compare-wrap">
-              <table className="compare">
-                <thead>
-                  <tr>
-                    <th scope="col"></th>
-                    <th scope="col">{L({ ms: "Mendengar bacaan", en: "Listens to reading" })}</th>
-                    <th scope="col">Bahasa Melayu</th>
-                    <th scope="col">{L({ ms: "Menunjukkan apa yang perlu dilatih seterusnya", en: "Shows what to practise next" })}</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {COMPARE.map((x) => (
-                    <tr key={x.name} className={x.name === "Baca Kuat" ? "us" : ""}>
-                      <th scope="row">
-                        {x.url ? (
-                          <a href={x.url} target="_blank" rel="noopener noreferrer">{x.name}</a>
-                        ) : (
-                          x.name
-                        )}
-                        {x.note && <span className="cmp-note">{L(x.note)}</span>}
-                      </th>
-                      <td>{L(x.listens)}</td>
-                      <td>{L(x.malay)}</td>
-                      <td>{L(x.parent)}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
+            <Compare />
             <p className="tiny shelf-note" style={{ marginTop: 12 }}>
               {L({ ms: "Daripada halaman setiap produk, Disember 2026. Nama produk lain hanya untuk perbandingan; tiada kaitan dengan Baca Kuat.", en: "From each product's own pages, December 2026. Other products are named only to compare; none is connected with Baca Kuat." })}
             </p>
