@@ -6,8 +6,8 @@
 
 **Overnight voice stress run (05:25 to 05:57, measurement only, nothing deployed): read [`spec/VOICE_STRESS.md`](spec/VOICE_STRESS.md).**
 - **What ran:** ILMU's listener heard all 248 of the app's own clips (233 as the card) plus a second ILMU voice and a few Gemini clips, 500 clips in all, for about RM 0.19.
-- **Worth acting on before 11:00:** `content/heard-as.json` lets "buku" mark the *pokok* card green (alias "book") and "ikan" the *kasut* card (alias "can"). That is a one-line fix each, your call.
-- **Please listen to 15 clips** (links in the page); nine cards are rarely heard right in any voice.
+- **Worth acting on before 11:00:** `content/heard-as.json` lets "buku" mark the *pokok* card green (alias "book") and "ikan" the *kasut* card (alias "can"). Tonight's own pokok and kasut clips needed neither alias. That is a one-line fix each, your call.
+- **Please listen to 15 clips** (links in the page); nine cards were heard right in neither ILMU voice.
 - **The ILMU balance fell RM 1.89 in one step at 5:34 to 5:35am, and it was not this run or the live site.** Did you use the account then? Only the ILMU console can say.
 
 ## This morning's build (8 Dec, from `spec/NEXT_BUILD.md`)

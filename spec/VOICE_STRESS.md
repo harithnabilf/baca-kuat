@@ -27,11 +27,12 @@ After a pause from 05:39 to 05:42, the plan shrank to fit the RM 0.39 left above
 - **Two existing aliases in `content/heard-as.json` fail that rule.** On any level, a correct reading of another card's word matches them:
   - `r6-pokok` lists `book`, which the listener writes for "buku" (6 clips: ILMU voices 1 to 4 and Gemini Puck). A child who reads "buku" on the *pokok* card is marked green.
   - `r6-kasut` lists `can`, from "i can" for "ikan" (the app's r6-ikan clip).
-  - Deleting either is a one-line change that fails safe: a correct *pokok* or *kasut* written the English way turns amber ("not heard clearly"), not green for the wrong word. This is the owner's call; nothing was changed.
+  - Neither alias was needed tonight. Both *pokok* clips were heard as exactly "pokok". The *kasut* clips came back as "kasut" (voice_2) and "casual" (the app's clip, matched by its other alias, `casual`, which stays).
+  - Deleting `book` and `can` is a one-line change each. It fails safe: a correct *pokok* or *kasut* written the English way would turn amber ("not heard clearly"), not green for the wrong word. This is the owner's call; nothing was changed.
 
 ## (b) Needs the owner's ear
 
-233 of the app's 248 clips were heard as the card. Every sentence and passage passed, and all 42 key-word clips pass the say step (35 heard as the exact word). The 15 below were not. In the first six rows another voice was heard right (with today's aliases), so the app's clip is the likelier problem:
+233 of the app's 248 clips were heard as the card. Every sentence and passage passed, and all 42 key-word clips pass the say step (35 heard as the exact word). The 15 below were not. In the first six rows another voice was heard as the exact word, so the app's clip is the likelier problem:
 
 | Card | App clip heard | Other voices | Listen |
 |---|---|---|---|
@@ -40,7 +41,8 @@ After a pause from 05:39 to 05:42, the plan shrank to fit the RM 0.39 left above
 | berenang (r11) | bernang | voice_2 "bieren"; Gemini **berenang** | [say](https://baca-kuat.harithnabilf.workers.dev/api/say?item=r11-berenang&speed=0.8) |
 | mainan (r11) | My name is | voice_2 "main"; Gemini **mainan** | [say](https://baca-kuat.harithnabilf.workers.dev/api/say?item=r11-mainan&speed=0.8) |
 | bangku (r8) | banku | voice_2 **bangku**; Gemini **bangku** | [say](https://baca-kuat.harithnabilf.workers.dev/api/say?item=r8-bangku&speed=0.8) |
-| minum, pasar, bantal, tandas, stesen | minute, fazal, bantar, pandas, stay still | voice_2 heard each right | [minum](https://baca-kuat.harithnabilf.workers.dev/api/say?item=r6-minum&speed=0.8) · [pasar](https://baca-kuat.harithnabilf.workers.dev/api/say?item=r6-pasar&speed=0.8) · [bantal](https://baca-kuat.harithnabilf.workers.dev/api/say?item=r7-bantal&speed=0.8) · [tandas](https://baca-kuat.harithnabilf.workers.dev/api/say?item=r7-tandas&speed=0.8) · [stesen](https://baca-kuat.harithnabilf.workers.dev/api/say?item=r10-stesen&speed=0.8) |
+| minum, bantal, tandas | minute, bantar, pandas | voice_2 heard each as the exact word | [minum](https://baca-kuat.harithnabilf.workers.dev/api/say?item=r6-minum&speed=0.8) · [bantal](https://baca-kuat.harithnabilf.workers.dev/api/say?item=r7-bantal&speed=0.8) · [tandas](https://baca-kuat.harithnabilf.workers.dev/api/say?item=r7-tandas&speed=0.8) |
+| pasar, stesen | fazal, stay still | voice_2 green only through an alias (巴萨, "station"): the listener wrote the Malay word in neither voice | [pasar](https://baca-kuat.harithnabilf.workers.dev/api/say?item=r6-pasar&speed=0.8) · [stesen](https://baca-kuat.harithnabilf.workers.dev/api/say?item=r10-stesen&speed=0.8) |
 | kerusi, lapar, tingkap, laut, nyanyi | kruusi, lapor, tinkap, laud, yani | missed by voice_2 and Gemini too | [kerusi](https://baca-kuat.harithnabilf.workers.dev/api/say?item=r5-kerusi&speed=0.8) · [lapar](https://baca-kuat.harithnabilf.workers.dev/api/say?item=r6-lapar&speed=0.8) · [tingkap](https://baca-kuat.harithnabilf.workers.dev/api/say?item=r8-tingkap&speed=0.8) · [laut](https://baca-kuat.harithnabilf.workers.dev/api/say?item=r9-laut&speed=0.8) · [nyanyi](https://baca-kuat.harithnabilf.workers.dev/api/say?item=r10-nyanyi&speed=0.8) |
 
 The last row failed in three engines, so the listener is the likelier problem there. *kotak* may be fine: a final k is a glottal stop in Malay. These links cost nothing new, because the clips are in the Worker's cache.
@@ -53,7 +55,7 @@ The last row failed in three engines, so the listener is the likelier problem th
 - **Not measured:** voices 3 to 5 on every card, 0.8 versus 1.0 in the same voice, sentences and passages in a second voice, and key words in a third.
 - **Next round should measure:**
   1. The step at 05:35, from ILMU's console.
-  2. Two more ILMU voices at 0.8 on every card with `--full`. That is enough for the two-voice alias rule; at published prices it costs about RM 0.25 a voice.
+  2. More ILMU voices at 0.8 on every card. One more voice is enough for the two-voice alias rule, at about RM 0.25 a voice at published prices. `--full` is the whole of steps 3 and 4 (voices 2 to 5 at 0.8, then voices 2, 4 and 5 at 1.0), about RM 2 at published prices. It runs a voice at a time, so `--floor` stops it after as many whole voices as the credit allows.
   3. Real children.
 
 ## What these numbers do not show
