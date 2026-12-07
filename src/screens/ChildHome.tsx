@@ -1,5 +1,6 @@
 import { loc, plainSkill, rungs } from "../../shared/curriculum";
-import { dueCount, rungPassed, rungProgress } from "../../shared/scheduler";
+import { dueCount } from "../../shared/scheduler";
+import { pathFor } from "../../shared/path";
 import { storyReady } from "../../shared/story";
 import { t, uiLang, tr, trf } from "../i18n";
 import { STICKERS, avatarEmoji, rungIdxOf, streak, today, updateProfile, useStore } from "../store";
@@ -81,34 +82,52 @@ export function ChildHome({ pid }: { pid: string }) {
 
         <section className="stack">
           <h2 className="title">{t("ladder")}</h2>
-          <div className="ladder">
-            {rungs.map((r, i) => {
-              const done = rungPassed(r, p.boxes);
-              const locked = i > cur;
-              const prog = rungProgress(r, p.boxes);
-              return (
-                <button
-                  key={r.id}
-                  className={`rung ${i === cur ? "current" : ""} ${locked ? "locked" : ""} ${done ? "done" : ""}`}
-                  disabled={locked}
-                  aria-label={`${loc(r.name, lang)}${locked ? `, ${t("locked")}` : ""}`}
-                  onClick={() => navigate(`/app/c/${pid}/baca?rung=${encodeURIComponent(r.id)}`)}
-                >
-                  <span className="num">{done ? "✓" : locked ? <span style={{ width: 18, height: 18, display: "inline-flex" }}><Icon.lock /></span> : i + 1}</span>
-                  <span className="grow stack" style={{ gap: 6 }}>
-                    <span style={{ fontWeight: 600 }}>{loc(r.name, lang)}</span>
-                    {!locked && (
-                      <span className="bar" aria-hidden="true"><i style={{ width: `${Math.round(prog * 100)}%` }} /></span>
-                    )}
-                  </span>
-                  {!locked && <span className="muted"><Icon.chev /></span>}
-                </button>
-              );
-            })}
-          </div>
+          <Path pid={pid} />
         </section>
       </main>
       <Footer />
+    </div>
+  );
+}
+
+// Zig-zag offsets for the path's nodes, in px.
+const ZIG = [0, 44, 64, 44, 0, -44, -64, -44];
+
+/** The levels as a path: one node per lesson (a new card). Ticked when done, "Mula" on the next one, locked above. */
+function Path({ pid }: { pid: string }) {
+  const p = useProfile(pid)!;
+  const lang = uiLang();
+  const units = pathFor(p.boxes, rungIdxOf(p));
+  let n = 0;
+  return (
+    <div className="path">
+      {units.map((u) => (
+        <div key={u.rung.id} className={`path-unit ${u.locked ? "locked" : ""}`}>
+          <p className="path-head">
+            <span className="path-num">{u.passed ? "✓" : u.locked ? <Icon.lock /> : u.index + 1}</span>
+            {loc(u.rung.name, lang)}
+          </p>
+          {!u.locked && (
+            <div className="path-nodes">
+              {u.nodes.map((st, k) => {
+                const x = ZIG[n++ % ZIG.length];
+                return (
+                  <button
+                    key={k}
+                    className={`path-node ${st}`}
+                    style={{ "--x": `${x}px` } as React.CSSProperties}
+                    onClick={() => navigate(`/app/c/${pid}/baca?rung=${encodeURIComponent(u.rung.id)}`)}
+                    aria-label={`${loc(u.rung.name, lang)} ${k + 1}${st === "done" ? " ✓" : st === "current" ? `, ${tr("Start", "Mula")}` : ""}`}
+                  >
+                    {st === "done" ? <Icon.tick /> : st === "current" ? <Icon.star /> : k + 1}
+                    {st === "current" && <span className="path-start">{tr("Start", "Mula")}</span>}
+                  </button>
+                );
+              })}
+            </div>
+          )}
+        </div>
+      ))}
     </div>
   );
 }
