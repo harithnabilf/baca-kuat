@@ -4,7 +4,7 @@
 // app's own align() and calibrated aliases. Exits non-zero if any case does not come out as expected.
 //
 // Usage: npx tsx scripts/roundtrip.ts [https://baca-kuat.harithnabilf.workers.dev]
-// Cost: about 12 short clips of listening and about 60 characters of fresh speech.
+// Cost: about 13 short clips of listening and about 60 characters of fresh speech.
 import fs from "node:fs";
 import { align } from "../shared/align";
 import { aliasesFor, findItem, splitWords } from "../shared/curriculum";
@@ -63,6 +63,7 @@ const cases: Case[] = [
   { name: "single word read correctly", item: "r10-nyamuk", amber: [] },
   { name: "single word misread (buka for buku)", item: "r4-buku", said: "buka", amber: ["buku"] },
   { name: "single word misread, b for d (babu for dadu)", item: "r4-dadu", said: "babu", amber: ["dadu"] },
+  { name: "single word misread, ending dropped (kaca for kacang)", item: "r8-kacang", said: "kaca", amber: ["kacang"] },
 ];
 
 let failed = 0;

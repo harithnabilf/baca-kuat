@@ -79,14 +79,7 @@
   },
   "r6-kotak": {
     "kotak": [
-      "kota",
       "口袋"
-    ]
-  },
-  "r6-lapar": {
-    "lapar": [
-      "lapa",
-      "lapor"
     ]
   },
   "r6-merah": {
@@ -98,11 +91,6 @@
     "pasar": [
       "pasaar",
       "巴萨"
-    ]
-  },
-  "r6-pen": {
-    "pen": [
-      "ban"
     ]
   },
   "r6-pokok": {
@@ -121,11 +109,6 @@
       "学校"
     ]
   },
-  "r6-semut": {
-    "semut": [
-      "semua"
-    ]
-  },
   "r7-cermin": {
     "cermin": [
       "sirmin"
@@ -136,44 +119,14 @@
       "昆西"
     ]
   },
-  "r7-pantas": {
-    "pantas": [
-      "fantas"
-    ]
-  },
   "r7-pensel": {
     "pensel": [
       "pencil"
     ]
   },
-  "r7-pintu": {
-    "pintu": [
-      "bintu"
-    ]
-  },
-  "r7-rambut": {
-    "rambut": [
-      "rambu"
-    ]
-  },
-  "r7-sampan": {
-    "sampan": [
-      "sampai"
-    ]
-  },
-  "r7-tandas": {
-    "tandas": [
-      "pandas"
-    ]
-  },
   "r7-tempat": {
     "tempat": [
       "怎办"
-    ]
-  },
-  "r8-bangku": {
-    "bangku": [
-      "banku"
     ]
   },
   "r8-bunga": {
@@ -182,25 +135,9 @@
       "bunge"
     ]
   },
-  "r8-goreng": {
-    "goreng": [
-      "gorek",
-      "gurin"
-    ]
-  },
-  "r8-kacang": {
-    "kacang": [
-      "kaca"
-    ]
-  },
   "r8-kucing": {
     "kucing": [
       "kuching"
-    ]
-  },
-  "r8-payung": {
-    "payung": [
-      "payo"
     ]
   },
   "r8-pinggan": {
@@ -211,12 +148,6 @@
   "r8-singa": {
     "singa": [
       "singer"
-    ]
-  },
-  "r8-tingkap": {
-    "tingkap": [
-      "thinkup",
-      "tinkap"
     ]
   },
   "r9-amboi": {
@@ -242,7 +173,6 @@
   },
   "r9-laut": {
     "laut": [
-      "lao",
       "laot"
     ]
   },
@@ -262,11 +192,6 @@
       "block"
     ]
   },
-  "r10-khabar": {
-    "khabar": [
-      "kaba"
-    ]
-  },
   "r10-khas": {
     "khas": [
       "has"
@@ -278,19 +203,9 @@
       "khema"
     ]
   },
-  "r10-minyak": {
-    "minyak": [
-      "minya"
-    ]
-  },
   "r10-nyamuk": {
     "nyamuk": [
       "nyamok"
-    ]
-  },
-  "r10-nyanyi": {
-    "nyanyi": [
-      "yani"
     ]
   },
   "r10-skuter": {
@@ -300,13 +215,11 @@
   },
   "r10-stesen": {
     "stesen": [
-      "station",
-      "stay"
+      "station"
     ]
   },
   "r10-stor": {
     "stor": [
-      "stop",
       "store"
     ]
   },
@@ -328,28 +241,12 @@
   },
   "r10-trak": {
     "trak": [
-      "stra",
       "track"
     ]
   },
   "r10-tren": {
     "tren": [
       "trend"
-    ]
-  },
-  "r11-berenang": {
-    "berenang": [
-      "bieren"
-    ]
-  },
-  "r11-pelajar": {
-    "pelajar": [
-      "belajar"
-    ]
-  },
-  "r12-ali-ada-topi-biru": {
-    "biru.": [
-      "bil"
     ]
   },
   "r12-bunga-itu-wangi": {

@@ -2,12 +2,13 @@
 // Every `listen` item is spoken by two ILMU voices and run back through the listener, exactly as the app
 // sends it (one word per clip with the rung's word list as prompt; one sentence per clip). Whatever comes
 // back for a correctly read word that is not the word itself becomes an alias in content/heard-as.json.
-// Aliases that are themselves another word in the curriculum are dropped.
+// Aliases that are themselves another word in the curriculum, or could be a child's misreading
+// (riskyAlias in shared/align.ts), are dropped.
 //
 // Usage: npx tsx scripts/calibrate.ts [--rung r4] [--out content/heard-as.json]
 // Needs ILMU_API_KEY in the environment or in .dev.vars. Costs about RM0.50 for the full curriculum.
 import fs from "node:fs";
-import { aliasesFromTranscript } from "../shared/align";
+import { aliasesFromTranscript, riskyAlias } from "../shared/align";
 import { keyOf, rungWordList, rungs, sayText, segmentsOf, splitWords, type Rung } from "../shared/curriculum";
 
 const ILMU = "https://api.ilmu.ai/v1";
@@ -105,7 +106,7 @@ async function run(job: Job) {
     if (!Object.keys(aliases).length) clean++;
     for (const [word, alias] of Object.entries(aliases)) {
       const a = keyOf(alias.replace(/\s+/g, ""));
-      if (!a || a === keyOf(word) || allWords.has(a)) continue;
+      if (!a || a === keyOf(word) || allWords.has(a) || riskyAlias(word, a)) continue;
       ((result[job.itemId] ??= {})[word] ??= new Set()).add(a);
     }
   }

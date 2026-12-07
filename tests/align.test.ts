@@ -1,5 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { align, aliasesFromTranscript } from "../shared/align";
+import { align, aliasesFromTranscript, riskyAlias } from "../shared/align";
+import { aliasesFor } from "../shared/curriculum";
+import heardAs from "../content/heard-as.json";
 
 const T = (...w: string[]) => w.map((text) => ({ text }));
 
@@ -56,5 +58,33 @@ describe("aliasesFromTranscript (calibration)", () => {
   });
   it("one odd word in a sentence", () => {
     expect(aliasesFromTranscript(["saya", "suka", "kuih"], "saya suka kuai")).toEqual({ kuih: "kuai" });
+  });
+});
+
+describe("calibrated aliases cannot hide a misreading", () => {
+  it("riskyAlias drops dropped endings, swapped first consonants, lost ng/ny and listed words", () => {
+    expect(riskyAlias("kacang", "kaca")).toBe(true);
+    expect(riskyAlias("rambut", "rambu")).toBe(true);
+    expect(riskyAlias("pintu", "bintu")).toBe(true);
+    expect(riskyAlias("tandas", "pandas")).toBe(true);
+    expect(riskyAlias("bangku", "banku")).toBe(true);
+    expect(riskyAlias("nyanyi", "yani")).toBe(true);
+    expect(riskyAlias("semut", "semua")).toBe(true);
+  });
+  it("riskyAlias keeps spelling variants, a silent final h and other scripts", () => {
+    expect(riskyAlias("buku", "book")).toBe(false);
+    expect(riskyAlias("kucing", "kuching")).toBe(false);
+    expect(riskyAlias("rumah", "ruma")).toBe(false);
+    expect(riskyAlias("kayu", "凯悦")).toBe(false);
+  });
+  it("every alias in content/heard-as.json passes riskyAlias", () => {
+    for (const [, words] of Object.entries(heardAs as Record<string, Record<string, string[]>>))
+      for (const [w, list] of Object.entries(words)) for (const a of list) expect(riskyAlias(w, a), `${w} -> ${a}`).toBe(false);
+  });
+  it("with the real aliases, 'kaca' read for 'kacang' stays amber and 'kuching' for 'kucing' is green", () => {
+    const t = (id: string, w: string) => [{ text: w, aliases: aliasesFor(id, w) }];
+    expect(align(t("r8-kacang", "kacang"), "kaca").matched).toEqual([false]);
+    expect(align(t("r8-kucing", "kucing"), "kuching").matched).toEqual([true]);
+    expect(align(t("r4-buku", "buku"), "buka").matched).toEqual([false]);
   });
 });

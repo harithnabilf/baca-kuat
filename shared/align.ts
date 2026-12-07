@@ -173,3 +173,28 @@ export function aliasesFromTranscript(targets: string[], transcript: string): Re
   }
   return out;
 }
+
+// ---------- which calibrated aliases are safe to keep ----------
+// An alias exists because the listener wrote a correct reading another way ("buku" -> "book"). It must not
+// also be what a child says when they misread the word, or a real misreading would turn green.
+/** Real words, or near-misses of the target, that came back in calibration and would hide a misreading. */
+const RISKY_ALIASES = new Set(["semua", "sampai", "lapor", "ban", "bil", "stay", "stop", "stra", "lao", "kaba"]);
+/** Consonants children swap at the start of a word (b/d, p/b, t/d). */
+const SWAPPABLE = "bpdtf";
+
+/** true if `alias` could be a child's misreading of `target`, so it must not be used as an alias. */
+export function riskyAlias(target: string, alias: string): boolean {
+  const t = keyOf(target);
+  const a = keyOf(alias.replace(/\s+/g, ""));
+  if (!a || a === t) return true;
+  // Transcriptions in another script (Chinese characters) cannot be a child's Malay misreading.
+  if (!/^[a-z]+$/.test(a)) return false;
+  if (RISKY_ALIASES.has(a)) return true;
+  // Dropped ending ("kaca" for "kacang", "rambu" for "rambut"). A final "h" is nearly silent, so "ruma" stays.
+  if (a.length < t.length && t.startsWith(a) && t.slice(a.length) !== "h") return true;
+  // First consonant swapped ("bintu" for "pintu", "pandas" for "tandas").
+  if (a.length === t.length && a.slice(1) === t.slice(1) && SWAPPABLE.includes(a[0]) && SWAPPABLE.includes(t[0])) return true;
+  // The rung's sound is missing ("banku" for "bangku", "yani" for "nyanyi").
+  for (const dg of ["ng", "ny"]) if (t.includes(dg) && !a.includes(dg)) return true;
+  return false;
+}
