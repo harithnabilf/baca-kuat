@@ -1,141 +1,5314 @@
 {
   "version": 1,
-  "note": "SEED SET. The format is frozen. The full researched set will replace this file during the night.",
+  "note": "Full set. Rungs follow the eight literacy constructs in the Ministry of Education's Year One intervention screening manual (2024/2025 special-education edition), plus affixed words and short passages. See spec/LEARNING_SYSTEM.md.",
   "rungs": [
     {
       "id": "r1",
       "order": 1,
-      "name": { "ms": "Huruf vokal", "en": "Vowels" },
-      "skill": { "ms": "Mengenal dan membunyikan huruf vokal", "en": "Naming and sounding the vowels" },
+      "name": {
+        "ms": "Huruf vokal",
+        "en": "Vowels"
+      },
+      "skill": {
+        "ms": "Konstruk 1: mengenal dan membunyikan huruf vokal",
+        "en": "Construct 1: naming and sounding the vowels"
+      },
       "mode": "echo",
       "unit": "letter",
       "passMark": 0.8,
       "items": [
-        { "id": "r1-a", "text": "a", "say": "a", "syllables": ["a"], "focus": ["vokal"] },
-        { "id": "r1-i", "text": "i", "say": "i", "syllables": ["i"], "focus": ["vokal"] },
-        { "id": "r1-u", "text": "u", "say": "u", "syllables": ["u"], "focus": ["vokal"] },
-        { "id": "r1-e", "text": "e", "say": "e", "syllables": ["e"], "focus": ["vokal", "e"] },
-        { "id": "r1-o", "text": "o", "say": "o", "syllables": ["o"], "focus": ["vokal"] }
+        {
+          "id": "r1-a-ayam",
+          "text": "a",
+          "say": "a, ayam",
+          "syllables": [
+            "a"
+          ],
+          "gloss": {
+            "en": "a as in ayam (chicken)"
+          },
+          "focus": [
+            "vokal"
+          ],
+          "emoji": "🐔"
+        },
+        {
+          "id": "r1-i-ikan",
+          "text": "i",
+          "say": "i, ikan",
+          "syllables": [
+            "i"
+          ],
+          "gloss": {
+            "en": "i as in ikan (fish)"
+          },
+          "focus": [
+            "vokal"
+          ],
+          "emoji": "🐟"
+        },
+        {
+          "id": "r1-u-ubi",
+          "text": "u",
+          "say": "u, ubi",
+          "syllables": [
+            "u"
+          ],
+          "gloss": {
+            "en": "u as in ubi (tapioca)"
+          },
+          "focus": [
+            "vokal"
+          ],
+          "emoji": "🍠"
+        },
+        {
+          "id": "r1-o-oren",
+          "text": "o",
+          "say": "o, oren",
+          "syllables": [
+            "o"
+          ],
+          "gloss": {
+            "en": "o as in oren (orange)"
+          },
+          "focus": [
+            "vokal"
+          ],
+          "emoji": "🍊"
+        },
+        {
+          "id": "r1-e-emak",
+          "text": "e",
+          "say": "e, emak",
+          "syllables": [
+            "e"
+          ],
+          "gloss": {
+            "en": "e as in emak (mother)"
+          },
+          "focus": [
+            "vokal",
+            "e"
+          ],
+          "emoji": "👩"
+        },
+        {
+          "id": "r1-e-ekor",
+          "text": "e",
+          "say": "e, ekor",
+          "syllables": [
+            "e"
+          ],
+          "gloss": {
+            "en": "e as in ekor (tail)"
+          },
+          "focus": [
+            "vokal",
+            "e"
+          ]
+        }
       ]
     },
     {
       "id": "r2",
       "order": 2,
-      "name": { "ms": "Suku kata terbuka", "en": "Open syllables" },
-      "skill": { "ms": "Membunyikan suku kata konsonan + vokal", "en": "Sounding consonant + vowel syllables" },
+      "name": {
+        "ms": "Huruf konsonan",
+        "en": "Consonants"
+      },
+      "skill": {
+        "ms": "Konstruk 1: mengenal dan membunyikan huruf konsonan",
+        "en": "Construct 1: naming and sounding the consonants"
+      },
       "mode": "echo",
-      "unit": "syllable",
+      "unit": "letter",
       "passMark": 0.8,
       "items": [
-        { "id": "r2-ba", "text": "ba", "say": "ba", "syllables": ["ba"], "focus": ["kv", "b-d"] },
-        { "id": "r2-bu", "text": "bu", "say": "bu", "syllables": ["bu"], "focus": ["kv", "b-d"] },
-        { "id": "r2-da", "text": "da", "say": "da", "syllables": ["da"], "focus": ["kv", "b-d"] },
-        { "id": "r2-ku", "text": "ku", "say": "ku", "syllables": ["ku"], "focus": ["kv"] },
-        { "id": "r2-ma", "text": "ma", "say": "ma", "syllables": ["ma"], "focus": ["kv"] },
-        { "id": "r2-ta", "text": "ta", "say": "ta", "syllables": ["ta"], "focus": ["kv"] },
-        { "id": "r2-si", "text": "si", "say": "si", "syllables": ["si"], "focus": ["kv"] },
-        { "id": "r2-lo", "text": "lo", "say": "lo", "syllables": ["lo"], "focus": ["kv"] }
+        {
+          "id": "r2-b-bola",
+          "text": "b",
+          "say": "b, bola",
+          "syllables": [
+            "b"
+          ],
+          "gloss": {
+            "en": "b as in bola (ball)"
+          },
+          "focus": [
+            "konsonan",
+            "b-d"
+          ],
+          "emoji": "⚽"
+        },
+        {
+          "id": "r2-k-kaki",
+          "text": "k",
+          "say": "k, kaki",
+          "syllables": [
+            "k"
+          ],
+          "gloss": {
+            "en": "k as in kaki (foot)"
+          },
+          "focus": [
+            "konsonan"
+          ],
+          "emoji": "🦶"
+        },
+        {
+          "id": "r2-m-mata",
+          "text": "m",
+          "say": "m, mata",
+          "syllables": [
+            "m"
+          ],
+          "gloss": {
+            "en": "m as in mata (eye)"
+          },
+          "focus": [
+            "konsonan"
+          ],
+          "emoji": "👁️"
+        },
+        {
+          "id": "r2-s-susu",
+          "text": "s",
+          "say": "s, susu",
+          "syllables": [
+            "s"
+          ],
+          "gloss": {
+            "en": "s as in susu (milk)"
+          },
+          "focus": [
+            "konsonan"
+          ],
+          "emoji": "🥛"
+        },
+        {
+          "id": "r2-t-topi",
+          "text": "t",
+          "say": "t, topi",
+          "syllables": [
+            "t"
+          ],
+          "gloss": {
+            "en": "t as in topi (hat)"
+          },
+          "focus": [
+            "konsonan"
+          ],
+          "emoji": "🧢"
+        },
+        {
+          "id": "r2-l-lori",
+          "text": "l",
+          "say": "l, lori",
+          "syllables": [
+            "l"
+          ],
+          "gloss": {
+            "en": "l as in lori (lorry)"
+          },
+          "focus": [
+            "konsonan"
+          ],
+          "emoji": "🚚"
+        },
+        {
+          "id": "r2-n-nasi",
+          "text": "n",
+          "say": "n, nasi",
+          "syllables": [
+            "n"
+          ],
+          "gloss": {
+            "en": "n as in nasi (rice)"
+          },
+          "focus": [
+            "konsonan"
+          ],
+          "emoji": "🍚"
+        },
+        {
+          "id": "r2-p-pipi",
+          "text": "p",
+          "say": "p, pipi",
+          "syllables": [
+            "p"
+          ],
+          "gloss": {
+            "en": "p as in pipi (cheek)"
+          },
+          "focus": [
+            "konsonan"
+          ]
+        },
+        {
+          "id": "r2-d-dadu",
+          "text": "d",
+          "say": "d, dadu",
+          "syllables": [
+            "d"
+          ],
+          "gloss": {
+            "en": "d as in dadu (dice)"
+          },
+          "focus": [
+            "konsonan",
+            "b-d"
+          ],
+          "emoji": "🎲"
+        },
+        {
+          "id": "r2-r-roti",
+          "text": "r",
+          "say": "r, roti",
+          "syllables": [
+            "r"
+          ],
+          "gloss": {
+            "en": "r as in roti (bread)"
+          },
+          "focus": [
+            "konsonan"
+          ],
+          "emoji": "🍞"
+        },
+        {
+          "id": "r2-g-gigi",
+          "text": "g",
+          "say": "g, gigi",
+          "syllables": [
+            "g"
+          ],
+          "gloss": {
+            "en": "g as in gigi (teeth)"
+          },
+          "focus": [
+            "konsonan"
+          ],
+          "emoji": "🦷"
+        },
+        {
+          "id": "r2-h-hati",
+          "text": "h",
+          "say": "h, hati",
+          "syllables": [
+            "h"
+          ],
+          "gloss": {
+            "en": "h as in hati (heart)"
+          },
+          "focus": [
+            "konsonan"
+          ],
+          "emoji": "❤️"
+        },
+        {
+          "id": "r2-j-jam",
+          "text": "j",
+          "say": "j, jam",
+          "syllables": [
+            "j"
+          ],
+          "gloss": {
+            "en": "j as in jam (clock)"
+          },
+          "focus": [
+            "konsonan"
+          ],
+          "emoji": "⏰"
+        },
+        {
+          "id": "r2-c-cawan",
+          "text": "c",
+          "say": "c, cawan",
+          "syllables": [
+            "c"
+          ],
+          "gloss": {
+            "en": "c as in cawan (cup)"
+          },
+          "focus": [
+            "konsonan"
+          ],
+          "emoji": "☕"
+        },
+        {
+          "id": "r2-y-yoyo",
+          "text": "y",
+          "say": "y, yoyo",
+          "syllables": [
+            "y"
+          ],
+          "gloss": {
+            "en": "y as in yoyo (yo-yo)"
+          },
+          "focus": [
+            "konsonan"
+          ],
+          "emoji": "🪀"
+        },
+        {
+          "id": "r2-w-wau",
+          "text": "w",
+          "say": "w, wau",
+          "syllables": [
+            "w"
+          ],
+          "gloss": {
+            "en": "w as in wau (kite)"
+          },
+          "focus": [
+            "konsonan"
+          ],
+          "emoji": "🪁"
+        }
       ]
     },
     {
       "id": "r3",
       "order": 3,
-      "name": { "ms": "Perkataan KV+KV", "en": "Two-syllable words" },
-      "skill": { "ms": "Membaca perkataan suku kata terbuka", "en": "Reading open-syllable words" },
-      "mode": "listen",
-      "unit": "word",
+      "name": {
+        "ms": "Suku kata terbuka",
+        "en": "Open syllables"
+      },
+      "skill": {
+        "ms": "Konstruk 2: membunyikan suku kata terbuka (konsonan + vokal)",
+        "en": "Construct 2: sounding open syllables (consonant + vowel)"
+      },
+      "mode": "echo",
+      "unit": "syllable",
       "passMark": 0.8,
       "items": [
-        { "id": "r3-buku", "text": "buku", "say": "buku", "syllables": ["bu", "ku"], "gloss": { "en": "book" }, "emoji": "📖", "focus": ["kv", "b-d"] },
-        { "id": "r3-bola", "text": "bola", "say": "bola", "syllables": ["bo", "la"], "gloss": { "en": "ball" }, "emoji": "⚽", "focus": ["kv", "b-d"] },
-        { "id": "r3-mata", "text": "mata", "say": "mata", "syllables": ["ma", "ta"], "gloss": { "en": "eye" }, "emoji": "👁️", "focus": ["kv"] },
-        { "id": "r3-susu", "text": "susu", "say": "susu", "syllables": ["su", "su"], "gloss": { "en": "milk" }, "emoji": "🥛", "focus": ["kv"] },
-        { "id": "r3-kaki", "text": "kaki", "say": "kaki", "syllables": ["ka", "ki"], "gloss": { "en": "foot" }, "emoji": "🦶", "focus": ["kv"] },
-        { "id": "r3-roti", "text": "roti", "say": "roti", "syllables": ["ro", "ti"], "gloss": { "en": "bread" }, "emoji": "🍞", "focus": ["kv"] },
-        { "id": "r3-dadu", "text": "dadu", "say": "dadu", "syllables": ["da", "du"], "gloss": { "en": "dice" }, "emoji": "🎲", "focus": ["kv", "b-d"] },
-        { "id": "r3-nasi", "text": "nasi", "say": "nasi", "syllables": ["na", "si"], "gloss": { "en": "rice" }, "emoji": "🍚", "focus": ["kv"] }
+        {
+          "id": "r3-ba-baju",
+          "text": "ba",
+          "say": "ba, baju",
+          "syllables": [
+            "ba"
+          ],
+          "gloss": {
+            "en": "ba as in baju (shirt)"
+          },
+          "focus": [
+            "kv",
+            "b-d"
+          ],
+          "emoji": "👕"
+        },
+        {
+          "id": "r3-bi-biru",
+          "text": "bi",
+          "say": "bi, biru",
+          "syllables": [
+            "bi"
+          ],
+          "gloss": {
+            "en": "bi as in biru (blue)"
+          },
+          "focus": [
+            "kv",
+            "b-d"
+          ],
+          "emoji": "🔵"
+        },
+        {
+          "id": "r3-bu-buku",
+          "text": "bu",
+          "say": "bu, buku",
+          "syllables": [
+            "bu"
+          ],
+          "gloss": {
+            "en": "bu as in buku (book)"
+          },
+          "focus": [
+            "kv",
+            "b-d"
+          ],
+          "emoji": "📖"
+        },
+        {
+          "id": "r3-ka-kaki",
+          "text": "ka",
+          "say": "ka, kaki",
+          "syllables": [
+            "ka"
+          ],
+          "gloss": {
+            "en": "ka as in kaki (foot)"
+          },
+          "focus": [
+            "kv"
+          ],
+          "emoji": "🦶"
+        },
+        {
+          "id": "r3-ki-kita",
+          "text": "ki",
+          "say": "ki, kita",
+          "syllables": [
+            "ki"
+          ],
+          "gloss": {
+            "en": "ki as in kita (we)"
+          },
+          "focus": [
+            "kv"
+          ]
+        },
+        {
+          "id": "r3-ku-kuda",
+          "text": "ku",
+          "say": "ku, kuda",
+          "syllables": [
+            "ku"
+          ],
+          "gloss": {
+            "en": "ku as in kuda (horse)"
+          },
+          "focus": [
+            "kv"
+          ],
+          "emoji": "🐴"
+        },
+        {
+          "id": "r3-ma-mata",
+          "text": "ma",
+          "say": "ma, mata",
+          "syllables": [
+            "ma"
+          ],
+          "gloss": {
+            "en": "ma as in mata (eye)"
+          },
+          "focus": [
+            "kv"
+          ],
+          "emoji": "👁️"
+        },
+        {
+          "id": "r3-mu-muka",
+          "text": "mu",
+          "say": "mu, muka",
+          "syllables": [
+            "mu"
+          ],
+          "gloss": {
+            "en": "mu as in muka (face)"
+          },
+          "focus": [
+            "kv"
+          ],
+          "emoji": "🙂"
+        },
+        {
+          "id": "r3-sa-sapu",
+          "text": "sa",
+          "say": "sa, sapu",
+          "syllables": [
+            "sa"
+          ],
+          "gloss": {
+            "en": "sa as in sapu (sweep)"
+          },
+          "focus": [
+            "kv"
+          ],
+          "emoji": "🧹"
+        },
+        {
+          "id": "r3-si-siku",
+          "text": "si",
+          "say": "si, siku",
+          "syllables": [
+            "si"
+          ],
+          "gloss": {
+            "en": "si as in siku (elbow)"
+          },
+          "focus": [
+            "kv"
+          ]
+        },
+        {
+          "id": "r3-su-susu",
+          "text": "su",
+          "say": "su, susu",
+          "syllables": [
+            "su"
+          ],
+          "gloss": {
+            "en": "su as in susu (milk)"
+          },
+          "focus": [
+            "kv"
+          ],
+          "emoji": "🥛"
+        },
+        {
+          "id": "r3-ta-tali",
+          "text": "ta",
+          "say": "ta, tali",
+          "syllables": [
+            "ta"
+          ],
+          "gloss": {
+            "en": "ta as in tali (rope)"
+          },
+          "focus": [
+            "kv"
+          ],
+          "emoji": "🪢"
+        },
+        {
+          "id": "r3-ti-tiga",
+          "text": "ti",
+          "say": "ti, tiga",
+          "syllables": [
+            "ti"
+          ],
+          "gloss": {
+            "en": "ti as in tiga (three)"
+          },
+          "focus": [
+            "kv"
+          ],
+          "emoji": "3️⃣"
+        },
+        {
+          "id": "r3-la-lari",
+          "text": "la",
+          "say": "la, lari",
+          "syllables": [
+            "la"
+          ],
+          "gloss": {
+            "en": "la as in lari (run)"
+          },
+          "focus": [
+            "kv"
+          ],
+          "emoji": "🏃"
+        },
+        {
+          "id": "r3-li-lima",
+          "text": "li",
+          "say": "li, lima",
+          "syllables": [
+            "li"
+          ],
+          "gloss": {
+            "en": "li as in lima (five)"
+          },
+          "focus": [
+            "kv"
+          ],
+          "emoji": "5️⃣"
+        },
+        {
+          "id": "r3-pa-paku",
+          "text": "pa",
+          "say": "pa, paku",
+          "syllables": [
+            "pa"
+          ],
+          "gloss": {
+            "en": "pa as in paku (nail)"
+          },
+          "focus": [
+            "kv"
+          ],
+          "emoji": "🔨"
+        },
+        {
+          "id": "r3-da-dada",
+          "text": "da",
+          "say": "da, dada",
+          "syllables": [
+            "da"
+          ],
+          "gloss": {
+            "en": "da as in dada (chest)"
+          },
+          "focus": [
+            "kv",
+            "b-d"
+          ]
+        },
+        {
+          "id": "r3-du-dua",
+          "text": "du",
+          "say": "du, dua",
+          "syllables": [
+            "du"
+          ],
+          "gloss": {
+            "en": "du as in dua (two)"
+          },
+          "focus": [
+            "kv",
+            "b-d"
+          ],
+          "emoji": "2️⃣"
+        },
+        {
+          "id": "r3-ro-roti",
+          "text": "ro",
+          "say": "ro, roti",
+          "syllables": [
+            "ro"
+          ],
+          "gloss": {
+            "en": "ro as in roti (bread)"
+          },
+          "focus": [
+            "kv"
+          ],
+          "emoji": "🍞"
+        },
+        {
+          "id": "r3-to-topi",
+          "text": "to",
+          "say": "to, topi",
+          "syllables": [
+            "to"
+          ],
+          "gloss": {
+            "en": "to as in topi (hat)"
+          },
+          "focus": [
+            "kv"
+          ],
+          "emoji": "🧢"
+        }
       ]
     },
     {
       "id": "r4",
       "order": 4,
-      "name": { "ms": "Perkataan suku kata tertutup", "en": "Closed-syllable words" },
-      "skill": { "ms": "Membaca perkataan yang ada suku kata tertutup", "en": "Reading words with closed syllables" },
+      "name": {
+        "ms": "Perkataan dua suku kata",
+        "en": "Two-syllable words"
+      },
+      "skill": {
+        "ms": "Konstruk 2: membaca perkataan suku kata terbuka (KV+KV)",
+        "en": "Construct 2: reading open-syllable words"
+      },
       "mode": "listen",
       "unit": "word",
       "passMark": 0.8,
       "items": [
-        { "id": "r4-makan", "text": "makan", "say": "makan", "syllables": ["ma", "kan"], "gloss": { "en": "eat" }, "emoji": "🍽️", "focus": ["kvk"] },
-        { "id": "r4-kasut", "text": "kasut", "say": "kasut", "syllables": ["ka", "sut"], "gloss": { "en": "shoe" }, "emoji": "👟", "focus": ["kvk"] },
-        { "id": "r4-pintu", "text": "pintu", "say": "pintu", "syllables": ["pin", "tu"], "gloss": { "en": "door" }, "emoji": "🚪", "focus": ["kvk"] },
-        { "id": "r4-bantal", "text": "bantal", "say": "bantal", "syllables": ["ban", "tal"], "gloss": { "en": "pillow" }, "emoji": "🛏️", "focus": ["kvk", "b-d"] },
-        { "id": "r4-ayam", "text": "ayam", "say": "ayam", "syllables": ["a", "yam"], "gloss": { "en": "chicken" }, "emoji": "🐔", "focus": ["kvk"] },
-        { "id": "r4-ikan", "text": "ikan", "say": "ikan", "syllables": ["i", "kan"], "gloss": { "en": "fish" }, "emoji": "🐟", "focus": ["kvk"] }
+        {
+          "id": "r4-buku",
+          "text": "buku",
+          "say": "buku",
+          "syllables": [
+            "bu",
+            "ku"
+          ],
+          "gloss": {
+            "en": "book"
+          },
+          "focus": [
+            "kv",
+            "b-d"
+          ],
+          "emoji": "📖"
+        },
+        {
+          "id": "r4-bola",
+          "text": "bola",
+          "say": "bola",
+          "syllables": [
+            "bo",
+            "la"
+          ],
+          "gloss": {
+            "en": "ball"
+          },
+          "focus": [
+            "kv",
+            "b-d"
+          ],
+          "emoji": "⚽"
+        },
+        {
+          "id": "r4-mata",
+          "text": "mata",
+          "say": "mata",
+          "syllables": [
+            "ma",
+            "ta"
+          ],
+          "gloss": {
+            "en": "eye"
+          },
+          "focus": [
+            "kv"
+          ],
+          "emoji": "👁️"
+        },
+        {
+          "id": "r4-susu",
+          "text": "susu",
+          "say": "susu",
+          "syllables": [
+            "su",
+            "su"
+          ],
+          "gloss": {
+            "en": "milk"
+          },
+          "focus": [
+            "kv"
+          ],
+          "emoji": "🥛"
+        },
+        {
+          "id": "r4-kaki",
+          "text": "kaki",
+          "say": "kaki",
+          "syllables": [
+            "ka",
+            "ki"
+          ],
+          "gloss": {
+            "en": "foot"
+          },
+          "focus": [
+            "kv"
+          ],
+          "emoji": "🦶"
+        },
+        {
+          "id": "r4-roti",
+          "text": "roti",
+          "say": "roti",
+          "syllables": [
+            "ro",
+            "ti"
+          ],
+          "gloss": {
+            "en": "bread"
+          },
+          "focus": [
+            "kv"
+          ],
+          "emoji": "🍞"
+        },
+        {
+          "id": "r4-dadu",
+          "text": "dadu",
+          "say": "dadu",
+          "syllables": [
+            "da",
+            "du"
+          ],
+          "gloss": {
+            "en": "dice"
+          },
+          "focus": [
+            "kv",
+            "b-d"
+          ],
+          "emoji": "🎲"
+        },
+        {
+          "id": "r4-nasi",
+          "text": "nasi",
+          "say": "nasi",
+          "syllables": [
+            "na",
+            "si"
+          ],
+          "gloss": {
+            "en": "rice"
+          },
+          "focus": [
+            "kv"
+          ],
+          "emoji": "🍚"
+        },
+        {
+          "id": "r4-baju",
+          "text": "baju",
+          "say": "baju",
+          "syllables": [
+            "ba",
+            "ju"
+          ],
+          "gloss": {
+            "en": "shirt"
+          },
+          "focus": [
+            "kv",
+            "b-d"
+          ],
+          "emoji": "👕"
+        },
+        {
+          "id": "r4-kuda",
+          "text": "kuda",
+          "say": "kuda",
+          "syllables": [
+            "ku",
+            "da"
+          ],
+          "gloss": {
+            "en": "horse"
+          },
+          "focus": [
+            "kv",
+            "b-d"
+          ],
+          "emoji": "🐴"
+        },
+        {
+          "id": "r4-topi",
+          "text": "topi",
+          "say": "topi",
+          "syllables": [
+            "to",
+            "pi"
+          ],
+          "gloss": {
+            "en": "hat"
+          },
+          "focus": [
+            "kv"
+          ],
+          "emoji": "🧢"
+        },
+        {
+          "id": "r4-gigi",
+          "text": "gigi",
+          "say": "gigi",
+          "syllables": [
+            "gi",
+            "gi"
+          ],
+          "gloss": {
+            "en": "teeth"
+          },
+          "focus": [
+            "kv"
+          ],
+          "emoji": "🦷"
+        },
+        {
+          "id": "r4-meja",
+          "text": "meja",
+          "say": "meja",
+          "syllables": [
+            "me",
+            "ja"
+          ],
+          "gloss": {
+            "en": "table"
+          },
+          "focus": [
+            "kv",
+            "e"
+          ]
+        },
+        {
+          "id": "r4-batu",
+          "text": "batu",
+          "say": "batu",
+          "syllables": [
+            "ba",
+            "tu"
+          ],
+          "gloss": {
+            "en": "stone"
+          },
+          "focus": [
+            "kv",
+            "b-d"
+          ],
+          "emoji": "🪨"
+        },
+        {
+          "id": "r4-lori",
+          "text": "lori",
+          "say": "lori",
+          "syllables": [
+            "lo",
+            "ri"
+          ],
+          "gloss": {
+            "en": "lorry"
+          },
+          "focus": [
+            "kv"
+          ],
+          "emoji": "🚚"
+        },
+        {
+          "id": "r4-sudu",
+          "text": "sudu",
+          "say": "sudu",
+          "syllables": [
+            "su",
+            "du"
+          ],
+          "gloss": {
+            "en": "spoon"
+          },
+          "focus": [
+            "kv",
+            "b-d"
+          ],
+          "emoji": "🥄"
+        },
+        {
+          "id": "r4-pipi",
+          "text": "pipi",
+          "say": "pipi",
+          "syllables": [
+            "pi",
+            "pi"
+          ],
+          "gloss": {
+            "en": "cheek"
+          },
+          "focus": [
+            "kv"
+          ]
+        },
+        {
+          "id": "r4-bulu",
+          "text": "bulu",
+          "say": "bulu",
+          "syllables": [
+            "bu",
+            "lu"
+          ],
+          "gloss": {
+            "en": "feather"
+          },
+          "focus": [
+            "kv",
+            "b-d"
+          ],
+          "emoji": "🪶"
+        },
+        {
+          "id": "r4-kayu",
+          "text": "kayu",
+          "say": "kayu",
+          "syllables": [
+            "ka",
+            "yu"
+          ],
+          "gloss": {
+            "en": "wood"
+          },
+          "focus": [
+            "kv"
+          ],
+          "emoji": "🪵"
+        },
+        {
+          "id": "r4-biru",
+          "text": "biru",
+          "say": "biru",
+          "syllables": [
+            "bi",
+            "ru"
+          ],
+          "gloss": {
+            "en": "blue"
+          },
+          "focus": [
+            "kv",
+            "b-d"
+          ],
+          "emoji": "🔵"
+        },
+        {
+          "id": "r4-lima",
+          "text": "lima",
+          "say": "lima",
+          "syllables": [
+            "li",
+            "ma"
+          ],
+          "gloss": {
+            "en": "five"
+          },
+          "focus": [
+            "kv"
+          ],
+          "emoji": "5️⃣"
+        },
+        {
+          "id": "r4-tiga",
+          "text": "tiga",
+          "say": "tiga",
+          "syllables": [
+            "ti",
+            "ga"
+          ],
+          "gloss": {
+            "en": "three"
+          },
+          "focus": [
+            "kv"
+          ],
+          "emoji": "3️⃣"
+        },
+        {
+          "id": "r4-jari",
+          "text": "jari",
+          "say": "jari",
+          "syllables": [
+            "ja",
+            "ri"
+          ],
+          "gloss": {
+            "en": "finger"
+          },
+          "focus": [
+            "kv"
+          ],
+          "emoji": "☝️"
+        },
+        {
+          "id": "r4-guru",
+          "text": "guru",
+          "say": "guru",
+          "syllables": [
+            "gu",
+            "ru"
+          ],
+          "gloss": {
+            "en": "teacher"
+          },
+          "focus": [
+            "kv"
+          ],
+          "emoji": "🧑‍🏫"
+        },
+        {
+          "id": "r4-muka",
+          "text": "muka",
+          "say": "muka",
+          "syllables": [
+            "mu",
+            "ka"
+          ],
+          "gloss": {
+            "en": "face"
+          },
+          "focus": [
+            "kv"
+          ],
+          "emoji": "🙂"
+        },
+        {
+          "id": "r4-hati",
+          "text": "hati",
+          "say": "hati",
+          "syllables": [
+            "ha",
+            "ti"
+          ],
+          "gloss": {
+            "en": "heart"
+          },
+          "focus": [
+            "kv"
+          ],
+          "emoji": "❤️"
+        },
+        {
+          "id": "r4-raja",
+          "text": "raja",
+          "say": "raja",
+          "syllables": [
+            "ra",
+            "ja"
+          ],
+          "gloss": {
+            "en": "king"
+          },
+          "focus": [
+            "kv"
+          ],
+          "emoji": "👑"
+        },
+        {
+          "id": "r4-sapu",
+          "text": "sapu",
+          "say": "sapu",
+          "syllables": [
+            "sa",
+            "pu"
+          ],
+          "gloss": {
+            "en": "sweep"
+          },
+          "focus": [
+            "kv"
+          ],
+          "emoji": "🧹"
+        }
       ]
     },
     {
       "id": "r5",
       "order": 5,
-      "name": { "ms": "Bunyi ng dan ny", "en": "The ng and ny sounds" },
-      "skill": { "ms": "Membaca perkataan dengan ng dan ny", "en": "Reading words with ng and ny" },
+      "name": {
+        "ms": "Perkataan tiga suku kata",
+        "en": "Longer open-syllable words"
+      },
+      "skill": {
+        "ms": "Konstruk 2: membaca perkataan V+KV dan tiga suku kata terbuka",
+        "en": "Construct 2: reading vowel-first and three-syllable words"
+      },
       "mode": "listen",
       "unit": "word",
       "passMark": 0.8,
       "items": [
-        { "id": "r5-bunga", "text": "bunga", "say": "bunga", "syllables": ["bu", "nga"], "gloss": { "en": "flower" }, "emoji": "🌸", "focus": ["ng"] },
-        { "id": "r5-pisang", "text": "pisang", "say": "pisang", "syllables": ["pi", "sang"], "gloss": { "en": "banana" }, "emoji": "🍌", "focus": ["ng"] },
-        { "id": "r5-goreng", "text": "goreng", "say": "goreng", "syllables": ["go", "reng"], "gloss": { "en": "fried" }, "emoji": "🍳", "focus": ["ng"] },
-        { "id": "r5-dengan", "text": "dengan", "say": "dengan", "syllables": ["de", "ngan"], "gloss": { "en": "with" }, "focus": ["ng", "e"] },
-        { "id": "r5-nyamuk", "text": "nyamuk", "say": "nyamuk", "syllables": ["nya", "muk"], "gloss": { "en": "mosquito" }, "emoji": "🦟", "focus": ["ny"] },
-        { "id": "r5-nyanyi", "text": "nyanyi", "say": "nyanyi", "syllables": ["nya", "nyi"], "gloss": { "en": "sing" }, "emoji": "🎤", "focus": ["ny"] }
+        {
+          "id": "r5-ibu",
+          "text": "ibu",
+          "say": "ibu",
+          "syllables": [
+            "i",
+            "bu"
+          ],
+          "gloss": {
+            "en": "mother"
+          },
+          "focus": [
+            "kv",
+            "b-d"
+          ],
+          "emoji": "👩"
+        },
+        {
+          "id": "r5-api",
+          "text": "api",
+          "say": "api",
+          "syllables": [
+            "a",
+            "pi"
+          ],
+          "gloss": {
+            "en": "fire"
+          },
+          "focus": [
+            "kv"
+          ],
+          "emoji": "🔥"
+        },
+        {
+          "id": "r5-ubi",
+          "text": "ubi",
+          "say": "ubi",
+          "syllables": [
+            "u",
+            "bi"
+          ],
+          "gloss": {
+            "en": "tapioca"
+          },
+          "focus": [
+            "kv",
+            "b-d"
+          ],
+          "emoji": "🍠"
+        },
+        {
+          "id": "r5-abu",
+          "text": "abu",
+          "say": "abu",
+          "syllables": [
+            "a",
+            "bu"
+          ],
+          "gloss": {
+            "en": "ash"
+          },
+          "focus": [
+            "kv",
+            "b-d"
+          ]
+        },
+        {
+          "id": "r5-ini",
+          "text": "ini",
+          "say": "ini",
+          "syllables": [
+            "i",
+            "ni"
+          ],
+          "gloss": {
+            "en": "this"
+          },
+          "focus": [
+            "kv"
+          ]
+        },
+        {
+          "id": "r5-itu",
+          "text": "itu",
+          "say": "itu",
+          "syllables": [
+            "i",
+            "tu"
+          ],
+          "gloss": {
+            "en": "that"
+          },
+          "focus": [
+            "kv"
+          ]
+        },
+        {
+          "id": "r5-kereta",
+          "text": "kereta",
+          "say": "kereta",
+          "syllables": [
+            "ke",
+            "re",
+            "ta"
+          ],
+          "gloss": {
+            "en": "car"
+          },
+          "focus": [
+            "panjang",
+            "e"
+          ],
+          "emoji": "🚗"
+        },
+        {
+          "id": "r5-kepala",
+          "text": "kepala",
+          "say": "kepala",
+          "syllables": [
+            "ke",
+            "pa",
+            "la"
+          ],
+          "gloss": {
+            "en": "head"
+          },
+          "focus": [
+            "panjang",
+            "e"
+          ]
+        },
+        {
+          "id": "r5-kelapa",
+          "text": "kelapa",
+          "say": "kelapa",
+          "syllables": [
+            "ke",
+            "la",
+            "pa"
+          ],
+          "gloss": {
+            "en": "coconut"
+          },
+          "focus": [
+            "panjang",
+            "e"
+          ],
+          "emoji": "🥥"
+        },
+        {
+          "id": "r5-kerusi",
+          "text": "kerusi",
+          "say": "kerusi",
+          "syllables": [
+            "ke",
+            "ru",
+            "si"
+          ],
+          "gloss": {
+            "en": "chair"
+          },
+          "focus": [
+            "panjang",
+            "e"
+          ],
+          "emoji": "🪑"
+        },
+        {
+          "id": "r5-sepatu",
+          "text": "sepatu",
+          "say": "sepatu",
+          "syllables": [
+            "se",
+            "pa",
+            "tu"
+          ],
+          "gloss": {
+            "en": "shoe"
+          },
+          "focus": [
+            "panjang",
+            "e"
+          ],
+          "emoji": "👞"
+        },
+        {
+          "id": "r5-cerita",
+          "text": "cerita",
+          "say": "cerita",
+          "syllables": [
+            "ce",
+            "ri",
+            "ta"
+          ],
+          "gloss": {
+            "en": "story"
+          },
+          "focus": [
+            "panjang",
+            "e"
+          ],
+          "emoji": "📚"
+        },
+        {
+          "id": "r5-bahasa",
+          "text": "bahasa",
+          "say": "bahasa",
+          "syllables": [
+            "ba",
+            "ha",
+            "sa"
+          ],
+          "gloss": {
+            "en": "language"
+          },
+          "focus": [
+            "panjang",
+            "b-d"
+          ]
+        },
+        {
+          "id": "r5-kelabu",
+          "text": "kelabu",
+          "say": "kelabu",
+          "syllables": [
+            "ke",
+            "la",
+            "bu"
+          ],
+          "gloss": {
+            "en": "grey"
+          },
+          "focus": [
+            "panjang",
+            "e",
+            "b-d"
+          ]
+        },
+        {
+          "id": "r5-menara",
+          "text": "menara",
+          "say": "menara",
+          "syllables": [
+            "me",
+            "na",
+            "ra"
+          ],
+          "gloss": {
+            "en": "tower"
+          },
+          "focus": [
+            "panjang",
+            "e"
+          ],
+          "emoji": "🗼"
+        },
+        {
+          "id": "r5-kamera",
+          "text": "kamera",
+          "say": "kamera",
+          "syllables": [
+            "ka",
+            "me",
+            "ra"
+          ],
+          "gloss": {
+            "en": "camera"
+          },
+          "focus": [
+            "panjang",
+            "e"
+          ],
+          "emoji": "📷"
+        },
+        {
+          "id": "r5-pelita",
+          "text": "pelita",
+          "say": "pelita",
+          "syllables": [
+            "pe",
+            "li",
+            "ta"
+          ],
+          "gloss": {
+            "en": "oil lamp"
+          },
+          "focus": [
+            "panjang",
+            "e"
+          ],
+          "emoji": "🪔"
+        },
+        {
+          "id": "r5-selasa",
+          "text": "selasa",
+          "say": "selasa",
+          "syllables": [
+            "se",
+            "la",
+            "sa"
+          ],
+          "gloss": {
+            "en": "Tuesday"
+          },
+          "focus": [
+            "panjang",
+            "e"
+          ]
+        }
       ]
     },
     {
       "id": "r6",
       "order": 6,
-      "name": { "ms": "Ayat pendek", "en": "Short sentences" },
-      "skill": { "ms": "Membaca ayat mudah dan faham maksudnya", "en": "Reading simple sentences and understanding them" },
+      "name": {
+        "ms": "Suku kata tertutup",
+        "en": "Closed syllables"
+      },
+      "skill": {
+        "ms": "Konstruk 3: membaca perkataan dengan suku kata tertutup (KVK, KV+KVK)",
+        "en": "Construct 3: reading words with a closed syllable"
+      },
+      "mode": "listen",
+      "unit": "word",
+      "passMark": 0.8,
+      "items": [
+        {
+          "id": "r6-jam",
+          "text": "jam",
+          "say": "jam",
+          "syllables": [
+            "jam"
+          ],
+          "gloss": {
+            "en": "clock"
+          },
+          "focus": [
+            "kvk"
+          ],
+          "emoji": "⏰"
+        },
+        {
+          "id": "r6-bas",
+          "text": "bas",
+          "say": "bas",
+          "syllables": [
+            "bas"
+          ],
+          "gloss": {
+            "en": "bus"
+          },
+          "focus": [
+            "kvk",
+            "b-d"
+          ],
+          "emoji": "🚌"
+        },
+        {
+          "id": "r6-pen",
+          "text": "pen",
+          "say": "pen",
+          "syllables": [
+            "pen"
+          ],
+          "gloss": {
+            "en": "pen"
+          },
+          "focus": [
+            "kvk",
+            "e"
+          ],
+          "emoji": "🖊️"
+        },
+        {
+          "id": "r6-kek",
+          "text": "kek",
+          "say": "kek",
+          "syllables": [
+            "kek"
+          ],
+          "gloss": {
+            "en": "cake"
+          },
+          "focus": [
+            "kvk",
+            "e"
+          ],
+          "emoji": "🍰"
+        },
+        {
+          "id": "r6-cat",
+          "text": "cat",
+          "say": "cat",
+          "syllables": [
+            "cat"
+          ],
+          "gloss": {
+            "en": "paint"
+          },
+          "focus": [
+            "kvk"
+          ],
+          "emoji": "🎨"
+        },
+        {
+          "id": "r6-van",
+          "text": "van",
+          "say": "van",
+          "syllables": [
+            "van"
+          ],
+          "gloss": {
+            "en": "van"
+          },
+          "focus": [
+            "kvk"
+          ],
+          "emoji": "🚐"
+        },
+        {
+          "id": "r6-makan",
+          "text": "makan",
+          "say": "makan",
+          "syllables": [
+            "ma",
+            "kan"
+          ],
+          "gloss": {
+            "en": "eat"
+          },
+          "focus": [
+            "kvk"
+          ],
+          "emoji": "🍽️"
+        },
+        {
+          "id": "r6-kasut",
+          "text": "kasut",
+          "say": "kasut",
+          "syllables": [
+            "ka",
+            "sut"
+          ],
+          "gloss": {
+            "en": "shoe"
+          },
+          "focus": [
+            "kvk"
+          ],
+          "emoji": "👟"
+        },
+        {
+          "id": "r6-ayam",
+          "text": "ayam",
+          "say": "ayam",
+          "syllables": [
+            "a",
+            "yam"
+          ],
+          "gloss": {
+            "en": "chicken"
+          },
+          "focus": [
+            "kvk"
+          ],
+          "emoji": "🐔"
+        },
+        {
+          "id": "r6-ikan",
+          "text": "ikan",
+          "say": "ikan",
+          "syllables": [
+            "i",
+            "kan"
+          ],
+          "gloss": {
+            "en": "fish"
+          },
+          "focus": [
+            "kvk"
+          ],
+          "emoji": "🐟"
+        },
+        {
+          "id": "r6-rumah",
+          "text": "rumah",
+          "say": "rumah",
+          "syllables": [
+            "ru",
+            "mah"
+          ],
+          "gloss": {
+            "en": "house"
+          },
+          "focus": [
+            "kvk"
+          ],
+          "emoji": "🏠"
+        },
+        {
+          "id": "r6-kotak",
+          "text": "kotak",
+          "say": "kotak",
+          "syllables": [
+            "ko",
+            "tak"
+          ],
+          "gloss": {
+            "en": "box"
+          },
+          "focus": [
+            "kvk"
+          ],
+          "emoji": "📦"
+        },
+        {
+          "id": "r6-bulan",
+          "text": "bulan",
+          "say": "bulan",
+          "syllables": [
+            "bu",
+            "lan"
+          ],
+          "gloss": {
+            "en": "moon"
+          },
+          "focus": [
+            "kvk",
+            "b-d"
+          ],
+          "emoji": "🌙"
+        },
+        {
+          "id": "r6-hujan",
+          "text": "hujan",
+          "say": "hujan",
+          "syllables": [
+            "hu",
+            "jan"
+          ],
+          "gloss": {
+            "en": "rain"
+          },
+          "focus": [
+            "kvk"
+          ],
+          "emoji": "🌧️"
+        },
+        {
+          "id": "r6-pokok",
+          "text": "pokok",
+          "say": "pokok",
+          "syllables": [
+            "po",
+            "kok"
+          ],
+          "gloss": {
+            "en": "tree"
+          },
+          "focus": [
+            "kvk"
+          ],
+          "emoji": "🌳"
+        },
+        {
+          "id": "r6-kapal",
+          "text": "kapal",
+          "say": "kapal",
+          "syllables": [
+            "ka",
+            "pal"
+          ],
+          "gloss": {
+            "en": "ship"
+          },
+          "focus": [
+            "kvk"
+          ],
+          "emoji": "🚢"
+        },
+        {
+          "id": "r6-tikus",
+          "text": "tikus",
+          "say": "tikus",
+          "syllables": [
+            "ti",
+            "kus"
+          ],
+          "gloss": {
+            "en": "mouse"
+          },
+          "focus": [
+            "kvk"
+          ],
+          "emoji": "🐭"
+        },
+        {
+          "id": "r6-katak",
+          "text": "katak",
+          "say": "katak",
+          "syllables": [
+            "ka",
+            "tak"
+          ],
+          "gloss": {
+            "en": "frog"
+          },
+          "focus": [
+            "kvk"
+          ],
+          "emoji": "🐸"
+        },
+        {
+          "id": "r6-semut",
+          "text": "semut",
+          "say": "semut",
+          "syllables": [
+            "se",
+            "mut"
+          ],
+          "gloss": {
+            "en": "ant"
+          },
+          "focus": [
+            "kvk",
+            "e"
+          ],
+          "emoji": "🐜"
+        },
+        {
+          "id": "r6-tidur",
+          "text": "tidur",
+          "say": "tidur",
+          "syllables": [
+            "ti",
+            "dur"
+          ],
+          "gloss": {
+            "en": "sleep"
+          },
+          "focus": [
+            "kvk",
+            "b-d"
+          ],
+          "emoji": "😴"
+        },
+        {
+          "id": "r6-minum",
+          "text": "minum",
+          "say": "minum",
+          "syllables": [
+            "mi",
+            "num"
+          ],
+          "gloss": {
+            "en": "drink"
+          },
+          "focus": [
+            "kvk"
+          ],
+          "emoji": "🥤"
+        },
+        {
+          "id": "r6-lapar",
+          "text": "lapar",
+          "say": "lapar",
+          "syllables": [
+            "la",
+            "par"
+          ],
+          "gloss": {
+            "en": "hungry"
+          },
+          "focus": [
+            "kvk"
+          ]
+        },
+        {
+          "id": "r6-besar",
+          "text": "besar",
+          "say": "besar",
+          "syllables": [
+            "be",
+            "sar"
+          ],
+          "gloss": {
+            "en": "big"
+          },
+          "focus": [
+            "kvk",
+            "e",
+            "b-d"
+          ]
+        },
+        {
+          "id": "r6-kecil",
+          "text": "kecil",
+          "say": "kecil",
+          "syllables": [
+            "ke",
+            "cil"
+          ],
+          "gloss": {
+            "en": "small"
+          },
+          "focus": [
+            "kvk",
+            "e"
+          ]
+        },
+        {
+          "id": "r6-merah",
+          "text": "merah",
+          "say": "merah",
+          "syllables": [
+            "me",
+            "rah"
+          ],
+          "gloss": {
+            "en": "red"
+          },
+          "focus": [
+            "kvk",
+            "e"
+          ],
+          "emoji": "🔴"
+        },
+        {
+          "id": "r6-hitam",
+          "text": "hitam",
+          "say": "hitam",
+          "syllables": [
+            "hi",
+            "tam"
+          ],
+          "gloss": {
+            "en": "black"
+          },
+          "focus": [
+            "kvk"
+          ],
+          "emoji": "⚫"
+        },
+        {
+          "id": "r6-putih",
+          "text": "putih",
+          "say": "putih",
+          "syllables": [
+            "pu",
+            "tih"
+          ],
+          "gloss": {
+            "en": "white"
+          },
+          "focus": [
+            "kvk"
+          ],
+          "emoji": "⚪"
+        },
+        {
+          "id": "r6-pasar",
+          "text": "pasar",
+          "say": "pasar",
+          "syllables": [
+            "pa",
+            "sar"
+          ],
+          "gloss": {
+            "en": "market"
+          },
+          "focus": [
+            "kvk"
+          ],
+          "emoji": "🛒"
+        },
+        {
+          "id": "r6-sekolah",
+          "text": "sekolah",
+          "say": "sekolah",
+          "syllables": [
+            "se",
+            "ko",
+            "lah"
+          ],
+          "gloss": {
+            "en": "school"
+          },
+          "focus": [
+            "kvk",
+            "panjang",
+            "e"
+          ],
+          "emoji": "🏫"
+        }
+      ]
+    },
+    {
+      "id": "r7",
+      "order": 7,
+      "name": {
+        "ms": "Dua suku kata tertutup",
+        "en": "Words starting with a closed syllable"
+      },
+      "skill": {
+        "ms": "Konstruk 3: membaca perkataan KVK+KV dan KVK+KVK",
+        "en": "Construct 3: reading words that start with a closed syllable"
+      },
+      "mode": "listen",
+      "unit": "word",
+      "passMark": 0.8,
+      "items": [
+        {
+          "id": "r7-pintu",
+          "text": "pintu",
+          "say": "pintu",
+          "syllables": [
+            "pin",
+            "tu"
+          ],
+          "gloss": {
+            "en": "door"
+          },
+          "focus": [
+            "kvk"
+          ],
+          "emoji": "🚪"
+        },
+        {
+          "id": "r7-lampu",
+          "text": "lampu",
+          "say": "lampu",
+          "syllables": [
+            "lam",
+            "pu"
+          ],
+          "gloss": {
+            "en": "lamp"
+          },
+          "focus": [
+            "kvk"
+          ],
+          "emoji": "💡"
+        },
+        {
+          "id": "r7-bantal",
+          "text": "bantal",
+          "say": "bantal",
+          "syllables": [
+            "ban",
+            "tal"
+          ],
+          "gloss": {
+            "en": "pillow"
+          },
+          "focus": [
+            "kvk",
+            "b-d"
+          ]
+        },
+        {
+          "id": "r7-sampah",
+          "text": "sampah",
+          "say": "sampah",
+          "syllables": [
+            "sam",
+            "pah"
+          ],
+          "gloss": {
+            "en": "rubbish"
+          },
+          "focus": [
+            "kvk"
+          ],
+          "emoji": "🗑️"
+        },
+        {
+          "id": "r7-rambut",
+          "text": "rambut",
+          "say": "rambut",
+          "syllables": [
+            "ram",
+            "but"
+          ],
+          "gloss": {
+            "en": "hair"
+          },
+          "focus": [
+            "kvk",
+            "b-d"
+          ]
+        },
+        {
+          "id": "r7-jambu",
+          "text": "jambu",
+          "say": "jambu",
+          "syllables": [
+            "jam",
+            "bu"
+          ],
+          "gloss": {
+            "en": "guava"
+          },
+          "focus": [
+            "kvk",
+            "b-d"
+          ]
+        },
+        {
+          "id": "r7-pensel",
+          "text": "pensel",
+          "say": "pensel",
+          "syllables": [
+            "pen",
+            "sel"
+          ],
+          "gloss": {
+            "en": "pencil"
+          },
+          "focus": [
+            "kvk",
+            "e"
+          ],
+          "emoji": "✏️"
+        },
+        {
+          "id": "r7-kertas",
+          "text": "kertas",
+          "say": "kertas",
+          "syllables": [
+            "ker",
+            "tas"
+          ],
+          "gloss": {
+            "en": "paper"
+          },
+          "focus": [
+            "kvk",
+            "e"
+          ],
+          "emoji": "📄"
+        },
+        {
+          "id": "r7-cermin",
+          "text": "cermin",
+          "say": "cermin",
+          "syllables": [
+            "cer",
+            "min"
+          ],
+          "gloss": {
+            "en": "mirror"
+          },
+          "focus": [
+            "kvk",
+            "e"
+          ],
+          "emoji": "🪞"
+        },
+        {
+          "id": "r7-tandas",
+          "text": "tandas",
+          "say": "tandas",
+          "syllables": [
+            "tan",
+            "das"
+          ],
+          "gloss": {
+            "en": "toilet"
+          },
+          "focus": [
+            "kvk",
+            "b-d"
+          ],
+          "emoji": "🚻"
+        },
+        {
+          "id": "r7-kunci",
+          "text": "kunci",
+          "say": "kunci",
+          "syllables": [
+            "kun",
+            "ci"
+          ],
+          "gloss": {
+            "en": "key"
+          },
+          "focus": [
+            "kvk"
+          ],
+          "emoji": "🔑"
+        },
+        {
+          "id": "r7-mandi",
+          "text": "mandi",
+          "say": "mandi",
+          "syllables": [
+            "man",
+            "di"
+          ],
+          "gloss": {
+            "en": "bathe"
+          },
+          "focus": [
+            "kvk",
+            "b-d"
+          ],
+          "emoji": "🛁"
+        },
+        {
+          "id": "r7-lembu",
+          "text": "lembu",
+          "say": "lembu",
+          "syllables": [
+            "lem",
+            "bu"
+          ],
+          "gloss": {
+            "en": "cow"
+          },
+          "focus": [
+            "kvk",
+            "e",
+            "b-d"
+          ],
+          "emoji": "🐄"
+        },
+        {
+          "id": "r7-tempat",
+          "text": "tempat",
+          "say": "tempat",
+          "syllables": [
+            "tem",
+            "pat"
+          ],
+          "gloss": {
+            "en": "place"
+          },
+          "focus": [
+            "kvk",
+            "e"
+          ]
+        },
+        {
+          "id": "r7-sampan",
+          "text": "sampan",
+          "say": "sampan",
+          "syllables": [
+            "sam",
+            "pan"
+          ],
+          "gloss": {
+            "en": "small boat"
+          },
+          "focus": [
+            "kvk"
+          ],
+          "emoji": "🛶"
+        },
+        {
+          "id": "r7-pantas",
+          "text": "pantas",
+          "say": "pantas",
+          "syllables": [
+            "pan",
+            "tas"
+          ],
+          "gloss": {
+            "en": "fast"
+          },
+          "focus": [
+            "kvk"
+          ]
+        },
+        {
+          "id": "r7-lembut",
+          "text": "lembut",
+          "say": "lembut",
+          "syllables": [
+            "lem",
+            "but"
+          ],
+          "gloss": {
+            "en": "soft"
+          },
+          "focus": [
+            "kvk",
+            "e",
+            "b-d"
+          ]
+        },
+        {
+          "id": "r7-doktor",
+          "text": "doktor",
+          "say": "doktor",
+          "syllables": [
+            "dok",
+            "tor"
+          ],
+          "gloss": {
+            "en": "doctor"
+          },
+          "focus": [
+            "kvk",
+            "b-d"
+          ],
+          "emoji": "🧑‍⚕️"
+        },
+        {
+          "id": "r7-kantin",
+          "text": "kantin",
+          "say": "kantin",
+          "syllables": [
+            "kan",
+            "tin"
+          ],
+          "gloss": {
+            "en": "canteen"
+          },
+          "focus": [
+            "kvk"
+          ]
+        },
+        {
+          "id": "r7-basikal",
+          "text": "basikal",
+          "say": "basikal",
+          "syllables": [
+            "ba",
+            "si",
+            "kal"
+          ],
+          "gloss": {
+            "en": "bicycle"
+          },
+          "focus": [
+            "kvk",
+            "panjang",
+            "b-d"
+          ],
+          "emoji": "🚲"
+        }
+      ]
+    },
+    {
+      "id": "r8",
+      "order": 8,
+      "name": {
+        "ms": "Bunyi ng",
+        "en": "The ng sound"
+      },
+      "skill": {
+        "ms": "Konstruk 4: membaca perkataan yang mengandungi \"ng\"",
+        "en": "Construct 4: reading words with \"ng\""
+      },
+      "mode": "listen",
+      "unit": "word",
+      "passMark": 0.8,
+      "items": [
+        {
+          "id": "r8-pisang",
+          "text": "pisang",
+          "say": "pisang",
+          "syllables": [
+            "pi",
+            "sang"
+          ],
+          "gloss": {
+            "en": "banana"
+          },
+          "focus": [
+            "ng"
+          ],
+          "emoji": "🍌"
+        },
+        {
+          "id": "r8-kucing",
+          "text": "kucing",
+          "say": "kucing",
+          "syllables": [
+            "ku",
+            "cing"
+          ],
+          "gloss": {
+            "en": "cat"
+          },
+          "focus": [
+            "ng"
+          ],
+          "emoji": "🐱"
+        },
+        {
+          "id": "r8-burung",
+          "text": "burung",
+          "say": "burung",
+          "syllables": [
+            "bu",
+            "rung"
+          ],
+          "gloss": {
+            "en": "bird"
+          },
+          "focus": [
+            "ng",
+            "b-d"
+          ],
+          "emoji": "🐦"
+        },
+        {
+          "id": "r8-gunung",
+          "text": "gunung",
+          "say": "gunung",
+          "syllables": [
+            "gu",
+            "nung"
+          ],
+          "gloss": {
+            "en": "mountain"
+          },
+          "focus": [
+            "ng"
+          ],
+          "emoji": "⛰️"
+        },
+        {
+          "id": "r8-payung",
+          "text": "payung",
+          "say": "payung",
+          "syllables": [
+            "pa",
+            "yung"
+          ],
+          "gloss": {
+            "en": "umbrella"
+          },
+          "focus": [
+            "ng"
+          ],
+          "emoji": "☂️"
+        },
+        {
+          "id": "r8-kacang",
+          "text": "kacang",
+          "say": "kacang",
+          "syllables": [
+            "ka",
+            "cang"
+          ],
+          "gloss": {
+            "en": "nut"
+          },
+          "focus": [
+            "ng"
+          ],
+          "emoji": "🥜"
+        },
+        {
+          "id": "r8-tulang",
+          "text": "tulang",
+          "say": "tulang",
+          "syllables": [
+            "tu",
+            "lang"
+          ],
+          "gloss": {
+            "en": "bone"
+          },
+          "focus": [
+            "ng"
+          ],
+          "emoji": "🦴"
+        },
+        {
+          "id": "r8-padang",
+          "text": "padang",
+          "say": "padang",
+          "syllables": [
+            "pa",
+            "dang"
+          ],
+          "gloss": {
+            "en": "field"
+          },
+          "focus": [
+            "ng",
+            "b-d"
+          ]
+        },
+        {
+          "id": "r8-goreng",
+          "text": "goreng",
+          "say": "goreng",
+          "syllables": [
+            "go",
+            "reng"
+          ],
+          "gloss": {
+            "en": "fried"
+          },
+          "focus": [
+            "ng",
+            "e"
+          ],
+          "emoji": "🍳"
+        },
+        {
+          "id": "r8-kambing",
+          "text": "kambing",
+          "say": "kambing",
+          "syllables": [
+            "kam",
+            "bing"
+          ],
+          "gloss": {
+            "en": "goat"
+          },
+          "focus": [
+            "ng",
+            "kvk",
+            "b-d"
+          ],
+          "emoji": "🐐"
+        },
+        {
+          "id": "r8-bangku",
+          "text": "bangku",
+          "say": "bangku",
+          "syllables": [
+            "bang",
+            "ku"
+          ],
+          "gloss": {
+            "en": "bench"
+          },
+          "focus": [
+            "ng",
+            "b-d"
+          ]
+        },
+        {
+          "id": "r8-tingkap",
+          "text": "tingkap",
+          "say": "tingkap",
+          "syllables": [
+            "ting",
+            "kap"
+          ],
+          "gloss": {
+            "en": "window"
+          },
+          "focus": [
+            "ng",
+            "kvk"
+          ],
+          "emoji": "🪟"
+        },
+        {
+          "id": "r8-pinggan",
+          "text": "pinggan",
+          "say": "pinggan",
+          "syllables": [
+            "ping",
+            "gan"
+          ],
+          "gloss": {
+            "en": "plate"
+          },
+          "focus": [
+            "ng",
+            "kvk"
+          ],
+          "emoji": "🍽️"
+        },
+        {
+          "id": "r8-kampung",
+          "text": "kampung",
+          "say": "kampung",
+          "syllables": [
+            "kam",
+            "pung"
+          ],
+          "gloss": {
+            "en": "village"
+          },
+          "focus": [
+            "ng",
+            "kvk"
+          ],
+          "emoji": "🏡"
+        },
+        {
+          "id": "r8-terbang",
+          "text": "terbang",
+          "say": "terbang",
+          "syllables": [
+            "ter",
+            "bang"
+          ],
+          "gloss": {
+            "en": "fly"
+          },
+          "focus": [
+            "ng",
+            "kvk",
+            "e",
+            "b-d"
+          ],
+          "emoji": "🕊️"
+        },
+        {
+          "id": "r8-bunga",
+          "text": "bunga",
+          "say": "bunga",
+          "syllables": [
+            "bu",
+            "nga"
+          ],
+          "gloss": {
+            "en": "flower"
+          },
+          "focus": [
+            "ng",
+            "b-d"
+          ],
+          "emoji": "🌸"
+        },
+        {
+          "id": "r8-singa",
+          "text": "singa",
+          "say": "singa",
+          "syllables": [
+            "si",
+            "nga"
+          ],
+          "gloss": {
+            "en": "lion"
+          },
+          "focus": [
+            "ng"
+          ],
+          "emoji": "🦁"
+        },
+        {
+          "id": "r8-tangan",
+          "text": "tangan",
+          "say": "tangan",
+          "syllables": [
+            "ta",
+            "ngan"
+          ],
+          "gloss": {
+            "en": "hand"
+          },
+          "focus": [
+            "ng"
+          ],
+          "emoji": "✋"
+        },
+        {
+          "id": "r8-dengan",
+          "text": "dengan",
+          "say": "dengan",
+          "syllables": [
+            "de",
+            "ngan"
+          ],
+          "gloss": {
+            "en": "with"
+          },
+          "focus": [
+            "ng",
+            "e",
+            "b-d"
+          ]
+        },
+        {
+          "id": "r8-jangan",
+          "text": "jangan",
+          "say": "jangan",
+          "syllables": [
+            "ja",
+            "ngan"
+          ],
+          "gloss": {
+            "en": "do not"
+          },
+          "focus": [
+            "ng"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "r9",
+      "order": 9,
+      "name": {
+        "ms": "Diftong dan vokal berganding",
+        "en": "Diphthongs and vowel pairs"
+      },
+      "skill": {
+        "ms": "Konstruk 5: membaca perkataan dengan diftong (ai, au, oi) dan vokal berganding",
+        "en": "Construct 5: reading words with diphthongs and vowel pairs"
+      },
+      "mode": "listen",
+      "unit": "word",
+      "passMark": 0.8,
+      "items": [
+        {
+          "id": "r9-pantai",
+          "text": "pantai",
+          "say": "pantai",
+          "syllables": [
+            "pan",
+            "tai"
+          ],
+          "gloss": {
+            "en": "beach"
+          },
+          "focus": [
+            "diftong"
+          ],
+          "emoji": "🏖️"
+        },
+        {
+          "id": "r9-sungai",
+          "text": "sungai",
+          "say": "sungai",
+          "syllables": [
+            "su",
+            "ngai"
+          ],
+          "gloss": {
+            "en": "river"
+          },
+          "focus": [
+            "diftong",
+            "ng"
+          ],
+          "emoji": "🏞️"
+        },
+        {
+          "id": "r9-pandai",
+          "text": "pandai",
+          "say": "pandai",
+          "syllables": [
+            "pan",
+            "dai"
+          ],
+          "gloss": {
+            "en": "clever"
+          },
+          "focus": [
+            "diftong",
+            "b-d"
+          ]
+        },
+        {
+          "id": "r9-kedai",
+          "text": "kedai",
+          "say": "kedai",
+          "syllables": [
+            "ke",
+            "dai"
+          ],
+          "gloss": {
+            "en": "shop"
+          },
+          "focus": [
+            "diftong",
+            "e",
+            "b-d"
+          ],
+          "emoji": "🏪"
+        },
+        {
+          "id": "r9-pulau",
+          "text": "pulau",
+          "say": "pulau",
+          "syllables": [
+            "pu",
+            "lau"
+          ],
+          "gloss": {
+            "en": "island"
+          },
+          "focus": [
+            "diftong"
+          ],
+          "emoji": "🏝️"
+        },
+        {
+          "id": "r9-pisau",
+          "text": "pisau",
+          "say": "pisau",
+          "syllables": [
+            "pi",
+            "sau"
+          ],
+          "gloss": {
+            "en": "knife"
+          },
+          "focus": [
+            "diftong"
+          ],
+          "emoji": "🔪"
+        },
+        {
+          "id": "r9-kerbau",
+          "text": "kerbau",
+          "say": "kerbau",
+          "syllables": [
+            "ker",
+            "bau"
+          ],
+          "gloss": {
+            "en": "buffalo"
+          },
+          "focus": [
+            "diftong",
+            "e",
+            "b-d"
+          ],
+          "emoji": "🐃"
+        },
+        {
+          "id": "r9-hijau",
+          "text": "hijau",
+          "say": "hijau",
+          "syllables": [
+            "hi",
+            "jau"
+          ],
+          "gloss": {
+            "en": "green"
+          },
+          "focus": [
+            "diftong"
+          ],
+          "emoji": "🟢"
+        },
+        {
+          "id": "r9-harimau",
+          "text": "harimau",
+          "say": "harimau",
+          "syllables": [
+            "ha",
+            "ri",
+            "mau"
+          ],
+          "gloss": {
+            "en": "tiger"
+          },
+          "focus": [
+            "diftong",
+            "panjang"
+          ],
+          "emoji": "🐯"
+        },
+        {
+          "id": "r9-amboi",
+          "text": "amboi",
+          "say": "amboi",
+          "syllables": [
+            "am",
+            "boi"
+          ],
+          "gloss": {
+            "en": "wow"
+          },
+          "focus": [
+            "diftong",
+            "b-d"
+          ]
+        },
+        {
+          "id": "r9-sepoi",
+          "text": "sepoi",
+          "say": "sepoi",
+          "syllables": [
+            "se",
+            "poi"
+          ],
+          "gloss": {
+            "en": "gentle (breeze)"
+          },
+          "focus": [
+            "diftong",
+            "e"
+          ]
+        },
+        {
+          "id": "r9-tembikai",
+          "text": "tembikai",
+          "say": "tembikai",
+          "syllables": [
+            "tem",
+            "bi",
+            "kai"
+          ],
+          "gloss": {
+            "en": "watermelon"
+          },
+          "focus": [
+            "diftong",
+            "panjang",
+            "e",
+            "b-d"
+          ],
+          "emoji": "🍉"
+        },
+        {
+          "id": "r9-buah",
+          "text": "buah",
+          "say": "buah",
+          "syllables": [
+            "bu",
+            "ah"
+          ],
+          "gloss": {
+            "en": "fruit"
+          },
+          "focus": [
+            "vokal-berganding",
+            "b-d"
+          ],
+          "emoji": "🍎"
+        },
+        {
+          "id": "r9-kuih",
+          "text": "kuih",
+          "say": "kuih",
+          "syllables": [
+            "ku",
+            "ih"
+          ],
+          "gloss": {
+            "en": "kuih (sweet cake)"
+          },
+          "focus": [
+            "vokal-berganding"
+          ],
+          "emoji": "🍡"
+        },
+        {
+          "id": "r9-air",
+          "text": "air",
+          "say": "air",
+          "syllables": [
+            "a",
+            "ir"
+          ],
+          "gloss": {
+            "en": "water"
+          },
+          "focus": [
+            "vokal-berganding"
+          ],
+          "emoji": "💧"
+        },
+        {
+          "id": "r9-daun",
+          "text": "daun",
+          "say": "daun",
+          "syllables": [
+            "da",
+            "un"
+          ],
+          "gloss": {
+            "en": "leaf"
+          },
+          "focus": [
+            "vokal-berganding",
+            "b-d"
+          ],
+          "emoji": "🍃"
+        },
+        {
+          "id": "r9-kain",
+          "text": "kain",
+          "say": "kain",
+          "syllables": [
+            "ka",
+            "in"
+          ],
+          "gloss": {
+            "en": "cloth"
+          },
+          "focus": [
+            "vokal-berganding"
+          ]
+        },
+        {
+          "id": "r9-laut",
+          "text": "laut",
+          "say": "laut",
+          "syllables": [
+            "la",
+            "ut"
+          ],
+          "gloss": {
+            "en": "sea"
+          },
+          "focus": [
+            "vokal-berganding"
+          ],
+          "emoji": "🌊"
+        },
+        {
+          "id": "r9-dua",
+          "text": "dua",
+          "say": "dua",
+          "syllables": [
+            "du",
+            "a"
+          ],
+          "gloss": {
+            "en": "two"
+          },
+          "focus": [
+            "vokal-berganding",
+            "b-d"
+          ],
+          "emoji": "2️⃣"
+        },
+        {
+          "id": "r9-baik",
+          "text": "baik",
+          "say": "baik",
+          "syllables": [
+            "ba",
+            "ik"
+          ],
+          "gloss": {
+            "en": "good"
+          },
+          "focus": [
+            "vokal-berganding",
+            "b-d"
+          ],
+          "emoji": "👍"
+        },
+        {
+          "id": "r9-siapa",
+          "text": "siapa",
+          "say": "siapa",
+          "syllables": [
+            "si",
+            "a",
+            "pa"
+          ],
+          "gloss": {
+            "en": "who"
+          },
+          "focus": [
+            "vokal-berganding",
+            "panjang"
+          ]
+        },
+        {
+          "id": "r9-biola",
+          "text": "biola",
+          "say": "biola",
+          "syllables": [
+            "bi",
+            "o",
+            "la"
+          ],
+          "gloss": {
+            "en": "violin"
+          },
+          "focus": [
+            "vokal-berganding",
+            "panjang",
+            "b-d"
+          ],
+          "emoji": "🎻"
+        }
+      ]
+    },
+    {
+      "id": "r10",
+      "order": 10,
+      "name": {
+        "ms": "Digraf dan konsonan bergabung",
+        "en": "Digraphs and consonant blends"
+      },
+      "skill": {
+        "ms": "Konstruk 6: membaca perkataan dengan digraf (ny, sy, kh, gh) dan konsonan bergabung",
+        "en": "Construct 6: reading words with digraphs and consonant blends"
+      },
+      "mode": "listen",
+      "unit": "word",
+      "passMark": 0.8,
+      "items": [
+        {
+          "id": "r10-nyamuk",
+          "text": "nyamuk",
+          "say": "nyamuk",
+          "syllables": [
+            "nya",
+            "muk"
+          ],
+          "gloss": {
+            "en": "mosquito"
+          },
+          "focus": [
+            "ny"
+          ],
+          "emoji": "🦟"
+        },
+        {
+          "id": "r10-nyanyi",
+          "text": "nyanyi",
+          "say": "nyanyi",
+          "syllables": [
+            "nya",
+            "nyi"
+          ],
+          "gloss": {
+            "en": "sing"
+          },
+          "focus": [
+            "ny"
+          ],
+          "emoji": "🎤"
+        },
+        {
+          "id": "r10-banyak",
+          "text": "banyak",
+          "say": "banyak",
+          "syllables": [
+            "ba",
+            "nyak"
+          ],
+          "gloss": {
+            "en": "many"
+          },
+          "focus": [
+            "ny",
+            "b-d"
+          ]
+        },
+        {
+          "id": "r10-minyak",
+          "text": "minyak",
+          "say": "minyak",
+          "syllables": [
+            "mi",
+            "nyak"
+          ],
+          "gloss": {
+            "en": "oil"
+          },
+          "focus": [
+            "ny"
+          ]
+        },
+        {
+          "id": "r10-penyu",
+          "text": "penyu",
+          "say": "penyu",
+          "syllables": [
+            "pe",
+            "nyu"
+          ],
+          "gloss": {
+            "en": "turtle"
+          },
+          "focus": [
+            "ny",
+            "e"
+          ],
+          "emoji": "🐢"
+        },
+        {
+          "id": "r10-bunyi",
+          "text": "bunyi",
+          "say": "bunyi",
+          "syllables": [
+            "bu",
+            "nyi"
+          ],
+          "gloss": {
+            "en": "sound"
+          },
+          "focus": [
+            "ny",
+            "b-d"
+          ],
+          "emoji": "🔔"
+        },
+        {
+          "id": "r10-syabas",
+          "text": "syabas",
+          "say": "syabas",
+          "syllables": [
+            "sya",
+            "bas"
+          ],
+          "gloss": {
+            "en": "well done"
+          },
+          "focus": [
+            "digraf",
+            "b-d"
+          ],
+          "emoji": "👏"
+        },
+        {
+          "id": "r10-syiling",
+          "text": "syiling",
+          "say": "syiling",
+          "syllables": [
+            "syi",
+            "ling"
+          ],
+          "gloss": {
+            "en": "coin"
+          },
+          "focus": [
+            "digraf",
+            "ng"
+          ],
+          "emoji": "🪙"
+        },
+        {
+          "id": "r10-syampu",
+          "text": "syampu",
+          "say": "syampu",
+          "syllables": [
+            "syam",
+            "pu"
+          ],
+          "gloss": {
+            "en": "shampoo"
+          },
+          "focus": [
+            "digraf"
+          ],
+          "emoji": "🧴"
+        },
+        {
+          "id": "r10-khas",
+          "text": "khas",
+          "say": "khas",
+          "syllables": [
+            "khas"
+          ],
+          "gloss": {
+            "en": "special"
+          },
+          "focus": [
+            "digraf"
+          ]
+        },
+        {
+          "id": "r10-khemah",
+          "text": "khemah",
+          "say": "khemah",
+          "syllables": [
+            "khe",
+            "mah"
+          ],
+          "gloss": {
+            "en": "tent"
+          },
+          "focus": [
+            "digraf",
+            "e"
+          ],
+          "emoji": "⛺"
+        },
+        {
+          "id": "r10-akhir",
+          "text": "akhir",
+          "say": "akhir",
+          "syllables": [
+            "a",
+            "khir"
+          ],
+          "gloss": {
+            "en": "end"
+          },
+          "focus": [
+            "digraf"
+          ]
+        },
+        {
+          "id": "r10-khabar",
+          "text": "khabar",
+          "say": "khabar",
+          "syllables": [
+            "kha",
+            "bar"
+          ],
+          "gloss": {
+            "en": "news"
+          },
+          "focus": [
+            "digraf",
+            "b-d"
+          ]
+        },
+        {
+          "id": "r10-maghrib",
+          "text": "maghrib",
+          "say": "maghrib",
+          "syllables": [
+            "magh",
+            "rib"
+          ],
+          "gloss": {
+            "en": "dusk"
+          },
+          "focus": [
+            "digraf",
+            "b-d"
+          ],
+          "emoji": "🌆"
+        },
+        {
+          "id": "r10-blok",
+          "text": "blok",
+          "say": "blok",
+          "syllables": [
+            "blok"
+          ],
+          "gloss": {
+            "en": "block"
+          },
+          "focus": [
+            "gugus",
+            "b-d"
+          ],
+          "emoji": "🧱"
+        },
+        {
+          "id": "r10-klinik",
+          "text": "klinik",
+          "say": "klinik",
+          "syllables": [
+            "kli",
+            "nik"
+          ],
+          "gloss": {
+            "en": "clinic"
+          },
+          "focus": [
+            "gugus"
+          ],
+          "emoji": "🏥"
+        },
+        {
+          "id": "r10-drama",
+          "text": "drama",
+          "say": "drama",
+          "syllables": [
+            "dra",
+            "ma"
+          ],
+          "gloss": {
+            "en": "drama"
+          },
+          "focus": [
+            "gugus",
+            "b-d"
+          ],
+          "emoji": "🎭"
+        },
+        {
+          "id": "r10-trak",
+          "text": "trak",
+          "say": "trak",
+          "syllables": [
+            "trak"
+          ],
+          "gloss": {
+            "en": "truck"
+          },
+          "focus": [
+            "gugus"
+          ],
+          "emoji": "🚛"
+        },
+        {
+          "id": "r10-tren",
+          "text": "tren",
+          "say": "tren",
+          "syllables": [
+            "tren"
+          ],
+          "gloss": {
+            "en": "train"
+          },
+          "focus": [
+            "gugus",
+            "e"
+          ],
+          "emoji": "🚆"
+        },
+        {
+          "id": "r10-stor",
+          "text": "stor",
+          "say": "stor",
+          "syllables": [
+            "stor"
+          ],
+          "gloss": {
+            "en": "store room"
+          },
+          "focus": [
+            "gugus"
+          ]
+        },
+        {
+          "id": "r10-stesen",
+          "text": "stesen",
+          "say": "stesen",
+          "syllables": [
+            "ste",
+            "sen"
+          ],
+          "gloss": {
+            "en": "station"
+          },
+          "focus": [
+            "gugus",
+            "e"
+          ],
+          "emoji": "🚉"
+        },
+        {
+          "id": "r10-plastik",
+          "text": "plastik",
+          "say": "plastik",
+          "syllables": [
+            "plas",
+            "tik"
+          ],
+          "gloss": {
+            "en": "plastic"
+          },
+          "focus": [
+            "gugus"
+          ]
+        },
+        {
+          "id": "r10-skuter",
+          "text": "skuter",
+          "say": "skuter",
+          "syllables": [
+            "sku",
+            "ter"
+          ],
+          "gloss": {
+            "en": "scooter"
+          },
+          "focus": [
+            "gugus",
+            "e"
+          ],
+          "emoji": "🛴"
+        },
+        {
+          "id": "r10-program",
+          "text": "program",
+          "say": "program",
+          "syllables": [
+            "pro",
+            "gram"
+          ],
+          "gloss": {
+            "en": "programme"
+          },
+          "focus": [
+            "gugus"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "r11",
+      "order": 11,
+      "name": {
+        "ms": "Perkataan berimbuhan",
+        "en": "Words with prefixes and suffixes"
+      },
+      "skill": {
+        "ms": "Membaca perkataan berimbuhan awalan dan akhiran",
+        "en": "Reading words with prefixes and suffixes"
+      },
+      "mode": "listen",
+      "unit": "word",
+      "passMark": 0.8,
+      "items": [
+        {
+          "id": "r11-membaca",
+          "text": "membaca",
+          "say": "membaca",
+          "syllables": [
+            "mem",
+            "ba",
+            "ca"
+          ],
+          "gloss": {
+            "en": "to read"
+          },
+          "focus": [
+            "imbuhan",
+            "panjang",
+            "e",
+            "b-d"
+          ],
+          "emoji": "📖"
+        },
+        {
+          "id": "r11-menulis",
+          "text": "menulis",
+          "say": "menulis",
+          "syllables": [
+            "me",
+            "nu",
+            "lis"
+          ],
+          "gloss": {
+            "en": "to write"
+          },
+          "focus": [
+            "imbuhan",
+            "panjang",
+            "e"
+          ],
+          "emoji": "✍️"
+        },
+        {
+          "id": "r11-bermain",
+          "text": "bermain",
+          "say": "bermain",
+          "syllables": [
+            "ber",
+            "ma",
+            "in"
+          ],
+          "gloss": {
+            "en": "to play"
+          },
+          "focus": [
+            "imbuhan",
+            "panjang",
+            "e",
+            "vokal-berganding",
+            "b-d"
+          ]
+        },
+        {
+          "id": "r11-berlari",
+          "text": "berlari",
+          "say": "berlari",
+          "syllables": [
+            "ber",
+            "la",
+            "ri"
+          ],
+          "gloss": {
+            "en": "to run"
+          },
+          "focus": [
+            "imbuhan",
+            "panjang",
+            "e",
+            "b-d"
+          ],
+          "emoji": "🏃"
+        },
+        {
+          "id": "r11-berjalan",
+          "text": "berjalan",
+          "say": "berjalan",
+          "syllables": [
+            "ber",
+            "ja",
+            "lan"
+          ],
+          "gloss": {
+            "en": "to walk"
+          },
+          "focus": [
+            "imbuhan",
+            "panjang",
+            "e",
+            "b-d"
+          ],
+          "emoji": "🚶"
+        },
+        {
+          "id": "r11-memasak",
+          "text": "memasak",
+          "say": "memasak",
+          "syllables": [
+            "me",
+            "ma",
+            "sak"
+          ],
+          "gloss": {
+            "en": "to cook"
+          },
+          "focus": [
+            "imbuhan",
+            "panjang",
+            "e"
+          ],
+          "emoji": "🍳"
+        },
+        {
+          "id": "r11-menyanyi",
+          "text": "menyanyi",
+          "say": "menyanyi",
+          "syllables": [
+            "me",
+            "nya",
+            "nyi"
+          ],
+          "gloss": {
+            "en": "to sing"
+          },
+          "focus": [
+            "imbuhan",
+            "panjang",
+            "e",
+            "ny"
+          ],
+          "emoji": "🎤"
+        },
+        {
+          "id": "r11-menolong",
+          "text": "menolong",
+          "say": "menolong",
+          "syllables": [
+            "me",
+            "no",
+            "long"
+          ],
+          "gloss": {
+            "en": "to help"
+          },
+          "focus": [
+            "imbuhan",
+            "panjang",
+            "e",
+            "ng"
+          ],
+          "emoji": "🤝"
+        },
+        {
+          "id": "r11-berenang",
+          "text": "berenang",
+          "say": "berenang",
+          "syllables": [
+            "be",
+            "re",
+            "nang"
+          ],
+          "gloss": {
+            "en": "to swim"
+          },
+          "focus": [
+            "imbuhan",
+            "panjang",
+            "e",
+            "ng",
+            "b-d"
+          ],
+          "emoji": "🏊"
+        },
+        {
+          "id": "r11-terjatuh",
+          "text": "terjatuh",
+          "say": "terjatuh",
+          "syllables": [
+            "ter",
+            "ja",
+            "tuh"
+          ],
+          "gloss": {
+            "en": "fell down"
+          },
+          "focus": [
+            "imbuhan",
+            "panjang",
+            "e"
+          ]
+        },
+        {
+          "id": "r11-makanan",
+          "text": "makanan",
+          "say": "makanan",
+          "syllables": [
+            "ma",
+            "ka",
+            "nan"
+          ],
+          "gloss": {
+            "en": "food"
+          },
+          "focus": [
+            "imbuhan",
+            "panjang"
+          ],
+          "emoji": "🍱"
+        },
+        {
+          "id": "r11-minuman",
+          "text": "minuman",
+          "say": "minuman",
+          "syllables": [
+            "mi",
+            "nu",
+            "man"
+          ],
+          "gloss": {
+            "en": "a drink"
+          },
+          "focus": [
+            "imbuhan",
+            "panjang"
+          ],
+          "emoji": "🧃"
+        },
+        {
+          "id": "r11-mainan",
+          "text": "mainan",
+          "say": "mainan",
+          "syllables": [
+            "ma",
+            "in",
+            "an"
+          ],
+          "gloss": {
+            "en": "toy"
+          },
+          "focus": [
+            "imbuhan",
+            "panjang",
+            "vokal-berganding"
+          ],
+          "emoji": "🧸"
+        },
+        {
+          "id": "r11-bacaan",
+          "text": "bacaan",
+          "say": "bacaan",
+          "syllables": [
+            "ba",
+            "ca",
+            "an"
+          ],
+          "gloss": {
+            "en": "reading"
+          },
+          "focus": [
+            "imbuhan",
+            "panjang",
+            "vokal-berganding",
+            "b-d"
+          ]
+        },
+        {
+          "id": "r11-pelajar",
+          "text": "pelajar",
+          "say": "pelajar",
+          "syllables": [
+            "pe",
+            "la",
+            "jar"
+          ],
+          "gloss": {
+            "en": "student"
+          },
+          "focus": [
+            "imbuhan",
+            "panjang",
+            "e"
+          ],
+          "emoji": "🧑‍🎓"
+        },
+        {
+          "id": "r11-pembaris",
+          "text": "pembaris",
+          "say": "pembaris",
+          "syllables": [
+            "pem",
+            "ba",
+            "ris"
+          ],
+          "gloss": {
+            "en": "ruler"
+          },
+          "focus": [
+            "imbuhan",
+            "panjang",
+            "e",
+            "b-d"
+          ],
+          "emoji": "📏"
+        }
+      ]
+    },
+    {
+      "id": "r12",
+      "order": 12,
+      "name": {
+        "ms": "Ayat mudah",
+        "en": "Simple sentences"
+      },
+      "skill": {
+        "ms": "Konstruk 7: membaca ayat mudah",
+        "en": "Construct 7: reading simple sentences"
+      },
       "mode": "listen",
       "unit": "sentence",
       "passMark": 0.8,
       "items": [
         {
-          "id": "r6-ali-makan",
+          "id": "r12-ini-buku-saya",
+          "text": "Ini buku saya.",
+          "say": "Ini buku saya.",
+          "syllables": [
+            [
+              "I",
+              "ni"
+            ],
+            [
+              "bu",
+              "ku"
+            ],
+            [
+              "sa",
+              "ya"
+            ]
+          ],
+          "gloss": {
+            "en": "This is my book."
+          },
+          "focus": [
+            "ayat",
+            "kv"
+          ]
+        },
+        {
+          "id": "r12-itu-kucing-ali",
+          "text": "Itu kucing Ali.",
+          "say": "Itu kucing Ali.",
+          "syllables": [
+            [
+              "I",
+              "tu"
+            ],
+            [
+              "ku",
+              "cing"
+            ],
+            [
+              "A",
+              "li"
+            ]
+          ],
+          "gloss": {
+            "en": "That is Ali's cat."
+          },
+          "focus": [
+            "ayat",
+            "ng"
+          ]
+        },
+        {
+          "id": "r12-ibu-masak-nasi",
+          "text": "Ibu masak nasi.",
+          "say": "Ibu masak nasi.",
+          "syllables": [
+            [
+              "I",
+              "bu"
+            ],
+            [
+              "ma",
+              "sak"
+            ],
+            [
+              "na",
+              "si"
+            ]
+          ],
+          "gloss": {
+            "en": "Mother cooks rice."
+          },
+          "focus": [
+            "ayat",
+            "kvk"
+          ]
+        },
+        {
+          "id": "r12-adik-minum-susu",
+          "text": "Adik minum susu.",
+          "say": "Adik minum susu.",
+          "syllables": [
+            [
+              "A",
+              "dik"
+            ],
+            [
+              "mi",
+              "num"
+            ],
+            [
+              "su",
+              "su"
+            ]
+          ],
+          "gloss": {
+            "en": "Little one drinks milk."
+          },
+          "focus": [
+            "ayat",
+            "kvk"
+          ]
+        },
+        {
+          "id": "r12-saya-suka-bola",
+          "text": "Saya suka bola.",
+          "say": "Saya suka bola.",
+          "syllables": [
+            [
+              "Sa",
+              "ya"
+            ],
+            [
+              "su",
+              "ka"
+            ],
+            [
+              "bo",
+              "la"
+            ]
+          ],
+          "gloss": {
+            "en": "I like balls."
+          },
+          "focus": [
+            "ayat",
+            "kv"
+          ]
+        },
+        {
+          "id": "r12-ayah-baca-buku",
+          "text": "Ayah baca buku.",
+          "say": "Ayah baca buku.",
+          "syllables": [
+            [
+              "A",
+              "yah"
+            ],
+            [
+              "ba",
+              "ca"
+            ],
+            [
+              "bu",
+              "ku"
+            ]
+          ],
+          "gloss": {
+            "en": "Father reads a book."
+          },
+          "focus": [
+            "ayat",
+            "kvk",
+            "b-d"
+          ]
+        },
+        {
+          "id": "r12-kakak-makan-roti",
+          "text": "Kakak makan roti.",
+          "say": "Kakak makan roti.",
+          "syllables": [
+            [
+              "Ka",
+              "kak"
+            ],
+            [
+              "ma",
+              "kan"
+            ],
+            [
+              "ro",
+              "ti"
+            ]
+          ],
+          "gloss": {
+            "en": "Big sister eats bread."
+          },
+          "focus": [
+            "ayat",
+            "kvk"
+          ]
+        },
+        {
+          "id": "r12-kucing-itu-comel",
+          "text": "Kucing itu comel.",
+          "say": "Kucing itu comel.",
+          "syllables": [
+            [
+              "Ku",
+              "cing"
+            ],
+            [
+              "i",
+              "tu"
+            ],
+            [
+              "co",
+              "mel"
+            ]
+          ],
+          "gloss": {
+            "en": "That cat is cute."
+          },
+          "focus": [
+            "ayat",
+            "ng",
+            "e"
+          ]
+        },
+        {
+          "id": "r12-ali-ada-topi-biru",
+          "text": "Ali ada topi biru.",
+          "say": "Ali ada topi biru.",
+          "syllables": [
+            [
+              "A",
+              "li"
+            ],
+            [
+              "a",
+              "da"
+            ],
+            [
+              "to",
+              "pi"
+            ],
+            [
+              "bi",
+              "ru"
+            ]
+          ],
+          "gloss": {
+            "en": "Ali has a blue hat."
+          },
+          "focus": [
+            "ayat",
+            "kv",
+            "b-d"
+          ]
+        },
+        {
+          "id": "r12-siti-pakai-baju-merah",
+          "text": "Siti pakai baju merah.",
+          "say": "Siti pakai baju merah.",
+          "syllables": [
+            [
+              "Si",
+              "ti"
+            ],
+            [
+              "pa",
+              "kai"
+            ],
+            [
+              "ba",
+              "ju"
+            ],
+            [
+              "me",
+              "rah"
+            ]
+          ],
+          "gloss": {
+            "en": "Siti wears a red shirt."
+          },
+          "focus": [
+            "ayat",
+            "diftong",
+            "e"
+          ]
+        },
+        {
+          "id": "r12-burung-itu-terbang",
+          "text": "Burung itu terbang.",
+          "say": "Burung itu terbang.",
+          "syllables": [
+            [
+              "Bu",
+              "rung"
+            ],
+            [
+              "i",
+              "tu"
+            ],
+            [
+              "ter",
+              "bang"
+            ]
+          ],
+          "gloss": {
+            "en": "The bird flies."
+          },
+          "focus": [
+            "ayat",
+            "ng",
+            "e"
+          ]
+        },
+        {
+          "id": "r12-saya-sayang-ibu",
+          "text": "Saya sayang ibu.",
+          "say": "Saya sayang ibu.",
+          "syllables": [
+            [
+              "Sa",
+              "ya"
+            ],
+            [
+              "sa",
+              "yang"
+            ],
+            [
+              "i",
+              "bu"
+            ]
+          ],
+          "gloss": {
+            "en": "I love my mother."
+          },
+          "focus": [
+            "ayat",
+            "ng"
+          ]
+        },
+        {
+          "id": "r12-abang-naik-basikal",
+          "text": "Abang naik basikal.",
+          "say": "Abang naik basikal.",
+          "syllables": [
+            [
+              "A",
+              "bang"
+            ],
+            [
+              "na",
+              "ik"
+            ],
+            [
+              "ba",
+              "si",
+              "kal"
+            ]
+          ],
+          "gloss": {
+            "en": "Big brother rides a bicycle."
+          },
+          "focus": [
+            "ayat",
+            "ng",
+            "vokal-berganding"
+          ]
+        },
+        {
+          "id": "r12-bunga-itu-wangi",
+          "text": "Bunga itu wangi.",
+          "say": "Bunga itu wangi.",
+          "syllables": [
+            [
+              "Bu",
+              "nga"
+            ],
+            [
+              "i",
+              "tu"
+            ],
+            [
+              "wa",
+              "ngi"
+            ]
+          ],
+          "gloss": {
+            "en": "The flower smells nice."
+          },
+          "focus": [
+            "ayat",
+            "ng"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "r13",
+      "order": 13,
+      "name": {
+        "ms": "Ayat dan kefahaman",
+        "en": "Sentences with understanding"
+      },
+      "skill": {
+        "ms": "Konstruk 8: membaca dan memahami ayat tunggal",
+        "en": "Construct 8: reading and understanding single sentences"
+      },
+      "mode": "listen",
+      "unit": "sentence",
+      "passMark": 0.8,
+      "items": [
+        {
+          "id": "r13-ali-suka-makan-nasi-goreng-d",
           "text": "Ali suka makan nasi goreng dengan ayam.",
           "say": "Ali suka makan nasi goreng dengan ayam.",
-          "syllables": [["A", "li"], ["su", "ka"], ["ma", "kan"], ["na", "si"], ["go", "reng"], ["de", "ngan"], ["a", "yam"]],
-          "gloss": { "en": "Ali likes to eat fried rice with chicken." },
-          "focus": ["ng", "kvk"],
-          "question": { "prompt": { "ms": "Ali suka makan apa?", "en": "What does Ali like to eat?" }, "options": ["nasi goreng", "roti", "ikan"], "answer": 0 }
+          "syllables": [
+            [
+              "A",
+              "li"
+            ],
+            [
+              "su",
+              "ka"
+            ],
+            [
+              "ma",
+              "kan"
+            ],
+            [
+              "na",
+              "si"
+            ],
+            [
+              "go",
+              "reng"
+            ],
+            [
+              "de",
+              "ngan"
+            ],
+            [
+              "a",
+              "yam"
+            ]
+          ],
+          "gloss": {
+            "en": "Ali likes to eat fried rice with chicken."
+          },
+          "focus": [
+            "ayat",
+            "faham",
+            "ng"
+          ],
+          "question": {
+            "prompt": {
+              "ms": "Ali suka makan apa?",
+              "en": "What does Ali like to eat?"
+            },
+            "options": [
+              "nasi goreng",
+              "roti",
+              "ikan"
+            ],
+            "answer": 0
+          }
         },
         {
-          "id": "r6-ibu-beli",
-          "text": "Ibu beli buku baru.",
-          "say": "Ibu beli buku baru.",
-          "syllables": [["I", "bu"], ["be", "li"], ["bu", "ku"], ["ba", "ru"]],
-          "gloss": { "en": "Mother buys a new book." },
-          "focus": ["kv", "e"],
-          "question": { "prompt": { "ms": "Siapa beli buku?", "en": "Who buys a book?" }, "options": ["Ibu", "Ali", "Adik"], "answer": 0 }
+          "id": "r13-ibu-beli-buku-baru-di-kedai",
+          "text": "Ibu beli buku baru di kedai.",
+          "say": "Ibu beli buku baru di kedai.",
+          "syllables": [
+            [
+              "I",
+              "bu"
+            ],
+            [
+              "be",
+              "li"
+            ],
+            [
+              "bu",
+              "ku"
+            ],
+            [
+              "ba",
+              "ru"
+            ],
+            [
+              "di"
+            ],
+            [
+              "ke",
+              "dai"
+            ]
+          ],
+          "gloss": {
+            "en": "Mother buys a new book at the shop."
+          },
+          "focus": [
+            "ayat",
+            "faham",
+            "diftong",
+            "e"
+          ],
+          "question": {
+            "prompt": {
+              "ms": "Ibu beli apa?",
+              "en": "What does mother buy?"
+            },
+            "options": [
+              "baju",
+              "buku",
+              "kuih"
+            ],
+            "answer": 1
+          }
         },
         {
-          "id": "r6-adik-main",
+          "id": "r13-adik-main-bola-di-padang",
           "text": "Adik main bola di padang.",
           "say": "Adik main bola di padang.",
-          "syllables": [["A", "dik"], ["ma", "in"], ["bo", "la"], ["di"], ["pa", "dang"]],
-          "gloss": { "en": "Little brother plays ball on the field." },
-          "focus": ["ng", "kvk", "b-d"],
-          "question": { "prompt": { "ms": "Adik main apa?", "en": "What does little brother play?" }, "options": ["bola", "dadu", "buku"], "answer": 0 }
+          "syllables": [
+            [
+              "A",
+              "dik"
+            ],
+            [
+              "ma",
+              "in"
+            ],
+            [
+              "bo",
+              "la"
+            ],
+            [
+              "di"
+            ],
+            [
+              "pa",
+              "dang"
+            ]
+          ],
+          "gloss": {
+            "en": "Little one plays ball on the field."
+          },
+          "focus": [
+            "ayat",
+            "faham",
+            "ng",
+            "vokal-berganding"
+          ],
+          "question": {
+            "prompt": {
+              "ms": "Adik main di mana?",
+              "en": "Where does the little one play?"
+            },
+            "options": [
+              "di rumah",
+              "di padang",
+              "di sekolah"
+            ],
+            "answer": 1
+          }
+        },
+        {
+          "id": "r13-kucing-saya-tidur-di-atas-ke",
+          "text": "Kucing saya tidur di atas kerusi.",
+          "say": "Kucing saya tidur di atas kerusi.",
+          "syllables": [
+            [
+              "Ku",
+              "cing"
+            ],
+            [
+              "sa",
+              "ya"
+            ],
+            [
+              "ti",
+              "dur"
+            ],
+            [
+              "di"
+            ],
+            [
+              "a",
+              "tas"
+            ],
+            [
+              "ke",
+              "ru",
+              "si"
+            ]
+          ],
+          "gloss": {
+            "en": "My cat sleeps on the chair."
+          },
+          "focus": [
+            "ayat",
+            "faham",
+            "ng",
+            "e"
+          ],
+          "question": {
+            "prompt": {
+              "ms": "Kucing tidur di mana?",
+              "en": "Where does the cat sleep?"
+            },
+            "options": [
+              "di atas meja",
+              "di bawah katil",
+              "di atas kerusi"
+            ],
+            "answer": 2
+          }
+        },
+        {
+          "id": "r13-ayah-pergi-ke-pasar-pada-wak",
+          "text": "Ayah pergi ke pasar pada waktu pagi.",
+          "say": "Ayah pergi ke pasar pada waktu pagi.",
+          "syllables": [
+            [
+              "A",
+              "yah"
+            ],
+            [
+              "per",
+              "gi"
+            ],
+            [
+              "ke"
+            ],
+            [
+              "pa",
+              "sar"
+            ],
+            [
+              "pa",
+              "da"
+            ],
+            [
+              "wak",
+              "tu"
+            ],
+            [
+              "pa",
+              "gi"
+            ]
+          ],
+          "gloss": {
+            "en": "Father goes to the market in the morning."
+          },
+          "focus": [
+            "ayat",
+            "faham",
+            "kvk",
+            "e"
+          ],
+          "question": {
+            "prompt": {
+              "ms": "Bila ayah pergi ke pasar?",
+              "en": "When does father go to the market?"
+            },
+            "options": [
+              "waktu pagi",
+              "waktu malam",
+              "waktu petang"
+            ],
+            "answer": 0
+          }
+        },
+        {
+          "id": "r13-siti-membaca-buku-cerita-den",
+          "text": "Siti membaca buku cerita dengan kakak.",
+          "say": "Siti membaca buku cerita dengan kakak.",
+          "syllables": [
+            [
+              "Si",
+              "ti"
+            ],
+            [
+              "mem",
+              "ba",
+              "ca"
+            ],
+            [
+              "bu",
+              "ku"
+            ],
+            [
+              "ce",
+              "ri",
+              "ta"
+            ],
+            [
+              "de",
+              "ngan"
+            ],
+            [
+              "ka",
+              "kak"
+            ]
+          ],
+          "gloss": {
+            "en": "Siti reads a story book with her big sister."
+          },
+          "focus": [
+            "ayat",
+            "faham",
+            "imbuhan",
+            "ng"
+          ],
+          "question": {
+            "prompt": {
+              "ms": "Siti membaca dengan siapa?",
+              "en": "Who does Siti read with?"
+            },
+            "options": [
+              "ibu",
+              "kakak",
+              "adik"
+            ],
+            "answer": 1
+          }
+        },
+        {
+          "id": "r13-hujan-turun-lebat-pada-petan",
+          "text": "Hujan turun lebat pada petang itu.",
+          "say": "Hujan turun lebat pada petang itu.",
+          "syllables": [
+            [
+              "Hu",
+              "jan"
+            ],
+            [
+              "tu",
+              "run"
+            ],
+            [
+              "le",
+              "bat"
+            ],
+            [
+              "pa",
+              "da"
+            ],
+            [
+              "pe",
+              "tang"
+            ],
+            [
+              "i",
+              "tu"
+            ]
+          ],
+          "gloss": {
+            "en": "Rain fell heavily that afternoon."
+          },
+          "focus": [
+            "ayat",
+            "faham",
+            "ng",
+            "e"
+          ],
+          "question": {
+            "prompt": {
+              "ms": "Bila hujan turun?",
+              "en": "When did the rain fall?"
+            },
+            "options": [
+              "pagi",
+              "petang",
+              "malam"
+            ],
+            "answer": 1
+          }
+        },
+        {
+          "id": "r13-nenek-membuat-kuih-untuk-kam",
+          "text": "Nenek membuat kuih untuk kami.",
+          "say": "Nenek membuat kuih untuk kami.",
+          "syllables": [
+            [
+              "Ne",
+              "nek"
+            ],
+            [
+              "mem",
+              "bu",
+              "at"
+            ],
+            [
+              "ku",
+              "ih"
+            ],
+            [
+              "un",
+              "tuk"
+            ],
+            [
+              "ka",
+              "mi"
+            ]
+          ],
+          "gloss": {
+            "en": "Grandmother makes kuih for us."
+          },
+          "focus": [
+            "ayat",
+            "faham",
+            "imbuhan",
+            "vokal-berganding"
+          ],
+          "question": {
+            "prompt": {
+              "ms": "Siapa membuat kuih?",
+              "en": "Who makes the kuih?"
+            },
+            "options": [
+              "nenek",
+              "ibu",
+              "kakak"
+            ],
+            "answer": 0
+          }
+        },
+        {
+          "id": "r13-burung-itu-terbang-tinggi-di",
+          "text": "Burung itu terbang tinggi di langit.",
+          "say": "Burung itu terbang tinggi di langit.",
+          "syllables": [
+            [
+              "Bu",
+              "rung"
+            ],
+            [
+              "i",
+              "tu"
+            ],
+            [
+              "ter",
+              "bang"
+            ],
+            [
+              "ting",
+              "gi"
+            ],
+            [
+              "di"
+            ],
+            [
+              "la",
+              "ngit"
+            ]
+          ],
+          "gloss": {
+            "en": "The bird flies high in the sky."
+          },
+          "focus": [
+            "ayat",
+            "faham",
+            "ng"
+          ],
+          "question": {
+            "prompt": {
+              "ms": "Burung terbang di mana?",
+              "en": "Where does the bird fly?"
+            },
+            "options": [
+              "di laut",
+              "di langit",
+              "di padang"
+            ],
+            "answer": 1
+          }
+        },
+        {
+          "id": "r13-kami-naik-bas-ke-sekolah-set",
+          "text": "Kami naik bas ke sekolah setiap hari.",
+          "say": "Kami naik bas ke sekolah setiap hari.",
+          "syllables": [
+            [
+              "Ka",
+              "mi"
+            ],
+            [
+              "na",
+              "ik"
+            ],
+            [
+              "bas"
+            ],
+            [
+              "ke"
+            ],
+            [
+              "se",
+              "ko",
+              "lah"
+            ],
+            [
+              "se",
+              "ti",
+              "ap"
+            ],
+            [
+              "ha",
+              "ri"
+            ]
+          ],
+          "gloss": {
+            "en": "We take the bus to school every day."
+          },
+          "focus": [
+            "ayat",
+            "faham",
+            "vokal-berganding",
+            "e"
+          ],
+          "question": {
+            "prompt": {
+              "ms": "Kami naik apa ke sekolah?",
+              "en": "What do we take to school?"
+            },
+            "options": [
+              "kereta",
+              "basikal",
+              "bas"
+            ],
+            "answer": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "r14",
+      "order": 14,
+      "name": {
+        "ms": "Petikan pendek",
+        "en": "Short passages"
+      },
+      "skill": {
+        "ms": "Membaca petikan pendek dan menjawab soalan",
+        "en": "Reading a short passage and answering a question"
+      },
+      "mode": "listen",
+      "unit": "passage",
+      "passMark": 0.8,
+      "items": [
+        {
+          "id": "r14-ali-ada-seekor-kucing-kucing",
+          "text": "Ali ada seekor kucing. Kucing itu berwarna putih. Ali sayang kucingnya.",
+          "say": "Ali ada seekor kucing. Kucing itu berwarna putih. Ali sayang kucingnya.",
+          "syllables": [
+            [
+              "A",
+              "li"
+            ],
+            [
+              "a",
+              "da"
+            ],
+            [
+              "se",
+              "e",
+              "kor"
+            ],
+            [
+              "ku",
+              "cing"
+            ],
+            [
+              "Ku",
+              "cing"
+            ],
+            [
+              "i",
+              "tu"
+            ],
+            [
+              "ber",
+              "war",
+              "na"
+            ],
+            [
+              "pu",
+              "tih"
+            ],
+            [
+              "A",
+              "li"
+            ],
+            [
+              "sa",
+              "yang"
+            ],
+            [
+              "ku",
+              "cing",
+              "nya"
+            ]
+          ],
+          "gloss": {
+            "en": "Ali has a cat. The cat is white. Ali loves his cat."
+          },
+          "focus": [
+            "ayat",
+            "faham",
+            "ng",
+            "imbuhan"
+          ],
+          "question": {
+            "prompt": {
+              "ms": "Kucing Ali berwarna apa?",
+              "en": "What colour is Ali's cat?"
+            },
+            "options": [
+              "hitam",
+              "putih",
+              "kelabu"
+            ],
+            "answer": 1
+          }
+        },
+        {
+          "id": "r14-hari-ini-hari-ahad-kami-perg",
+          "text": "Hari ini hari Ahad. Kami pergi ke pantai. Adik main pasir dengan gembira.",
+          "say": "Hari ini hari Ahad. Kami pergi ke pantai. Adik main pasir dengan gembira.",
+          "syllables": [
+            [
+              "Ha",
+              "ri"
+            ],
+            [
+              "i",
+              "ni"
+            ],
+            [
+              "ha",
+              "ri"
+            ],
+            [
+              "A",
+              "had"
+            ],
+            [
+              "Ka",
+              "mi"
+            ],
+            [
+              "per",
+              "gi"
+            ],
+            [
+              "ke"
+            ],
+            [
+              "pan",
+              "tai"
+            ],
+            [
+              "A",
+              "dik"
+            ],
+            [
+              "ma",
+              "in"
+            ],
+            [
+              "pa",
+              "sir"
+            ],
+            [
+              "de",
+              "ngan"
+            ],
+            [
+              "gem",
+              "bi",
+              "ra"
+            ]
+          ],
+          "gloss": {
+            "en": "Today is Sunday. We go to the beach. The little one plays with sand happily."
+          },
+          "focus": [
+            "ayat",
+            "faham",
+            "diftong",
+            "ng"
+          ],
+          "question": {
+            "prompt": {
+              "ms": "Kami pergi ke mana?",
+              "en": "Where do we go?"
+            },
+            "options": [
+              "ke pantai",
+              "ke sekolah",
+              "ke kedai"
+            ],
+            "answer": 0
+          }
+        },
+        {
+          "id": "r14-ibu-masak-nasi-lemak-ayah-me",
+          "text": "Ibu masak nasi lemak. Ayah membancuh teh tarik. Kami makan bersama.",
+          "say": "Ibu masak nasi lemak. Ayah membancuh teh tarik. Kami makan bersama.",
+          "syllables": [
+            [
+              "I",
+              "bu"
+            ],
+            [
+              "ma",
+              "sak"
+            ],
+            [
+              "na",
+              "si"
+            ],
+            [
+              "le",
+              "mak"
+            ],
+            [
+              "A",
+              "yah"
+            ],
+            [
+              "mem",
+              "ban",
+              "cuh"
+            ],
+            [
+              "teh"
+            ],
+            [
+              "ta",
+              "rik"
+            ],
+            [
+              "Ka",
+              "mi"
+            ],
+            [
+              "ma",
+              "kan"
+            ],
+            [
+              "ber",
+              "sa",
+              "ma"
+            ]
+          ],
+          "gloss": {
+            "en": "Mother cooks nasi lemak. Father makes teh tarik. We eat together."
+          },
+          "focus": [
+            "ayat",
+            "faham",
+            "imbuhan",
+            "e"
+          ],
+          "question": {
+            "prompt": {
+              "ms": "Siapa membancuh teh tarik?",
+              "en": "Who makes the teh tarik?"
+            },
+            "options": [
+              "ibu",
+              "ayah",
+              "adik"
+            ],
+            "answer": 1
+          }
+        },
+        {
+          "id": "r14-siti-bangun-awal-pagi-dia-go",
+          "text": "Siti bangun awal pagi. Dia gosok gigi dan mandi. Kemudian dia pergi ke sekolah.",
+          "say": "Siti bangun awal pagi. Dia gosok gigi dan mandi. Kemudian dia pergi ke sekolah.",
+          "syllables": [
+            [
+              "Si",
+              "ti"
+            ],
+            [
+              "ba",
+              "ngun"
+            ],
+            [
+              "a",
+              "wal"
+            ],
+            [
+              "pa",
+              "gi"
+            ],
+            [
+              "Di",
+              "a"
+            ],
+            [
+              "go",
+              "sok"
+            ],
+            [
+              "gi",
+              "gi"
+            ],
+            [
+              "dan"
+            ],
+            [
+              "man",
+              "di"
+            ],
+            [
+              "Ke",
+              "mu",
+              "di",
+              "an"
+            ],
+            [
+              "di",
+              "a"
+            ],
+            [
+              "per",
+              "gi"
+            ],
+            [
+              "ke"
+            ],
+            [
+              "se",
+              "ko",
+              "lah"
+            ]
+          ],
+          "gloss": {
+            "en": "Siti wakes up early. She brushes her teeth and bathes. Then she goes to school."
+          },
+          "focus": [
+            "ayat",
+            "faham",
+            "ng",
+            "vokal-berganding"
+          ],
+          "question": {
+            "prompt": {
+              "ms": "Apa Siti buat selepas bangun?",
+              "en": "What does Siti do after waking up?"
+            },
+            "options": [
+              "gosok gigi",
+              "tidur semula",
+              "main bola"
+            ],
+            "answer": 0
+          }
+        },
+        {
+          "id": "r14-pokok-itu-tinggi-burung-memb",
+          "text": "Pokok itu tinggi. Burung membuat sarang di atas pokok. Anak burung tidur di dalam sarang.",
+          "say": "Pokok itu tinggi. Burung membuat sarang di atas pokok. Anak burung tidur di dalam sarang.",
+          "syllables": [
+            [
+              "Po",
+              "kok"
+            ],
+            [
+              "i",
+              "tu"
+            ],
+            [
+              "ting",
+              "gi"
+            ],
+            [
+              "Bu",
+              "rung"
+            ],
+            [
+              "mem",
+              "bu",
+              "at"
+            ],
+            [
+              "sa",
+              "rang"
+            ],
+            [
+              "di"
+            ],
+            [
+              "a",
+              "tas"
+            ],
+            [
+              "po",
+              "kok"
+            ],
+            [
+              "A",
+              "nak"
+            ],
+            [
+              "bu",
+              "rung"
+            ],
+            [
+              "ti",
+              "dur"
+            ],
+            [
+              "di"
+            ],
+            [
+              "da",
+              "lam"
+            ],
+            [
+              "sa",
+              "rang"
+            ]
+          ],
+          "gloss": {
+            "en": "The tree is tall. A bird makes a nest in the tree. The baby birds sleep in the nest."
+          },
+          "focus": [
+            "ayat",
+            "faham",
+            "ng",
+            "imbuhan"
+          ],
+          "question": {
+            "prompt": {
+              "ms": "Di mana burung membuat sarang?",
+              "en": "Where does the bird make its nest?"
+            },
+            "options": [
+              "di atas pokok",
+              "di dalam air",
+              "di atas bumbung"
+            ],
+            "answer": 0
+          }
         }
       ]
     }
   ],
   "confusions": [
-    { "id": "vokal", "label": { "ms": "huruf vokal", "en": "the vowels" }, "tip": { "ms": "Bunyikan a, i, u, e, o sambil tunjuk huruf satu demi satu.", "en": "Say a, i, u, e, o while pointing at each letter." } },
-    { "id": "kv", "label": { "ms": "suku kata terbuka", "en": "open syllables" }, "tip": { "ms": "Tutup separuh perkataan dan baca satu suku kata dahulu.", "en": "Cover half the word and read one syllable first." } },
-    { "id": "kvk", "label": { "ms": "suku kata tertutup", "en": "closed syllables" }, "tip": { "ms": "Minta anak sebut bunyi huruf terakhir dengan jelas.", "en": "Ask your child to sound the last letter clearly." } },
-    { "id": "ng", "label": { "ms": "bunyi \"ng\"", "en": "the \"ng\" sound" }, "tip": { "ms": "\"ng\" ialah satu bunyi, bukan n dan g. Cuba \"nga, ngi, ngu\".", "en": "\"ng\" is one sound, not n then g. Try \"nga, ngi, ngu\"." } },
-    { "id": "ny", "label": { "ms": "bunyi \"ny\"", "en": "the \"ny\" sound" }, "tip": { "ms": "\"ny\" ialah satu bunyi. Cuba \"nya, nyi, nyu\".", "en": "\"ny\" is one sound. Try \"nya, nyi, nyu\"." } },
-    { "id": "b-d", "label": { "ms": "huruf b dan d", "en": "the letters b and d" }, "tip": { "ms": "Tulis b dan d besar-besar dan minta anak tunjuk yang mana satu.", "en": "Write a big b and d and ask your child to point to each." } },
-    { "id": "e", "label": { "ms": "dua bunyi huruf e", "en": "the two sounds of e" }, "tip": { "ms": "Huruf e ada dua bunyi: \"e\" dalam \"emak\" dan \"e\" dalam \"ekor\". Sebut kedua-duanya.", "en": "The letter e has two sounds: as in \"emak\" and as in \"ekor\". Say both." } }
+    {
+      "id": "vokal",
+      "label": {
+        "ms": "huruf vokal",
+        "en": "the vowels"
+      },
+      "tip": {
+        "ms": "Lekat lima kad a, i, u, e, o di peti sejuk. Setiap kali lalu, minta anak tunjuk satu dan bunyikan.",
+        "en": "Stick five cards (a, i, u, e, o) on the fridge. Each time you pass, ask your child to point to one and say its sound."
+      }
+    },
+    {
+      "id": "konsonan",
+      "label": {
+        "ms": "bunyi huruf konsonan",
+        "en": "consonant sounds"
+      },
+      "tip": {
+        "ms": "Kaitkan huruf dengan perkataan: \"b\" untuk \"bola\", \"m\" untuk \"mata\". Cari tiga benda di rumah yang bermula dengan bunyi itu.",
+        "en": "Tie the letter to a word: \"b\" for \"bola\", \"m\" for \"mata\". Find three things at home that start with that sound."
+      }
+    },
+    {
+      "id": "kv",
+      "label": {
+        "ms": "suku kata terbuka",
+        "en": "open syllables"
+      },
+      "tip": {
+        "ms": "Tulis dua suku kata pada dua keping kertas, contohnya \"bu\" dan \"ku\". Minta anak baca satu-satu, kemudian rapatkan kertas dan baca sekali gus.",
+        "en": "Write two syllables on two slips of paper, for example \"bu\" and \"ku\". Have your child read each, then push the slips together and read it as one word."
+      }
+    },
+    {
+      "id": "kvk",
+      "label": {
+        "ms": "suku kata tertutup",
+        "en": "closed syllables"
+      },
+      "tip": {
+        "ms": "Tutup huruf terakhir dengan jari dan baca dahulu (\"ma-ka\"). Kemudian buka jari dan tambah bunyi akhir (\"ma-kan\").",
+        "en": "Cover the last letter with a finger and read first (\"ma-ka\"). Then lift the finger and add the last sound (\"ma-kan\")."
+      }
+    },
+    {
+      "id": "ng",
+      "label": {
+        "ms": "bunyi \"ng\"",
+        "en": "the \"ng\" sound"
+      },
+      "tip": {
+        "ms": "\"ng\" ialah satu bunyi, bukan \"n\" dan \"g\". Berlatih \"nga, ngi, ngu\", kemudian \"bu-nga\" dan \"pi-sang\".",
+        "en": "\"ng\" is one sound, not \"n\" then \"g\". Practise \"nga, ngi, ngu\", then \"bu-nga\" and \"pi-sang\"."
+      }
+    },
+    {
+      "id": "ny",
+      "label": {
+        "ms": "bunyi \"ny\"",
+        "en": "the \"ny\" sound"
+      },
+      "tip": {
+        "ms": "\"ny\" ialah satu bunyi. Berlatih \"nya, nyi, nyu\", kemudian \"nya-muk\" dan \"pe-nyu\".",
+        "en": "\"ny\" is one sound. Practise \"nya, nyi, nyu\", then \"nya-muk\" and \"pe-nyu\"."
+      }
+    },
+    {
+      "id": "digraf",
+      "label": {
+        "ms": "digraf sy, kh dan gh",
+        "en": "the digraphs sy, kh and gh"
+      },
+      "tip": {
+        "ms": "Dua huruf, satu bunyi. Gariskan \"sy\" atau \"kh\" dalam perkataan, bunyikan dahulu, baru baca seluruh perkataan.",
+        "en": "Two letters, one sound. Underline \"sy\" or \"kh\" in the word, say that sound first, then read the whole word."
+      }
+    },
+    {
+      "id": "diftong",
+      "label": {
+        "ms": "diftong ai, au dan oi",
+        "en": "the diphthongs ai, au and oi"
+      },
+      "tip": {
+        "ms": "\"ai\", \"au\" dan \"oi\" dibaca meluncur dalam satu suku kata: \"pan-tai\", bukan \"pan-ta-i\". Sebut perlahan dahulu, kemudian laju.",
+        "en": "\"ai\", \"au\" and \"oi\" glide inside one syllable: \"pan-tai\", not \"pan-ta-i\". Say it slowly first, then faster."
+      }
+    },
+    {
+      "id": "vokal-berganding",
+      "label": {
+        "ms": "dua vokal berturut-turut",
+        "en": "two vowels in a row"
+      },
+      "tip": {
+        "ms": "Dua vokal ini dibaca berasingan: \"bu-ah\", \"ku-ih\", \"da-un\". Tepuk tangan sekali bagi setiap suku kata.",
+        "en": "These two vowels are read separately: \"bu-ah\", \"ku-ih\", \"da-un\". Clap once for each syllable."
+      }
+    },
+    {
+      "id": "gugus",
+      "label": {
+        "ms": "konsonan bergabung",
+        "en": "consonant blends"
+      },
+      "tip": {
+        "ms": "Dua konsonan dibunyikan rapat tanpa vokal di tengah: \"bl\" dalam \"blok\", \"dr\" dalam \"drama\". Bunyikan dua huruf itu dahulu, kemudian tambah bakinya.",
+        "en": "Two consonants are said together with no vowel between them: \"bl\" in \"blok\", \"dr\" in \"drama\". Say the pair first, then add the rest."
+      }
+    },
+    {
+      "id": "e",
+      "label": {
+        "ms": "dua bunyi huruf e",
+        "en": "the two sounds of e"
+      },
+      "tip": {
+        "ms": "Huruf \"e\" ada dua bunyi: e dalam \"emak\" dan e dalam \"ekor\". Jika anak tersilap, sebut perkataan itu sekali dan minta anak ulang.",
+        "en": "The letter \"e\" has two sounds: as in \"emak\" and as in \"ekor\". If your child picks the wrong one, say the word once and ask them to repeat it."
+      }
+    },
+    {
+      "id": "b-d",
+      "label": {
+        "ms": "huruf b dan d",
+        "en": "the letters b and d"
+      },
+      "tip": {
+        "ms": "Tulis \"b\" dan \"d\" besar-besar. \"b\" bermula dengan garis, \"d\" bermula dengan bulatan. Minta anak tunjuk \"b\" dalam \"bola\" dan \"d\" dalam \"dadu\".",
+        "en": "Write a big \"b\" and \"d\". \"b\" starts with the line, \"d\" starts with the circle. Ask your child to point to the \"b\" in \"bola\" and the \"d\" in \"dadu\"."
+      }
+    },
+    {
+      "id": "imbuhan",
+      "label": {
+        "ms": "perkataan berimbuhan",
+        "en": "words with prefixes and suffixes"
+      },
+      "tip": {
+        "ms": "Tutup imbuhan dengan jari dan baca kata dasar dahulu (\"baca\"). Kemudian buka dan baca semuanya (\"mem-baca\").",
+        "en": "Cover the prefix with a finger and read the root word first (\"baca\"). Then uncover it and read the whole word (\"mem-baca\")."
+      }
+    },
+    {
+      "id": "panjang",
+      "label": {
+        "ms": "perkataan tiga suku kata atau lebih",
+        "en": "words of three syllables or more"
+      },
+      "tip": {
+        "ms": "Tepuk tangan bagi setiap suku kata (\"ke-re-ta\"), kemudian baca tanpa berhenti.",
+        "en": "Clap for each syllable (\"ke-re-ta\"), then read it without stopping."
+      }
+    },
+    {
+      "id": "ayat",
+      "label": {
+        "ms": "membaca ayat tanpa berhenti",
+        "en": "reading a sentence without stopping"
+      },
+      "tip": {
+        "ms": "Baca ayat itu bersama-sama sekali. Kemudian minta anak baca sendiri sambil jari menunjuk setiap perkataan.",
+        "en": "Read the sentence together once. Then ask your child to read it alone, pointing a finger at each word."
+      }
+    },
+    {
+      "id": "faham",
+      "label": {
+        "ms": "memahami apa yang dibaca",
+        "en": "understanding what was read"
+      },
+      "tip": {
+        "ms": "Selepas membaca, tanya satu soalan \"siapa\", \"apa\" atau \"di mana\" tentang ayat itu.",
+        "en": "After reading, ask one \"who\", \"what\" or \"where\" question about the sentence."
+      }
+    }
   ]
 }

@@ -119,16 +119,20 @@ If time is short, P2 is the first thing to drop, then items 10, 9, 8 in that ord
 
 ### 3.2 Lining up what was heard with the card
 
+**Updated 8 Dec after testing the listener. `spec/LEARNING_SYSTEM.md` section 8 has the test results and is the authority; this is the summary.**
+
 ILMU speech-to-text returns plain text only. No word timings, no confidence. Do this in one pure, unit-tested function:
 
 1. Lower-case both sides, strip punctuation, split on spaces.
 2. Align target words to heard words with dynamic programming (edit distance over words).
-3. Two words match if they are equal, or their letter edit distance is at most 1 for words of 4+ letters. Never fuzzy-match words of 3 letters or fewer.
+3. Two words match only if they are **equal, or the heard word is a calibrated alias of the target** from `content/heard-as.json`. **No letter edit-distance matching at all.** (Tested: "buka" said for "buku" comes back as "buka", so fuzzy matching would turn real misreadings green. And a correct "buku" sometimes comes back as "book", which is what the aliases are for.)
 4. Sounded-out reading: if the child says "bu ku buku" or "bu ku", join neighbouring heard pieces and compare the joined form with the target. A word built from its own syllables counts as read.
 5. Repeats and fillers ("aaa", "emm") are ignored. Extra heard words never turn a target word amber.
-6. A target word with no match is amber.
+6. A target word with no match is amber, which means "not heard clearly", not "wrong". After the second try, ask the parent.
 
-Do **not** send the card text to the speech model as its `prompt`. Biasing it toward the expected words would make it "hear" the right word when the child said the wrong one.
+Word rungs record **one word per clip**. Sentences record one sentence per clip; passages are split at full stops. On word rungs send the rung's **whole word list** as the `prompt` (it helped sounded-out reading in tests). Never send only the card's own words: that would bias the model toward hearing the right answer.
+
+After the speech cache is warmed, run the **calibration pass** described in `spec/LEARNING_SYSTEM.md` section 8 rule 3 to produce `content/heard-as.json`.
 
 Send `language=ms`. Record with `MediaRecorder` (webm/opus on Chrome and Android, mp4 on Safari) and upload as it is. Cap a clip at 20 seconds.
 
