@@ -5,6 +5,44 @@ import { Footer, Icon, Link, TopBar } from "../ui";
 type Two = { ms: string; en: string };
 const L = (x: Two) => (uiLang() === "en" ? x.en : x.ms);
 
+const PLANNED: { title: Two; body: Two }[] = [
+  {
+    title: { ms: "Harga", en: "Pricing" },
+    body: {
+      ms: "Cadangan: percuma untuk murid di sekolah Malaysia. Langganan kecil untuk keluarga di luar sistem sekolah, pusat tuisyen dan tadika swasta. Tiada pembayaran dalam prototaip ini dan tiada borang kad.",
+      en: "Proposal: free for pupils in Malaysian schools. A small subscription for families outside the school system, tuition centres and private kindergartens. There is no payment in this prototype and no card form.",
+    },
+  },
+  {
+    title: { ms: "Log masuk dengan akaun sekolah", en: "Sign in with a school account" },
+    body: {
+      ms: "Cadangan: guru dan ibu bapa boleh log masuk dengan akaun sekolah supaya kelas disambung secara automatik. Belum dibina. Hari ini, kod kelas 6 aksara digunakan dan tiada log masuk diperlukan, supaya sesiapa boleh mencuba.",
+      en: "Proposal: teachers and parents sign in with a school account so the class links up on its own. Not built. Today a 6-character class code is used and no sign-in is needed, so anyone can try it.",
+    },
+  },
+  {
+    title: { ms: "Untuk sekolah dan kerajaan", en: "For schools and government" },
+    body: {
+      ms: "Cadangan: gambaran daerah tanpa nama. Contohnya, berapa ramai murid berlatih minggu ini dan bunyi mana yang paling kerap mengelirukan, tanpa nama murid. Ini hanya cadangan. Tiada perjanjian dengan mana-mana kementerian.",
+      en: "Proposal: an anonymised picture of a district. For example, how many pupils practised this week and which sounds confuse most often, with no pupil names. This is a proposal only. There is no agreement with any ministry.",
+    },
+  },
+  {
+    title: { ms: "Rakan perniagaan kecil yang sebenar", en: "Real small-business partners" },
+    body: {
+      ms: "Cadangan: kedai buku, kedai roti dan kolam renang komuniti menaja ganjaran keluarga untuk hari berlatih. Ganjaran dalam aplikasi hari ini ialah contoh rekaan.",
+      en: "Proposal: bookshops, bakeries and community pools sponsor family rewards for days practised. The rewards in the app today are made-up examples.",
+    },
+  },
+  {
+    title: { ms: "Nombor dan aplikasi telefon", en: "Numeracy and a phone app" },
+    body: {
+      ms: "Cadangan: tangga yang sama untuk mengira, dan aplikasi telefon yang boleh digunakan tanpa talian untuk kad yang sudah dimuat turun.",
+      en: "Proposal: the same ladder for counting, and a phone app that works offline for cards already downloaded.",
+    },
+  },
+];
+
 export function LangToggle() {
   const ui = useStore((s) => s.settings.ui);
   return (
@@ -26,12 +64,12 @@ export function Landing() {
       <main>
         <section className="hero">
           <div className="inner stack center" style={{ alignItems: "center" }}>
-            <p className="eyebrow">{t("learning")}</p>
-            <h1 className="display">{L({ ms: "Baca kuat-kuat. AI mendengar.", en: "Read it aloud. The AI listens." })}</h1>
+            <p className="eyebrow">{L({ ms: "Latihan membaca Bahasa Melayu untuk kanak-kanak 5 hingga 8 tahun", en: "Bahasa Melayu reading practice for children aged 5 to 8" })}</p>
+            <h1 className="display">{L({ ms: "Baca dengan kuat. AI mendengar.", en: "Read aloud in Bahasa Melayu. The AI listens." })}</h1>
             <p className="lead" style={{ margin: "0 auto" }}>
               {L({
-                ms: "Anak membaca Bahasa Melayu selama lima minit. Model suara ILMU mendengar setiap perkataan. Ibu bapa dapat satu nota tentang apa yang perlu dilatih esok.",
-                en: "A child reads Malay aloud for five minutes. ILMU's speech model listens to every word. The parent gets one note on what to practise tomorrow.",
+                ms: "Lima minit sehari. Anak membaca kad Bahasa Melayu dengan kuat, model suara ILMU mendengar setiap perkataan, dan ibu bapa terima satu nota ringkas tentang apa yang perlu dilatih esok.",
+                en: "Five minutes a day. Your child reads short Bahasa Melayu cards aloud, ILMU's speech model listens to every word, and you get one short note on what to practise tomorrow.",
               })}
             </p>
             <div className="row wrap" style={{ justifyContent: "center", marginTop: 8 }}>
@@ -78,48 +116,44 @@ export function Landing() {
         <section>
           <div className="inner">
             <h2 className="headline">{L({ ms: "Cara ia berfungsi", en: "How it works" })}</h2>
-            <div className="feature-grid">
-              <div className="feature">
-                <span className="f-ico">👂</span>
-                <h3 className="title">{L({ ms: "Dengar, kemudian sebut", en: "Listen, then say it" })}</h3>
-                <p className="muted">
-                  {L({
-                    ms: "Untuk huruf dan suku kata, suara ILMU yang perlahan menyebutnya dan anak mengulang. Ibu bapa tekan betul atau cuba lagi.",
-                    en: "For letters and syllables, a slow ILMU voice says it and the child repeats. The parent taps right or try again.",
-                  })}
-                </p>
-              </div>
-              <div className="feature">
-                <span className="f-ico">🎙️</span>
-                <h3 className="title">{L({ ms: "Baca, AI mendengar", en: "Read, the AI listens" })}</h3>
-                <p className="muted">
-                  {L({
-                    ms: "Dari perkataan ke atas, anak membaca satu kad. ILMU menukar suara kepada teks dan setiap perkataan jadi hijau atau oren. Ibu bapa boleh tukar mana-mana tanda.",
-                    en: "From words up, the child reads a card. ILMU turns speech into text and each word turns green or orange. The parent can change any mark.",
-                  })}
-                </p>
-              </div>
-              <div className="feature">
-                <span className="f-ico">📝</span>
-                <h3 className="title">{L({ ms: "Satu nota untuk esok", en: "One note for tomorrow" })}</h3>
-                <p className="muted">
-                  {L({
-                    ms: "Selepas sesi, ibu bapa dapat satu atau dua ayat: apa yang baik, bunyi yang paling mengelirukan, dan 3 hingga 5 perkataan untuk dilatih. Dalam BM, Inggeris, Cina atau Tamil.",
-                    en: "After a session the parent gets one or two sentences: what went well, the sound that confused most, and 3 to 5 words to practise. In BM, English, Chinese or Tamil.",
-                  })}
-                </p>
-              </div>
-              <div className="feature">
-                <span className="f-ico">⭐</span>
-                <h3 className="title">{L({ ms: "Ganjaran untuk usaha", en: "Rewards for effort" })}</h3>
-                <p className="muted">
-                  {L({
-                    ms: "Bintang untuk setiap kad yang dihabiskan, pelekat Malaysia untuk setiap sesi, dan rangkaian hari membaca. Tiada papan markah, tiada perbandingan.",
-                    en: "A star for every card finished, a Malaysian sticker for every session and a reading streak. No leaderboards, no comparing.",
-                  })}
-                </p>
-              </div>
-            </div>
+            <ol className="steps">
+              {[
+                {
+                  title: { ms: "Dengar, kemudian sebut", en: "Listen, then say it" },
+                  body: {
+                    ms: "Untuk huruf dan suku kata, suara ILMU menyebutnya perlahan-lahan dan anak mengulang. Ibu bapa tekan Bagus atau Cuba lagi.",
+                    en: "For letters and syllables, a slow ILMU voice says each one and your child repeats it. You tap Bagus or Cuba lagi.",
+                  },
+                },
+                {
+                  title: { ms: "Baca dengan kuat, AI mendengar", en: "Read aloud, the AI listens" },
+                  body: {
+                    ms: "Dari perkataan hingga petikan, anak membaca satu kad. Perkataan yang AI dengar dengan jelas jadi hijau; yang lain jadi oren untuk dicuba lagi. Ibu bapa boleh tukar mana-mana tanda.",
+                    en: "From words to short passages, your child reads a card. Words the AI heard clearly turn green; the rest turn orange to try again. You can change any mark.",
+                  },
+                },
+                {
+                  title: { ms: "Bintang dan pelekat", en: "Stars and stickers" },
+                  body: {
+                    ms: "Bintang untuk setiap kad, pelekat Malaysia untuk sesi pertama setiap hari, dan rangkaian hari membaca. Tiada papan markah, tiada perbandingan.",
+                    en: "A star for every card, a Malaysian sticker for the first session each day, and a reading streak. No leaderboards, no comparing.",
+                  },
+                },
+                {
+                  title: { ms: "Satu nota untuk esok", en: "One note for tomorrow" },
+                  body: {
+                    ms: "Ibu bapa terima nota ringkas: apa yang dibaca, bunyi yang paling mengelirukan, dan 3 hingga 5 perkataan untuk dilatih. Dalam BM, Inggeris, Cina atau Tamil, dan boleh dibacakan.",
+                    en: "You get a short note: what was read, the sound that confused most, and 3 to 5 words to practise. In BM, English, Chinese or Tamil, and it can be read aloud.",
+                  },
+                },
+              ].map((x, i) => (
+                <li key={x.title.en} className="step">
+                  <span className="step-n" aria-hidden="true">{i + 1}</span>
+                  <h3 className="title">{L(x.title)}</h3>
+                  <p className="muted">{L(x.body)}</p>
+                </li>
+              ))}
+            </ol>
           </div>
         </section>
 
@@ -151,18 +185,19 @@ export function Landing() {
                 <li key={x.en}><span className="ok-dot">✓</span><span>{L(x)}</span></li>
               ))}
             </ul>
-            <h3 className="title" style={{ marginTop: 24 }}>{L({ ms: "Dirancang, belum dibina", en: "Planned, not built" })}</h3>
-            <ul className="status-list">
-              {[
-                { ms: "Harga: percuma untuk murid sekolah Malaysia", en: "Pricing: free for pupils in Malaysian schools" },
-                { ms: "Log masuk dengan akaun sekolah", en: "Sign in with a school account" },
-                { ms: "Paparan daerah tanpa nama untuk sekolah", en: "Anonymised district view for schools" },
-                { ms: "Rakan perniagaan kecil yang sebenar, nombor, aplikasi telefon", en: "Real small-business partners, numeracy, a phone app" },
-              ].map((x) => (
-                <li key={x.en}><span className="plan-dot" /><span>{L(x)}</span></li>
+            <h3 className="title" style={{ marginTop: 32 }}>{L({ ms: "Dirancang, belum dibina", en: "Planned, not built" })}</h3>
+            <p className="muted small">{L({ ms: "Idea sahaja. Tiada satu pun di bawah dibina dalam prototaip ini.", en: "Ideas only. None of these is built in this prototype." })}</p>
+            <ul className="plan-grid">
+              {PLANNED.map((b) => (
+                <li key={b.title.en}>
+                  <span className="plan-dot" aria-hidden="true" />
+                  <div>
+                    <h4>{L(b.title)}</h4>
+                    <p className="muted small">{L(b.body)}</p>
+                  </div>
+                </li>
               ))}
             </ul>
-            <p><Link to="/rancangan">{L({ ms: "Baca tentang yang dirancang", en: "Read about what is planned" })} →</Link></p>
           </div>
         </section>
 
@@ -229,43 +264,6 @@ export function Privacy() {
 
 export function Planned() {
   useStore((s) => s.settings.ui);
-  const blocks: { title: Two; body: Two }[] = [
-    {
-      title: { ms: "Harga", en: "Pricing" },
-      body: {
-        ms: "Cadangan: percuma untuk murid di sekolah Malaysia. Langganan kecil untuk keluarga di luar sistem sekolah, pusat tuisyen dan tadika swasta. Tiada pembayaran dalam prototaip ini dan tiada borang kad.",
-        en: "Proposal: free for pupils in Malaysian schools. A small subscription for families outside the school system, tuition centres and private kindergartens. There is no payment in this prototype and no card form.",
-      },
-    },
-    {
-      title: { ms: "Log masuk dengan akaun sekolah", en: "Sign in with a school account" },
-      body: {
-        ms: "Cadangan: guru dan ibu bapa boleh log masuk dengan akaun sekolah supaya kelas disambung secara automatik. Belum dibina. Hari ini, kod kelas 6 aksara digunakan dan tiada log masuk diperlukan, supaya sesiapa boleh mencuba.",
-        en: "Proposal: teachers and parents sign in with a school account so the class links up on its own. Not built. Today a 6-character class code is used and no sign-in is needed, so anyone can try it.",
-      },
-    },
-    {
-      title: { ms: "Untuk sekolah dan kerajaan", en: "For schools and government" },
-      body: {
-        ms: "Cadangan: gambaran daerah tanpa nama. Contohnya, berapa ramai murid berlatih minggu ini dan bunyi mana yang paling kerap mengelirukan, tanpa nama murid. Ini hanya cadangan. Tiada perjanjian dengan mana-mana kementerian.",
-        en: "Proposal: an anonymised picture of a district. For example, how many pupils practised this week and which sounds confuse most often, with no pupil names. This is a proposal only. There is no agreement with any ministry.",
-      },
-    },
-    {
-      title: { ms: "Rakan perniagaan kecil yang sebenar", en: "Real small-business partners" },
-      body: {
-        ms: "Cadangan: kedai buku, kedai roti dan kolam renang komuniti menaja ganjaran keluarga untuk hari berlatih. Ganjaran dalam aplikasi hari ini ialah contoh rekaan.",
-        en: "Proposal: bookshops, bakeries and community pools sponsor family rewards for days practised. The rewards in the app today are made-up examples.",
-      },
-    },
-    {
-      title: { ms: "Nombor dan aplikasi telefon", en: "Numeracy and a phone app" },
-      body: {
-        ms: "Cadangan: tangga yang sama untuk mengira, dan aplikasi telefon yang boleh digunakan tanpa talian untuk kad yang sudah dimuat turun.",
-        en: "Proposal: the same ladder for counting, and a phone app that works offline for cards already downloaded.",
-      },
-    },
-  ];
   return (
     <div className="shell">
       <TopBar title={t("plannedPages")} back="/" end={<LangToggle />} />
@@ -275,7 +273,7 @@ export function Planned() {
           <h1 className="headline">{t("plannedPages")}</h1>
           <p className="muted">{L({ ms: "Halaman ini menerangkan idea sahaja. Tiada satu pun yang di bawah dibina dalam prototaip ini.", en: "This page describes ideas only. Nothing below is built in this prototype." })}</p>
         </div>
-        {blocks.map((b) => (
+        {PLANNED.map((b) => (
           <section key={b.title.en} className="card stack">
             <div className="row between wrap">
               <h2 className="title">{L(b.title)}</h2>

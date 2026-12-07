@@ -294,10 +294,20 @@ input.text:focus, select.text:focus { outline: none; border-color: var(--accent)
 .land .inner { max-width: 980px; margin: 0 auto; }
 .land .hero { text-align: center; padding-top: 56px; display: flex; flex-direction: column; align-items: center; gap: 20px; }
 .demo-card { margin: 16px auto 0; max-width: 420px; width: 100%; }
-.feature-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin-top: 32px; }
-.feature { background: var(--bg); border-radius: var(--r-card); padding: 28px 24px; display: flex; flex-direction: column; gap: 10px; }
-.land section:not(.alt) .feature { background: var(--bg-2); }
-.feature .f-ico { font-size: 34px; }
+/* How it works: four numbered steps in one row on a laptop, two on a tablet, stacked on a phone. */
+.steps { list-style: none; padding: 0; margin: 40px 0 0; display: grid; grid-template-columns: 1fr; gap: 36px 32px; }
+@media (min-width: 600px) { .steps { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 960px) { .steps { grid-template-columns: repeat(4, 1fr); } }
+.step { display: flex; flex-direction: column; gap: 10px; padding-top: 20px; border-top: 1px solid var(--line); }
+.step .title { font-size: 19px; line-height: 1.25; }
+.step p { font-size: 15px; line-height: 1.5; margin: 0; }
+.step-n { width: 32px; height: 32px; border-radius: 50%; background: var(--accent); color: #fff; font-size: 15px; font-weight: 600; display: inline-flex; align-items: center; justify-content: center; }
+/* Planned, not built: every idea shown in full, two columns on wider screens. */
+.plan-grid { list-style: none; padding: 0; margin: 8px 0 0; display: grid; grid-template-columns: 1fr; gap: 24px 40px; }
+@media (min-width: 720px) { .plan-grid { grid-template-columns: repeat(2, 1fr); } }
+.plan-grid li { display: flex; gap: 14px; align-items: flex-start; }
+.plan-grid h4 { font-size: 17px; font-weight: 600; margin: 0 0 4px; line-height: 1.3; }
+.plan-grid p { margin: 0; line-height: 1.5; }
 .status-list { display: grid; gap: 10px; margin-top: 24px; }
 .status-list li { list-style: none; display: flex; gap: 10px; align-items: flex-start; }
 .status-list { padding: 0; }
