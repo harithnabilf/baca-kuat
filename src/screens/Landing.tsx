@@ -272,7 +272,7 @@ const RESEARCH: { what: Two; cite: string; url?: string }[] = [
 ];
 
 const COMPARE: { name: string; note?: Two; listens: Two; malay: Two; parent: Two; url?: string }[] = [
-  { name: "Baca Kuat", note: { ms: "Boleh digunakan sekarang di pautan ini, tanpa log masuk", en: "Live now at this link, no sign-in" }, listens: { ms: "Ya", en: "Yes" }, malay: { ms: "Ya", en: "Yes" }, parent: { ms: "Ya, dalam 4 bahasa", en: "Yes, in 4 languages" } },
+  { name: "Baca Kuat", note: { ms: "Boleh digunakan sekarang di pautan ini, tanpa log masuk", en: "Ready to use now at this link, no sign-in" }, listens: { ms: "Ya", en: "Yes" }, malay: { ms: "Ya", en: "Yes" }, parent: { ms: "Ya, dalam 4 bahasa", en: "Yes, in 4 languages" } },
   { name: "Google Read Along", listens: { ms: "Ya", en: "Yes" }, malay: { ms: "Tidak", en: "No" }, parent: { ms: "Tidak", en: "No" }, url: "https://support.google.com/readalong/answer/12281788?hl=en" },
   { name: "Microsoft Reading Coach", listens: { ms: "Ya", en: "Yes" }, malay: { ms: "Teks boleh ditampal", en: "Text can be pasted in" }, parent: { ms: "Tidak", en: "No" }, url: "https://support.microsoft.com/en-us/education/learning-accelerators/reading-coach-language-settings" },
   { name: "Cikgu ILMU", note: { ms: "YTL", en: "YTL" }, listens: { ms: "Tidak", en: "No" }, malay: { ms: "Ya", en: "Yes" }, parent: { ms: "Menerangkan kerja rumah", en: "Explains homework" }, url: "https://www.ilmu.ai/cikguilmu" },
