@@ -10,12 +10,13 @@
     <link rel="icon" href="/icon.svg" type="image/svg+xml" />
     <title>Baca Kuat</title>
     <script>
-      // A page cached from before a deploy points at a script that no longer exists. Reload once.
+      // Just after a deploy the script file can be missing for a minute. Try again, up to three times.
       addEventListener("error", function (e) {
         var t = e.target;
-        if (t && t.tagName === "SCRIPT" && !sessionStorage.getItem("bk:reloaded")) {
-          sessionStorage.setItem("bk:reloaded", "1");
-          location.reload();
+        var n = Number(sessionStorage.getItem("bk:reloaded") || 0);
+        if (t && t.tagName === "SCRIPT" && n < 3) {
+          sessionStorage.setItem("bk:reloaded", String(n + 1));
+          setTimeout(function () { location.reload(); }, 2000 * (n + 1));
         }
       }, true);
       addEventListener("load", function () {
