@@ -1,4 +1,6 @@
+import { useEffect, useState } from "react";
 import { loc, rungs } from "../../shared/curriculum";
+import { getHealth, type Health } from "../engines";
 import { bm, uiLang, t, tr, trf } from "../i18n";
 import { setState, useStore } from "../store";
 import { Footer, Icon, Link, TopBar } from "../ui";
@@ -246,12 +248,14 @@ const RESEARCH: { what: Two; cite: string; url?: string }[] = [
 const COMPARE: { name: string; note?: Two; listens: Two; malay: Two; parent: Two; url?: string }[] = [
   { name: "Baca Kuat", note: { ms: "Boleh digunakan sekarang di pautan ini, tanpa log masuk", en: "Ready to use now at this link, no sign-in" }, listens: { ms: "Ya", en: "Yes" }, malay: { ms: "Ya", en: "Yes" }, parent: { ms: "Ya, untuk ibu bapa, penjaga dan guru", en: "Yes, for parents, carers and teachers" } },
   { name: "Duolingo", note: { ms: "Tiada kursus Bahasa Melayu; ada Bahasa Indonesia (disemak 8 Disember 2026)", en: "No Malay course; it has Indonesian (checked 8 December 2026)" }, listens: { ms: "Latihan bertutur", en: "Speaking exercises" }, malay: { ms: "Tidak", en: "No" }, parent: { ms: "Untuk pelajar kursusnya", en: "For learners of its courses" }, url: "https://www.duolingo.com/courses/all" },
+  { name: "Learn Malay (Beginners), BNR Languages", note: { ms: "Contoh kursus belajar Bahasa Melayu di App Store: 4.7 daripada 106 penilaian di Malaysia (8 Disember 2026); kursus kosa kata dan frasa untuk melancong, belajar dan bekerja", en: "An example of the App Store's learn-Malay courses: 4.7 from 106 ratings in Malaysia (8 December 2026); a vocabulary and phrase course for travel, study and work" }, listens: { ms: "Tidak disebut dalam senarainya", en: "Not in its listing" }, malay: { ms: "Sebagai bahasa baharu, untuk orang yang sudah boleh membaca", en: "As a new language, for people who can already read" }, parent: { ms: "Bukan untuk kanak-kanak", en: "Not for children" }, url: "https://apps.apple.com/my/app/id6473058602" },
   { name: "Google Read Along", listens: { ms: "Ya", en: "Yes" }, malay: { ms: "Tidak", en: "No" }, parent: { ms: "Tidak", en: "No" }, url: "https://support.google.com/readalong/answer/12281788?hl=en" },
   { name: "Microsoft Reading Coach", listens: { ms: "Ya", en: "Yes" }, malay: { ms: "Teks boleh ditampal", en: "Text can be pasted in" }, parent: { ms: "Latihan perkataan", en: "Word practice" }, url: "https://support.microsoft.com/en-us/education/learning-accelerators/reading-coach-language-settings" },
   { name: "Cikgu ILMU", note: { ms: "YTL", en: "YTL" }, listens: { ms: "Tidak", en: "No" }, malay: { ms: "Ya", en: "Yes" }, parent: { ms: "Menerangkan kerja rumah", en: "Explains homework" }, url: "https://www.ilmu.ai/cikguilmu" },
 ];
 
 const WHO: { art: string; title: Two; body: Two }[] = [
+  { art: "book", title: { ms: "Kanak-kanak Tahun Satu", en: "Year One children" }, body: { ms: "Berumur 5 hingga 8 tahun dan masih belajar membaca. Setiap arahan disebut, satu perkara setiap skrin, gambar sebelum perkataan.", en: "Aged 5 to 8 and still learning to read. Every instruction is spoken, one thing per screen, pictures before words." } },
   { art: "family", title: { ms: "Ibu bapa", en: "Parents" }, body: { ms: "Dengan anak 5 hingga 8 tahun yang masih belajar membaca. Tiada akaun, tiada e-mel.", en: "With a child of 5 to 8 still learning to read. No account, no email." } },
   { art: "teacher", title: { ms: "Guru", en: "Teachers" }, body: { ms: "Tahap, minit dan kekeliruan setiap murid melalui kod kelas 6 aksara. Tiada log masuk.", en: "Each pupil's level, minutes and confusions through a 6-character class code. No sign-in." } },
 ];
@@ -271,6 +275,68 @@ const STAT_KEYS: Two[] = [
   { ms: "Bank Dunia, 2024", en: "World Bank, 2024" },
 ];
 
+const LIMITS: { title: Two; body: Two }[] = [
+  {
+    title: { ms: "Belum ada kanak-kanak yang menggunakannya.", en: "No child has used it yet." },
+    body: { ms: "Suara kanak-kanak belum diuji. Pendengaran diuji dengan suara sintetik ILMU dan seorang penguji dewasa.", en: "A child's voice has not been tested. Listening was tested with ILMU's synthetic voice and one adult tester." },
+  },
+  {
+    title: { ms: "AI kadang-kadang salah dengar, lebih-lebih lagi satu perkataan.", en: "The listener mishears, more so on single words." },
+    body: { ms: "Perkataan ayam pernah didengar sebagai \"I am\". Tanda oren bermaksud belum didengar dengan jelas, bukan salah, dan ibu bapa boleh menukar mana-mana tanda.", en: "The word ayam came back as \"I am\". An orange mark means not heard clearly, not wrong, and a parent can change any mark." },
+  },
+  {
+    title: { ms: "Suara menyebut perkataan kunci, bukan bunyi huruf.", en: "The voice says a key word, not the letter sound." },
+    body: { ms: "Pada tahap huruf, suara menyebut \"emak\", bukan \"e\". Satu klip huruf didengar salah dan yang lain belum disemak dengan telinga.", en: "On letter levels the voice says \"emak\", not \"e\". One letter clip was heard wrong and the others were never checked by ear." },
+  },
+  {
+    title: { ms: "Belum disemak oleh guru, belum diuji pada iPhone.", en: "Not yet checked by a teacher, or on an iPhone." },
+    body: { ms: "Senarai perkataan belum disemak oleh guru. Mikrofon pada iPhone belum diuji.", en: "The word list has not been reviewed by a teacher. The iPhone microphone has not been tested." },
+  },
+  {
+    title: { ms: "Ia tidak boleh menjanjikan anak akan pandai membaca.", en: "It cannot promise that a child will learn to read." },
+    body: { ms: "Kajian yang dirujuk adalah untuk kaedahnya (membaca dengan kuat, bantuan serta-merta, latihan pendek yang berjarak), bukan untuk aplikasi ini.", en: "The research is for the method (reading aloud, help on the spot, short spaced practice), not for this app." },
+  },
+];
+
+const NEXT: Two[] = [
+  { ms: "Percubaan kecil dengan murid Tahun Satu, dengan semakan membaca sebelum dan selepas.", en: "A small trial with Year One children, with a reading check before and after." },
+  { ms: "Bunyi huruf dirakam oleh guru.", en: "Letter sounds recorded by a teacher." },
+  { ms: "Senarai perkataan disemak oleh guru.", en: "A teacher's review of the word list." },
+  { ms: "Kalibrasi dengan suara kanak-kanak.", en: "Calibration on children's voices." },
+];
+
+/** Live from /api/health: the ILMU balance as ILMU last reported it, and today's allowance set by this app. */
+function IlmuLive() {
+  const [h, setH] = useState<Health | null>(null);
+  useEffect(() => {
+    let live = true;
+    getHealth(true).then((x) => live && setH(x));
+    return () => {
+      live = false;
+    };
+  }, []);
+  if (!h?.left) return null;
+  const fmt = (n: number) => n.toLocaleString("en-MY");
+  const at = h.balance ? new Date(h.balance.at).toLocaleTimeString("en-MY", { timeZone: "Asia/Kuala_Lumpur", hour: "numeric", minute: "2-digit" }) : "";
+  return (
+    <div className={`panel ilmu-live ${h.balance ? "" : "one"}`} aria-live="polite">
+      {h.balance && (
+        <div>
+          <p className="tile-eyebrow">{tr("ILMU credit left", "Baki kredit ILMU")}</p>
+          <p className="bs-value">RM {h.balance.myr.toFixed(2)}</p>
+          <p className="tile-body">{trf("As ILMU reported it on its last answer to this app, at {time} Malaysia time. Live, for the demo.", "Seperti yang dilaporkan ILMU pada jawapan terakhirnya kepada aplikasi ini, pada {time} waktu Malaysia. Langsung, untuk demo.", { time: at })}</p>
+        </div>
+      )}
+      <div>
+        <p className="tile-eyebrow">{tr("Today's allowance, set by this app", "Had hari ini, ditetapkan oleh aplikasi ini")}</p>
+        <p className="tile-body">
+          {trf("{listen} seconds of listening, {speech} characters of speech and {notes} parent notes left today. It resets at midnight Malaysia time. This is the app's own daily limit, not the account balance.", "Baki hari ini: {listen} saat mendengar, {speech} aksara pertuturan dan {notes} nota ibu bapa. Ia ditetapkan semula pada tengah malam waktu Malaysia. Ini had harian aplikasi sendiri, bukan baki akaun.", { listen: fmt(h.left.listenSeconds), speech: fmt(h.left.speechChars), notes: fmt(h.left.parentLines) })}
+        </p>
+      </div>
+    </div>
+  );
+}
+
 export function Landing() {
   useStore((s) => s.settings.ui);
   const en = uiLang() === "en";
@@ -281,18 +347,24 @@ export function Landing() {
       <main>
         <section className="hero">
           <div className="inner stack center" style={{ alignItems: "center" }}>
-            <p className="eyebrow">{L({ ms: "Latihan membaca Bahasa Melayu untuk kanak-kanak 5 hingga 8 tahun", en: "Bahasa Melayu reading practice for children aged 5 to 8" })}</p>
+            <p className="eyebrow">{L({ ms: "Untuk kanak-kanak Tahun Satu yang belajar membaca Bahasa Melayu", en: "For Year One children learning to read Bahasa Melayu" })}</p>
             <h1 className="display">
-              {L({ ms: "Baca Bahasa Melayu dengan kuat.", en: "Read aloud in Bahasa Melayu." })}
+              {L({ ms: "Anak Tahun Satu membaca dengan kuat.", en: "A Year One child reads aloud." })}
               <br />
-              {L({ ms: "AI mendengar.", en: "The AI listens." })}
+              {L({ ms: "ILMU mendengar.", en: "ILMU listens." })}
             </h1>
             <p className="lead" style={{ margin: "0 auto" }}>
               {L({
-                ms: "Lima minit sehari. Anak membaca kad Bahasa Melayu dengan kuat, model suara ILMU mendengar setiap perkataan, dan ibu bapa terima satu nota ringkas tentang apa yang perlu dilatih esok.",
-                en: "Five minutes a day. Your child reads short Bahasa Melayu cards aloud, ILMU's speech model listens to every word, and you get one short note on what to practise tomorrow.",
+                ms: "Lima minit sehari di rumah. Anak membaca kad Bahasa Melayu yang pendek dengan kuat. Model pertuturan ILMU, yang dibina untuk pertuturan Malaysia, mendengar setiap perkataan dan membantu serta-merta. Anda terima satu nota ringkas tentang apa yang perlu dilatih esok.",
+                en: "Five minutes a day at home. Your child reads short Bahasa Melayu cards aloud. ILMU's speech model, built for Malaysian speech, listens to every word and helps on the spot. You get one short note on what to practise tomorrow.",
               })}
             </p>
+            <ul className="hero-points">
+              <li>{L({ ms: "Satu tindakan setiap skrin", en: "One action per screen" })}</li>
+              <li>{L({ ms: "Ulang kaji berjarak seperti Anki", en: "Spaced review like Anki" })}</li>
+              <li>{L({ ms: "Nota ibu bapa dalam 4 bahasa", en: "A parent note in 4 languages" })}</li>
+              <li>{L({ ms: "Kod kelas untuk guru", en: "A class code for teachers" })}</li>
+            </ul>
             <div className="row wrap" style={{ justifyContent: "center", marginTop: 8 }}>
               <Link to="/app" className="btn big">
                 {t("tryNow")}
@@ -359,8 +431,8 @@ export function Landing() {
             <div className="how-grid">
               <Tile
                 eyebrow={L({ ms: "Langkah 1 · Huruf dan suku kata", en: "Step 1 · Letters and syllables" })}
-                title={L({ ms: "Dengar, sebut, tekan.", en: "Listen, say, tap." })}
-                body={L({ ms: "Suara ILMU menyebut \"ba, baju\". Anak menyebutnya semula, kemudian menekan yang didengar daripada tiga pilihan.", en: "The ILMU voice says \"ba, baju\". Your child says it back, then taps the one they heard out of three." })}
+                title={L({ ms: "Satu perkara setiap skrin.", en: "One thing per screen." })}
+                body={L({ ms: "Latihan pendek: dengar \"baju\" dan tekan suku kata permulaannya, tekan gambar yang bermula dengan \"ba\", kemudian sebut perkataan itu. Suara ILMU menyebut perkataan kunci, bukan huruf sahaja.", en: "Short exercises: hear \"baju\" and tap the syllable it starts with, tap the picture that starts with \"ba\", then say the word. The ILMU voice says the key word, never a bare letter." })}
               >
                 <Mock>
                   <div className="demo-choices">
@@ -390,20 +462,17 @@ export function Landing() {
                 </Mock>
               </Tile>
               <Tile
-                eyebrow={L({ ms: "Langkah 3 · Anak yang memandu", en: "Step 3 · The child leads" })}
-                title={L({ ms: "Ibu bapa hanya menemani.", en: "The parent just sits nearby." })}
+                eyebrow={L({ ms: "Langkah 3 · Ulang kaji", en: "Step 3 · Review" })}
+                title={L({ ms: "Ulang kaji berjarak, seperti Anki.", en: "Spaced review, like Anki." })}
                 body={L({
-                  ms: "Kanak-kanak cepat hilang fokus. Aplikasi menyebut arahan dengan suara, jadi anak boleh teruskan sendiri, dan ibu bapa atau guru hanya memastikan dia fokus.",
-                  en: "Young children lose focus fast. The app speaks its instructions so the child can carry on alone, and a parent or teacher just keeps them on task.",
+                  ms: "Kad yang dibaca betul kembali selepas jarak yang makin panjang: 1 hari, 3, 8, 20. Butang \"Ulang kaji\" di skrin anak menunjukkan berapa kad perlu diulang hari ini.",
+                  en: "A card read right comes back after a longer gap each time: 1 day, 3, 8, 20. The \"Ulang kaji\" button on the child's screen shows how many cards are due today.",
                 })}
               >
                 <Mock>
                   <div className="demo-coach">
                     <span className="dc-bubble">
-                      <Glyph name="speaker" size={20} /> “Tekan dan baca.”
-                    </span>
-                    <span className="dc-mic">
-                      <Glyph name="mic" size={30} color="#fff" />
+                      <Glyph name="levels" size={20} /> Ulang kaji: 5
                     </span>
                   </div>
                 </Mock>
@@ -412,8 +481,8 @@ export function Landing() {
                 eyebrow={L({ ms: "Langkah 4 · Selepas setiap sesi", en: "Step 4 · After each session" })}
                 title={L({ ms: "Satu nota untuk esok, dalam bahasa ibu bapa.", en: "One note for tomorrow, in the parent's language." })}
                 body={L({
-                  ms: "Apa yang dibaca, bunyi yang paling mengelirukan, dan 3 hingga 5 perkataan untuk dilatih. Boleh dibacakan.",
-                  en: "What was read, the sound that confused most, and 3 to 5 words to practise. It can be read aloud.",
+                  ms: "Apa yang dibaca, bunyi yang paling mengelirukan, dan 3 hingga 5 perkataan untuk dilatih. Boleh dibacakan. Guru melihat tahap setiap anak melalui kod kelas.",
+                  en: "What was read, the sound that confused most, and 3 to 5 words to practise. It can be read aloud. A teacher sees each child's level through a class code.",
                 })}
               >
                 <Mock>
@@ -473,13 +542,14 @@ export function Landing() {
                 </p>
               </div>
             </div>
+            <IlmuLive />
           </div>
         </section>
 
         {/* How it compares: one plain table, sourced rows only */}
         <section className="sec">
           <div className="inner">
-            <Head strong={{ ms: "Bagaimana ia berbeza.", en: "How it compares." }} soft={{ ms: "Ada aplikasi yang mendengar, ada yang berbahasa Melayu. Baca Kuat melakukan kedua-duanya, boleh digunakan hari ini, dan menunjukkan kepada ibu bapa, penjaga, guru dan pelajar apa yang perlu dilatih seterusnya.", en: "Some apps listen, some speak Malay. Baca Kuat does both, is ready to use today, and shows parents, carers, teachers and learners what to practise next." }} />
+            <Head strong={{ ms: "Bagaimana ia berbeza.", en: "How it compares." }} soft={{ ms: "Kursus \"belajar Bahasa Melayu\" di gedung aplikasi mengajar Bahasa Melayu sebagai bahasa baharu kepada orang yang sudah boleh membaca. Antara yang kami semak, tiada satu pun untuk kanak-kanak yang belajar membaca, dan tiada satu pun mendengar pelajarnya bercakap. Baca Kuat untuk kanak-kanak Tahun Satu yang belajar membaca, dan ia mendengar.", en: "The app stores' \"learn Malay\" courses teach Malay as a new language to people who can already read. Of those we checked, none is for a child learning to read, and none listens to the learner speak. Baca Kuat is for a Year One child learning to read, and it listens." }} />
             <div className="panel compare-wrap">
               <table className="compare">
                 <thead>
@@ -566,17 +636,29 @@ export function Landing() {
           </div>
         </section>
 
-        {/* Planned: ideas only */}
-        <section className="sec">
+        {/* Honest limits and what comes next (NEXT_BUILD slice 3) */}
+        <section className="sec" id="limits">
           <div className="inner">
-            <Head strong={{ ms: "Dirancang.", en: "Planned." }} soft={{ ms: "Ke mana Baca Kuat boleh pergi. Idea sahaja; tiada satu pun di bawah dibina lagi.", en: "Where Baca Kuat could go. Ideas only; none of this is built yet." }} />
-            <div className="plan-list">
-              {PLANNED.map((b) => (
-                <div key={b.title.en}>
-                  <h3>{L(b.title)}</h3>
-                  <p>{L(b.body)}</p>
+            <Head strong={{ ms: "Apa yang kami tahu dan apa yang belum.", en: "What we know and what we do not." }} soft={{ ms: "Prototaip untuk ILMUcode: Jom Bina. Ini batasnya, dengan jujur.", en: "A prototype for ILMUcode: Jom Bina. These are its limits, plainly." }} />
+            <div className="plan-list" style={{ marginTop: 24 }}>
+              {LIMITS.map((x) => (
+                <div key={x.title.en}>
+                  <h3>{L(x.title)}</h3>
+                  <p>{L(x.body)}</p>
                 </div>
               ))}
+            </div>
+            <div className="research" style={{ marginTop: 32 }}>
+              <h3>{L({ ms: "Seterusnya", en: "Next" })}</h3>
+              <ol>
+                {NEXT.map((x) => (
+                  <li key={x.en}>{L(x)}</li>
+                ))}
+              </ol>
+              <p className="tiny">
+                {L({ ms: "Idea lain, belum dibina: ", en: "Other ideas, none built yet: " })}
+                <Link to="/dirancang">{t("plannedPages")}</Link>
+              </p>
             </div>
           </div>
         </section>

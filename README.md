@@ -1,6 +1,6 @@
 # Baca Kuat
 
-A child reads Malay aloud for about five minutes a day. The ILMU AI listens and marks the words it did not hear clearly, and the session moves on by itself. A parent or teacher just sits nearby and keeps the child focused, and gets one short note on what to practise tomorrow, in Bahasa Melayu, English, Chinese or Tamil.
+For Year One children learning to read Bahasa Melayu. A child reads aloud for about five minutes a day; ILMU's speech model, built for Malaysian speech, listens and marks the words it did not hear clearly, and the session moves on by itself. A parent or teacher just sits nearby and keeps the child focused, and gets one short note on what to practise tomorrow, in Bahasa Melayu, English, Chinese or Tamil.
 
 **Live:** https://baca-kuat.harithnabilf.workers.dev
 
@@ -56,11 +56,21 @@ English is the source of every interface string. `scripts/translate-ui.mjs` coll
 | - | - | - | - |
 | Baca Kuat (ready to use now, no sign-in) | Yes | Yes | Yes, for parents and carers (a note in 4 languages), and teachers (a class view) |
 | [Duolingo](https://www.duolingo.com/courses/all) | Speaking exercises | No (it has Indonesian) | For learners of its courses |
+| [Learn Malay (Beginners), BNR Languages](https://apps.apple.com/my/app/id6473058602), an example of the App Store's learn-Malay courses (4.7 from 106 ratings in Malaysia, 8 Dec 2026) | Not in its listing | As a new language, for people who can already read | Not for children |
 | [Google Read Along](https://support.google.com/readalong/answer/12281788?hl=en) | Yes | No | No |
 | [Microsoft Reading Coach](https://support.microsoft.com/en-us/education/learning-accelerators/reading-coach-language-settings) | Yes | Text can be pasted in | Word practice |
 | [Cikgu ILMU](https://www.ilmu.ai/cikguilmu) (YTL) | No | Yes | Explains homework |
 
-Duolingo's course list has Indonesian but no Malay (checked 8 December 2026). From each product's own pages; none is connected with Baca Kuat.
+Duolingo's course list has Indonesian but no Malay (checked 8 December 2026). The App Store's learn-Malay courses teach Malay as a new language to people who can already read; of those we checked, none is for a child learning to read and none listens to the learner speak (its listing says "for travel, study, work"; reviewers' complaints were ads, lag and one mispronounced word). From each product's own pages; none is connected with Baca Kuat.
+
+## What we know and what we do not
+
+- No child has used it yet. A child's voice has not been tested.
+- The listener mishears, more so on single words ("ayam" came back as "I am"). An orange mark means "not heard clearly", and a parent can change any mark.
+- On letter levels the voice says a key word rather than the bare letter sound: one letter clip was heard wrong and the rest were never checked by ear.
+- The word list was not reviewed by a teacher. The iPhone microphone was not tested.
+- It cannot promise that a child will learn to read. The research is for the method (read aloud, help on the spot, short spaced practice), not for this app.
+- Next: a small trial with Year One children with a reading check before and after; letter sounds recorded by a teacher; a teacher's review of the word list; calibration on children's voices.
 
 ## Research behind the learning system
 
@@ -118,7 +128,7 @@ Deploy: `npx wrangler deploy` with a Cloudflare token in the environment. The Wo
 
 ## Spending limits
 
-The ILMU key has a small amount of credit, so the Worker enforces daily caps before calling ILMU: 4,000 seconds of listening, 20,000 characters of speech and 300 parent notes a day for the whole site, plus per-visitor limits of 1,500 clips and 150 notes a day (generous, because judges in one office may share an address). When a cap is reached or ILMU is down, the app moves to the fallbacks above. The key never reaches the browser. The speech route only speaks curriculum items (`/api/say?item=<id>`, or `&part=key` for a letter's key word alone) and the fixed prompt list, nothing else.
+The ILMU key has a small amount of credit, so the Worker enforces daily caps before calling ILMU: 4,000 seconds of listening, 20,000 characters of speech and 300 parent notes a day for the whole site, plus per-visitor limits of 1,500 clips and 150 notes a day (generous, because judges in one office may share an address). When a cap is reached or ILMU is down, the app moves to the fallbacks above. The key never reaches the browser. `/api/health` shows today's allowance left under these caps and the ILMU account's pay-as-you-go balance as ILMU last reported it: ILMU has no balance endpoint, but it sends the balance in the `x-ilmu-payg-balance-myr` header on audio and chat answers ([docs](https://docs.ilmu.ai/docs/platform/rate-limits)), and the Worker keeps the last value it saw. The landing page shows both, live. The speech route only speaks curriculum items (`/api/say?item=<id>`, or `&part=key` for a letter's key word alone) and the fixed prompt list, nothing else.
 
 ## Privacy
 

@@ -7,6 +7,8 @@ export interface Health {
   ok: boolean;
   engines: { listen: boolean; speak: boolean; text: boolean };
   left?: { listenSeconds: number; speechChars: number; parentLines: number };
+  /** The ILMU account's pay-as-you-go balance in MYR, as ILMU last reported it to the Worker. */
+  balance?: { myr: number; at: string } | null;
 }
 
 export type ListenEngine = "ilmu" | "browser" | "none";

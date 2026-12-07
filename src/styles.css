@@ -406,6 +406,11 @@ input.text:focus, select.text:focus { outline: none; border-color: var(--accent)
 
 .rule-grid h3 { margin: 0 0 6px; font-size: 19px; font-weight: 600; }
 .rule-grid p { margin: 0; font-size: 15px; line-height: 1.5; color: var(--text-2); }
+.hero-points { list-style: none; margin: 4px 0 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.hero-points li { padding: 6px 14px; border-radius: 980px; background: var(--bg-2); border: 1px solid var(--line); font-size: 15px; font-weight: 600; color: var(--text); }
+.panel.ilmu-live { display: grid; grid-template-columns: 1fr; gap: 20px; margin-top: 16px; }
+@media (min-width: 820px) { .panel.ilmu-live { grid-template-columns: 1fr 2fr; } .panel.ilmu-live.one { grid-template-columns: 1fr; } }
+.panel.ilmu-live .bs-value { font-size: 40px; }
 .plan-list { display: grid; grid-template-columns: 1fr; gap: 28px 40px; margin-top: 40px; }
 @media (min-width: 640px) { .plan-list { grid-template-columns: repeat(2, 1fr); } }
 @media (min-width: 1000px) { .plan-list { grid-template-columns: repeat(3, 1fr); } }

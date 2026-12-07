@@ -34,7 +34,33 @@ const mem = {
   flushAt: 0,
   ip: new Map<string, { clips: number; lines: number; sayLines: number; classes: number; progress: number }>(),
   downUntil: { listen: 0, speak: 0, text: 0 },
+  /** The ILMU account's pay-as-you-go balance, as ILMU last reported it (see noteBalance). */
+  balance: null as { myr: number; at: string } | null,
+  balanceDirty: false,
+  balanceReadAt: 0,
 };
+
+// ILMU sends the account's pay-as-you-go balance (MYR, before the call, up to a minute old) in a header on
+// /v1/audio/* and /v1/chat/completions answers: docs.ilmu.ai/docs/platform/rate-limits, "Balance headers".
+// There is no balance endpoint, so the Worker keeps the last value it saw and /api/health shows it.
+const BALANCE_KEY = "ilmu:balance";
+
+function noteBalance(r: Response) {
+  const raw = r.headers.get("x-ilmu-payg-balance-myr");
+  const myr = raw === null || raw.trim() === "" ? NaN : Number(raw);
+  if (!Number.isFinite(myr)) return;
+  mem.balance = { myr: Math.round(myr * 100) / 100, at: new Date().toISOString() };
+  mem.balanceDirty = true;
+}
+
+async function readBalance(env: Env): Promise<{ myr: number; at: string } | null> {
+  if (Date.now() - mem.balanceReadAt > 60_000) {
+    mem.balanceReadAt = Date.now();
+    const kv = await env.BK.get<{ myr: number; at: string }>(BALANCE_KEY, "json").catch(() => null);
+    if (kv && (!mem.balance || kv.at > mem.balance.at)) mem.balance = kv;
+  }
+  return mem.balance;
+}
 
 function myDay(): string {
   // Malaysia time, so the daily cap resets at local midnight.
@@ -63,6 +89,10 @@ async function loadTotals(env: Env): Promise<Totals> {
 }
 
 async function flush(env: Env, force = false): Promise<void> {
+  if (mem.balanceDirty && mem.balance) {
+    mem.balanceDirty = false;
+    await env.BK.put(BALANCE_KEY, JSON.stringify(mem.balance)).catch(() => {});
+  }
   const d = mem.delta;
   if (!d.listenSec && !d.speakChars && !d.lines) return;
   if (!force && Date.now() - mem.flushAt < 60_000) return;
@@ -127,6 +157,7 @@ async function synthesize(env: Env, text: string, speed: number, language: strin
       markDown("speak", r.status);
       return null;
     }
+    noteBalance(r);
     return await r.arrayBuffer();
   } catch {
     markDown("speak", 0);
@@ -153,6 +184,8 @@ async function health(env: Env): Promise<Response> {
       speechChars: Math.max(0, GLOBAL.speakChars - t.speakChars),
       parentLines: Math.max(0, GLOBAL.lines - t.lines),
     },
+    // Today's caps are this app's own limits; the balance is the ILMU account's, as ILMU last reported it.
+    balance: await readBalance(env),
     curriculum: { rungs: rungs.length, items: rungs.reduce((n, r) => n + r.items.length, 0) },
   });
 }
@@ -212,6 +245,7 @@ async function listen(req: Request, env: Env, ctx: ExecutionContext): Promise<Re
       if (r.status >= 500 || r.status === 402 || r.status === 429 || r.status === 401) markDown("listen", r.status);
       return unavailable(`ilmu-${r.status}`);
     }
+    noteBalance(r);
     const body = (await r.json()) as { text?: string; usage?: { seconds?: number } };
     const secs = Math.max(1, Math.ceil(Number(body.usage?.seconds ?? RESERVE_SECONDS)));
     mem.delta.listenSec += secs - RESERVE_SECONDS;
@@ -341,6 +375,8 @@ async function line(req: Request, env: Env, ctx: ExecutionContext): Promise<Resp
       markDown("text", r.status);
       return reply(template, "template");
     }
+    noteBalance(r);
+    ctx.waitUntil(flush(env));
     const data = (await r.json()) as { choices?: { message?: { content?: string } }[] };
     const content = data.choices?.[0]?.message?.content ?? "";
     let out: unknown = null;

@@ -203,8 +203,9 @@ Not allowed:
 | Microsoft Reading Coach [12] | Yes | Text can be pasted in | No | No | Word practice |
 | Duolingo ABC | No | No (English) | No | No | Yes |
 | Cikgu ILMU (YTL) [13] | No | Yes | Syllabus-aligned homework help | Explains homework | Quiz and flashcards |
+| App Store "learn Malay" courses, e.g. Learn Malay (Beginners), BNR Languages (4.7 from 106 ratings in Malaysia, 8 Dec 2026) | Not in its listing | As a new language, for people who can already read | No | No (not for children) | Not stated |
 
-The Duolingo ABC row is from memory and was not re-checked today.
+The Duolingo ABC row is from memory and was not re-checked today. The App Store row was read on 8 Dec 2026 (https://apps.apple.com/my/app/id6473058602): a self-study vocabulary and phrase course "for travel, study, work"; its listing does not mention children or listening to the learner. Say only that none of the apps we checked is for a child learning to read, and none listens; never "the only app".
 
 ---
 
