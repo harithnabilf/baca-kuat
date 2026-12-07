@@ -6,7 +6,17 @@
 
 ## This morning's build (8 Dec, from `spec/NEXT_BUILD.md`)
 
-Built by Claude Opus from the planning session's brief. Each slice was shipped on its own; this list says which are live.
+Built by Claude Opus from the planning session's brief (`spec/NEXT_BUILD.md`, now committed). **All seven slices (0 to 6) and your two cuts are live**, each shipped on its own with typecheck, tests (89 at the end) and build passing at its commit, pushed, deployed and looked at on the live site at phone size. Nothing was skipped: the story and the path were started at about 4.00am and 4.10am, well before their 8.30am and 9.30am gates. Newest first is below the summary.
+
+**What nobody has checked, so please do (5 minutes):**
+1. **Say "ayam" on Huruf vokal** (the say screen, "Sebut: ayam"). That is the only real-voice test of slice 0 there is. Also say a wrong word: it should go orange, say "Cuba lagi", play "ayam" and give one more try.
+2. **Listen to a few key words** on Huruf vokal and Suku kata terbuka ("ayam", "emak", "baju"). Every letter screen now plays the key word alone; nobody has listened to all 42 clips.
+3. **Read one "Cerita saya"** (it appears once a profile has read six different words). A story is checked word by word against the app's word list, not for sense, so an odd one can come up.
+4. On an **iPhone**, one session from the home-screen icon (the microphone there was never tested).
+
+Nobody could check from a build session: a child's voice, any voice into the microphone (the say step, reading a new-word card, reading a story), an iPhone, or how the new key-word clips sound.
+
+**Summary of the slices:**
 
 - **Slice 0, live (about 3.35am): "ayam" counts.** On the say-it-back step for letters and syllables, the check is now `saidWord` (drafted by the planning session): the exact key word, its heard forms from `content/heard-key.json` (your own "I am" is in there), or a word that sounds the same, such as "I am", "i, am" or "A, I am.". When the word was heard, the screen no longer prints what the listener wrote. Reading levels are unchanged and stay strict. Checked: 57 unit tests (four new for this), typecheck, build, and the live page loads the new script. Not checked: a real voice. You are the test: say "ayam" on **Huruf vokal**.
 - **Slice 1, live (about 3.45am): one action per screen on letters and syllables.** The "say it, then tap it" screen is gone. A card is now short exercises: **meet** (new letters only: the letter, the picture, "ayam" with the "a" picked out, the voice says "ayam"; tap the arrow), **hear** (the voice says "ayam"; tap a, e or u), **pick** (see "a"; tap the picture that starts with it), **say** ("Sebut: ayam"; practice only, two tries, Langkau). The voice now says only the key word ("emak"), never "e, emak". A wrong tap shows the right answer, says the word, and comes back once at the end of the card. The taps move the review gap; saying never does. The planner (`shared/lesson.ts`, drafted by the planning session) got its first tests (13) and two fixes: every pick choice has a picture (five key words have none, so those letters get a different exercise), and with no listener no letter is asked the same way twice. Checked: 70 unit tests, typecheck, build, a full session on Huruf vokal by tapping at phone size (meet, hear, pick, a wrong tap coming back, Langkau on the say screen, card summary, read-again card, finish screen), and on the live site the syllable level plays the key word alone (`part=key` in the network log). All 42 key-word clips and the new prompts were cached afterwards (`node scripts/warm.mjs --keys`). Not checked: the say step with a real voice, and how the 37 key-word clips sound (each is a whole word, which the voice says reliably, but nobody has listened to all of them).
@@ -19,18 +29,18 @@ Built by Claude Opus from the planning session's brief. Each slice was shipped o
 
 ## Check this first (10 minutes, on your own phones)
 
-Nobody has read into the live app with a real child's voice yet. The listening was tested with ILMU's own synthetic voice played through a stand-in microphone. Do this before anything else, ideally on one Android phone with Chrome **and** one iPhone with Safari:
+Nobody has read into the live app with a real child's voice yet. The listening was tested with ILMU's own synthetic voice played through a stand-in microphone, and you said "ayam" into it at 3am. Do this before anything else, ideally on one Android phone with Chrome **and** one iPhone with Safari:
 
 1. Open the live link, tap **Cuba sekarang**, make a profile, choose **Saya pilih sendiri → Perkataan dua suku kata**. Allow the microphone. Read five words normally and count how many turn green.
 2. Misread two on purpose ("buka" for "buku", "babu" for "dadu"). They should turn orange, show the syllables, say the word slowly, let you try once more, then **move on by themselves**.
 3. Pick **Ayat dan kefahaman** and read two sentences, then answer the question.
 4. Pick **Huruf vokal**. One thing per screen: see "a 🐔 ayam" and hear "ayam"; hear "ayam" and tap the letter it starts with; see "a" and tap the picture that starts with it; see "Sebut: ayam" and say it (or tap **Langkau**). The voice says only the key word now ("ayam", "emak"), so the "e, emak" that sounded like "a, emak" is no longer played. Listen to a few key words: if one sounds wrong, that is the item to fix.
-5. Listen to the spoken prompts ("Tekan dan baca", "Bagus!", "Cuba lagi", "Dengar dulu", "Tekan yang kamu dengar", "Cukup untuk hari ini. Jumpa esok."). If one sounds unnatural, job 3 in `ILMUCODE_TASKS.md` is for that.
+5. Listen to the spoken prompts ("Tekan dan baca", "Bagus!", "Cuba lagi", "Dengar dulu", "Huruf apa permulaannya?", "Gambar mana yang bermula dengan huruf ini?", "Sebut perkataan itu.", "Cukup untuk hari ini. Jumpa esok."). If one sounds unnatural, job 3 in `ILMUCODE_TASKS.md` is for that.
 6. **Add to home screen** on both phones (Android: Chrome menu ⋮ → Add to Home screen; iPhone: Share → Add to Home Screen). It should open full screen with the blue "B" icon. **Then do one reading session from the home-screen icon**: the microphone in a home-screen app on iPhone is the part most likely to misbehave, and I could not test it without a phone.
 
 ### Letter and syllable audio, as the listener heard it
 
-Nobody has listened to these clips yet. I sent each cached clip (exactly what the app plays) once through ILMU's listener (`npx tsx scripts/hear-letters.ts`). Where the sound before the comma did not come back, the row says "yes": listen to those first. A listener writing "you" for "u" or "see" for "c" may only be the listener's spelling, so this list tells you where to listen, not what is wrong. I did not change any `say` text (that is the planning session's file).
+**Since slice 1 (8 Dec) the app no longer plays these "a, ayam" clips: letter screens play the key word alone.** The table is kept for the record. Nobody has listened to these clips yet. I sent each cached clip (exactly what the app plays) once through ILMU's listener (`npx tsx scripts/hear-letters.ts`). Where the sound before the comma did not come back, the row says "yes": listen to those first. A listener writing "you" for "u" or "see" for "c" may only be the listener's spelling, so this list tells you where to listen, not what is wrong. I did not change any `say` text (that is the planning session's file).
 
 | Level | Said (`say`) | Heard by the listener | Listen first? |
 |---|---|---|---|
@@ -154,6 +164,23 @@ Nobody has listened to these clips yet. I sent each cached clip (exactly what th
 - No offline mode or service worker (on purpose), no sign-in, no pricing, no real partners: all labelled planned.
 - Passage cards (level 14) were not walked in the browser tonight; they use the same per-sentence path as sentences.
 
+## Decisions I made this morning (8 Dec build; undo any of them)
+
+1. **A pick (tap the picture) always shows three pictures.** Five key words have no picture (ekor, pipi, kita, siku, dada), so those letters get the other tap or the say step instead.
+2. **The hear screen shows the picture but never the key word**, so the child listens rather than matching letters by sight.
+3. **A tap that comes back moves its choices** (rotated), so the child cannot answer by position.
+4. **Letter and syllable wordings are separate strings** ("Huruf apa permulaannya?" and "Suku kata apa permulaannya?"): ILMU's first Malay said "huruf" for syllables too.
+5. **The say step gives two tries** (the old one gave one), then moves on with "Cubaan yang baik"; a listener that has not answered in 8 seconds counts as not heard, so no screen hangs.
+6. **Ulang kaji takes due items from any level** (up to 15), not only levels at or below the child's, so the count on the home matches what the session takes; it ends with the usual read-again card.
+7. **Your ILMU balance is shown on the public landing page**, as you asked: the last value ILMU reported in its `x-ilmu-payg-balance-myr` header (there is no balance endpoint), with its time, next to the app's own daily allowance. To hide it, remove `<IlmuLive />` from `src/screens/Landing.tsx`.
+8. **Cerita saya asks for four sentences and keeps the two or three that pass**, from the child's words plus 40 everyday words from the sentence cards (the first prompt with all 234 words passed 1 in 4). Temperature 0.4, one retry naming the refused words. Each story uses one of the 300 daily parent-note allowances.
+9. **The story's slow voice can speak a whole story sentence** (`/api/say?word=` takes up to 24 words, each must be a card word), not only one word as the brief said, so "Dengar perlahan-lahan" works on the story.
+10. **On the path, levels above the child's are folded to one locked line**, and tapping any open node starts that level (a done node is practice).
+11. **The English meanings (`gloss`) are no longer shown anywhere**, with the learning-Malay mode gone.
+12. **I did not run `npm run test:roundtrip`**: the listening route and matching for reading levels did not change, and it spends credit. The say step uses the same route with the forgiving check.
+13. **I committed `spec/NEXT_BUILD.md`** (the planning session's brief) so the pointers to it in this file and the README work in the public repo. It names where the Cloudflare token lives on your machine but holds no secret.
+14. Every new interface string went through `scripts/translate-ui.mjs`: **421 strings, all ILMU's**. Two of its answers changed quoted words and kept my draft, so I reworded the English (no quotes) and re-ran until none kept a draft.
+
 ## Decisions I made overnight (so you can undo any of them)
 
 1. **Alias safety rule.** Calibration produced 87 "heard as" spellings. 27 could have let a real misreading turn green ("kaca" for "kacang", "bintu" for "pintu", "semua" for "semut"), so I dropped them by rule (`riskyAlias` in `shared/align.ts`); 60 remain. A correct "kacang" heard as "kaca" now goes orange and comes back tomorrow.
@@ -172,9 +199,10 @@ Nobody has listened to these clips yet. I sent each cached clip (exactly what th
 
 ## Things to know
 
-- **After any deploy, wait about a minute before testing.** For about 60 seconds Cloudflare can serve the new page with the old script. The page retries itself up to three times, but don't demo in the minute after a deploy.
+- **After any deploy, wait about a minute before testing.** For about 60 seconds Cloudflare can serve the new page with the old script. The page retries itself up to three times, but don't demo in the minute after a deploy. Seen this morning: right after the slice 6 deploy, one load came up **unstyled** (an old cached page pointing at a stylesheet the deploy had replaced); a reload fixed it. There were no deploys after about 4.15am.
 - Per-visitor limits are now 1,500 clips and 150 notes a day, because judges in one office may share an address. The site-wide daily caps below still bound the spend.
 - Daily caps reset at midnight Malaysia time: 4,000 seconds of listening, 20,000 characters of speech, 300 notes. Usage an isolate has not flushed (up to a minute's worth) can be lost, so the counter can drift slightly low. Your real limit is the ILMU credit.
+- **ILMU balance: RM18.47 at 3.56am on 8 Dec**, read from ILMU's own header (the landing shows it live). This morning's build spent a few sen: about 60 new short clips (key words, prompts), about 30 translation calls, a dozen story requests.
 - **ILMU spend overnight, my estimate: about RM1 to RM2** (speech cache, calibration, three round-trip runs, a few dozen notes, the spoken prompts, a few test sentences, 42 letter clips through the listener, and about 45 calls to `ilmu-v3.1` for the interface text, whose price I do not know). Please check the balance in the ILMU console; I could not read it.
 - A test class **"Ujian malam" (43KPSK)** is left on the server with no pupils. Harmless.
 - The demo class table shows "K" numbers taken from the level descriptions in the curriculum. The learning spec says to confirm the eight constructs with a Year One teacher.
@@ -198,11 +226,11 @@ Nobody has listened to these clips yet. I sent each cached clip (exactly what th
 This is the demo path from `BUILD_SPEC.md` section 2, in the order a judge will follow it.
 
 1. **Landing page**, then **Cuba sekarang** (8 s). Let the top of "Kenapa ini penting" show under the hero.
-2. **Make a child profile**: nickname and avatar (6 s).
+2. **Make a child profile**: nickname and avatar, then the home: the path with "Mula", and "Ulang kaji: N" (8 s).
 3. **One letter or syllable lesson**: meet "ba 👕 baju", hear "baju" and tap "ba" out of three, see "ba" and tap the shirt, then "Sebut: baju" into the microphone; "Bagus!" (15 s).
 4. **One word card**: a word read right turns green; a misread word turns orange, shows its syllables, is said slowly, is tried again, and the app moves on by itself (15 s).
 5. **One sentence with its question** (10 s).
-6. **The finish screen**: stars, sticker, and "Perkataan yang saya boleh baca" (6 s).
+6. **The finish screen**: stars, sticker, and "Perkataan yang saya boleh baca"; then **Cerita saya**: ILMU's three-sentence story from the child's own words, with the line saying every word was checked (12 s).
 7. **The parent area**: tomorrow's note in Bahasa Melayu and one other language, read aloud; the week; today's new and due counts (15 s).
 8. **The open demo class** in the teacher view (8 s).
 9. **Light and dark mode**, and the app opening from the **home screen** (10 s).
@@ -213,7 +241,7 @@ End on the live link.
 
 > **Why:** 48,636 Year One pupils had not mastered reading, writing and counting in 2025, and the yearly fall has slowed to 1,041. From 2027 children may start Year One at six. The "learn Malay" apps on the app stores are for people who can already read; none we checked is for a child learning to read, and none listens.
 >
-> **Baca Kuat** is for a Year One child learning to read Bahasa Melayu, five minutes a day at home. The child reads aloud and ILMU's speech model (`ilmu-asr-v4.2`), built for Malaysian speech, listens: words heard clearly turn green, the rest turn orange and get help on the spot (syllables, a slow ILMU voice from `ilmu-tts-v2.1`, one more try), then the app moves on by itself. Letters and syllables come as short exercises with one action per screen (hear a key word and tap its first letter, tap the picture, say the word). Review is spaced like Anki, and the child's home shows what is due today. The app speaks every instruction, so a parent or teacher only sits nearby, then gets one short note on what to practise tomorrow in Bahasa Melayu, English, Chinese or Tamil, reworded by `ilmu-mini-v3.3` from numbers only. A class code shows a teacher each child's level. No accounts, and no audio is stored.
+> **Baca Kuat** is for a Year One child learning to read Bahasa Melayu, five minutes a day at home. The child reads aloud and ILMU's speech model (`ilmu-asr-v4.2`), built for Malaysian speech, listens: words heard clearly turn green, the rest turn orange and get help on the spot (syllables, a slow ILMU voice from `ilmu-tts-v2.1`, one more try), then the app moves on by itself. Letters and syllables come as short exercises with one action per screen (hear a key word and tap its first letter, tap the picture, say the word). Review is spaced like Anki, and the child's home shows what is due today. New this week: once a child has read six words, ILMU's text model writes a three-sentence story from those words; every word is checked against the app's own word list before the child reads it aloud. The app speaks every instruction, so a parent or teacher only sits nearby, then gets one short note on what to practise tomorrow in Bahasa Melayu, English, Chinese or Tamil, reworded by `ilmu-mini-v3.3` from numbers only. A class code shows a teacher each child's level. No accounts, and no audio is stored.
 >
 > **Limits, plainly:** no child has used it yet; the listener mishears, more so on single words; it cannot promise that a child will learn to read.
 >
@@ -223,7 +251,7 @@ End on the live link.
 
 **How it was built (honest version, for any field that asks):**
 
-> I planned the product and wrote the build spec with Claude. The code was written by Claude Opus (Anthropic) in an overnight Claude Code session, working from that spec, with its full commit history on GitHub. The product runs on the ILMU API: `ilmu-asr-v4.2` listens, `ilmu-tts-v2.1` speaks and `ilmu-mini-v3.3` rewrites the parent note. _(Add a line here for anything you do in ILMUcode.)_
+> I planned the product and wrote the build spec with Claude. The code was written by Claude Opus (Anthropic) in an overnight Claude Code session, working from that spec, with its full commit history on GitHub. The product runs on the ILMU API: `ilmu-asr-v4.2` listens, `ilmu-tts-v2.1` speaks and `ilmu-mini-v3.3` rewrites the parent note and writes the story. The Bahasa Melayu interface text was written by ILMU (`ilmu-v3.1`). _(Add a line here for anything you do in ILMUcode.)_
 
 ## From the learning spec, section 11 (still yours to do)
 
