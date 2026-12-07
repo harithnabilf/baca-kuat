@@ -1,9 +1,84 @@
+import { loc, rungs } from "../../shared/curriculum";
 import { uiLang, t } from "../i18n";
 import { setState, useStore } from "../store";
 import { Footer, Icon, Link, TopBar } from "../ui";
 
 type Two = { ms: string; en: string };
 const L = (x: Two) => (uiLang() === "en" ? x.en : x.ms);
+
+const STATS: { value: Two; label: Two }[] = [
+  { value: { ms: "48,636", en: "48,636" }, label: { ms: "murid Tahun Satu belum menguasai membaca, menulis dan mengira pada 2025", en: "Year One pupils had not mastered reading, writing and counting in 2025" } },
+  { value: { ms: "1,041", en: "1,041" }, label: { ms: "sahaja pengurangan pada 2025, selepas turun kira-kira 27,000 setahun sebelumnya", en: "was all that number fell in 2025, after a drop of about 27,000 the year before" } },
+  { value: { ms: "73,498", en: "73,498" }, label: { ms: "kanak-kanak enam tahun memohon untuk masuk Tahun Satu setahun lebih awal pada 2027", en: "six-year-olds applied to start Year One a year early in 2027" } },
+  { value: { ms: "Hampir 1 daripada 4", en: "Almost 1 in 4" }, label: { ms: "kanak-kanak Malaysia kurang kemahiran kesediaan sekolah walaupun selepas prasekolah (Bank Dunia, 2024)", en: "Malaysian children lack school-readiness skills even after preschool (World Bank, 2024)" } },
+];
+
+const HELPS: Two[] = [
+  { ms: "Lima minit sehari di rumah, pada telefon yang keluarga sudah ada. Tiada akaun, tiada pemasangan.", en: "Five minutes a day at home, on the phone the family already has. No account, nothing to install." },
+  { ms: "AI mendengar setiap perkataan, jadi latihan tidak lagi meneka: ibu bapa nampak perkataan mana yang perlu diulang.", en: "The AI listens to every word, so practice is no longer guesswork: the parent sees which words need another go." },
+  { ms: "Satu nota untuk esok dalam BM, Inggeris, Cina atau Tamil, supaya ibu bapa yang kurang yakin dengan Bahasa Melayu tetap boleh membantu.", en: "One note for tomorrow in BM, English, Chinese or Tamil, so parents less confident in Bahasa Melayu can still help." },
+  { ms: "Guru boleh melihat bunyi yang mengelirukan seluruh kelas melalui kod kelas, tanpa data tambahan.", en: "Teachers can see which sounds confuse the whole class through a class code, with nothing else collected." },
+];
+
+const SOURCES: { name: string; url: string }[] = [
+  { name: "The Star, 28 Okt 2026", url: "https://www.thestar.com.my/news/nation/2026/10/28/progress-in-tackling-year-one-pupils039-basic-skills-issues-has-slowed-dewan-rakyat-told" },
+  { name: "theSun, 2026", url: "https://thesun.my/education/more-than-73000-six-year-olds-year-one-enrolment/" },
+  { name: "The Star, 26 Nov 2026", url: "https://www.thestar.com.my/news/nation/2026/11/26/a-year-earlier-but-a-big-adjustment" },
+  { name: "World Bank, 25 Apr 2024", url: "https://www.worldbank.org/en/news/press-release/2024/04/25/improving-early-education-essential-to-improve-skills-in-malaysia-support-long-term-growth-world-bank-report-says" },
+  { name: "Utusan, Jan 2025", url: "https://www.utusan.com.my/berita/2025/01/kemahiran-3m-perlu-diasah-dari-rumah/" },
+  { name: "RTM, 2026", url: "https://berita.rtm.gov.my/nasional/senarai-berita-nasional/senarai-artikel/kpm-umum-sesi-persekolahan-2027-bermula-4-januari/" },
+];
+
+const RULES_TEXT: { title: Two; body: Two }[] = [
+  {
+    title: { ms: "Dengar dahulu, kemudian baca", en: "Listen first, then read" },
+    body: {
+      ms: "Untuk huruf dan suku kata, suara memberi contoh dan ibu bapa menanda, kerana bunyi tunggal ialah tempat model pertuturan paling kurang tepat. Dari perkataan ke atas, AI mendengar.",
+      en: "On letters and syllables the voice models the sound and the parent marks, because single sounds are where speech models are least reliable. From whole words up, the AI listens.",
+    },
+  },
+  {
+    title: { ms: "Satu perkataan pada satu masa, tanpa meneka", en: "One word at a time, no guessing" },
+    body: {
+      ms: "Setiap perkataan dipadankan dengan tepat, atau dengan ejaan yang telah diuji keluar untuk bacaan yang betul (contohnya \"book\" untuk \"buku\"). Tiada padanan longgar, jadi \"buka\" yang dibaca untuk \"buku\" kekal oren.",
+      en: "Each word is matched exactly, or against spellings the listener was tested to produce for a correct reading (for example \"book\" for \"buku\"). There is no loose matching, so \"buka\" read for \"buku\" stays orange.",
+    },
+  },
+  {
+    title: { ms: "Bantuan langkah demi langkah", en: "Help in small steps" },
+    body: {
+      ms: "Jika perkataan tidak didengar dengan jelas: tunggu, tunjuk suku kata, sebut perlahan, cuba lagi. Selepas dua cubaan, aplikasi bertanya ibu bapa, dan jawapan ibu bapa adalah muktamad.",
+      en: "If a word is not heard clearly: wait, show the syllables, say it slowly, try again. After two tries the app asks the parent, and the parent's answer is final.",
+    },
+  },
+  {
+    title: { ms: "Ulang kaji berjarak", en: "Spaced review" },
+    body: {
+      ms: "Perkataan yang betul pada cubaan pertama naik satu kotak dan kembali selepas 1, 3, kemudian 7 hari. Yang tersilap turun dan kembali lebih cepat. Satu anak tangga lulus apabila 80% perkataannya kukuh, tidak sekali-kali dalam satu duduk.",
+      en: "A word read right the first time moves up a box and comes back after 1, 3, then 7 days. A missed word moves down and comes back sooner. A rung is passed when 80% of its words are secure, never in one sitting.",
+    },
+  },
+  {
+    title: { ms: "Sesi pendek yang tahu bila berhenti", en: "Short sessions that know when to stop" },
+    body: {
+      ms: "Ulang kaji beberapa perkataan, belajar satu kad baharu, kemudian baca semula perkataan oren. Paling banyak 8 perkataan baharu sehari, dan tiada kad baharu selepas 8 minit: \"Cukup untuk hari ini. Jumpa esok.\"",
+      en: "Review a few words, learn one new card, then read the orange words again. At most 8 new words a day, and no new cards after 8 minutes: \"Cukup untuk hari ini. Jumpa esok.\"",
+    },
+  },
+  {
+    title: { ms: "Semakan penempatan 2 minit", en: "A 2-minute placement check" },
+    body: {
+      ms: "Semakan ringkas bermula pada perkataan dua suku kata, kemudian naik atau turun anak tangga untuk mencari tempat anak patut bermula. Ibu bapa boleh mengalihkan anak tangga pada bila-bila masa.",
+      en: "A short check starts at two-syllable words, then moves up or down the ladder to find where the child should begin. The parent can move the rung at any time.",
+    },
+  },
+];
+
+const MODELS: { id: string; body: Two }[] = [
+  { id: "ilmu-asr-v4.2", body: { ms: "Mendengar. Menukar bacaan anak kepada teks, satu perkataan atau satu ayat setiap klip. Rakaman tidak disimpan.", en: "Listens. Turns the child's reading into text, one word or one sentence per clip. Audio is not stored." } },
+  { id: "ilmu-tts-v2.1", body: { ms: "Bercakap. Suara Bahasa Melayu yang perlahan (0.8×) untuk setiap huruf, perkataan dan ayat, dibuat sekali dan disimpan dalam cache.", en: "Speaks. A slow Bahasa Melayu voice (0.8×) for every letter, word and sentence, made once and cached." } },
+  { id: "ilmu-mini-v3.3", body: { ms: "Menulis. Menulis semula nota ibu bapa dalam BM, Inggeris atau Cina daripada nombor sahaja, dan disemak sebelum dipaparkan. Nama anak tidak pernah meninggalkan telefon.", en: "Writes. Rewords the parent's note in BM, English or Chinese from numbers only, and it is checked before it is shown. The child's name never leaves the phone." } },
+];
 
 const PLANNED: { title: Two; body: Two }[] = [
   {
@@ -43,16 +118,29 @@ const PLANNED: { title: Two; body: Two }[] = [
   },
 ];
 
+/** Top-bar buttons: light or dark, and BM or English. */
 export function LangToggle() {
   const ui = useStore((s) => s.settings.ui);
+  const theme = useStore((s) => s.settings.theme);
+  const dark = theme === "dark" || (theme === "system" && typeof matchMedia !== "undefined" && matchMedia("(prefers-color-scheme: dark)").matches);
   return (
-    <button
-      className="btn ghost"
-      aria-label={ui === "ms" ? "Switch to English" : "Tukar ke Bahasa Melayu"}
-      onClick={() => setState((s) => void (s.settings.ui = ui === "ms" ? "en" : "ms"))}
-    >
-      {ui === "ms" ? "EN" : "BM"}
-    </button>
+    <>
+      <button
+        className="icon-btn"
+        aria-label={dark ? (ui === "ms" ? "Tukar ke mod cerah" : "Switch to light mode") : ui === "ms" ? "Tukar ke mod gelap" : "Switch to dark mode"}
+        title={dark ? (ui === "ms" ? "Mod cerah" : "Light mode") : ui === "ms" ? "Mod gelap" : "Dark mode"}
+        onClick={() => setState((s) => void (s.settings.theme = dark ? "light" : "dark"))}
+      >
+        {dark ? <Icon.sun /> : <Icon.moon />}
+      </button>
+      <button
+        className="btn ghost"
+        aria-label={ui === "ms" ? "Switch to English" : "Tukar ke Bahasa Melayu"}
+        onClick={() => setState((s) => void (s.settings.ui = ui === "ms" ? "en" : "ms"))}
+      >
+        {ui === "ms" ? "EN" : "BM"}
+      </button>
+    </>
   );
 }
 
@@ -104,15 +192,51 @@ export function Landing() {
             <h2 className="headline">{L({ ms: "Kenapa ini penting", en: "Why this matters" })}</h2>
             <p className="lead">
               {L({
-                ms: "Pada 2025, 48,636 murid Tahun Satu masih belum menguasai kemahiran membaca, menulis dan mengira. Kemajuan sudah perlahan: berkurang 1,041 orang sahaja berbanding tahun sebelumnya.",
-                en: "In 2025, 48,636 Year One pupils had still not mastered reading, writing and counting. Progress has slowed: down by only 1,041 on the year before.",
+                ms: "Membaca ialah asas untuk setiap mata pelajaran lain. Ramai kanak-kanak di Malaysia masih masuk dan melalui Tahun Satu tanpa asas itu, dan kemajuan sudah mula perlahan.",
+                en: "Reading is the base for every other subject. Many Malaysian children still start and leave Year One without it, and progress has begun to stall.",
               })}
             </p>
-            <p className="small muted body-text">
-              {L({
-                ms: "Sumber: Timbalan Menteri Pendidikan di Dewan Rakyat, 28 Oktober 2026 (The Star). Sesi persekolahan 2027 bermula 4 Januari, jadi cuti Disember ialah masa untuk berlatih di rumah.",
-                en: "Source: Deputy Education Minister in the Dewan Rakyat, 28 October 2026 (The Star). The 2027 school year starts on 4 January, so the December holiday is the time to practise at home.",
-              })}
+            <ul className="stats">
+              {STATS.map((x) => (
+                <li key={x.value.en}>
+                  <span className="stat-value">{L(x.value)}</span>
+                  <span className="stat-label">{L(x.label)}</span>
+                </li>
+              ))}
+            </ul>
+            <div className="two-col">
+              <div className="stack" style={{ gap: 10 }}>
+                <h3 className="title">{L({ ms: "Kenapa sekarang", en: "Why now" })}</h3>
+                <p className="muted body-text">
+                  {L({
+                    ms: "Bilangan murid Tahun Satu yang belum menguasai 3M turun daripada 76,762 (2023) kepada 49,677 (2024), tetapi hanya kepada 48,636 pada 2025. Mulai 2027, kanak-kanak boleh masuk Tahun Satu pada umur enam tahun, dan sasarannya menjadikannya wajib pada 2029. Lebih ramai kanak-kanak yang lebih muda akan masuk sekolah, dan pakar berkata mereka perlukan asas membaca yang lebih kukuh dahulu.",
+                    en: "The number of Year One pupils who had not mastered reading, writing and counting fell from 76,762 (2023) to 49,677 (2024), but only to 48,636 in 2025. From 2027 children may start Year One at six, with a target of making that compulsory in 2029. More, younger children will start school, and experts say they first need a stronger reading foundation.",
+                  })}
+                </p>
+                <p className="muted body-text">
+                  {L({
+                    ms: "Pakar pendidikan berkata latihan 3M perlu bermula di rumah, setiap hari, dan cuti sekolah ialah masanya. Sesi persekolahan 2027 bermula 4 Januari.",
+                    en: "Education experts say 3M practice has to start at home, every day, and the school holidays are the time for it. The 2027 school year starts on 4 January.",
+                  })}
+                </p>
+              </div>
+              <div className="stack" style={{ gap: 10 }}>
+                <h3 className="title">{L({ ms: "Bagaimana Baca Kuat membantu", en: "How Baca Kuat helps" })}</h3>
+                <ul className="status-list" style={{ marginTop: 0 }}>
+                  {HELPS.map((x) => (
+                    <li key={x.en}><span className="ok-dot">✓</span><span className="muted body-text">{L(x)}</span></li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+            <p className="tiny">
+              {L({ ms: "Sumber: ", en: "Sources: " })}
+              {SOURCES.map((x, i) => (
+                <span key={x.url}>
+                  {i > 0 && " · "}
+                  <a href={x.url} target="_blank" rel="noopener noreferrer">{x.name}</a>
+                </span>
+              ))}
             </p>
           </div>
         </section>
@@ -163,6 +287,40 @@ export function Landing() {
 
         <section className="alt">
           <div className="inner stack">
+            <h2 className="headline">{L({ ms: "Cara sistem pembelajaran dibina", en: "How the learning system works" })}</h2>
+            <p className="lead">
+              {L({
+                ms: "Setiap kad bacaan ialah kandungan tetap yang disemak. AI tidak mereka apa yang anak baca. Ia hanya mendengar, dan peraturan di bawah menentukan apa yang datang seterusnya.",
+                en: "Every reading card is fixed, checked content. The AI never makes up what a child reads. It only listens, and the rules below decide what comes next.",
+              })}
+            </p>
+            <ol className="ladder" aria-label={L({ ms: "Tangga bacaan", en: "Reading ladder" })}>
+              {rungs.map((r, i) => (
+                <li key={r.id}>
+                  <span className="ladder-n">{i + 1}</span>
+                  {loc(r.name, uiLang())}
+                </li>
+              ))}
+            </ol>
+            <p className="tiny">
+              {L({
+                ms: `${rungs.length} anak tangga, ${rungs.reduce((n, r) => n + r.items.length, 0)} kad, daripada huruf vokal hingga petikan pendek dengan soalan kefahaman.`,
+                en: `${rungs.length} rungs, ${rungs.reduce((n, r) => n + r.items.length, 0)} cards, from the vowels to short passages with a comprehension question.`,
+              })}
+            </p>
+            <ul className="rules">
+              {RULES_TEXT.map((x) => (
+                <li key={x.title.en}>
+                  <h3>{L(x.title)}</h3>
+                  <p className="muted">{L(x.body)}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+
+        <section>
+          <div className="inner stack">
             <h2 className="headline">{L({ ms: "Untuk siapa", en: "Who it is for" })}</h2>
             <ul className="status-list">
               <li><span className="ok-dot">1</span><span>{L({ ms: "Ibu bapa dengan anak berumur 5 hingga 8 tahun yang masih belajar membaca.", en: "Parents with a child aged 5 to 8 who is still learning to read." })}</span></li>
@@ -172,7 +330,7 @@ export function Landing() {
           </div>
         </section>
 
-        <section>
+        <section className="alt">
           <div className="inner stack">
             <h2 className="headline">{L({ ms: "Apa yang berfungsi hari ini", en: "What works today" })}</h2>
             <ul className="status-list">
@@ -205,25 +363,37 @@ export function Landing() {
           </div>
         </section>
 
-        <section className="alt">
+        <section>
           <div className="inner stack">
-            <h2 className="headline">{L({ ms: "Cara ia dibina", en: "How it was built" })}</h2>
-            <p className="body-text">
+            <h2 className="headline">{L({ ms: "Dibina dengan ILMU", en: "Built on ILMU" })}</h2>
+            <p className="lead">
               {L({
-                ms: "Kod ditulis oleh Claude Opus (Anthropic) daripada spesifikasi yang dirancang bersama Claude. Aplikasi ini berjalan di atas API ILMU daripada YTL AI Labs: ilmu-asr-v4.2 untuk mendengar, ilmu-tts-v2.1 untuk suara perlahan, dan ilmu-mini-v3.3 untuk menulis semula nota ibu bapa. Kad bacaan ialah kandungan tetap yang disemak. AI hanya mendengar dan menanda; ia tidak berbual dengan anak.",
-                en: "The code was written by Claude Opus (Anthropic) from a spec planned with Claude. The app runs on the ILMU API from YTL AI Labs: ilmu-asr-v4.2 to listen, ilmu-tts-v2.1 for the slow voice and ilmu-mini-v3.3 to reword the parent note. The reading cards are fixed, checked content. The AI only listens and marks; it never chats with the child.",
+                ms: "Baca Kuat berjalan di atas API ILMU daripada YTL AI Labs, yang dibina untuk pertuturan dan bahasa Malaysia.",
+                en: "Baca Kuat runs on the ILMU API from YTL AI Labs, built for Malaysian speech and language.",
               })}
             </p>
-            <p className="body-text muted small">
+            <ul className="rules">
+              {MODELS.map((x) => (
+                <li key={x.id}>
+                  <h3><code>{x.id}</code></h3>
+                  <p className="muted">{L(x.body)}</p>
+                </li>
+              ))}
+            </ul>
+            <p className="muted body-text">
               {L({
-                ms: "Sumber terbuka: github.com/harithnabilf/baca-kuat",
-                en: "Open source: github.com/harithnabilf/baca-kuat",
+                ms: "Mendengar berharga kira-kira RM0.0002 sesaat, jadi lima minit mendengar kira-kira 6 sen. Itu cukup murah untuk menjadikannya percuma bagi murid. Jika ILMU tidak tersedia, aplikasi terus berfungsi dengan suara telefon sendiri, kemudian dengan tekanan ibu bapa.",
+                en: "Listening costs about RM0.0002 a second, so five minutes of listening is about 6 sen. That is cheap enough to be free for pupils. If ILMU is unavailable, the app keeps working with the phone's own speech, then with parent taps.",
               })}
+            </p>
+            <p className="small muted">
+              {L({ ms: "Sumber terbuka: ", en: "Open source: " })}
+              <a href="https://github.com/harithnabilf/baca-kuat" target="_blank" rel="noopener noreferrer">github.com/harithnabilf/baca-kuat</a>
             </p>
           </div>
         </section>
 
-        <section>
+        <section className="alt">
           <div className="inner stack">
             <h2 className="headline">{t("privacy")}</h2>
             <PrivacyText />

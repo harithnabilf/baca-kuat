@@ -50,13 +50,18 @@ export interface State {
 }
 
 const KEY = "bk:v1";
-const defaults: State = { v: 1, profiles: [], settings: { theme: "system", ui: "ms", lineLang: "ms", learningMalay: false } };
+const defaults: State = { v: 1, profiles: [], settings: { theme: "light", ui: "ms", lineLang: "ms", learningMalay: false } };
 
 function load(): State {
   try {
     const raw = localStorage.getItem(KEY);
     if (!raw) return structuredClone(defaults);
     const s = JSON.parse(raw) as State;
+    // Light became the default on 8 Dec. A "system" saved before then was never chosen, so move it to light once.
+    if (!localStorage.getItem("bk:theme2")) {
+      localStorage.setItem("bk:theme2", "1");
+      if (s.settings?.theme === "system") s.settings.theme = "light";
+    }
     return { ...structuredClone(defaults), ...s, settings: { ...defaults.settings, ...s.settings } };
   } catch {
     return structuredClone(defaults);

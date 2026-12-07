@@ -46,6 +46,12 @@ export function Link({ to, children, className, ...rest }: { to: string; childre
 
 const S = { fill: "none", stroke: "currentColor", strokeWidth: 2.2, strokeLinecap: "round" as const, strokeLinejoin: "round" as const };
 export const Icon = {
+  moon: () => (
+    <svg viewBox="0 0 24 24" {...S}><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" /></svg>
+  ),
+  sun: () => (
+    <svg viewBox="0 0 24 24" {...S}><circle cx="12" cy="12" r="4" /><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4L6 18M18 6l1.4-1.4" /></svg>
+  ),
   back: () => (
     <svg viewBox="0 0 24 24" {...S}><path d="M15 5l-7 7 7 7" /></svg>
   ),
@@ -203,7 +209,8 @@ export function useTheme(theme: "system" | "light" | "dark") {
     const apply = () => {
       const dark = theme === "dark" || (theme === "system" && mq.matches);
       document.documentElement.dataset.theme = dark ? "dark" : "light";
-      document.querySelector('meta[name="theme-color"]:not([media])')?.remove();
+      const meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.setAttribute("content", dark ? "#000000" : "#ffffff");
     };
     apply();
     mq.addEventListener("change", apply);

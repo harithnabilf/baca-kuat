@@ -3,9 +3,17 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta name="color-scheme" content="light dark" />
-    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff" />
-    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#000000" />
+    <meta name="color-scheme" content="light" />
+    <meta name="theme-color" content="#ffffff" />
+    <script>
+      // Light by default. Apply a saved dark choice before the first paint so there is no flash.
+      try {
+        var th = (JSON.parse(localStorage.getItem("bk:v1") || "{}").settings || {}).theme;
+        if (th === "dark" || (th === "system" && localStorage.getItem("bk:theme2") && matchMedia("(prefers-color-scheme: dark)").matches)) {
+          document.documentElement.dataset.theme = "dark";
+        }
+      } catch (e) {}
+    </script>
     <meta name="description" content="Anak membaca Bahasa Melayu dengan kuat. AI ILMU mendengar. Ibu bapa tahu apa yang perlu dilatih esok." />
     <link rel="icon" href="/icon.svg" type="image/svg+xml" />
     <title>Baca Kuat</title>
