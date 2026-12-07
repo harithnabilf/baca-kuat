@@ -189,6 +189,16 @@ Sending the rung's word list as the `prompt` did not fix "buku" → "book". It d
 9. Echo rungs (r1–r3) use the listener only in the `say` exercise, which is practice and uses the forgiving `saidWord` check; no prompt is sent to the listener on these rungs (it changed nothing: 68 of 74 key-word clips accepted with or without it). Their boxes move on the taps (section 4).
 10. If no listener is available at all (ILMU down and no browser speech recognition): r1–r3 still work through the tap step, and the word and sentence rungs switch to parent-marked mode for that session, with one line saying why. This is the only time the parent is needed to mark.
 
+### What the "Heard:" line may print (added 8 Dec)
+
+The owner read "tigey" for "tiga" on purpose; the word went orange, which was right, but the line under it said "Didengar: 低gate". ILMU's documentation describes the listener as built for mixed English, Malay and Mandarin speech and calls `language` only a hint. The planning session measured this at 4.55am on 8 Dec: 13 words that had already come back in Chinese once, said by two ILMU voices (26 clips), sent with `language=ms` alone, `temperature=0`, a Malay sentence as `prompt`, the word list as `prompt`, both, and no `language` at all. The same 6 clips came back in Chinese script under every setting, and "sekolah" came back as "学校" (a translation). Latin-script answers were odd too ("the gay", "i don't know", "fashion", "scholar"). The 26 clips were chosen because they had come back in Chinese before, so 6 of 26 is not a rate. Separately, a synthetic "tigei" came back as "Tiga" with one voice: that is the false-green caveat in the table above, not a new measurement of anyone's voice.
+
+So the request is unchanged and the screen decides what to print (`heardLine` in `shared/align.ts`). Marks and tries are unchanged.
+- Every word on the card matched: print nothing (a green "buku" needs no "Heard: book").
+- Nothing came back: "Tiada suara didengar…" as before.
+- The transcript is printed only if it is Latin letters and at least half its words are card words or near misses (one letter apart when either word has three letters or fewer, otherwise two). "buka" for "buku" is printed; "ali suka makan roti goreng" for "Ali suka makan nasi goreng." is printed.
+- Anything else ("低gate", "the gay", "学校", "scholar", "i don't know"): one neutral line, "Tidak didengar dengan jelas." On the say step the caption already says so on the first miss, so no second line is added there.
+
 ### What may be said about the AI
 
 Say: "AI dengar bacaan dan tandakan perkataan yang ia tidak dengar dengan jelas. Ibu bapa boleh betulkan bila-bila masa." Say that the parent's part is to sit with the child and keep them going ("teman anak dan pastikan dia fokus"), not to check every word. Do not say the AI assesses, grades, tests or diagnoses reading, and do not give an accuracy figure.

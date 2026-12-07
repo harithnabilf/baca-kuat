@@ -242,3 +242,35 @@ export function saidWord(word: string, transcript: string, aliases: string[] = [
   }
   return false;
 }
+
+// ---------- what "Heard:" may print (8 Dec) ----------
+// ILMU's listener is built for mixed English, Malay and Mandarin speech, and on a single Malay word it sometimes
+// answers in Chinese script ("低gate" for "tiga", "学校" for "sekolah") or in English ("the gay", "scholar").
+// Request settings did not stop it (planning session, 8 Dec), so the app decides what a child's screen shows.
+
+export type HeardLine = { kind: "none" } | { kind: "silent" } | { kind: "unclear" } | { kind: "text"; text: string };
+
+/** Close enough to a card word to be worth showing: one letter apart for short words (3 or fewer), else two. */
+function nearCardWord(token: string, card: string[]): boolean {
+  return card.some((c) => token === c || levenshtein(token, c) <= (Math.min(token.length, c.length) <= 3 ? 1 : 2));
+}
+
+/**
+ * What to print under a reading or saying attempt.
+ * - none: every word on the card was matched (a green word needs no "Heard: book" beside it).
+ * - silent: nothing came back (the "No voice heard" line).
+ * - text: the transcript, only if it is Latin letters and at least half its words are card words or near misses.
+ * - unclear: anything else (another script, unrelated English): show a neutral "Not heard clearly." instead.
+ * Never changes a mark: matching is align()'s and saidWord()'s job.
+ */
+export function heardLine(cardWords: string[], transcript: string, allMatched: boolean): HeardLine {
+  if (allMatched) return { kind: "none" };
+  const text = transcript.trim();
+  if (!text) return { kind: "silent" };
+  if (!/^[\p{Script=Latin}\s.,!?;:'"’‘“”()-]+$/u.test(text)) return { kind: "unclear" };
+  const heard = tokenize(text);
+  if (!heard.length) return { kind: "unclear" };
+  const card = cardWords.map((w) => keyOf(w)).filter(Boolean);
+  const near = heard.filter((t) => nearCardWord(t, card)).length;
+  return near * 2 >= heard.length ? { kind: "text", text } : { kind: "unclear" };
+}

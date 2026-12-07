@@ -1,6 +1,6 @@
 // The reading session: the core of the product (BUILD_SPEC 2 P0, LEARNING_SYSTEM 3, 4 and 8).
 import { useEffect, useMemo, useRef, useState } from "react";
-import { align } from "../../shared/align";
+import { align, heardLine } from "../../shared/align";
 import {
   aliasesFor,
   curriculum,
@@ -485,9 +485,12 @@ export function ItemPlayer({
             <span style={{ fontSize: 32, marginRight: 8 }}>{item.emoji}</span>
           </p>
         )}
-        {heard !== null && (step === "result" || step === "help" || step === "again") && (
-          <p className="heard">{heard.trim() ? `${t("heard")}: “${heard}”` : tr("No voice heard. Hold the phone closer and speak a little louder.", "Tiada suara didengar. Dekatkan telefon dan bercakap lebih kuat sedikit.")}</p>
-        )}
+        {heard !== null && (step === "result" || step === "help" || step === "again") && (() => {
+          // Only a Latin-letter transcript close to the card is printed; never Chinese script or unrelated English (heardLine).
+          const h = heardLine(segWords.map((w) => words[w]), heard, segWords.every((w) => marks[w]));
+          if (h.kind === "none") return null;
+          return <p className="heard">{h.kind === "text" ? `${t("heard")}: “${h.text}”` : h.kind === "silent" ? tr("No voice heard. Hold the phone closer and speak a little louder.", "Tiada suara didengar. Dekatkan telefon dan bercakap lebih kuat sedikit.") : tr("Not heard clearly.", "Tidak didengar dengan jelas.")}</p>;
+        })()}
       </div>
 
       {/* Actions: one primary action at a time */}

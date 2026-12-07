@@ -113,7 +113,7 @@ npx wrangler dev                  # app and API on http://localhost:8787
 Tests:
 
 ```sh
-npm test                 # unit tests (89): matching, the lesson planner, scheduler, tap choices, curriculum, parent note
+npm test                 # unit tests (92): matching, the lesson planner, scheduler, tap choices, curriculum, parent note
 npm run typecheck
 npm run test:roundtrip   # speak, listen and match through the live site (uses a little ILMU credit)
 npx tsx scripts/filter-aliases.ts   # re-apply the alias safety rule to content/heard-as.json (no ILMU calls)

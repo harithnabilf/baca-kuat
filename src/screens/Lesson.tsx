@@ -2,7 +2,7 @@
 // meet (see and hear the key word), hear (tap what it starts with), pick (tap the picture word that starts
 // with this letter), say (say the key word: practice only). The plan comes from shared/lesson.ts.
 import { Fragment, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
-import { saidWord } from "../../shared/align";
+import { heardLine, saidWord } from "../../shared/align";
 import { keyWordOf } from "../../shared/choices";
 import { findItem, keyAliasesFor, syllablesFor, type Item, type Rung } from "../../shared/curriculum";
 import { buildRight, exercisesFor, isTap, outcomeFor, type Answer, type Exercise } from "../../shared/lesson";
@@ -394,11 +394,13 @@ function Say({
             {step === "heard" && <span className="mark-inline" aria-hidden="true"><Icon.tick /></span>}
             {(step === "missed" || step === "moveOn") && <span className="mark-inline" aria-hidden="true"><Icon.loop /></span>}
           </span>
-          {heard !== null && (step === "missed" || step === "moveOn" || (step === "ready" && tries > 0)) && (
-            <p className="heard">
-              {heard ? `${t("heard")}: “${heard}”` : tr("No voice heard. Hold the phone closer and speak a little louder.", "Tiada suara didengar. Dekatkan telefon dan bercakap lebih kuat sedikit.")}
-            </p>
-          )}
+          {heard !== null && (step === "missed" || step === "moveOn" || (step === "ready" && tries > 0)) && (() => {
+            // Only a Latin-letter transcript close to the key word is printed (heardLine). On "missed" the caption
+            // below already says it was not heard clearly, so an unclear transcript adds no second line there.
+            const h = heardLine([keyWord], heard, false);
+            if (h.kind === "none" || (h.kind === "unclear" && step === "missed")) return null;
+            return <p className="heard">{h.kind === "text" ? `${t("heard")}: “${h.text}”` : h.kind === "silent" ? tr("No voice heard. Hold the phone closer and speak a little louder.", "Tiada suara didengar. Dekatkan telefon dan bercakap lebih kuat sedikit.") : tr("Not heard clearly.", "Tidak didengar dengan jelas.")}</p>;
+          })()}
         </div>
         <HearAgain onTap={() => void sayItem(item.id, { key: true })} disabled={step === "rec" || step === "check"} />
       </div>

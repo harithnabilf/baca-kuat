@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { align, aliasesFromTranscript, riskyAlias, saidWord } from "../shared/align";
+import { align, aliasesFromTranscript, heardLine, riskyAlias, saidWord } from "../shared/align";
 import { aliasesFor } from "../shared/curriculum";
 import heardAs from "../content/heard-as.json";
 
@@ -116,5 +116,27 @@ describe("saidWord: the say-the-key-word practice step on letter and syllable le
   it("reading levels stay strict: align has no sounds-like matching", () => {
     expect(align(T("ayam"), "I am").matched).toEqual([false]);
     expect(align(T("buku"), "buka").matched).toEqual([false]);
+  });
+});
+
+describe("heardLine: what the 'Heard:' line may print (8 Dec, real strings from the live listener)", () => {
+  const shown = (card: string[], said: string, matched = false) => {
+    const h = heardLine(card, said, matched);
+    return h.kind === "text" ? h.text : h.kind;
+  };
+  it("Chinese script or unrelated English never reaches the screen", () => {
+    expect(shown(["tiga"], "低gate")).toBe("unclear");
+    expect(shown(["tiga"], "the gay")).toBe("unclear");
+    expect(shown(["sekolah"], "学校")).toBe("unclear");
+    expect(shown(["sekolah"], "scholar")).toBe("unclear");
+    expect(shown(["ibu"], "i don't know")).toBe("unclear");
+  });
+  it("a near miss is shown, so the parent can see what the listener heard", () => {
+    expect(shown(["buku"], "buka")).toBe("buka");
+    expect(shown(["Ali", "suka", "makan", "nasi", "goreng."], "ali suka makan roti goreng")).toBe("ali suka makan roti goreng");
+  });
+  it("a word that was matched prints nothing, and silence is its own line", () => {
+    expect(shown(["buku"], "book", true)).toBe("none");
+    expect(shown(["buku"], "  ")).toBe("silent");
   });
 });
