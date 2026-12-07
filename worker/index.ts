@@ -17,7 +17,8 @@ const MAX_CLIP_BYTES = 500 * 1024;
 const RESERVE_SECONDS = 20;
 
 const GLOBAL = { listenSec: 4000, speakChars: 20000, lines: 300 };
-const PER_IP = { clips: 150, lines: 40, sayLines: 40, classes: 10, progress: 60 };
+// Judges in one office may share an address: generous per-IP limits; the global daily caps bound the spend.
+const PER_IP = { clips: 1500, lines: 150, sayLines: 150, classes: 10, progress: 600 };
 
 // ---------- caps: in memory per isolate, flushed to KV at most once a minute ----------
 

@@ -482,3 +482,4 @@ input.text:focus, select.text:focus { outline: none; border-color: var(--accent)
 .hold { display: inline-flex; align-items: center; justify-content: center; padding: 0; }
 .hold-hint.nudge { color: var(--accent-text); font-weight: 600; animation: nudge 0.4s; }
 @keyframes nudge { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
+.works-ico { display: inline-flex; flex: none; color: var(--accent-text); }

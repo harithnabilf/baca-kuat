@@ -2,7 +2,7 @@ import { loc, rungs } from "../../shared/curriculum";
 import { uiLang, t } from "../i18n";
 import { setState, useStore } from "../store";
 import { Footer, Icon, Link, TopBar } from "../ui";
-import { AppIcon, Glyph } from "../art";
+import { Glyph } from "../art";
 
 type Two = { ms: string; en: string };
 const L = (x: Two) => (uiLang() === "en" ? x.en : x.ms);
@@ -479,7 +479,7 @@ export function Landing() {
             <ul className="works">
               {WORKS.map((x) => (
                 <li key={x.text.en}>
-                  <AppIcon name={x.art} tone={x.tone} size={44} />
+                  <span className="works-ico"><Glyph name={x.art} size={34} stroke={1.6} /></span>
                   <span>{L(x.text)}</span>
                 </li>
               ))}
@@ -574,7 +574,7 @@ function PrivacyText() {
         { art: "shield", tone: "green", ms: "Tiada analitik, tiada skrip pihak ketiga, tiada kuki.", en: "No analytics, no third-party scripts, no cookies." },
       ].map((x) => (
         <li key={x.en} style={{ fontWeight: 400 }}>
-          <AppIcon name={x.art} tone={x.tone} size={44} />
+          <span className="works-ico"><Glyph name={x.art} size={34} stroke={1.6} /></span>
           <span>{L(x)}</span>
         </li>
       ))}
