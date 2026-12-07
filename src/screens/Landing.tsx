@@ -95,13 +95,6 @@ const PLANNED: { title: Two; body: Two }[] = [
     },
   },
   {
-    title: { ms: "Ganjaran daripada perniagaan kecil", en: "Rewards from small businesses" },
-    body: {
-      ms: "Cadangan: kedai buku, kedai runcit, kedai roti dan kolam renang komuniti menaja ganjaran keluarga untuk hari berlatih, jadi membaca turut menyokong ekonomi setempat. Nilai di bawah ialah contoh sahaja; tiada rakan sebenar lagi.",
-      en: "Proposal: bookshops, grocers, bakeries and community pools sponsor family rewards for days practised, so reading also supports local business. The values below are examples only; there are no real partners yet.",
-    },
-  },
-  {
     title: { ms: "Membina di atas kajian ALIM", en: "Building on ALIM's research" },
     body: {
       ms: "Cadangan: ALIM, projek 2026 di UTHM, menguji aplikasi membaca Bahasa Melayu yang mendengar bersama kanak-kanak prasekolah dan guru, dan melaporkan sambutan yang baik. Baca Kuat boleh belajar daripada dapatan mereka dan berkongsi data latihan tanpa nama untuk kajian bersama. Ini hanya cadangan: belum ada hubungan dengan pasukan ALIM.",
@@ -251,7 +244,7 @@ const RESEARCH: { what: Two; cite: string; url?: string }[] = [
 ];
 
 const COMPARE: { name: string; note?: Two; listens: Two; malay: Two; parent: Two; url?: string }[] = [
-  { name: "Baca Kuat", note: { ms: "Boleh digunakan sekarang di pautan ini, tanpa log masuk", en: "Ready to use now at this link, no sign-in" }, listens: { ms: "Ya", en: "Yes" }, malay: { ms: "Ya", en: "Yes" }, parent: { ms: "Ya, untuk ibu bapa, penjaga, guru dan pelajar Bahasa Melayu", en: "Yes, for parents, carers, teachers and learners of Malay" } },
+  { name: "Baca Kuat", note: { ms: "Boleh digunakan sekarang di pautan ini, tanpa log masuk", en: "Ready to use now at this link, no sign-in" }, listens: { ms: "Ya", en: "Yes" }, malay: { ms: "Ya", en: "Yes" }, parent: { ms: "Ya, untuk ibu bapa, penjaga dan guru", en: "Yes, for parents, carers and teachers" } },
   { name: "Duolingo", note: { ms: "Tiada kursus Bahasa Melayu; ada Bahasa Indonesia (disemak 8 Disember 2026)", en: "No Malay course; it has Indonesian (checked 8 December 2026)" }, listens: { ms: "Latihan bertutur", en: "Speaking exercises" }, malay: { ms: "Tidak", en: "No" }, parent: { ms: "Untuk pelajar kursusnya", en: "For learners of its courses" }, url: "https://www.duolingo.com/courses/all" },
   { name: "Google Read Along", listens: { ms: "Ya", en: "Yes" }, malay: { ms: "Tidak", en: "No" }, parent: { ms: "Tidak", en: "No" }, url: "https://support.google.com/readalong/answer/12281788?hl=en" },
   { name: "Microsoft Reading Coach", listens: { ms: "Ya", en: "Yes" }, malay: { ms: "Teks boleh ditampal", en: "Text can be pasted in" }, parent: { ms: "Latihan perkataan", en: "Word practice" }, url: "https://support.microsoft.com/en-us/education/learning-accelerators/reading-coach-language-settings" },
@@ -261,24 +254,14 @@ const COMPARE: { name: string; note?: Two; listens: Two; malay: Two; parent: Two
 const WHO: { art: string; title: Two; body: Two }[] = [
   { art: "family", title: { ms: "Ibu bapa", en: "Parents" }, body: { ms: "Dengan anak 5 hingga 8 tahun yang masih belajar membaca. Tiada akaun, tiada e-mel.", en: "With a child of 5 to 8 still learning to read. No account, no email." } },
   { art: "teacher", title: { ms: "Guru", en: "Teachers" }, body: { ms: "Tahap, minit dan kekeliruan setiap murid melalui kod kelas 6 aksara. Tiada log masuk.", en: "Each pupil's level, minutes and confusions through a 6-character class code. No sign-in." } },
-  { art: "globe", title: { ms: "Pelajar Bahasa Melayu", en: "Learners of Malay" }, body: { ms: "Termasuk pelajar antarabangsa: hidupkan \"Saya belajar Bahasa Melayu\" untuk maksud dalam bahasa Inggeris.", en: "Including international students: switch on \"I am learning Malay\" for English meanings." } },
 ];
 
 const WORKS: { art: string; tone: string; text: Two }[] = [
   { art: "levels", tone: "green", text: { ms: "14 tahap, semakan 2 minit dan ulang kaji berjarak", en: "14 levels, a 2-minute check and spaced review" } },
   { art: "star", tone: "pink", text: { ms: "Bintang, album pelekat dan hari berturut", en: "Stars, sticker album and day streak" } },
   { art: "school", tone: "indigo", text: { ms: "Kod kelas dan paparan guru, dengan kelas contoh", en: "Class code and teacher view, with a demo class" } },
-  { art: "gift", tone: "red", text: { ms: "Ganjaran keluarga untuk 5 hari seminggu (contoh)", en: "Family rewards for 5 days a week (examples)" } },
   { art: "phone", tone: "gray", text: { ms: "Tambah ke skrin utama telefon, mod cerah dan gelap", en: "Add to the phone's home screen, light and dark mode" } },
   { art: "buoy", tone: "teal", text: { ms: "Masih berfungsi jika ILMU tidak tersedia", en: "Still works when ILMU is unavailable" } },
-];
-
-/** Placeholder rewards for the partners idea. Made-up values, no real business names. */
-const PLACEHOLDER_REWARDS: { value: string; what: Two }[] = [
-  { value: "RM5", what: { ms: "baucar buku cerita", en: "storybook voucher" } },
-  { value: "RM3", what: { ms: "kredit kedai runcit", en: "grocery credit" } },
-  { value: "50%", what: { ms: "tiket kolam keluarga", en: "family pool ticket" } },
-  { value: "2", what: { ms: "kuih percuma", en: "free kuih" } },
 ];
 
 const STAT_KEYS: Two[] = [
@@ -292,8 +275,6 @@ export function Landing() {
   useStore((s) => s.settings.ui);
   const en = uiLang() === "en";
   const cards = rungs.reduce((n, r) => n + r.items.length, 0);
-  const partners = PLANNED.find((p) => p.title.en.startsWith("Rewards"));
-  const restPlans = PLANNED.filter((p) => p !== partners);
   return (
     <div className="shell land">
       <TopBar title={<span className="brand">Baca Kuat</span>} end={<LangToggle />} />
@@ -358,7 +339,7 @@ export function Landing() {
         {/* Who it is for: one wide tile split in three */}
         <section className="sec">
           <div className="inner">
-            <Head strong={{ ms: "Untuk siapa.", en: "Who it is for." }} soft={{ ms: "Keluarga dahulu. Guru dan pelajar Bahasa Melayu juga.", en: "Families first. Teachers and learners of Malay too." }} />
+            <Head strong={{ ms: "Untuk siapa.", en: "Who it is for." }} soft={{ ms: "Kanak-kanak Tahun Satu dan keluarga mereka dahulu. Guru juga.", en: "Year One children and their families first. Teachers too." }} />
             <div className="panel split3">
               {WHO.map((x) => (
                 <div key={x.title.en}>
@@ -585,27 +566,12 @@ export function Landing() {
           </div>
         </section>
 
-        {/* Planned: the partners tile with placeholder rewards, then the other ideas */}
+        {/* Planned: ideas only */}
         <section className="sec">
           <div className="inner">
             <Head strong={{ ms: "Dirancang.", en: "Planned." }} soft={{ ms: "Ke mana Baca Kuat boleh pergi. Idea sahaja; tiada satu pun di bawah dibina lagi.", en: "Where Baca Kuat could go. Ideas only; none of this is built yet." }} />
-            <div className="plan-feature">
-              {partners && (
-                <Tile eyebrow={L({ ms: "Dirancang", en: "Planned" })} title={L(partners.title)} body={L(partners.body)}>
-                  <div className="vouchers" aria-label={tr("Placeholder rewards", "Contoh ganjaran")}>
-                    {PLACEHOLDER_REWARDS.map((v) => (
-                      <span key={v.value + v.what.en} className="voucher-chip">
-                        <b>{v.value}</b>
-                        <span>{L(v.what)}</span>
-                        <em>{tr("Example", "Contoh")}</em>
-                      </span>
-                    ))}
-                  </div>
-                </Tile>
-              )}
-            </div>
             <div className="plan-list">
-              {restPlans.map((b) => (
+              {PLANNED.map((b) => (
                 <div key={b.title.en}>
                   <h3>{L(b.title)}</h3>
                   <p>{L(b.body)}</p>
@@ -840,8 +806,8 @@ const TERMS: { h: Two; p: Two[] }[] = [
     h: { ms: "Tiada pembayaran", en: "Nothing to pay" },
     p: [
       {
-        ms: "Tiada pembelian dan tiada bayaran. Ganjaran keluarga ialah contoh rekaan, bukan tawaran sebenar.",
-        en: "There is nothing to buy and nothing to pay. Family rewards are made-up examples, not real offers.",
+        ms: "Tiada pembelian dan tiada bayaran.",
+        en: "There is nothing to buy and nothing to pay.",
       },
     ],
   },

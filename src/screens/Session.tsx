@@ -90,7 +90,6 @@ function WordView({
   hi,
   mark,
   emoji,
-  gloss,
   active,
   dim,
   onTap,
@@ -102,7 +101,6 @@ function WordView({
   hi: number | null;
   mark: boolean | null;
   emoji?: string;
-  gloss?: string;
   active?: boolean;
   dim?: boolean;
   onTap?: () => void;
@@ -129,7 +127,6 @@ function WordView({
         </span>
       )}
       {emoji && <span className="emoji" aria-hidden="true">{emoji}</span>}
-      {gloss && <span className="gloss">{gloss}</span>}
     </button>
   );
 }
@@ -156,7 +153,6 @@ function ItemPlayer({
   mode,
   engine,
   coach,
-  learningMalay,
   onDone,
   onListenFail,
 }: {
@@ -166,7 +162,6 @@ function ItemPlayer({
   engine: ListenEngine;
   /** Speak "Tekan dan baca" (first item of a card). */
   coach: boolean;
-  learningMalay: boolean;
   onDone: (r: ItemResult) => void;
   onListenFail: (why: "unavailable" | "mic") => void;
 }) {
@@ -439,7 +434,6 @@ function ItemPlayer({
   }, [item, words]);
 
   // ----- render -----
-  const gloss = learningMalay && revealed ? loc(item.gloss, "en") : undefined;
   const emoji = revealed ? item.emoji : undefined;
   const big = !isSentence;
   const wordsCls = `words ${isSentence ? "sentence" : rung.unit === "letter" ? "letters" : ""}`;
@@ -466,7 +460,6 @@ function ItemPlayer({
               hi={hi && hi.w === 0 ? hi.s : null}
               mark={marks[0] ?? null}
               emoji={emoji}
-              gloss={gloss}
               active={step === "rec"}
               onTap={() => flip(0)}
             />
@@ -486,10 +479,9 @@ function ItemPlayer({
             ))
           )}
         </div>
-        {isSentence && revealed && (item.emoji || gloss) && (
+        {isSentence && revealed && item.emoji && (
           <p className="muted" style={{ textAlign: "center" }}>
-            {item.emoji && <span style={{ fontSize: 32, marginRight: 8 }}>{item.emoji}</span>}
-            {gloss}
+            <span style={{ fontSize: 32, marginRight: 8 }}>{item.emoji}</span>
           </p>
         )}
         {heard !== null && (step === "result" || step === "help" || step === "again") && (
@@ -546,7 +538,7 @@ function ItemPlayer({
       {(step === "question" || step === "qDone") && item.question && (
         <div className="question">
           <p className="title" style={{ textAlign: "center" }}>{loc(item.question.prompt, "ms")}</p>
-          {(learningMalay || lang === "en") && item.question.prompt.en && <p className="muted" style={{ textAlign: "center" }}>{item.question.prompt.en}</p>}
+          {lang === "en" && item.question.prompt.en && <p className="muted" style={{ textAlign: "center" }}>{item.question.prompt.en}</p>}
           <div className="opts">
             {item.question.options.map((o, i) => (
               <button
@@ -575,7 +567,6 @@ function CardPlayer({
   card,
   engine,
   parentMarked,
-  learningMalay,
   isNew,
   onDone,
   onListenFail,
@@ -583,7 +574,6 @@ function CardPlayer({
   card: Card;
   engine: ListenEngine;
   parentMarked: boolean;
-  learningMalay: boolean;
   /** Not read before this card (letter and syllable levels meet it first). */
   isNew: (itemId: string) => boolean;
   onDone: (r: ItemResult[]) => void;
@@ -632,7 +622,6 @@ function CardPlayer({
           mode={mode}
           engine={engine}
           coach={idx === 0}
-          learningMalay={learningMalay}
           onListenFail={onListenFail}
           onDone={(r) => {
             setResults((x) => [...x, r]);
@@ -690,7 +679,6 @@ interface Done {
   confusion: string | null;
   unit: Rung["unit"];
   streak: number;
-  learningMalay: boolean;
 }
 
 function pickSticker(p: Profile): string {
@@ -702,7 +690,6 @@ function pickSticker(p: Profile): string {
 
 export function Session({ pid, kind }: { pid: string; kind: "session" | "placement" }) {
   const profile = useStore((s) => s.profiles.find((p) => p.id === pid));
-  const learningMalay = useStore((s) => s.settings.learningMalay);
   useStore((s) => s.settings.ui);
   const [engine, setEngine] = useState<ListenEngine | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
@@ -895,7 +882,7 @@ export function Session({ pid, kind }: { pid: string; kind: "session" | "placeme
         passedRung = cur.id;
         p.rungId = rungs[idx + 1].id;
       }
-      if (!learningMalay && (firstSessionToday || passedRung)) {
+      if (firstSessionToday || passedRung) {
         sticker = pickSticker(p);
         bigSticker = !!passedRung;
         p.stickers.push({ id: sticker, day });
@@ -927,7 +914,6 @@ export function Session({ pid, kind }: { pid: string; kind: "session" | "placeme
       confusion: top,
       unit: rung.unit,
       streak: streak(p1.days, day).count,
-      learningMalay,
     });
   }
 
@@ -1001,8 +987,7 @@ export function Session({ pid, kind }: { pid: string; kind: "session" | "placeme
             card={card}
             engine={engine}
             parentMarked={parentMarked}
-            learningMalay={learningMalay}
-            isNew={(id) => (getState().profiles.find((x) => x.id === pid)?.boxes[id]?.seen ?? 0) === 0}
+              isNew={(id) => (getState().profiles.find((x) => x.id === pid)?.boxes[id]?.seen ?? 0) === 0}
             onDone={onCardDone}
             onListenFail={onListenFail}
           />

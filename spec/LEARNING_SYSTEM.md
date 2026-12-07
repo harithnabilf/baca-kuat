@@ -101,7 +101,7 @@ Pick the wrong choices so that at least one differs by a single letter from the 
 
 For sentence items with a `question`: after the sentence is read, show the question with its three options as large buttons. The parent may read the question aloud. A wrong choice shows the sentence again with the answer words highlighted; it is not marked as a reading error. It counts toward the `faham` confusion.
 
-`emoji` and the English `gloss` appear only after the item has been read.
+`emoji` appears only after the item has been read. The English `gloss` is no longer shown (the learning-Malay mode was cut, section 5).
 
 ---
 
@@ -113,7 +113,7 @@ For sentence items with a `question`: after the sentence is read, show the quest
 - A rung is passed when at least 80% of its items are in box 2 or 3. For rungs with more than 20 items, 16 items in box 2 or 3 is enough.
 - When a rung is passed, the next opens and the child gets a larger sticker. The parent can move the child up or down by hand at any time.
 - **Placement** (about 2 minutes): start at r4 with 4 items. All 4 right: jump to r8. All right again: r12. Then r13. Two or fewer right at r4: go to r3, then r1. Start the child on the last rung where they got at least 3 of 4.
-- **Learning-Malay mode** (older child or adult): same ladder and placement, English meaning shown after each item, and no stickers.
+- **Learning-Malay mode: cut** (owner, 8 Dec, about 3.45am: "Yes, cut both"). Baca Kuat is for a Year One child learning to read, not for learners of Malay. A phone that had it switched on now behaves as if it were off (stickers come back, no English meanings). The `gloss` field stays in `content/curriculum.json`, unused.
 
 ---
 
@@ -137,7 +137,7 @@ The ILMU text model may only rephrase and translate this. It must keep the numbe
 - **Stickers:** one per finished session, drawn as a surprise from a Malaysian set. A larger one for passing a rung.
 - **"Perkataan yang saya boleh baca":** the count of items in box 2 or 3. This is the number the child should care about.
 - **Streak:** days with a finished session. One rest day a week is forgiven. Losing a streak is never shown as a loss; the count just starts again.
-- **Family rewards (vouchers):** in the parent area only. Unlocked by 5 practice days in a week. The app never tells the child about them; the parent decides whether and how to. Example vouchers only, each marked "Contoh".
+- **Family rewards (vouchers): cut** (owner, 8 Dec, about 3.45am: "Yes, cut both"). They were made-up examples; the site now shows only what exists.
 - No leaderboards, no ranking, no countdown timers, no lives.
 
 ---

@@ -42,7 +42,6 @@ export interface Settings {
   theme: "system" | "light" | "dark";
   ui: "ms" | "en";
   lineLang: Lang;
-  learningMalay: boolean;
   /** Spoken prompts ("Bagus!", "Cuba lagi.") switched off in settings. */
   mutePrompts?: boolean;
 }
@@ -54,7 +53,7 @@ export interface State {
 }
 
 const KEY = "bk:v1";
-const defaults: State = { v: 1, profiles: [], settings: { theme: "light", ui: "ms", lineLang: "ms", learningMalay: false } };
+const defaults: State = { v: 1, profiles: [], settings: { theme: "light", ui: "ms", lineLang: "ms" } };
 
 function load(): State {
   try {
@@ -242,15 +241,6 @@ export const STICKERS: { id: string; emoji: string; ms: string; en: string }[] =
 export function stickerById(id: string) {
   return STICKERS.find((s) => s.id === id);
 }
-
-/** Made-up example rewards, each marked "Contoh". No real business names. */
-export const VOUCHERS: { emoji: string; ms: string; en: string }[] = [
-  { emoji: "📚", ms: "Kedai buku kejiranan: diskaun RM5 untuk satu buku cerita", en: "Neighbourhood bookshop: RM5 off one storybook" },
-  { emoji: "🍦", ms: "Gerai aiskrim: satu aiskrim percuma untuk keluarga", en: "Ice cream stall: one free ice cream for the family" },
-  { emoji: "🏊", ms: "Kolam renang komuniti: tiket keluarga separuh harga", en: "Community pool: family ticket at half price" },
-  { emoji: "✏️", ms: "Kedai alat tulis: set pensel warna percuma", en: "Stationery shop: free set of colour pencils" },
-  { emoji: "🥞", ms: "Kedai roti: dua kuih percuma pada hujung minggu", en: "Bakery: two free kuih at the weekend" },
-];
 
 export function weekNumber(day: string): number {
   const s = weekStart(day);

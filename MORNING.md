@@ -10,6 +10,7 @@ Built by Claude Opus from the planning session's brief. Each slice was shipped o
 
 - **Slice 0, live (about 3.35am): "ayam" counts.** On the say-it-back step for letters and syllables, the check is now `saidWord` (drafted by the planning session): the exact key word, its heard forms from `content/heard-key.json` (your own "I am" is in there), or a word that sounds the same, such as "I am", "i, am" or "A, I am.". When the word was heard, the screen no longer prints what the listener wrote. Reading levels are unchanged and stay strict. Checked: 57 unit tests (four new for this), typecheck, build, and the live page loads the new script. Not checked: a real voice. You are the test: say "ayam" on **Huruf vokal**.
 - **Slice 1, live (about 3.45am): one action per screen on letters and syllables.** The "say it, then tap it" screen is gone. A card is now short exercises: **meet** (new letters only: the letter, the picture, "ayam" with the "a" picked out, the voice says "ayam"; tap the arrow), **hear** (the voice says "ayam"; tap a, e or u), **pick** (see "a"; tap the picture that starts with it), **say** ("Sebut: ayam"; practice only, two tries, Langkau). The voice now says only the key word ("emak"), never "e, emak". A wrong tap shows the right answer, says the word, and comes back once at the end of the card. The taps move the review gap; saying never does. The planner (`shared/lesson.ts`, drafted by the planning session) got its first tests (13) and two fixes: every pick choice has a picture (five key words have none, so those letters get a different exercise), and with no listener no letter is asked the same way twice. Checked: 70 unit tests, typecheck, build, a full session on Huruf vokal by tapping at phone size (meet, hear, pick, a wrong tap coming back, Langkau on the say screen, card summary, read-again card, finish screen), and on the live site the syllable level plays the key word alone (`part=key` in the network log). All 42 key-word clips and the new prompts were cached afterwards (`node scripts/warm.mjs --keys`). Not checked: the say step with a real voice, and how the 37 key-word clips sound (each is a whole word, which the voice says reliably, but nobody has listened to all of them).
+- **Your two extras are cut, as you answered ("Yes, cut both"), live (about 4.15am).** The made-up family rewards are gone from the parent area, the landing, the planned page, the footer and the Terms; the "learning Malay" switch and the English meanings after each item are gone, and "learners of Malay" is no longer an audience anywhere. A phone that had the switch on now behaves as if it were off, so its stickers come back. Stars, stickers and the streak stay. `gloss` stays in `content/curriculum.json`, unused.
 - **Slice 2, live (about 4.00am): Anki made visible.** The child's home has an **Ulang kaji: N** button (items due today) with one small line under it. It starts a review-only session: every due item from any level, card after card, up to 15, then the usual read-again card; no new items. The parent area shows one line per child: new today, due for review today, words the child can read. The gaps are unchanged (Anki's SM-2 since `4fb94f3`). Checked: 3 new unit tests (73 in all), typecheck, build; locally with a test date (`?today=2026-12-09`), "Ulang kaji: 4" ran one review card and a read-again card to the finish screen, and the button then said 0.
 
 ## Check this first (10 minutes, on your own phones)
@@ -105,7 +106,7 @@ Nobody has listened to these clips yet. I sent each cached clip (exactly what th
 - **Landing, Apple style, ordered for a judge:** why it matters (a band of sourced numbers, plain dark grey, visible on the first screen), who it is for, how it works (four equal steps in reading order, each with a framed example screen that does not look clickable), what works today, built on ILMU (cost shown as RM 0.06), how it compares, the learning system with its research, how it helps, planned, privacy.
   - Plain blue line icons, one large panel for the 14 levels, compact tiles for what works today, and a centred top bar whose language switch does not move when pressed.
   - **New logo:** a lowercase "b" with two sound waves (read aloud), white on a blue gradient; favicon and home-screen icons regenerated.
-  - A "Planned" section with more of the potential: Duolingo has no Malay, all three Rs, schools and districts, sponsors with placeholder rewards (RM5, RM3, 50%, 2 kuih, all marked *Contoh*), pricing, and an app-store app.
+  - A "Planned" section with more of the potential: Duolingo has no Malay, all three Rs, schools and districts, sponsors with placeholder rewards (cut on 8 Dec; were RM5, RM3, 50%, 2 kuih, all marked *Contoh*), pricing, and an app-store app.
   - No sideways scrolling, no number or tick badges, and no emoji on the landing: icons are drawn in code.
 - **Footer like apple.com:** fine print, then Privacy Policy, Terms of Use and Source Code. The landing no longer repeats links to things already on the page.
 - **New pages:** a fuller **Privacy Policy** (phone, server, voice, parent note, limits and logs, children, deletion, contact) and a short **Terms of Use**.
@@ -133,7 +134,7 @@ Nobody has listened to these clips yet. I sent each cached clip (exactly what th
 | Letters and syllables, one action per screen: meet, hear (tap the letter it starts with), pick (tap the picture), say (practice, Langkau); a wrong tap shows the right one and comes back once at the end of the card | A full session by tapping at phone size (8 Dec, about 3.40am); 13 unit tests for the planner and 3 for the choices. The say step was not tried with a voice |
 | Sentences: read, all green, question; misread twice → orange, syllables, slow voice, "Cuba lagi", then moves on by itself; wrong answer highlights the answer words | Live, phone size, real ILMU listener with a stand-in microphone playing ILMU's voice |
 | Card summary with parent flip, read-again card, finish screen with tiles, sticker and the ILMU-rewritten note with read-aloud | Live, same run |
-| Parent area: 2-second touch hold (pointer events), week, level, top confusion and tip, last note, example reward, settings, mute switch, home-screen how-to | Live, phone size |
+| Parent area: 2-second touch hold (pointer events), week, level, top confusion and tip, last note, settings, mute switch, home-screen how-to (the example reward and the learning-Malay switch were cut on 8 Dec) | Live, phone size |
 | Demo class with swipe hint on phones | Live, phone size |
 | Manifest, icons and iPhone tags served correctly | `curl`: `application/manifest+json`, `image/png` |
 | Spoken prompts cached; unknown prompt keys refused | `/api/say?p=tap` 200 audio, `?p=hello` 404 |
@@ -177,7 +178,7 @@ Nobody has listened to these clips yet. I sent each cached clip (exactly what th
 ## Test flags
 
 - `?ilmu=off` makes this tab act as if ILMU were down (`?ilmu=on` undoes it).
-- `?today=2026-12-11` sets a test date on this device (`?today=clear` removes it). Good for the week view and the reward unlocking.
+- `?today=2026-12-11` sets a test date on this device (`?today=clear` removes it). Good for the week view and for making items due ("Ulang kaji").
 
 ## 5-minute test script (for you or a real user)
 
@@ -185,7 +186,7 @@ Nobody has listened to these clips yet. I sent each cached clip (exactly what th
 2. **Semakan ringkas** (2 minutes), or pick a level.
 3. On a word card, misread one word on purpose. Watch: orange, syllables, slow voice, "Cuba lagi", then it moves on by itself.
 4. Finish: stars, sticker, tiles, the parent note. Switch the note to English, then 中文. Tap **Bacakan**.
-5. **Ibu bapa** (top right) → hold the lock 2 seconds → week dots, level, top confusion and tip, example reward, settings.
+5. **Ibu bapa** (top right) → hold the lock 2 seconds → week dots, today's new and due counts, level, top confusion and tip, settings.
 6. Home → **Buat kelas** → copy the code → in the parent area, join the class → refresh the teacher page: the child appears.
 
 ## Video shot list: the nine-step demo path (about 90 seconds)
@@ -198,7 +199,7 @@ This is the demo path from `BUILD_SPEC.md` section 2, in the order a judge will 
 4. **One word card**: a word read right turns green; a misread word turns orange, shows its syllables, is said slowly, is tried again, and the app moves on by itself (15 s).
 5. **One sentence with its question** (10 s).
 6. **The finish screen**: stars, sticker, and "Perkataan yang saya boleh baca" (6 s).
-7. **The parent area**: tomorrow's note in Bahasa Melayu and one other language, read aloud; the week; one example family reward (15 s).
+7. **The parent area**: tomorrow's note in Bahasa Melayu and one other language, read aloud; the week; today's new and due counts (15 s).
 8. **The open demo class** in the teacher view (8 s).
 9. **Light and dark mode**, and the app opening from the **home screen** (10 s).
 

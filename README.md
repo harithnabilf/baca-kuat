@@ -11,7 +11,6 @@ Student prototype for ILMUcode: Jom Bina (YTL AI Labs), December 2026. **Not a M
 - **Children aged 5 to 8** who are learning to read Bahasa Melayu, especially before and during Year One.
 - **Parents** who want to help for a few minutes a day. Young children lose focus quickly, so the parent's job is to keep the child going, not to check every word. Many parents are more at home in English, Chinese or Tamil than in Malay, so the note comes in their language.
 - **Teachers**, optionally: a class code shows each child's level, minutes and most frequent confusions, with nothing else collected.
-- **Learners of Malay**, older children or adults: same levels, with the English meaning after each item.
 
 Why it matters: in 2025, 48,636 Year One pupils had still not mastered reading, writing and counting, and the yearly fall had slowed to 1,041 (Deputy Education Minister, Dewan Rakyat, 28 Oct 2026, reported by [The Star](https://www.thestar.com.my/news/nation/2026/10/28/progress-in-tackling-year-one-pupils039-basic-skills-issues-has-slowed-dewan-rakyat-told)). School starts again on 4 January 2027, so December is practice time at home. Duolingo's course list has Indonesian but no Malay (checked 8 December 2026).
 
@@ -38,7 +37,7 @@ The learning rules (boxes, review days, placement, when a level is passed, the p
 - Listening with ILMU (`ilmu-asr-v4.2`), one word per clip on word levels and one sentence per clip above that, lined up with the card by exact match or a **calibrated alias** (see below). No fuzzy letter matching on reading levels, because a real misreading like "buka" for "buku" must stay orange. Only the say-the-key-word practice on letter levels, which never moves a review gap, accepts a word that sounds the same.
 - A slow Malay voice for every item and every word of every sentence, and the spoken prompts (`ilmu-tts-v2.1`), cached so each text is made once.
 - Parent note in Bahasa Melayu, English, Chinese and Tamil: built from numbers and card ids only, rewritten by `ilmu-mini-v3.3` for Bahasa Melayu, English and Chinese, checked, and read aloud. The child's nickname is added on the phone and never sent to the model. Tamil uses the written template and the phone's own voice.
-- Parent area behind a 2-second hold: week view with one rest day a week, minutes, words the child can read, top confusion with a tip, level − / ＋, an optional parent-marked mode (off by default), spoken prompts on or off, family rewards (made-up examples, each marked *Contoh*), theme, languages, learning-Malay mode, how to add the app to the home screen, and delete everything.
+- Parent area behind a 2-second hold: week view with one rest day a week, minutes, words the child can read, top confusion with a tip, level − / ＋, an optional parent-marked mode (off by default), spoken prompts on or off, theme, languages, how to add the app to the home screen, and delete everything.
 - Teacher view: create a class, share the 6-character code, see each child's level, minutes and confusions. Open demo class with sample data at [/guru/demo](https://baca-kuat.harithnabilf.workers.dev/guru/demo).
 - **Add to home screen** on Android and iPhone: a web app manifest, PNG icons and an apple-touch-icon. No service worker and no offline mode: the listening runs on ILMU's servers, so the app needs the internet.
 - Works when ILMU does not: the browser's own speech recognition and voice. If there is no listener at all (or the microphone is refused), letters and syllables still work by tapping, and the reading levels switch to parent-marked for that session, with one line saying why. The parent note falls back to the written template.
@@ -55,7 +54,7 @@ English is the source of every interface string. `scripts/translate-ui.mjs` coll
 
 | | Listens to reading | Bahasa Melayu | Shows what to practise next |
 | - | - | - | - |
-| Baca Kuat (ready to use now, no sign-in) | Yes | Yes | Yes, for parents and carers (a note in 4 languages), teachers (a class view) and learners of Malay (English meanings) |
+| Baca Kuat (ready to use now, no sign-in) | Yes | Yes | Yes, for parents and carers (a note in 4 languages), and teachers (a class view) |
 | [Duolingo](https://www.duolingo.com/courses/all) | Speaking exercises | No (it has Indonesian) | For learners of its courses |
 | [Google Read Along](https://support.google.com/readalong/answer/12281788?hl=en) | Yes | No | No |
 | [Microsoft Reading Coach](https://support.microsoft.com/en-us/education/learning-accelerators/reading-coach-language-settings) | Yes | Text can be pasted in | Word practice |
@@ -154,4 +153,4 @@ The commit history is the real, unedited history of the build.
 
 ## Not
 
-Not affiliated with or endorsed by the Ministry of Education. It does not prepare for or predict any official screening or test. The rewards are made-up examples, not real offers. Duolingo is named only to compare course lists; there is no connection with it.
+Not affiliated with or endorsed by the Ministry of Education. It does not prepare for or predict any official screening or test. Duolingo is named only to compare course lists; there is no connection with it.

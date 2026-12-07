@@ -5,9 +5,7 @@ import { withName } from "../../shared/line";
 import { canReadCount, dueCount, newToday } from "../../shared/scheduler";
 import { t, uiLang, tr, trf } from "../i18n";
 import {
-  VOUCHERS,
   avatarEmoji,
-  daysThisWeek,
   rungIdxOf,
   setState,
   streak,
@@ -16,8 +14,6 @@ import {
   updateProfile,
   useStore,
   weekDays,
-  weekNumber,
-  weekStart,
   wipeAll,
   type Profile,
 } from "../store";
@@ -75,16 +71,6 @@ function ParentHome() {
   const day = today();
   const testDate = testDateActive();
 
-  // Family rewards: days in this week when any child finished a session.
-  const familyDays = [...new Set(profiles.flatMap((p) => p.days))];
-  const weekCount = daysThisWeek(familyDays, day);
-  const unlocked = weekCount >= 5;
-  const voucher = VOUCHERS[weekNumber(day) % VOUCHERS.length];
-  const pastWeeks = [...new Set(familyDays.map((d) => weekStart(d)))]
-    .filter((w) => w !== weekStart(day) && daysThisWeek(familyDays, w) >= 5)
-    .sort()
-    .reverse();
-
   return (
     <div className="shell">
       <TopBar back="/app" title={t("parentArea")} />
@@ -109,33 +95,6 @@ function ParentHome() {
         {profiles.length > 0 && profiles.length < 4 && (
           <Link to="/app/baru" className="btn secondary" >＋ {t("addChild")}</Link>
         )}
-
-        <section className="stack">
-          <h2 className="title">{t("rewards")}</h2>
-          <p className="muted body-text">{t("vouchersIntro")}</p>
-          <div className="card stack">
-            <div className="row between">
-              <span style={{ fontWeight: 600 }}>{t("thisWeek")}</span>
-              <span className="pill">{Math.min(weekCount, 5)} / 5 {t("daysThisWeek")}</span>
-            </div>
-            <div className={`voucher ${unlocked ? "unlocked" : ""}`}>
-              <span className="v-emoji" aria-hidden="true">{unlocked ? voucher.emoji : "🔒"}</span>
-              <span className="stack grow" style={{ gap: 4 }}>
-                <span className="tag-planned" style={{ alignSelf: "flex-start" }}>Contoh</span>
-                <span style={{ fontWeight: 600 }}>{tr(voucher.en, voucher.ms)}</span>
-                <span className="small muted">
-                  {unlocked ? `${t("unlocked")} · ${tr("made-up example, not a real offer", "contoh rekaan, bukan tawaran sebenar")}` : `${5 - weekCount} ${t("daysToGo")}`}
-                </span>
-              </span>
-            </div>
-            {pastWeeks.length > 0 && (
-              <p className="small muted">
-                {tr("Earlier weeks unlocked", "Minggu lepas yang dibuka")}: {pastWeeks.length}
-              </p>
-            )}
-          </div>
-          <p className="small muted body-text">{t("vouchersIdea")}</p>
-        </section>
 
         <section className="stack">
           <h2 className="title">{t("settings")}</h2>
@@ -181,22 +140,12 @@ function ParentHome() {
             </div>
             <div className="list-row" style={{ cursor: "default" }}>
               <span className="grow stack" style={{ gap: 2 }}>
-                <span>{t("learningMalay")}</span>
-                <span className="small muted">{t("learningMalayHint")}</span>
-              </span>
-              <Toggle label={t("learningMalay")} checked={settings.learningMalay} onChange={(v) => setState((s) => void (s.settings.learningMalay = v))} />
-            </div>
-            <div className="list-row" style={{ cursor: "default" }}>
-              <span className="grow stack" style={{ gap: 2 }}>
                 <span>{tr("Spoken instructions", "Arahan bersuara")}</span>
                 <span className="small muted">{tr("The app says \"Tekan dan baca\", \"Bagus!\" and \"Cuba lagi\" aloud, so a child who cannot read yet can carry on alone.", "Aplikasi menyebut \"Tekan dan baca\", \"Bagus!\" dan \"Cuba lagi\", supaya anak yang belum boleh membaca boleh teruskan sendiri.")}</span>
               </span>
               <Toggle label={tr("Spoken instructions", "Arahan bersuara")} checked={!settings.mutePrompts} onChange={(v) => setState((s) => void (s.settings.mutePrompts = !v))} />
             </div>
           </div>
-          {settings.learningMalay && (
-            <p className="small muted">{tr("In this mode there are no stickers; stars and the ladder stay.", "Dalam mod ini tiada pelekat; bintang dan tahap kekal.")}</p>
-          )}
           <p className="small muted body-text">
             {tr("Add to home screen: on Android, open the Chrome menu (⋮) and tap Add to Home screen. On iPhone, tap Share in Safari, then Add to Home Screen. The app still needs the internet, because the listening runs on ILMU's servers.", "Tambah ke skrin utama: di Android, buka menu Chrome (⋮) dan tekan Tambah ke skrin utama. Di iPhone, tekan Kongsi dalam Safari, kemudian Tambah ke Skrin Utama. Aplikasi masih perlukan internet kerana pendengaran berlaku di pelayan ILMU.")}
           </p>
