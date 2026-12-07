@@ -502,3 +502,9 @@ input.text:focus, select.text:focus { outline: none; border-color: var(--accent)
 .compare tr:last-child th, .compare tr:last-child td { border-bottom: 0; }
 .compare tr.us th, .compare tr.us td { color: var(--accent-text); font-weight: 600; }
 .cmp-note { display: block; font-size: 13px; font-weight: 400; color: var(--text-2); }
+@media (max-width: 599px) {
+  .compare { min-width: 0; font-size: 14px; }
+  .compare th, .compare td { padding: 10px 5px; }
+  .compare thead th { font-size: 12px; }
+  .compare-wrap { overflow-x: visible; padding: 4px 10px; }
+}
