@@ -1,1 +1,365 @@
-{}
+{
+  "r4-buku": {
+    "buku": [
+      "book"
+    ]
+  },
+  "r4-kayu": {
+    "kayu": [
+      "凯悦"
+    ]
+  },
+  "r4-meja": {
+    "meja": [
+      "mejore"
+    ]
+  },
+  "r4-pipi": {
+    "pipi": [
+      "屁屁"
+    ]
+  },
+  "r4-topi": {
+    "topi": [
+      "tobe"
+    ]
+  },
+  "r5-cerita": {
+    "cerita": [
+      "serita"
+    ]
+  },
+  "r5-ibu": {
+    "ibu": [
+      "伊布"
+    ]
+  },
+  "r5-ini": {
+    "ini": [
+      "inni"
+    ]
+  },
+  "r5-kamera": {
+    "kamera": [
+      "camera"
+    ]
+  },
+  "r5-kerusi": {
+    "kerusi": [
+      "kruci"
+    ]
+  },
+  "r6-ayam": {
+    "ayam": [
+      "iam"
+    ]
+  },
+  "r6-cat": {
+    "cat": [
+      "chat",
+      "say"
+    ]
+  },
+  "r6-ikan": {
+    "ikan": [
+      "ican",
+      "伊干"
+    ]
+  },
+  "r6-kasut": {
+    "kasut": [
+      "can",
+      "casual"
+    ]
+  },
+  "r6-kek": {
+    "kek": [
+      "keke"
+    ]
+  },
+  "r6-kotak": {
+    "kotak": [
+      "kota",
+      "口袋"
+    ]
+  },
+  "r6-lapar": {
+    "lapar": [
+      "lapa",
+      "lapor"
+    ]
+  },
+  "r6-merah": {
+    "merah": [
+      "mera"
+    ]
+  },
+  "r6-pasar": {
+    "pasar": [
+      "pasaar",
+      "巴萨"
+    ]
+  },
+  "r6-pen": {
+    "pen": [
+      "ban"
+    ]
+  },
+  "r6-pokok": {
+    "pokok": [
+      "book"
+    ]
+  },
+  "r6-rumah": {
+    "rumah": [
+      "ruma"
+    ]
+  },
+  "r6-sekolah": {
+    "sekolah": [
+      "scholar",
+      "学校"
+    ]
+  },
+  "r6-semut": {
+    "semut": [
+      "semua"
+    ]
+  },
+  "r7-cermin": {
+    "cermin": [
+      "sirmin"
+    ]
+  },
+  "r7-kunci": {
+    "kunci": [
+      "昆西"
+    ]
+  },
+  "r7-pantas": {
+    "pantas": [
+      "fantas"
+    ]
+  },
+  "r7-pensel": {
+    "pensel": [
+      "pencil"
+    ]
+  },
+  "r7-pintu": {
+    "pintu": [
+      "bintu"
+    ]
+  },
+  "r7-rambut": {
+    "rambut": [
+      "rambu"
+    ]
+  },
+  "r7-sampan": {
+    "sampan": [
+      "sampai"
+    ]
+  },
+  "r7-tandas": {
+    "tandas": [
+      "pandas"
+    ]
+  },
+  "r7-tempat": {
+    "tempat": [
+      "怎办"
+    ]
+  },
+  "r8-bangku": {
+    "bangku": [
+      "banku"
+    ]
+  },
+  "r8-bunga": {
+    "bunga": [
+      "bonga",
+      "bunge"
+    ]
+  },
+  "r8-goreng": {
+    "goreng": [
+      "gorek",
+      "gurin"
+    ]
+  },
+  "r8-kacang": {
+    "kacang": [
+      "kaca"
+    ]
+  },
+  "r8-kucing": {
+    "kucing": [
+      "kuching"
+    ]
+  },
+  "r8-payung": {
+    "payung": [
+      "payo"
+    ]
+  },
+  "r8-pinggan": {
+    "pinggan": [
+      "冰干"
+    ]
+  },
+  "r8-singa": {
+    "singa": [
+      "singer"
+    ]
+  },
+  "r8-tingkap": {
+    "tingkap": [
+      "thinkup",
+      "tinkap"
+    ]
+  },
+  "r9-amboi": {
+    "amboi": [
+      "amboy"
+    ]
+  },
+  "r9-baik": {
+    "baik": [
+      "拜"
+    ]
+  },
+  "r9-daun": {
+    "daun": [
+      "down"
+    ]
+  },
+  "r9-kuih": {
+    "kuih": [
+      "kui",
+      "kuwe"
+    ]
+  },
+  "r9-laut": {
+    "laut": [
+      "lao",
+      "laot"
+    ]
+  },
+  "r9-pantai": {
+    "pantai": [
+      "翻袋"
+    ]
+  },
+  "r9-sepoi": {
+    "sepoi": [
+      "soboy",
+      "sport"
+    ]
+  },
+  "r10-blok": {
+    "blok": [
+      "block"
+    ]
+  },
+  "r10-khabar": {
+    "khabar": [
+      "kaba"
+    ]
+  },
+  "r10-khas": {
+    "khas": [
+      "has"
+    ]
+  },
+  "r10-khemah": {
+    "khemah": [
+      "kema",
+      "khema"
+    ]
+  },
+  "r10-minyak": {
+    "minyak": [
+      "minya"
+    ]
+  },
+  "r10-nyamuk": {
+    "nyamuk": [
+      "nyamok"
+    ]
+  },
+  "r10-nyanyi": {
+    "nyanyi": [
+      "yani"
+    ]
+  },
+  "r10-skuter": {
+    "skuter": [
+      "scooter"
+    ]
+  },
+  "r10-stesen": {
+    "stesen": [
+      "station",
+      "stay"
+    ]
+  },
+  "r10-stor": {
+    "stor": [
+      "stop",
+      "store"
+    ]
+  },
+  "r10-syabas": {
+    "syabas": [
+      "cabas"
+    ]
+  },
+  "r10-syampu": {
+    "syampu": [
+      "shampoo"
+    ]
+  },
+  "r10-syiling": {
+    "syiling": [
+      "sealing",
+      "shilling"
+    ]
+  },
+  "r10-trak": {
+    "trak": [
+      "stra",
+      "track"
+    ]
+  },
+  "r10-tren": {
+    "tren": [
+      "trend"
+    ]
+  },
+  "r11-berenang": {
+    "berenang": [
+      "bieren"
+    ]
+  },
+  "r11-pelajar": {
+    "pelajar": [
+      "belajar"
+    ]
+  },
+  "r12-ali-ada-topi-biru": {
+    "biru.": [
+      "bil"
+    ]
+  },
+  "r12-bunga-itu-wangi": {
+    "Bunga": [
+      "bonga"
+    ]
+  },
+  "r12-itu-kucing-ali": {
+    "kucing": [
+      "coaching"
+    ]
+  }
+}
