@@ -44,12 +44,15 @@ for (const k of Object.keys(enDict)) add(enDict[k], msDict[k]);
 // 2. tr("English", "Malay draft") calls anywhere in src.
 const walk = (dir) => fs.readdirSync(path.join(ROOT, dir), { withFileTypes: true }).flatMap((d) => (d.isDirectory() ? walk(path.join(dir, d.name)) : [path.join(dir, d.name)]));
 const srcFiles = walk("src").filter((f) => /\.(tsx?|mjs)$/.test(f));
-const trRe = new RegExp(String.raw`\btr\(\s*(${STR}),\s*(${STR})\s*\)`, "g");
+// tr("English", "Malay draft") and trf("English {n}", "Malay draft {n}", { n }) calls.
+const trRe = new RegExp(String.raw`\btrf?\(\s*(${STR}),\s*(${STR})`, "g");
 for (const f of srcFiles) for (const m of read(f).matchAll(trRe)) add(lit(m[1]), lit(m[2]));
 
 // 3. { ms: "...", en: "..." } pairs on the landing and info pages.
 const pairRe = new RegExp(String.raw`\bms:\s*(${STR}),\s*en:\s*(${STR})`, "g");
 for (const m of read("src/screens/Landing.tsx").matchAll(pairRe)) add(lit(m[2]), lit(m[1]));
+// Reward examples and sticker names.
+for (const m of read("src/store.ts").matchAll(pairRe)) add(lit(m[2]), lit(m[1]));
 
 // 4. The spoken prompts.
 const promptRe = new RegExp(String.raw`\ben:\s*(${STR}),\s*ms:\s*(${STR})`, "g");
@@ -181,8 +184,13 @@ if (failed.length) {
   }
 }
 
-// Sentence case like the English: a capital where the English starts with one (a mechanical fix, not a rewrite).
-for (const en of Object.keys(result)) if (/^[A-Z]/.test(en) && /^[a-z]/.test(result[en])) result[en] = result[en][0].toUpperCase() + result[en].slice(1);
+// Keep the spaces the English starts or ends with (a string joined to a link), and sentence case like the
+// English: a capital where the English starts with one. Mechanical fixes, not rewrites.
+for (const en of Object.keys(result)) {
+  let v = result[en].trim();
+  if (/^[A-Z]/.test(en.trim()) && /^[a-z]/.test(v)) v = v[0].toUpperCase() + v.slice(1);
+  result[en] = en.match(/^\s*/)[0] + v + en.match(/\s*$/)[0];
+}
 const sorted = Object.fromEntries(Object.keys(result).sort().map((k) => [k, result[k]]));
 fs.writeFileSync(OUT, JSON.stringify(sorted, null, 2) + "\n");
 const changed = Object.keys(result).filter((en) => result[en] !== pairs.get(en)).length;

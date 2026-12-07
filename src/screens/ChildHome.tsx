@@ -154,9 +154,9 @@ export function Album({ pid }: { pid: string }) {
           {STICKERS.map((s) => {
             const n = counts.get(s.id) ?? 0;
             return n ? (
-              <div key={s.id} className="slot" title={lang === "en" ? s.en : s.ms}>
+              <div key={s.id} className="slot" title={tr(s.en, s.ms)}>
                 <span>{s.emoji}</span>
-                <small>{lang === "en" ? s.en : s.ms}{n > 1 ? ` ×${n}` : ""}</small>
+                <small>{tr(s.en, s.ms)}{n > 1 ? ` ×${n}` : ""}</small>
               </div>
             ) : (
               <div key={s.id} className="slot empty" aria-label="?">?</div>

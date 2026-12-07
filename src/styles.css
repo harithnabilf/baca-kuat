@@ -75,14 +75,14 @@ img, svg { display: block; }
 .topbar {
   position: sticky; top: 0; z-index: 10;
   /* Three columns with equal outer widths, so the title is centred whatever sits on either side. */
-  display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 8px;
+  display: grid; grid-template-columns: 1fr minmax(0, auto) 1fr; align-items: center; gap: 8px;
   min-height: 52px; padding: 4px 12px; padding-top: max(4px, env(safe-area-inset-top));
   background: var(--bg);
   backdrop-filter: saturate(180%) blur(20px); -webkit-backdrop-filter: saturate(180%) blur(20px);
   border-bottom: 1px solid color-mix(in srgb, var(--line) 60%, transparent);
 }
-.topbar .title { font-weight: 600; font-size: 17px; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 60vw; }
-.topbar .side { min-width: 0; display: flex; align-items: center; }
+.topbar .title { font-weight: 600; font-size: 17px; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.topbar .side { display: flex; align-items: center; }
 .topbar .side.end { justify-content: flex-end; }
 .brand { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; color: var(--text); }
 .brand img { width: 26px; height: 26px; border-radius: 7px; }

@@ -48,7 +48,7 @@ import {
   transcribe,
   type ListenEngine,
 } from "../engines";
-import { t, uiLang, tr } from "../i18n";
+import { t, uiLang, tr, trf } from "../i18n";
 import { STICKERS, avatarEmoji, getState, rungIdxOf, stickerById, streak, today, updateProfile, useStore, type Profile } from "../store";
 import { Icon, TopBar, navigate } from "../ui";
 import { Missing } from "./ChildHome";
@@ -793,7 +793,7 @@ function EchoPlayer({
       {step !== "repeat" && step !== "rec" && !picked && (
         <p className="notice" style={{ fontSize: 19, fontWeight: 600, color: step === "heardOk" ? "var(--good)" : "var(--text)" }}>{caption}</p>
       )}
-      {picked && <FeedbackStrip good={picked === item.text} text={picked === item.text ? (tr("You heard it right.", "Betul, itu yang kamu dengar.")) : en ? `This is ${item.text}. We will try it again soon.` : `Ini ${item.text}. Kita cuba lagi sekejap lagi.`} />}
+      {picked && <FeedbackStrip good={picked === item.text} text={picked === item.text ? (tr("You heard it right.", "Betul, itu yang kamu dengar.")) : trf("This is {letter}. We will try it again soon.", "Ini {letter}. Kita cuba lagi sekejap lagi.", { letter: item.text })} />}
     </div>
   );
 }
@@ -1280,7 +1280,7 @@ function Finish({ pid, done, header }: { pid: string; done: Done; header: React.
           {st && (
             <>
               <div className="sticker-big" style={done.bigSticker ? { fontSize: 160 } : undefined}>{st.emoji}</div>
-              <p className="title">{lang === "en" ? st.en : st.ms}</p>
+              <p className="title">{tr(st.en, st.ms)}</p>
             </>
           )}
           <h1 className="headline">{t("wellDone")}, {profile.nick}</h1>

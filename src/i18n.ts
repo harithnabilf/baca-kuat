@@ -308,6 +308,11 @@ export function t(k: Key): string {
   return current === "en" ? en[k] ?? ms[k] : bm(en[k], ms[k]);
 }
 
+/** Like tr(), with {placeholders} filled in after the lookup, so strings with numbers also come from ILMU. */
+export function trf(english: string, malayDraft: string, vars: Record<string, string | number>): string {
+  return tr(english, malayDraft || english).replace(/\{(\w+)\}/g, (m, k: string) => (k in vars ? String(vars[k]) : m));
+}
+
 /** An inline interface string: English, or the Malay for it. */
 export function tr(english: string, malayDraft: string): string {
   return current === "en" ? english : bm(english, malayDraft);

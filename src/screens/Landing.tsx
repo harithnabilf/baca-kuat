@@ -1,5 +1,5 @@
 import { loc, rungs } from "../../shared/curriculum";
-import { bm, uiLang, t, tr } from "../i18n";
+import { bm, uiLang, t, tr, trf } from "../i18n";
 import { setState, useStore } from "../store";
 import { Footer, Icon, Link, TopBar } from "../ui";
 import { Glyph } from "../art";
@@ -249,12 +249,12 @@ const RESEARCH: { what: Two; cite: string; url?: string }[] = [
   },
   {
     what: { ms: "Ulang kaji berjarak", en: "Spaced review" },
-    cite: "Seabrook, Brown and Solity, distributed practice in teaching reading, Applied Cognitive Psychology, 2005",
+    cite: "Seabrook, Brown and Solity, 2005, on distributed practice in teaching reading (summary)",
     url: "https://parentingscience.com/spaced-learning/",
   },
   {
     what: { ms: "Ganjaran dan motivasi", en: "Rewards and motivation" },
-    cite: "Deci, Koestner and Ryan, meta-analysis of rewards and intrinsic motivation, Psychological Bulletin, 1999",
+    cite: "Deci, Koestner and Ryan, 1999, meta-analysis of rewards and intrinsic motivation (abstract)",
     url: "https://pubmed.ncbi.nlm.nih.gov/10589297/",
   },
 ];
@@ -344,7 +344,7 @@ export function Landing() {
           </div>
         </section>
 
-        {/* Why it matters: a dark band of big numbers, no cards */}
+        {/* Why it matters: a band of big numbers, no cards */}
         <section className="band">
           <div className="inner">
             <Head center strong={{ ms: "Kenapa ini penting.", en: "Why this matters." }} soft={{ ms: "Membaca ialah asas untuk setiap mata pelajaran lain, dan kemajuan sudah mula perlahan.", en: "Reading is the base for every other subject, and progress has begun to stall." }} />
@@ -474,69 +474,43 @@ export function Landing() {
           </div>
         </section>
 
-        {/* How it helps: a centred icon row */}
+        {/* What works: compact tiles */}
         <section className="sec">
           <div className="inner">
-            <Head center strong={{ ms: "Bagaimana ia membantu.", en: "How it helps." }} soft={{ ms: "Latihan kecil, setiap hari, dengan maklum balas yang jelas.", en: "Small practice, every day, with clear feedback." }} />
-            <div className="icon-row">
-              {HELP_ICONS.map((x) => (
-                <div key={x.title.en}>
-                  <span className="ir-art"><Glyph name={x.art} size={48} stroke={1.6} /></span>
-                  <h3>{L(x.title)}</h3>
-                  <p>{L(x.body)}</p>
-                </div>
+            <Head strong={{ ms: "Apa yang berfungsi hari ini.", en: "What works today." }} soft={{ ms: "Semuanya di pautan ini, tanpa log masuk.", en: "All of it at this link, with no sign-in." }} />
+            <ul className="works">
+              {WORKS.map((x) => (
+                <li key={x.text.en}>
+                  <span className="works-ico"><Glyph name={x.art} size={34} stroke={1.6} /></span>
+                  <span>{L(x.text)}</span>
+                </li>
               ))}
-            </div>
+            </ul>
           </div>
         </section>
 
-        {/* The learning system: one large panel, then the rules as a compact grid */}
+        {/* Built on ILMU: three models and the cost, in one panel */}
         <section className="sec">
           <div className="inner">
-            <Head
-              strong={{ ms: "Sistem pembelajaran.", en: "The learning system." }}
-              soft={{ ms: `${rungs.length} tahap dan ${cards} kad tetap yang disemak. AI tidak mereka apa yang anak baca.`, en: `${rungs.length} levels and ${cards} fixed, checked cards. The AI never makes up what a child reads.` }}
-            />
-            <div className="panel levels">
-              {LADDER_GROUPS.map((g) => {
-                const list = rungs.map((r, i) => ({ r, n: i + 1 })).filter(({ r }) => g.units.includes(r.unit));
-                if (!list.length) return null;
-                return (
-                  <div key={g.title.en} className="lv">
-                    <p className="tile-eyebrow">{L({ ms: `Tahap ${list[0].n} hingga ${list[list.length - 1].n}`, en: `Levels ${list[0].n} to ${list[list.length - 1].n}` })}</p>
-                    <h3 className="tile-title">{L(g.title)}</h3>
-                    <p className="tile-body">{L(g.body)}</p>
-                    <ul>
-                      {list.map(({ r }) => (
-                        <li key={r.id}>{loc(r.name, uiLang())}</li>
-                      ))}
-                    </ul>
-                  </div>
-                );
-              })}
-            </div>
-            <div className="rule-grid">
-              {RULES_TEXT.map((x) => (
-                <div key={x.title.en}>
-                  <h3>{L(x.title)}</h3>
-                  <p>{L(x.body)}</p>
+            <Head strong={{ ms: "Dibina dengan ILMU.", en: "Built on ILMU." }} soft={{ ms: "API ILMU daripada YTL AI Labs, dibina untuk pertuturan dan bahasa Malaysia.", en: "The ILMU API from YTL AI Labs, built for Malaysian speech and language." }} />
+            <div className="panel ilmu">
+              {MODELS.map((x) => (
+                <div key={x.id}>
+                  <p className="tile-eyebrow">{x.id}</p>
+                  <h3 className="tile-title">{L(x.body).split(". ")[0]}.</h3>
+                  <p className="tile-body">{L(x.body).split(". ").slice(1).join(". ")}</p>
                 </div>
               ))}
-            </div>
-            <div className="research">
-              <h3>{L({ ms: "Kajian di sebalik sistem ini", en: "Research behind it" })}</h3>
-              <ol>
-                {RESEARCH.map((x) => (
-                  <li key={x.cite}>
-                    <b>{L(x.what)}.</b>{" "}
-                    {x.url ? (
-                      <a href={x.url} target="_blank" rel="noopener noreferrer">{x.cite}</a>
-                    ) : (
-                      x.cite
-                    )}
-                  </li>
-                ))}
-              </ol>
+              <div className="cost">
+                <p className="tile-eyebrow">{L({ ms: "Kos", en: "Cost" })}</p>
+                <p className="bs-value">RM 0.06</p>
+                <p className="tile-body">
+                  {L({
+                    ms: "untuk lima minit mendengar. Cukup murah untuk percuma bagi murid. Jika ILMU tidak tersedia, aplikasi terus dengan suara telefon sendiri.",
+                    en: "for five minutes of listening. Cheap enough to be free for pupils. If ILMU is unavailable, the app carries on with the phone's own voice.",
+                  })}
+                </p>
+              </div>
             </div>
           </div>
         </section>
@@ -580,18 +554,70 @@ export function Landing() {
           </div>
         </section>
 
-        {/* What works: compact tiles */}
+        {/* The learning system: one large panel, then the rules as a compact grid */}
         <section className="sec">
           <div className="inner">
-            <Head strong={{ ms: "Apa yang berfungsi hari ini.", en: "What works today." }} soft={{ ms: "Semuanya di pautan ini, tanpa log masuk.", en: "All of it at this link, with no sign-in." }} />
-            <ul className="works">
-              {WORKS.map((x) => (
-                <li key={x.text.en}>
-                  <span className="works-ico"><Glyph name={x.art} size={34} stroke={1.6} /></span>
-                  <span>{L(x.text)}</span>
-                </li>
+            <Head
+              strong={{ ms: "Sistem pembelajaran.", en: "The learning system." }}
+              soft={{ ms: trf("{levels} levels and {cards} fixed, checked cards. The AI never makes up what a child reads.", "{levels} tahap dan {cards} kad tetap yang disemak. AI tidak mereka apa yang anak baca.", { levels: rungs.length, cards }), en: trf("{levels} levels and {cards} fixed, checked cards. The AI never makes up what a child reads.", "", { levels: rungs.length, cards }) }}
+            />
+            <div className="panel levels">
+              {LADDER_GROUPS.map((g) => {
+                const list = rungs.map((r, i) => ({ r, n: i + 1 })).filter(({ r }) => g.units.includes(r.unit));
+                if (!list.length) return null;
+                return (
+                  <div key={g.title.en} className="lv">
+                    <p className="tile-eyebrow">{trf("Levels {from} to {to}", "Tahap {from} hingga {to}", { from: list[0].n, to: list[list.length - 1].n })}</p>
+                    <h3 className="tile-title">{L(g.title)}</h3>
+                    <p className="tile-body">{L(g.body)}</p>
+                    <ul>
+                      {list.map(({ r }) => (
+                        <li key={r.id}>{loc(r.name, uiLang())}</li>
+                      ))}
+                    </ul>
+                  </div>
+                );
+              })}
+            </div>
+            <div className="rule-grid">
+              {RULES_TEXT.map((x) => (
+                <div key={x.title.en}>
+                  <h3>{L(x.title)}</h3>
+                  <p>{L(x.body)}</p>
+                </div>
               ))}
-            </ul>
+            </div>
+            <div className="research">
+              <h3>{L({ ms: "Kajian di sebalik sistem ini", en: "Research behind it" })}</h3>
+              <ol>
+                {RESEARCH.map((x) => (
+                  <li key={x.cite}>
+                    <b>{L(x.what)}.</b>{" "}
+                    {x.url ? (
+                      <a href={x.url} target="_blank" rel="noopener noreferrer">{x.cite}</a>
+                    ) : (
+                      x.cite
+                    )}
+                  </li>
+                ))}
+              </ol>
+            </div>
+          </div>
+        </section>
+
+        {/* How it helps: a centred icon row */}
+        <section className="sec">
+          <div className="inner">
+            <Head center strong={{ ms: "Bagaimana ia membantu.", en: "How it helps." }} soft={{ ms: "Latihan kecil, setiap hari, dengan maklum balas yang jelas.", en: "Small practice, every day, with clear feedback." }} />
+            <div className="icon-row">
+              {HELP_ICONS.map((x) => (
+                <div key={x.title.en}>
+                  <span className="ir-art"><Glyph name={x.art} size={48} stroke={1.6} /></span>
+                  <h3>{L(x.title)}</h3>
+                  <p>{L(x.body)}</p>
+                </div>
+              ))}
+            </div>
           </div>
         </section>
 
@@ -629,32 +655,6 @@ export function Landing() {
                   <p>{L(b.body)}</p>
                 </div>
               ))}
-            </div>
-          </div>
-        </section>
-
-        {/* Built on ILMU: three models and the cost, in one panel */}
-        <section className="sec">
-          <div className="inner">
-            <Head strong={{ ms: "Dibina dengan ILMU.", en: "Built on ILMU." }} soft={{ ms: "API ILMU daripada YTL AI Labs, dibina untuk pertuturan dan bahasa Malaysia.", en: "The ILMU API from YTL AI Labs, built for Malaysian speech and language." }} />
-            <div className="panel ilmu">
-              {MODELS.map((x) => (
-                <div key={x.id}>
-                  <p className="tile-eyebrow">{x.id}</p>
-                  <h3 className="tile-title">{L(x.body).split(". ")[0]}.</h3>
-                  <p className="tile-body">{L(x.body).split(". ").slice(1).join(". ")}</p>
-                </div>
-              ))}
-              <div className="cost">
-                <p className="tile-eyebrow">{L({ ms: "Kos", en: "Cost" })}</p>
-                <p className="bs-value">RM 0.06</p>
-                <p className="tile-body">
-                  {L({
-                    ms: "untuk lima minit mendengar. Cukup murah untuk percuma bagi murid. Jika ILMU tidak tersedia, aplikasi terus dengan suara telefon sendiri.",
-                    en: "for five minutes of listening. Cheap enough to be free for pupils. If ILMU is unavailable, the app carries on with the phone's own voice.",
-                  })}
-                </p>
-              </div>
             </div>
           </div>
         </section>

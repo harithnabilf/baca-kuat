@@ -122,7 +122,7 @@ function ParentHome() {
               <span className="v-emoji" aria-hidden="true">{unlocked ? voucher.emoji : "🔒"}</span>
               <span className="stack grow" style={{ gap: 4 }}>
                 <span className="tag-planned" style={{ alignSelf: "flex-start" }}>Contoh</span>
-                <span style={{ fontWeight: 600 }}>{lang === "en" ? voucher.en : voucher.ms}</span>
+                <span style={{ fontWeight: 600 }}>{tr(voucher.en, voucher.ms)}</span>
                 <span className="small muted">
                   {unlocked ? `${t("unlocked")} · ${tr("made-up example, not a real offer", "contoh rekaan, bukan tawaran sebenar")}` : `${5 - weekCount} ${t("daysToGo")}`}
                 </span>
