@@ -1,22 +1,28 @@
-// Line up what the speech model heard with the words on the card (BUILD_SPEC 3.2).
-// Pure and unit-tested. No timings or confidence come back from the model, so this is all we have.
+// Line up what the speech model heard with the words on the card.
+// Rules: BUILD_SPEC 3.2 as updated by spec/LEARNING_SYSTEM.md section 8.
+// - A heard word matches only if it equals the target or is a calibrated alias (content/heard-as.json).
+// - No letter edit-distance matching: beginner words are one-letter neighbours (buku, buka, bulu).
+// - Sounded-out reading counts: neighbouring heard pieces are joined ("bu ku" -> "buku").
+// - Fillers, repeats and stray extra words are ignored and never turn a word amber.
+// - A target word with no match is amber: "not heard clearly", not "wrong".
 import { keyOf } from "./curriculum";
 
 export interface TargetWord {
   /** The word as shown on the card. */
   text: string;
-  /** Optional English gloss: the model sometimes translates a lone Malay word ("buku" -> "book"). */
-  gloss?: string;
+  /** Calibrated aliases: what the listener returns when this word is read correctly. */
+  aliases?: string[];
 }
 
 export interface AlignOutput {
-  /** true = heard right (green), false = try again (amber). One per target word. */
+  /** true = heard clearly (green), false = try again (amber). One per target word. */
   matched: boolean[];
   /** Heard tokens after cleaning, for showing the parent what the AI heard. */
   heard: string[];
 }
 
 const FILLER = /^(a{2,}|e+m+|e+r+m*|h+m+|m{2,}|u+m+|u+h+|a+h+|e+h+|e{2,}|o+h+|ha+)$/;
+const MAX_JOIN = 4;
 
 export function levenshtein(a: string, b: string): number {
   if (a === b) return 0;
@@ -33,26 +39,16 @@ export function levenshtein(a: string, b: string): number {
   return prev[b.length];
 }
 
-/** Two words match if equal, or one letter apart when the target has 4+ letters. Never fuzzy on 3 letters or fewer. */
-export function wordsMatch(target: string, heard: string): boolean {
-  if (!target || !heard) return false;
-  if (target === heard) return true;
-  if (target.length >= 4 && Math.abs(target.length - heard.length) <= 1) return levenshtein(target, heard) <= 1;
-  return false;
-}
-
 export function tokenize(text: string): string[] {
   return text
-    .split(/[\s,.;:!?"“”()[\]{}…]+/)
+    .split(/[\s,.;:!?"“”()[\]{}…/]+/)
     .map((t) => keyOf(t))
     .filter((t) => t.length > 0);
 }
 
-const MAX_JOIN = 4;
-
 export function align(targets: TargetWord[], transcript: string): AlignOutput {
   const tKeys = targets.map((t) => keyOf(t.text));
-  const tGloss = targets.map((t) => (t.gloss && !/\s/.test(t.gloss.trim()) ? keyOf(t.gloss) : ""));
+  const tAlias = targets.map((t) => new Set((t.aliases ?? []).map((a) => keyOf(a.replace(/\s+/g, ""))).filter(Boolean)));
   const targetSet = new Set(tKeys);
   // Fillers are dropped unless they are themselves a word on the card.
   const heard = tokenize(transcript).filter((h) => targetSet.has(h) || !FILLER.test(h));
@@ -62,14 +58,13 @@ export function align(targets: TargetWord[], transcript: string): AlignOutput {
   const matchSpan = (i: number, j: number, k: number): boolean => {
     if (j + k > m) return false;
     const joined = heard.slice(j, j + k).join("");
-    if (wordsMatch(tKeys[i], joined)) return true;
-    return k === 1 && tGloss[i] !== "" && heard[j] === tGloss[i];
+    return joined === tKeys[i] || tAlias[i].has(joined);
   };
 
   // best[i][j] = most target words matched using targets i.. and heard j..
   const best: number[][] = Array.from({ length: n + 1 }, () => new Array(m + 1).fill(0));
   const choice: number[][] = Array.from({ length: n + 1 }, () => new Array(m + 1).fill(0));
-  // choice: 0 = skip target, -1 = skip heard, k>0 = match k heard tokens
+  // choice: 0 = skip target, -1 = skip heard, k>0 = match k heard tokens joined
   for (let i = n - 1; i >= 0; i--) {
     for (let j = m; j >= 0; j--) {
       let b = best[i + 1][j];
@@ -89,8 +84,8 @@ export function align(targets: TargetWord[], transcript: string): AlignOutput {
     }
   }
 
-  const matched = new Array(n).fill(false);
-  const used = new Array(m).fill(false);
+  const matched = new Array<boolean>(n).fill(false);
+  const used = new Array<boolean>(m).fill(false);
   let i = 0;
   let j = 0;
   while (i < n) {
@@ -125,4 +120,56 @@ export function align(targets: TargetWord[], transcript: string): AlignOutput {
   }
 
   return { matched, heard };
+}
+
+/**
+ * For calibration: given a correct reading's transcript, return the heard form for each target word
+ * that did not match exactly. Uses exact anchors; a gap of one unmatched target and some unmatched
+ * heard tokens gives an alias (the closest token, or the joined gap when it is short).
+ */
+export function aliasesFromTranscript(targets: string[], transcript: string): Record<string, string> {
+  const res = align(targets.map((t) => ({ text: t })), transcript);
+  const heard = res.heard;
+  const out: Record<string, string> = {};
+  if (!heard.length) return out;
+  // Re-run anchoring to find which heard indices were used by exact matches.
+  const tKeys = targets.map((t) => keyOf(t));
+  const usedBy: number[] = new Array(heard.length).fill(-1);
+  let j = 0;
+  for (let i = 0; i < tKeys.length; i++) {
+    if (!res.matched[i]) continue;
+    for (let s = j; s < heard.length; s++) {
+      let joined = "";
+      let found = -1;
+      for (let k = 0; k < MAX_JOIN && s + k < heard.length; k++) {
+        joined += heard[s + k];
+        if (joined === tKeys[i]) {
+          found = k;
+          break;
+        }
+      }
+      if (found >= 0) {
+        for (let q = s; q <= s + found; q++) usedBy[q] = i;
+        j = s + found + 1;
+        break;
+      }
+    }
+  }
+  for (let i = 0; i < tKeys.length; i++) {
+    if (res.matched[i]) continue;
+    // heard tokens between the previous and next matched target words
+    let lo = 0;
+    let hi = heard.length;
+    for (let q = 0; q < heard.length; q++) if (usedBy[q] >= 0 && usedBy[q] < i) lo = q + 1;
+    for (let q = heard.length - 1; q >= 0; q--) if (usedBy[q] > i) hi = q;
+    const gapTargets = tKeys.filter((_, x) => !res.matched[x] && x > (usedBy[lo - 1] ?? -1) && (hi >= heard.length || x < usedBy[hi]));
+    const gap = heard.slice(lo, hi).filter((_, q) => usedBy[lo + q] < 0);
+    if (!gap.length) continue;
+    if (gapTargets.length === 1) {
+      const joined = gap.join("");
+      const closest = [...gap].sort((a, b) => levenshtein(a, tKeys[i]) - levenshtein(b, tKeys[i]) || b.length - a.length)[0];
+      out[targets[i]] = gap.length <= 2 && levenshtein(joined, tKeys[i]) <= levenshtein(closest, tKeys[i]) ? joined : closest;
+    }
+  }
+  return out;
 }

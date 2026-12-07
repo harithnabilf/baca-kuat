@@ -31,6 +31,8 @@ export interface Profile {
   minutes: number;
   lastLine?: { text: string; lang: Lang; source: string; day: string; sig?: string };
   classCode?: string;
+  /** Rungs where the parent marks instead of the AI (LEARNING_SYSTEM 8.8). */
+  parentMarked?: Record<string, boolean>;
   className?: string;
 }
 

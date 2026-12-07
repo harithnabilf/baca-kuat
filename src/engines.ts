@@ -259,17 +259,26 @@ function pickMime(): string {
 
 export const MAX_CLIP_MS = 20_000;
 
+export const isIOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+
+/**
+ * Records one clip. Stops by itself after the child stops talking (about a second of quiet),
+ * after maxMs, or when stop() is called. Nothing is kept after the clip is sent.
+ */
 export class Recorder {
   private rec: MediaRecorder | null = null;
   private chunks: Blob[] = [];
   private timer: ReturnType<typeof setTimeout> | null = null;
   private resolve: ((b: Blob) => void) | null = null;
-  startedAt = 0;
+  private ctx: AudioContext | null = null;
+  private raf: ReturnType<typeof setInterval> | null = null;
+  heardSpeech = false;
 
-  async start(onAutoStop?: () => void): Promise<void> {
+  async start(opts: { maxMs: number; silenceMs: number; onAutoStop: () => void; onLevel?: (v: number) => void }): Promise<void> {
     const s = await getMic();
     const mime = pickMime();
     this.chunks = [];
+    this.heardSpeech = false;
     this.rec = new MediaRecorder(s, mime ? { mimeType: mime, audioBitsPerSecond: 32000 } : { audioBitsPerSecond: 32000 });
     this.rec.ondataavailable = (e) => {
       if (e.data.size) this.chunks.push(e.data);
@@ -279,28 +288,73 @@ export class Recorder {
       this.resolve?.(new Blob(this.chunks, { type }));
       this.resolve = null;
     };
-    this.rec.start();
-    this.startedAt = performance.now();
-    this.timer = setTimeout(() => onAutoStop?.(), MAX_CLIP_MS);
+    this.rec.start(250);
+    this.timer = setTimeout(() => opts.onAutoStop(), Math.min(opts.maxMs, MAX_CLIP_MS));
+    try {
+      const AC = window.AudioContext ?? (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
+      this.ctx = new AC();
+      const src = this.ctx.createMediaStreamSource(s);
+      const an = this.ctx.createAnalyser();
+      an.fftSize = 1024;
+      src.connect(an);
+      const buf = new Float32Array(an.fftSize);
+      const t0 = performance.now();
+      let floor = 0.01;
+      let lastLoud = 0;
+      this.raf = setInterval(() => {
+        an.getFloatTimeDomainData(buf);
+        let sum = 0;
+        for (let i = 0; i < buf.length; i++) sum += buf[i] * buf[i];
+        const rms = Math.sqrt(sum / buf.length);
+        const now = performance.now();
+        if (now - t0 < 300) floor = Math.max(floor, rms);
+        opts.onLevel?.(Math.min(1, rms * 8));
+        const loud = rms > Math.max(0.02, floor * 2.5);
+        if (loud) {
+          lastLoud = now;
+          if (now - t0 > 150) this.heardSpeech = true;
+        }
+        if (this.heardSpeech && now - lastLoud > opts.silenceMs) opts.onAutoStop();
+        else if (!this.heardSpeech && now - t0 > 7000) opts.onAutoStop();
+      }, 50);
+    } catch {
+      /* no level meter: the time limit and the stop button still work */
+    }
+  }
+
+  private teardown() {
+    if (this.timer) clearTimeout(this.timer);
+    if (this.raf) clearInterval(this.raf);
+    this.timer = null;
+    this.raf = null;
+    this.ctx?.close().catch(() => {});
+    this.ctx = null;
+    // iOS routes playback to the earpiece while the mic is open, so let go of it after each clip.
+    if (isIOS) releaseMic();
   }
 
   stop(): Promise<Blob> {
-    if (this.timer) clearTimeout(this.timer);
     return new Promise((res) => {
-      if (!this.rec || this.rec.state === "inactive") return res(new Blob(this.chunks));
-      this.resolve = res;
+      if (!this.rec || this.rec.state === "inactive") {
+        this.teardown();
+        return res(new Blob(this.chunks));
+      }
+      this.resolve = (b) => {
+        this.teardown();
+        res(b);
+      };
       this.rec.stop();
     });
   }
 
   cancel() {
-    if (this.timer) clearTimeout(this.timer);
     this.resolve = null;
     try {
       if (this.rec && this.rec.state !== "inactive") this.rec.stop();
     } catch {
       /* ignore */
     }
+    this.teardown();
   }
 }
 
@@ -311,11 +365,11 @@ export class ListenError extends Error {
 }
 
 /** Send one clip to ILMU through the Worker. The clip is not stored anywhere. */
-export async function transcribe(blob: Blob): Promise<string> {
+export async function transcribe(blob: Blob, rungId: string): Promise<string> {
   const type = (blob.type || "audio/webm").split(";")[0];
   let r: Response;
   try {
-    r = await fetch("/api/listen", { method: "POST", headers: { "content-type": type }, body: blob });
+    r = await fetch(`/api/listen?rung=${encodeURIComponent(rungId)}`, { method: "POST", headers: { "content-type": type }, body: blob });
   } catch {
     throw new ListenError("network");
   }
@@ -332,13 +386,13 @@ export class BrowserListener {
   private finished: Promise<string> | null = null;
   private timer: ReturnType<typeof setTimeout> | null = null;
 
-  start(onAutoStop?: () => void): void {
+  start(onAutoStop?: () => void, maxMs = MAX_CLIP_MS, continuous = true): void {
     const C = SpeechRec();
     if (!C) throw new ListenError("unavailable");
     const sr = new C();
     this.sr = sr;
     sr.lang = "ms-MY";
-    sr.continuous = true;
+    sr.continuous = continuous;
     sr.interimResults = false;
     sr.maxAlternatives = 1;
     this.parts = [];
@@ -352,7 +406,12 @@ export class BrowserListener {
       sr.onend = () => resolve(this.parts.join(" "));
     });
     sr.start();
-    this.timer = setTimeout(() => onAutoStop?.(), MAX_CLIP_MS);
+    this.timer = setTimeout(() => onAutoStop?.(), Math.min(maxMs, MAX_CLIP_MS));
+  }
+
+  /** Resolves when the browser decides the child has finished speaking. */
+  ended(): Promise<string> {
+    return this.finished ?? Promise.resolve("");
   }
 
   async stop(): Promise<string> {

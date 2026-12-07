@@ -1,6 +1,7 @@
-// Boxes, review dates, rung progress, session plan and placement (BUILD_SPEC 3.3).
+// Boxes, review dates, rung progress, session plan and placement.
+// Default rules: BUILD_SPEC 3.3. Overridden by spec/LEARNING_SYSTEM.md sections 3 and 5.
 // Pure functions. Dates are local calendar days as "YYYY-MM-DD".
-import { cardSizeFor, middleRungIndex, rungs, type Item, type Rung } from "./curriculum";
+import { rungs, type Item, type Rung, type Unit } from "./curriculum";
 
 export type Box = 0 | 1 | 2 | 3;
 
@@ -10,64 +11,86 @@ export interface ItemState {
   due: string;
   /** Times it has been read in a session. */
   seen: number;
+  /** Day it was first read. */
+  first?: string;
+  /** Last day it moved up a box (at most one box up per item per day). */
+  up?: string;
 }
 
 export type Boxes = Record<string, ItemState>;
 
-/** How an item went in one session: right first time, right after a retry, or still amber after two retries. */
+/** How an item went: right first time, right after the second try, or still amber after two tries. */
 export type Outcome = "first" | "retry" | "missed";
 
 export const RULES = {
   intervals: { 0: 1, 1: 1, 2: 3, 3: 7 } as Record<Box, number>,
-  sessionMinutes: 5,
-  stopNewAfterMinutes: 8,
-  maxRetries: 2,
+  maxTries: 2,
   reviewCardSize: 5,
-  newCards: 2,
-  rereadSize: 4,
-  placement: { items: 4, maxSteps: 3, upOnAll: 2, downAtOrBelow: 0.5 },
+  newCardSize: { letter: 4, syllable: 4, word: 4, sentence: 3, passage: 1 } as Record<Unit, number>,
+  /** A second new card only if the first went this well on the first try... */
+  secondCardShare: 0.75,
+  /** ...and fewer than this many minutes have passed. */
+  secondCardBeforeMin: 5,
+  stopNewAfterMin: 8,
+  maxNewPerDay: 8,
+  rereadMax: 3,
+  /** Rungs with more items than this pass at `bigRungEnough` items in box 2+. */
+  bigRung: 20,
+  bigRungEnough: 16,
+  placement: { start: "r4", up: ["r8", "r12", "r13"], down: ["r3", "r1"], items: 4, passShare: 0.75 },
 };
 
 export function addDays(day: string, n: number): string {
   const [y, m, d] = day.split("-").map(Number);
-  const dt = new Date(Date.UTC(y, m - 1, d + n));
-  return dt.toISOString().slice(0, 10);
-}
-
-export function dayDiff(a: string, b: string): number {
-  const pa = a.split("-").map(Number);
-  const pb = b.split("-").map(Number);
-  return Math.round((Date.UTC(pb[0], pb[1] - 1, pb[2]) - Date.UTC(pa[0], pa[1] - 1, pa[2])) / 86400000);
+  return new Date(Date.UTC(y, m - 1, d + n)).toISOString().slice(0, 10);
 }
 
 export function applyOutcome(prev: ItemState | undefined, outcome: Outcome, today: string): ItemState {
   const box = (prev?.box ?? 0) as Box;
   let next: Box = box;
-  if (outcome === "first") next = Math.min(3, box + 1) as Box;
-  else if (outcome === "missed") next = Math.max(0, box - 1) as Box;
-  return { box: next, due: addDays(today, RULES.intervals[next]), seen: (prev?.seen ?? 0) + 1 };
+  let up = prev?.up;
+  if (outcome === "first" && prev?.up !== today) {
+    next = Math.min(3, box + 1) as Box;
+    if (next !== box) up = today;
+  } else if (outcome === "missed") {
+    next = Math.max(0, box - 1) as Box;
+  }
+  const s: ItemState = { box: next, due: addDays(today, RULES.intervals[next]), seen: (prev?.seen ?? 0) + 1, first: prev?.first ?? today };
+  if (up) s.up = up;
+  return s;
 }
 
 export function isDue(s: ItemState | undefined, today: string): boolean {
   return !!s && s.seen > 0 && s.due <= today;
 }
 
-/** Share of a rung's items in box 2 or higher. */
+export function strongCount(rung: Rung, boxes: Boxes): number {
+  return rung.items.filter((it) => (boxes[it.id]?.box ?? 0) >= 2).length;
+}
+
+export function neededToPass(rung: Rung): number {
+  const n = rung.items.length;
+  const byMark = Math.ceil(rung.passMark * n - 1e-9);
+  return n > RULES.bigRung ? Math.min(byMark, RULES.bigRungEnough) : byMark;
+}
+
+/** 0..1 toward passing this rung. */
 export function rungProgress(rung: Rung, boxes: Boxes): number {
-  if (!rung.items.length) return 0;
-  const strong = rung.items.filter((it) => (boxes[it.id]?.box ?? 0) >= 2).length;
-  return strong / rung.items.length;
+  const need = neededToPass(rung);
+  return need ? Math.min(1, strongCount(rung, boxes) / need) : 0;
 }
 
 export function rungPassed(rung: Rung, boxes: Boxes): boolean {
-  return rungProgress(rung, boxes) >= rung.passMark;
+  return rung.items.length > 0 && strongCount(rung, boxes) >= neededToPass(rung);
 }
 
-/** The rung the child should be on: never below `current`, moved past rungs already passed. */
-export function nextOpenRung(currentIdx: number, boxes: Boxes, list: Rung[] = rungs): number {
-  let i = Math.max(0, Math.min(currentIdx, list.length - 1));
-  while (i < list.length - 1 && rungPassed(list[i], boxes)) i++;
-  return i;
+/** "Perkataan yang saya boleh baca": items in box 2 or 3. */
+export function canReadCount(boxes: Boxes): number {
+  return Object.values(boxes).filter((s) => s.box >= 2).length;
+}
+
+export function newToday(boxes: Boxes, today: string): number {
+  return Object.values(boxes).filter((s) => s.first === today).length;
 }
 
 export interface Card {
@@ -76,129 +99,118 @@ export interface Card {
   itemIds: string[];
 }
 
-function chunk<T>(arr: T[], size: number): T[][] {
-  const out: T[][] = [];
-  for (let i = 0; i < arr.length; i += size) out.push(arr.slice(i, i + size));
-  return out;
-}
-
-/**
- * One review card (items that are due), then up to two cards from the current rung.
- * The re-read card is added by the session once it knows what was read.
- */
-export function planSession(rungIdx: number, boxes: Boxes, today: string, list: Rung[] = rungs): Card[] {
-  const cards: Card[] = [];
-  const rung = list[Math.max(0, Math.min(rungIdx, list.length - 1))];
-  if (!rung) return cards;
-
-  // Review: due items from this rung and the ones below it, grouped by rung so a card has one mode.
-  const dueByRung = new Map<string, Item[]>();
-  for (const r of list.slice(0, list.indexOf(rung) + 1)) {
+/** Review card: up to 5 due items from this rung and below, all from one rung so the card has one mode. */
+export function reviewCard(rungIdx: number, boxes: Boxes, today: string, list: Rung[] = rungs): Card | null {
+  const byRung = new Map<string, Item[]>();
+  for (const r of list.slice(0, Math.max(0, rungIdx) + 1)) {
     for (const it of r.items) {
-      if (isDue(boxes[it.id], today)) {
-        const arr = dueByRung.get(r.id) ?? [];
-        arr.push(it);
-        dueByRung.set(r.id, arr);
-      }
+      if (isDue(boxes[it.id], today)) byRung.set(r.id, [...(byRung.get(r.id) ?? []), it]);
     }
   }
-  let reviewRung: string | null = null;
-  let reviewItems: Item[] = [];
-  for (const [rid, items] of dueByRung) {
-    if (items.length > reviewItems.length) {
-      reviewRung = rid;
-      reviewItems = items;
-    }
-  }
-  const reviewed = new Set<string>();
-  if (reviewRung) {
-    const r = list.find((x) => x.id === reviewRung)!;
-    const size = Math.min(RULES.reviewCardSize, cardSizeFor(r.unit) * (r.unit === "sentence" || r.unit === "passage" ? 2 : 1));
-    const pick = [...reviewItems]
-      .sort((a, b) => (boxes[a.id].due < boxes[b.id].due ? -1 : boxes[a.id].due > boxes[b.id].due ? 1 : boxes[a.id].box - boxes[b.id].box))
-      .slice(0, size);
-    pick.forEach((p) => reviewed.add(p.id));
-    cards.push({ kind: "review", rungId: r.id, itemIds: pick.map((p) => p.id) });
-  }
+  let best: [string, Item[]] | null = null;
+  for (const e of byRung) if (!best || e[1].length > best[1].length) best = e;
+  if (!best) return null;
+  const r = list.find((x) => x.id === best![0])!;
+  const size = Math.min(RULES.reviewCardSize, r.unit === "passage" ? 1 : r.unit === "sentence" ? 3 : RULES.reviewCardSize);
+  const pick = [...best[1]].sort((a, b) => (boxes[a.id].due < boxes[b.id].due ? -1 : boxes[a.id].due > boxes[b.id].due ? 1 : boxes[a.id].box - boxes[b.id].box)).slice(0, size);
+  return { kind: "review", rungId: r.id, itemIds: pick.map((p) => p.id) };
+}
 
-  // New work on the current rung: unseen items first, then the weakest seen ones.
-  const unseen = rung.items.filter((it) => !boxes[it.id] || boxes[it.id].seen === 0);
+/** Next new card on a rung: unseen items first, then the weakest seen ones not already used today. */
+export function newCard(rung: Rung, boxes: Boxes, today: string, exclude: Set<string>, maxNew: number): Card | null {
+  const size = RULES.newCardSize[rung.unit] ?? 4;
+  const unseen = rung.items.filter((it) => !exclude.has(it.id) && (!boxes[it.id] || boxes[it.id].seen === 0));
   const weak = rung.items
-    .filter((it) => boxes[it.id] && boxes[it.id].seen > 0 && boxes[it.id].box < 3 && !reviewed.has(it.id))
-    .sort((a, b) => boxes[a.id].box - boxes[b.id].box);
-  const pool = [...unseen, ...weak];
-  const size = cardSizeFor(rung.unit);
-  const groups = chunk(pool, size).filter((g) => g.length > 0);
-  // Avoid a lonely last card of 1-2 short items: fold it into the previous one.
-  if (groups.length >= 2 && size >= 4 && groups[groups.length - 1].length < 3) {
-    const last = groups.pop()!;
-    groups[groups.length - 1].push(...last);
+    .filter((it) => !exclude.has(it.id) && boxes[it.id] && boxes[it.id].seen > 0 && boxes[it.id].box < 3 && boxes[it.id].due <= addDays(today, 1))
+    .sort((a, b) => boxes[a.id].box - boxes[b.id].box || (boxes[a.id].due < boxes[b.id].due ? -1 : 1));
+  const take: Item[] = unseen.slice(0, Math.max(0, Math.min(size, maxNew)));
+  for (const w of weak) if (take.length < size) take.push(w);
+  if (take.length < size) {
+    // Rung mastered and nothing due: practise items from it anyway.
+    for (const it of rung.items) if (take.length < size && !exclude.has(it.id) && !take.includes(it)) take.push(it);
   }
-  for (const g of groups.slice(0, RULES.newCards)) cards.push({ kind: "new", rungId: rung.id, itemIds: g.map((x) => x.id) });
-
-  // Everything mastered and nothing due: practise a mixed card from the rung anyway.
-  if (cards.length === 0) {
-    const all = [...rung.items].sort(() => 0.5 - pseudoRandom(today + rung.id));
-    cards.push({ kind: "new", rungId: rung.id, itemIds: all.slice(0, size).map((x) => x.id) });
-  }
-  return cards;
+  return take.length ? { kind: "new", rungId: rung.id, itemIds: take.map((t) => t.id) } : null;
 }
 
-function pseudoRandom(seed: string): number {
-  let h = 2166136261;
-  for (let i = 0; i < seed.length; i++) h = Math.imul(h ^ seed.charCodeAt(i), 16777619);
-  return ((h >>> 0) % 1000) / 1000;
+/** Read again: the 2-3 items that were amber today, once more. */
+export function rereadCard(amber: { itemId: string; rungId: string }[]): Card | null {
+  if (!amber.length) return null;
+  const rungId = amber[amber.length - 1].rungId;
+  const ids = [...new Set(amber.filter((a) => a.rungId === rungId).map((a) => a.itemId))];
+  const r = rungs.find((x) => x.id === rungId);
+  const max = r && (r.unit === "sentence" || r.unit === "passage") ? 1 : RULES.rereadMax;
+  return ids.length ? { kind: "reread", rungId, itemIds: ids.slice(0, max) } : null;
 }
 
-/** Re-read for fluency: a few items read today, amber ones first. */
-export function rereadCard(read: { itemId: string; rungId: string; good: boolean }[]): Card | null {
-  if (!read.length) return null;
-  const rungId = read[read.length - 1].rungId;
-  const same = read.filter((r) => r.rungId === rungId);
-  const ordered = [...same.filter((r) => !r.good), ...same.filter((r) => r.good)];
-  const seen = new Set<string>();
-  const ids: string[] = [];
-  for (const r of ordered) {
-    if (!seen.has(r.itemId)) {
-      seen.add(r.itemId);
-      ids.push(r.itemId);
-    }
-  }
-  const rung = rungs.find((r) => r.id === rungId);
-  const size = rung && (rung.unit === "sentence" || rung.unit === "passage") ? 1 : RULES.rereadSize;
-  return ids.length ? { kind: "reread", rungId, itemIds: ids.slice(0, size) } : null;
-}
-
-// ---------- Placement ----------
+// ---------- placement (LEARNING_SYSTEM 5) ----------
+// Start at r4 with 4 items. All right: r8, then r12, then r13. Two or fewer right at r4: r3, then r1.
+// Start the child on the last rung where they got at least 3 of 4.
 
 export interface PlacementState {
-  rungIdx: number;
-  step: number;
+  path: string[];
+  dir: "start" | "up" | "down";
+  pos: number;
   done: boolean;
-  history: { rungIdx: number; right: number; total: number }[];
+  history: { rungId: string; right: number; total: number }[];
+  result: string;
+}
+
+function placementPlan(list: Rung[]) {
+  const ids = new Set(list.map((r) => r.id));
+  const p = RULES.placement;
+  if (ids.has(p.start)) return { start: p.start, up: p.up.filter((x) => ids.has(x)), down: p.down.filter((x) => ids.has(x)) };
+  // Fallback if the rung ids ever change: middle rung, every other rung up, one down at a time.
+  const mid = Math.floor((list.length - 1) / 2);
+  return {
+    start: list[mid].id,
+    up: list.filter((_, i) => i > mid && (i - mid) % 2 === 0).map((r) => r.id),
+    down: list.filter((_, i) => i < mid).reverse().map((r) => r.id),
+  };
 }
 
 export function startPlacement(list: Rung[] = rungs): PlacementState {
-  return { rungIdx: list === rungs ? middleRungIndex() : Math.floor((list.length - 1) / 2), step: 0, done: false, history: [] };
+  const plan = placementPlan(list);
+  return { path: [plan.start], dir: "start", pos: 0, done: false, history: [], result: list[0].id };
 }
 
-export function placementItems(state: PlacementState, list: Rung[] = rungs): string[] {
-  const rung = list[state.rungIdx];
-  const n = rung.unit === "sentence" || rung.unit === "passage" ? 2 : RULES.placement.items;
-  return rung.items.slice(0, n).map((i) => i.id);
+export function placementRung(s: PlacementState): string {
+  return s.path[s.pos];
 }
 
-/** All right: jump up two rungs. Half or fewer right: drop one. Otherwise stay. Stop after three steps. */
-export function placementNext(state: PlacementState, right: number, total: number, list: Rung[] = rungs): PlacementState {
-  const history = [...state.history, { rungIdx: state.rungIdx, right, total }];
-  const step = state.step + 1;
-  const last = list.length - 1;
-  let next = state.rungIdx;
-  if (total > 0 && right === total) next = Math.min(last, state.rungIdx + RULES.placement.upOnAll);
-  else if (total === 0 || right / total <= RULES.placement.downAtOrBelow) next = Math.max(0, state.rungIdx - 1);
-  const settled = next === state.rungIdx || step >= RULES.placement.maxSteps;
-  // Never jump back to a rung already shown to be too hard.
-  const tooHard = history.filter((h) => h.total > 0 && h.right / h.total <= RULES.placement.downAtOrBelow).map((h) => h.rungIdx);
-  if (tooHard.length && next >= Math.min(...tooHard)) next = Math.max(0, Math.min(...tooHard) - 1);
-  return { rungIdx: next, step, done: settled || history.some((h) => h.rungIdx === next), history };
+export function placementItems(rungId: string, list: Rung[] = rungs): string[] {
+  const r = list.find((x) => x.id === rungId);
+  if (!r) return [];
+  const n = r.unit === "passage" ? 1 : r.unit === "sentence" ? 2 : RULES.placement.items;
+  // Spread the picks across the rung instead of the first few.
+  const step = Math.max(1, Math.floor(r.items.length / n));
+  const out: string[] = [];
+  for (let i = 0; i < r.items.length && out.length < n; i += step) out.push(r.items[i].id);
+  return out;
+}
+
+export function placementNext(s: PlacementState, right: number, total: number, list: Rung[] = rungs): PlacementState {
+  const plan = placementPlan(list);
+  const rungId = s.path[s.pos];
+  const history = [...s.history, { rungId, right, total }];
+  const ok = total > 0 && right / total >= RULES.placement.passShare;
+  const all = total > 0 && right === total;
+  const lastOk = [...history].reverse().find((h) => h.total > 0 && h.right / h.total >= RULES.placement.passShare);
+  const settle = (result: string): PlacementState => ({ ...s, history, done: true, result });
+  if (s.dir === "start" || s.dir === "up") {
+    if (all) {
+      const nextUp = s.dir === "start" ? plan.up[0] : plan.up[plan.up.indexOf(rungId) + 1];
+      if (nextUp) return { ...s, history, path: [...s.path, nextUp], pos: s.pos + 1, dir: "up" };
+      return settle(rungId);
+    }
+    if (ok) return settle(rungId);
+    if (s.dir === "up") return settle(lastOk?.rungId ?? plan.start);
+    // At the start rung with half or fewer right: go down.
+    if (plan.down[0]) return { ...s, history, path: [...s.path, plan.down[0]], pos: s.pos + 1, dir: "down" };
+    return settle(list[0].id);
+  }
+  // Going down: stop at the first rung with at least 3 of 4.
+  if (ok) return settle(rungId);
+  const nextDown = plan.down[plan.down.indexOf(rungId) + 1];
+  if (nextDown) return { ...s, history, path: [...s.path, nextDown], pos: s.pos + 1, dir: "down" };
+  return settle(list[0].id);
 }

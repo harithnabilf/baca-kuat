@@ -1,7 +1,7 @@
 // Baca Kuat Worker: serves the app and a small API in front of ILMU.
 // The ILMU key stays here. Audio is never stored. Caps protect the RM20 of credit (BUILD_SPEC 4.2).
-import { ALLOWED_SPEEDS, findItem, sayText, shortHash, rungs } from "../shared/curriculum";
-import { sanitizeLineInput, systemPrompt, templateLine, userPrompt, validateRewrite } from "../shared/line";
+import { ALLOWED_SPEEDS, findItem, findRung, rungWordList, sayText, shortHash, rungs } from "../shared/curriculum";
+import { MAX_LINE, sanitizeLineInput, systemPrompt, templateLine, userPrompt, validateRewrite, withName } from "../shared/line";
 import { demoClass } from "../shared/demo";
 
 interface Env {
@@ -193,7 +193,10 @@ async function listen(req: Request, env: Env, ctx: ExecutionContext): Promise<Re
   fd.append("model", "ilmu-asr-v4.2");
   fd.append("language", "ms");
   fd.append("response_format", "json");
-  // No `prompt`: biasing the model toward the card would make it "hear" the right word.
+  // Word rungs: the rung's whole word list as the prompt (helps sounded-out reading, LEARNING_SYSTEM 8.4).
+  // Never only the card's own words: that would bias the model toward hearing the right answer.
+  const rung = findRung(new URL(req.url).searchParams.get("rung") ?? "");
+  if (rung && rung.mode === "listen" && rung.unit === "word") fd.append("prompt", rungWordList(rung));
   try {
     const r = await fetch(`${ILMU}/audio/transcriptions`, {
       method: "POST",
@@ -258,12 +261,14 @@ async function say(req: Request, env: Env, ctx: ExecutionContext): Promise<Respo
 }
 
 async function sayLine(req: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
-  const body = (await req.json().catch(() => null)) as { text?: string; lang?: string; sig?: string } | null;
-  const text = String(body?.text ?? "").trim();
+  const body = (await req.json().catch(() => null)) as { text?: string; lang?: string; sig?: string; nick?: string } | null;
+  const signed = String(body?.text ?? "").trim();
   const lang = String(body?.lang ?? "ms");
-  if (!text || text.length > 300) return json({ error: "text must be 1-300 characters" }, 400);
+  if (!signed || signed.length > MAX_LINE) return json({ error: "text too long" }, 400);
   if (!["ms", "en", "zh"].includes(lang)) return json({ error: "no ILMU voice for this language" }, 400);
-  if (body?.sig !== (await hmac(env, `${lang}\n${text}`))) return json({ error: "only lines made by this app can be spoken" }, 403);
+  if (body?.sig !== (await hmac(env, `${lang}\n${signed}`))) return json({ error: "only lines made by this app can be spoken" }, 403);
+  // The nickname is filled in here only for the voice; it never reaches the text model.
+  const text = withName(signed, String(body?.nick ?? ""));
   const ip = ipCounts(ipOf(req));
   if (ip.sayLines >= PER_IP.sayLines) return unavailable("ip-cap");
 

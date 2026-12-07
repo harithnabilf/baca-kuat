@@ -147,3 +147,41 @@ export function cardSizeFor(unit: Unit): number {
       return 4;
   }
 }
+
+// ---------- calibrated aliases (content/heard-as.json, made by scripts/calibrate.mjs) ----------
+import heardAsRaw from "../content/heard-as.json";
+
+const heardAs = heardAsRaw as unknown as Record<string, Record<string, string[]>>;
+
+/** What the listener returns when this word of this item is read correctly, if it is not the word itself. */
+export function aliasesFor(itemId: string, word: string): string[] {
+  const forItem = heardAs[itemId];
+  if (!forItem) return [];
+  const k = keyOf(word);
+  for (const [w, list] of Object.entries(forItem)) if (keyOf(w) === k) return list;
+  return [];
+}
+
+/** Sentences of a passage (split at full stops), as lists of word indices into splitWords(text). */
+export function segmentsOf(item: Item, unit: Unit): number[][] {
+  const words = splitWords(item.text);
+  if (unit !== "passage") return [words.map((_, i) => i)];
+  const segs: number[][] = [];
+  let cur: number[] = [];
+  words.forEach((w, i) => {
+    cur.push(i);
+    if (/[.!?]["”']?$/.test(w)) {
+      segs.push(cur);
+      cur = [];
+    }
+  });
+  if (cur.length) segs.push(cur);
+  return segs;
+}
+
+/** All distinct words on a rung, used as the listener's `prompt` on word rungs (LEARNING_SYSTEM 8.4). */
+export function rungWordList(rung: Rung): string {
+  const seen = new Set<string>();
+  for (const it of rung.items) for (const w of splitWords(it.text)) seen.add(normWord(w));
+  return [...seen].join(", ");
+}
