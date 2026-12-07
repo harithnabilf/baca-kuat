@@ -332,7 +332,7 @@ input.text:focus, select.text:focus { outline: none; border-color: var(--accent)
 :root { --land-bg: var(--bg-2); --tile-bg: #ffffff; --tile-shadow: 2px 4px 12px rgba(0, 0, 0, 0.08); }
 :root[data-theme="dark"] { --land-bg: #000000; --tile-bg: #1d1d1f; --tile-shadow: none; }
 .land main { background: var(--land-bg); }
-.land .hero { padding-bottom: 48px; }
+.land .hero { padding-top: 28px; padding-bottom: 28px; gap: 14px; }
 .land section.sec { padding: 56px 20px 8px; }
 .land section.sec.last { padding-bottom: 72px; }
 @media (min-width: 768px) { .land section.sec { padding: 88px 32px 8px; } .land section.sec.last { padding-bottom: 112px; } }
@@ -357,8 +357,10 @@ input.text:focus, select.text:focus { outline: none; border-color: var(--accent)
 .lang-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; padding-top: 20px; }
 .lang-row span { padding: 8px 16px; border-radius: 980px; background: var(--bg-2); font-weight: 600; font-size: 17px; }
 /* a white band of big numbers, plain colour */
-.land section.band { background: var(--tile-bg); padding: 72px 20px; }
-@media (min-width: 768px) { .land section.band { padding: 104px 32px; } }
+.land section.band { background: var(--tile-bg); padding: 36px 20px 64px; }
+@media (min-width: 768px) { .land section.band { padding: 44px 32px 96px; } }
+.band .sec-h { margin-bottom: 20px; }
+.band .big-stats { margin-top: 0; }
 .big-stats { display: grid; grid-template-columns: 1fr; gap: 36px; margin: 16px 0 40px; }
 @media (min-width: 600px) { .big-stats { grid-template-columns: repeat(2, 1fr); } }
 @media (min-width: 1000px) { .big-stats { grid-template-columns: repeat(4, 1fr); } }
