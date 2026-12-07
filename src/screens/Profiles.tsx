@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { rungs } from "../../shared/curriculum";
 import { t, uiLang, tr } from "../i18n";
 import { AVATARS, avatarEmoji, getState, newId, setState, today, useStore } from "../store";
@@ -8,7 +8,8 @@ import { LangToggle } from "./Landing";
 export function Profiles() {
   const profiles = useStore((s) => s.profiles);
   useStore((s) => s.settings.ui);
-  if (!profiles.length) return <NewProfile first />;
+  // "Cuba sekarang" goes straight in (owner, 8 Dec): the first visit gets a ready-made profile, no form.
+  if (!profiles.length) return <QuickStart />;
   return (
     <div className="shell">
       <TopBar
@@ -45,6 +46,38 @@ export function Profiles() {
   );
 }
 
+/** A first visit: make a profile called "Aina" with the cat picture and go to "how do you want to start". */
+function QuickStart() {
+  useEffect(() => {
+    if (getState().profiles.length) return navigate("/app", true);
+    const id = addProfile("Aina", AVATARS[0].id);
+    navigate(`/app/c/${id}/mula`, true);
+  }, []);
+  return null;
+}
+
+function addProfile(nick: string, avatar: string): string {
+  const id = newId();
+  setState((s) => {
+    s.profiles.push({
+      id,
+      nick,
+      avatar,
+      created: today(),
+      rungId: rungs[0].id,
+      placed: false,
+      boxes: {},
+      stars: 0,
+      stickers: [],
+      days: [],
+      sessions: [],
+      confusions: {},
+      minutes: 0,
+    });
+  });
+  return id;
+}
+
 export function NewProfile({ first }: { first?: boolean }) {
   useStore((s) => s.settings.ui);
   const count = useStore((s) => s.profiles.length);
@@ -54,24 +87,7 @@ export function NewProfile({ first }: { first?: boolean }) {
   const full = count >= 4;
   const create = () => {
     if (!clean || full) return;
-    const id = newId();
-    setState((s) => {
-      s.profiles.push({
-        id,
-        nick: clean,
-        avatar,
-        created: today(),
-        rungId: rungs[0].id,
-        placed: false,
-        boxes: {},
-        stars: 0,
-        stickers: [],
-        days: [],
-        sessions: [],
-        confusions: {},
-        minutes: 0,
-      });
-    });
+    const id = addProfile(clean, avatar);
     navigate(`/app/c/${id}/mula`, true);
   };
   return (

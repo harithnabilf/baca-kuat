@@ -16,6 +16,13 @@ Built by Claude Opus from the planning session's brief (`spec/NEXT_BUILD.md`, no
 
 Nobody could check from a build session: a child's voice, any voice into the microphone (the say step, reading a new-word card, reading a story), an iPhone, or how the new key-word clips sound.
 
+**Your requests at about 4.40am, all live (about 4.50am):**
+- The "What we know and what we do not" section and its "Next" list are off the landing. The same limits stay in the README for anyone reading the code.
+- On the path, tapping a level below yours (for example Huruf vokal once you have moved on) now opens it to show its lesson nodes: done lessons are gold stars, the rest numbered; tapping a node starts that level. Your current level shows its nodes as before, with the blue "Mula" star.
+- The tile now reads "Add to the phone's home screen" (no "light and dark mode").
+- Classes: "Buat kelas" is gone from the landing; the hero's second button is "Lihat kelas contoh" (the sample class), /guru opens the sample class too, and the parent area no longer offers to join a class (a child already in one can still leave it). "Classes for teachers" is on the planned page. Wording that promised a class code now says "a sample class shows what a teacher would see".
+- "Cuba sekarang" goes straight in: on a first visit it makes a profile called "Aina" with the cat picture, without the form, and opens "Macam mana nak mula?" (the 2-minute check or pick a level). More children can still be added.
+
 **Summary of the slices:**
 - **Slice 0, live (about 3.35am): "ayam" counts.** On the say-it-back step for letters and syllables, the check is now `saidWord` (drafted by the planning session): the exact key word, its heard forms from `content/heard-key.json` (your own "I am" is in there), or a word that sounds the same, such as "I am", "i, am" or "A, I am.". When the word was heard, the screen no longer prints what the listener wrote. Reading levels are unchanged and stay strict. Checked: 57 unit tests (four new for this), typecheck, build, and the live page loads the new script. Not checked: a real voice. You are the test: say "ayam" on **Huruf vokal**.
 - **Slice 1, live (about 3.45am): one action per screen on letters and syllables.** The "say it, then tap it" screen is gone. A card is now short exercises: **meet** (new letters only: the letter, the picture, "ayam" with the "a" picked out, the voice says "ayam"; tap the arrow), **hear** (the voice says "ayam"; tap a, e or u), **pick** (see "a"; tap the picture that starts with it), **say** ("Sebut: ayam"; practice only, two tries, Langkau). The voice now says only the key word ("emak"), never "e, emak". A wrong tap shows the right answer, says the word, and comes back once at the end of the card. The taps move the review gap; saying never does. The planner (`shared/lesson.ts`, drafted by the planning session) got its first tests (13) and two fixes: every pick choice has a picture (five key words have none, so those letters get a different exercise), and with no listener no letter is asked the same way twice. Checked: 70 unit tests, typecheck, build, a full session on Huruf vokal by tapping at phone size (meet, hear, pick, a wrong tap coming back, Langkau on the say screen, card summary, read-again card, finish screen), and on the live site the syllable level plays the key word alone (`part=key` in the network log). All 42 key-word clips and the new prompts were cached afterwards (`node scripts/warm.mjs --keys`). Not checked: the say step with a real voice, and how the 37 key-word clips sound (each is a whole word, which the voice says reliably, but nobody has listened to all of them).
@@ -31,7 +38,7 @@ Nobody could check from a build session: a child's voice, any voice into the mic
 
 Nobody has read into the live app with a real child's voice yet. The listening was tested with ILMU's own synthetic voice played through a stand-in microphone, and you said "ayam" into it at 3am. Do this before anything else, ideally on one Android phone with Chrome **and** one iPhone with Safari:
 
-1. Open the live link, tap **Cuba sekarang**, make a profile, choose **Saya pilih sendiri → Perkataan dua suku kata**. Allow the microphone. Read five words normally and count how many turn green.
+1. Open the live link, tap **Cuba sekarang** (it makes a profile called Aina for you), choose **Saya pilih sendiri → Perkataan dua suku kata**. Allow the microphone. Read five words normally and count how many turn green.
 2. Misread two on purpose ("buka" for "buku", "babu" for "dadu"). They should turn orange, show the syllables, say the word slowly, let you try once more, then **move on by themselves**.
 3. Pick **Ayat dan kefahaman** and read two sentences, then answer the question.
 4. Pick **Huruf vokal**. One thing per screen: see "a 🐔 ayam" and hear "ayam"; hear "ayam" and tap the letter it starts with; see "a" and tap the picture that starts with it; see "Sebut: ayam" and say it (or tap **Langkau**). The voice says only the key word now ("ayam", "emak"), so the "e, emak" that sounded like "a, emak" is no longer played. Listen to a few key words: if one sounds wrong, that is the item to fix.
@@ -214,25 +221,25 @@ Nobody has read into the live app with a real child's voice yet. The listening w
 
 ## 5-minute test script (for you or a real user)
 
-1. Home page → **Cuba sekarang** → name and avatar → **Buat profil**.
+1. Home page → **Cuba sekarang** (a profile called Aina is made for you, no form).
 2. **Semakan ringkas** (2 minutes), or pick a level.
 3. On a word card, misread one word on purpose. Watch: orange, syllables, slow voice, "Cuba lagi", then it moves on by itself.
 4. Finish: stars, sticker, tiles, the parent note. Switch the note to English, then 中文. Tap **Bacakan**.
 5. **Ibu bapa** (top right) → hold the lock 2 seconds → week dots, today's new and due counts, level, top confusion and tip, settings.
-6. Home → **Buat kelas** → copy the code → in the parent area, join the class → refresh the teacher page: the child appears.
+6. Home → **Lihat kelas contoh**: the sample class a teacher would see (creating and joining classes is planned).
 
 ## Video shot list: the nine-step demo path (about 90 seconds)
 
 This is the demo path from `BUILD_SPEC.md` section 2, in the order a judge will follow it.
 
 1. **Landing page**, then **Cuba sekarang** (8 s). Let the top of "Kenapa ini penting" show under the hero.
-2. **Make a child profile**: nickname and avatar, then the home: the path with "Mula", and "Ulang kaji: N" (8 s).
+2. **Cuba sekarang** goes straight in (no profile form), then the home: the path with "Mula", and "Ulang kaji: N" (8 s).
 3. **One letter or syllable lesson**: meet "ba 👕 baju", hear "baju" and tap "ba" out of three, see "ba" and tap the shirt, then "Sebut: baju" into the microphone; "Bagus!" (15 s).
 4. **One word card**: a word read right turns green; a misread word turns orange, shows its syllables, is said slowly, is tried again, and the app moves on by itself (15 s).
 5. **One sentence with its question** (10 s).
 6. **The finish screen**: stars, sticker, and "Perkataan yang saya boleh baca"; then **Cerita saya**: ILMU's three-sentence story from the child's own words, with the line saying every word was checked (12 s).
 7. **The parent area**: tomorrow's note in Bahasa Melayu and one other language, read aloud; the week; today's new and due counts (15 s).
-8. **The open demo class** in the teacher view (8 s).
+8. **The sample class** in the teacher view, from "Lihat kelas contoh" on the landing (8 s).
 9. **Light and dark mode**, and the app opening from the **home screen** (10 s).
 
 End on the live link.

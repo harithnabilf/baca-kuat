@@ -111,10 +111,17 @@ const PLANNED: { title: Two; body: Two }[] = [
     },
   },
   {
+    title: { ms: "Kelas untuk guru", en: "Classes for teachers" },
+    body: {
+      ms: "Cadangan: guru membuat kelas dan berkongsi kod 6 aksara; ibu bapa menyertai dari ruang ibu bapa; guru melihat tahap, minit dan kekeliruan setiap murid. Hari ini hanya kelas contoh dibuka.",
+      en: "Proposal: a teacher creates a class and shares a 6-character code; parents join from the parent area; the teacher sees each pupil's level, minutes and confusions. Today only the sample class is open.",
+    },
+  },
+  {
     title: { ms: "Log masuk dengan akaun sekolah", en: "Sign in with a school account" },
     body: {
-      ms: "Cadangan: guru dan ibu bapa log masuk dengan akaun sekolah supaya kelas disambung sendiri. Hari ini kod kelas 6 aksara digunakan dan tiada log masuk diperlukan, supaya sesiapa boleh mencuba.",
-      en: "Proposal: teachers and parents sign in with a school account so the class links up on its own. Today a 6-character class code is used and no sign-in is needed, so anyone can try it.",
+      ms: "Cadangan: guru dan ibu bapa log masuk dengan akaun sekolah supaya kelas disambung sendiri. Hari ini tiada apa yang perlukan log masuk, jadi sesiapa boleh mencuba.",
+      en: "Proposal: teachers and parents sign in with a school account so a class links up on its own. Today nothing needs a sign-in, so anyone can try it.",
     },
   },
   {
@@ -257,7 +264,7 @@ const COMPARE: { name: string; note?: Two; listens: Two; malay: Two; parent: Two
 const WHO: { art: string; title: Two; body: Two }[] = [
   { art: "book", title: { ms: "Kanak-kanak Tahun Satu", en: "Year One children" }, body: { ms: "Berumur 5 hingga 8 tahun dan masih belajar membaca. Setiap arahan disebut, satu perkara setiap skrin, gambar sebelum perkataan.", en: "Aged 5 to 8 and still learning to read. Every instruction is spoken, one thing per screen, pictures before words." } },
   { art: "family", title: { ms: "Ibu bapa", en: "Parents" }, body: { ms: "Dengan anak 5 hingga 8 tahun yang masih belajar membaca. Tiada akaun, tiada e-mel.", en: "With a child of 5 to 8 still learning to read. No account, no email." } },
-  { art: "teacher", title: { ms: "Guru", en: "Teachers" }, body: { ms: "Tahap, minit dan kekeliruan setiap murid melalui kod kelas 6 aksara. Tiada log masuk.", en: "Each pupil's level, minutes and confusions through a 6-character class code. No sign-in." } },
+  { art: "teacher", title: { ms: "Guru", en: "Teachers" }, body: { ms: "Kelas contoh menunjukkan apa yang guru akan lihat: tahap, minit dan kekeliruan setiap murid.", en: "A sample class shows what a teacher would see: each pupil's level, minutes and confusions." } },
 ];
 
 const WORKS: { art: string; tone: string; text: Two }[] = [
@@ -265,8 +272,8 @@ const WORKS: { art: string; tone: string; text: Two }[] = [
   { art: "search", tone: "purple", text: { ms: "Ulang kaji: kad yang perlu diulang hari ini, dijarakkan seperti Anki", en: "Ulang kaji: the cards due today, spaced like Anki" } },
   { art: "book", tone: "yellow", text: { ms: "Cerita saya: cerita pendek daripada perkataan anak sendiri, ditulis oleh ILMU", en: "Cerita saya: a short story ILMU writes from the child's own words" } },
   { art: "star", tone: "pink", text: { ms: "Bintang, album pelekat dan hari berturut", en: "Stars, sticker album and day streak" } },
-  { art: "school", tone: "indigo", text: { ms: "Kod kelas dan paparan guru, dengan kelas contoh", en: "Class code and teacher view, with a demo class" } },
-  { art: "phone", tone: "gray", text: { ms: "Tambah ke skrin utama telefon, mod cerah dan gelap", en: "Add to the phone's home screen, light and dark mode" } },
+  { art: "school", tone: "indigo", text: { ms: "Paparan guru, dengan kelas contoh", en: "A teacher's view, with a sample class" } },
+  { art: "phone", tone: "gray", text: { ms: "Tambah ke skrin utama telefon", en: "Add to the phone's home screen" } },
   { art: "buoy", tone: "teal", text: { ms: "Masih berfungsi jika ILMU tidak tersedia", en: "Still works when ILMU is unavailable" } },
 ];
 
@@ -275,40 +282,6 @@ const STAT_KEYS: Two[] = [
   { ms: "Penurunan tahunan, 2025", en: "The yearly drop, 2025" },
   { ms: "Pendaftaran awal, 2027", en: "Early entry, 2027" },
   { ms: "Bank Dunia, 2024", en: "World Bank, 2024" },
-];
-
-const LIMITS: { title: Two; body: Two }[] = [
-  {
-    title: { ms: "Belum ada kanak-kanak yang menggunakannya.", en: "No child has used it yet." },
-    body: { ms: "Suara kanak-kanak belum diuji. Pendengaran diuji dengan suara sintetik ILMU dan seorang penguji dewasa.", en: "A child's voice has not been tested. Listening was tested with ILMU's synthetic voice and one adult tester." },
-  },
-  {
-    title: { ms: "AI kadang-kadang salah dengar, lebih-lebih lagi satu perkataan.", en: "The listener mishears, more so on single words." },
-    body: { ms: "Perkataan ayam pernah didengar sebagai \"I am\". Tanda oren bermaksud belum didengar dengan jelas, bukan salah, dan ibu bapa boleh menukar mana-mana tanda.", en: "The word ayam came back as \"I am\". An orange mark means not heard clearly, not wrong, and a parent can change any mark." },
-  },
-  {
-    title: { ms: "Suara menyebut perkataan kunci, bukan bunyi huruf.", en: "The voice says a key word, not the letter sound." },
-    body: { ms: "Pada tahap huruf, suara menyebut \"emak\", bukan \"e\". Satu klip huruf didengar salah dan yang lain belum disemak dengan telinga.", en: "On letter levels the voice says \"emak\", not \"e\". One letter clip was heard wrong and the others were never checked by ear." },
-  },
-  {
-    title: { ms: "Cerita disemak perkataan demi perkataan, bukan maknanya.", en: "Stories are checked word by word, not for sense." },
-    body: { ms: "Setiap perkataan dalam cerita ILMU mesti ada dalam senarai perkataan aplikasi, tetapi sesuatu ayat masih boleh berbunyi pelik.", en: "Every word in ILMU's story must be in the app's word list, but a sentence can still come out odd." },
-  },
-  {
-    title: { ms: "Belum disemak oleh guru, belum diuji pada iPhone.", en: "Not yet checked by a teacher, or on an iPhone." },
-    body: { ms: "Senarai perkataan belum disemak oleh guru. Mikrofon pada iPhone belum diuji.", en: "The word list has not been reviewed by a teacher. The iPhone microphone has not been tested." },
-  },
-  {
-    title: { ms: "Ia tidak boleh menjanjikan anak akan pandai membaca.", en: "It cannot promise that a child will learn to read." },
-    body: { ms: "Kajian yang dirujuk adalah untuk kaedahnya (membaca dengan kuat, bantuan serta-merta, latihan pendek yang berjarak), bukan untuk aplikasi ini.", en: "The research is for the method (reading aloud, help on the spot, short spaced practice), not for this app." },
-  },
-];
-
-const NEXT: Two[] = [
-  { ms: "Percubaan kecil dengan murid Tahun Satu, dengan semakan membaca sebelum dan selepas.", en: "A small trial with Year One children, with a reading check before and after." },
-  { ms: "Bunyi huruf dirakam oleh guru.", en: "Letter sounds recorded by a teacher." },
-  { ms: "Senarai perkataan disemak oleh guru.", en: "A teacher's review of the word list." },
-  { ms: "Kalibrasi dengan suara kanak-kanak.", en: "Calibration on children's voices." },
 ];
 
 /** Live from /api/health: the ILMU balance as ILMU last reported it, and today's allowance set by this app. */
@@ -369,14 +342,14 @@ export function Landing() {
               <li>{L({ ms: "Satu tindakan setiap skrin", en: "One action per screen" })}</li>
               <li>{L({ ms: "Ulang kaji berjarak seperti Anki", en: "Spaced review like Anki" })}</li>
               <li>{L({ ms: "Nota ibu bapa dalam 4 bahasa", en: "A parent note in 4 languages" })}</li>
-              <li>{L({ ms: "Kod kelas untuk guru", en: "A class code for teachers" })}</li>
+              <li>{L({ ms: "Kelas contoh untuk guru", en: "A sample class for teachers" })}</li>
             </ul>
             <div className="row wrap" style={{ justifyContent: "center", marginTop: 8 }}>
               <Link to="/app" className="btn big">
                 {t("tryNow")}
               </Link>
-              <Link to="/guru" className="btn secondary big">
-                {L({ ms: "Buat kelas", en: "Create a class" })}
+              <Link to="/guru/demo" className="btn secondary big">
+                {tr("See the demo class", "Lihat kelas contoh")}
               </Link>
             </div>
             <p className="tiny">{L({ ms: "Tiada log masuk. Tiada e-mel. Tiada pemasangan.", en: "No login. No email. Nothing to install." })}</p>
@@ -487,8 +460,8 @@ export function Landing() {
                 eyebrow={L({ ms: "Langkah 4 · Selepas setiap sesi", en: "Step 4 · After each session" })}
                 title={L({ ms: "Satu nota untuk esok, dalam bahasa ibu bapa.", en: "One note for tomorrow, in the parent's language." })}
                 body={L({
-                  ms: "Apa yang dibaca, bunyi yang paling mengelirukan, dan 3 hingga 5 perkataan untuk dilatih. Boleh dibacakan. Guru melihat tahap setiap anak melalui kod kelas.",
-                  en: "What was read, the sound that confused most, and 3 to 5 words to practise. It can be read aloud. A teacher sees each child's level through a class code.",
+                  ms: "Apa yang dibaca, bunyi yang paling mengelirukan, dan 3 hingga 5 perkataan untuk dilatih. Boleh dibacakan. Kelas contoh menunjukkan apa yang guru akan lihat.",
+                  en: "What was read, the sound that confused most, and 3 to 5 words to practise. It can be read aloud. A sample class shows what a teacher would see.",
                 })}
               >
                 <Mock>
@@ -642,33 +615,6 @@ export function Landing() {
           </div>
         </section>
 
-        {/* Honest limits and what comes next (NEXT_BUILD slice 3) */}
-        <section className="sec" id="limits">
-          <div className="inner">
-            <Head strong={{ ms: "Apa yang kami tahu dan apa yang belum.", en: "What we know and what we do not." }} soft={{ ms: "Prototaip untuk ILMUcode: Jom Bina. Ini batasnya, dengan jujur.", en: "A prototype for ILMUcode: Jom Bina. These are its limits, plainly." }} />
-            <div className="plan-list" style={{ marginTop: 24 }}>
-              {LIMITS.map((x) => (
-                <div key={x.title.en}>
-                  <h3>{L(x.title)}</h3>
-                  <p>{L(x.body)}</p>
-                </div>
-              ))}
-            </div>
-            <div className="research" style={{ marginTop: 32 }}>
-              <h3>{L({ ms: "Seterusnya", en: "Next" })}</h3>
-              <ol>
-                {NEXT.map((x) => (
-                  <li key={x.en}>{L(x)}</li>
-                ))}
-              </ol>
-              <p className="tiny">
-                {L({ ms: "Idea lain, belum dibina: ", en: "Other ideas, none built yet: " })}
-                <Link to="/dirancang">{t("plannedPages")}</Link>
-              </p>
-            </div>
-          </div>
-        </section>
-
         <section className="sec last">
           <div className="inner">
             <Head strong={{ ms: "Privasi.", en: "Privacy." }} soft={{ ms: "Tiada rakaman disimpan. Tiada akaun.", en: "No audio stored. No accounts." }} />
@@ -687,7 +633,6 @@ function PrivacyText() {
       {[
         { art: "micOff", tone: "red", ms: "Tiada rakaman suara disimpan, di telefon atau di pelayan. Klip dihantar ke ILMU untuk ditukar kepada teks, kemudian dibuang.", en: "No audio is stored, on the phone or on the server. Clips go to ILMU to be turned into text, then dropped." },
         { art: "phone", tone: "blue", ms: "Profil disimpan di telefon ini sahaja: nama panggilan dan gambar haiwan. Tiada e-mel, tiada nama penuh.", en: "Profiles stay on this phone: a nickname and an animal picture. No email, no full name." },
-        { art: "school", tone: "indigo", ms: "Jika anda sertai kelas, pelayan hanya menyimpan kod kelas, nama panggilan, gambar, tahap, minit, kiraan kad dan kekeliruan.", en: "If you join a class, the server keeps only the class code, nickname, picture, level, minutes, card counts and confusions." },
         { art: "trash", tone: "gray", ms: "Butang \"Padam semua data\" dalam ruang ibu bapa memadam telefon dan rekod kelas anak.", en: "The \"Delete all data\" button in the parent area wipes the phone and the child's class record." },
         { art: "shield", tone: "green", ms: "Tiada analitik, tiada skrip pihak ketiga, tiada kuki.", en: "No analytics, no third-party scripts, no cookies." },
       ].map((x) => (

@@ -329,7 +329,9 @@ input.text:focus, select.text:focus { outline: none; border-color: var(--accent)
 .choices.wordset .choice { font-size: 26px; min-height: 80px; padding: 8px 4px; }
 .path { display: flex; flex-direction: column; gap: 18px; }
 .path-unit { display: flex; flex-direction: column; gap: 10px; }
-.path-line { flex-direction: row; align-items: center; gap: 10px; min-height: 52px; padding: 6px 12px; border-radius: 14px; border: 1px solid var(--line); background: var(--bg); color: var(--text); font: inherit; font-weight: 600; font-size: 17px; text-align: left; cursor: pointer; }
+.path-chev { display: inline-flex; color: var(--text-2); transform: rotate(90deg); transition: transform 0.2s; }
+.path-chev.up { transform: rotate(-90deg); }
+.path-line { display: flex; flex-direction: row; align-items: center; gap: 10px; min-height: 52px; padding: 6px 12px; border-radius: 14px; border: 1px solid var(--line); background: var(--bg); color: var(--text); font: inherit; font-weight: 600; font-size: 17px; text-align: left; cursor: pointer; }
 .path-line.locked { color: var(--text-2); font-weight: 500; background: transparent; border-color: transparent; cursor: default; }
 .path-node.locked { opacity: 0.5; cursor: default; }
 .path-head { display: flex; align-items: center; gap: 10px; margin: 0; font-weight: 600; font-size: 17px; }
@@ -339,7 +341,7 @@ input.text:focus, select.text:focus { outline: none; border-color: var(--accent)
 .path-nodes { display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 6px 0; }
 .path-node { position: relative; width: 68px; height: 68px; border-radius: 50%; border: 0; display: inline-flex; align-items: center; justify-content: center; font-size: 22px; font-weight: 700; cursor: pointer; background: var(--bg); color: var(--text-2); box-shadow: inset 0 0 0 3px var(--line), 0 5px 0 var(--line); touch-action: manipulation; }
 .path-node svg { width: 30px; height: 30px; }
-.path-node.done { background: var(--good-line); color: #fff; box-shadow: 0 5px 0 var(--good); }
+.path-node.done { background: #ffb800; color: #fff; box-shadow: 0 5px 0 #c98a00; }
 .path-node.current { background: var(--accent); color: var(--on-accent); box-shadow: 0 5px 0 rgba(0, 0, 0, 0.25); width: 80px; height: 80px; }
 .path-node { transform: translateX(var(--x, 0px)); }
 .path-node:active { transform: translateX(var(--x, 0px)) translateY(3px); }

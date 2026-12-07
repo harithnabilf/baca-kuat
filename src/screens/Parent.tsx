@@ -336,34 +336,17 @@ function ChildCard({ p }: { p: Profile }) {
         )}
       </div>
 
-      <div className="stack" style={{ gap: 8 }}>
-        <span style={{ fontWeight: 600, fontSize: 15 }}>{t("classCode")}</span>
-        {p.classCode ? (
+      {/* Joining a class is planned now; a child who already joined one can still leave it. */}
+      {p.classCode && (
+        <div className="stack" style={{ gap: 8 }}>
+          <span style={{ fontWeight: 600, fontSize: 15 }}>{t("classCode")}</span>
           <div className="row wrap">
             <span className="pill">{t("joined")}: {p.className ?? ""} · {p.classCode}</span>
             <button className="btn ghost" onClick={() => void leave()}>{t("leave")}</button>
           </div>
-        ) : (
-          <>
-            <div className="row">
-              <input
-                className="text grow"
-                style={{ minWidth: 0, textTransform: "uppercase", letterSpacing: "0.12em" }}
-                value={code}
-                maxLength={6}
-                placeholder="ABC234"
-                aria-label={t("classCode")}
-                autoCapitalize="characters"
-                autoComplete="off"
-                onChange={(e) => setCode(e.target.value)}
-              />
-              <button className="btn" onClick={() => void join()}>{t("join")}</button>
-            </div>
-            <span className="tiny">{t("classCodeHint")}</span>
-          </>
-        )}
-        {msg && <span className="small" style={{ color: "var(--try)" }}>{msg}</span>}
-      </div>
+          {msg && <span className="small" style={{ color: "var(--try)" }}>{msg}</span>}
+        </div>
+      )}
 
       <button
         className="btn ghost"

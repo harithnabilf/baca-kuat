@@ -10,7 +10,7 @@ Student prototype for ILMUcode: Jom Bina (YTL AI Labs), December 2026. **Not a M
 
 - **Children aged 5 to 8** who are learning to read Bahasa Melayu, especially before and during Year One.
 - **Parents** who want to help for a few minutes a day. Young children lose focus quickly, so the parent's job is to keep the child going, not to check every word. Many parents are more at home in English, Chinese or Tamil than in Malay, so the note comes in their language.
-- **Teachers**, optionally: a class code shows each child's level, minutes and most frequent confusions, with nothing else collected.
+- **Teachers**: a sample class at [/guru/demo](https://baca-kuat.harithnabilf.workers.dev/guru/demo) shows what a teacher would see (each child's level, minutes and most frequent confusions). Creating and joining classes with a 6-character code is built but switched off on the site and listed as planned, because a judge could not test it alone.
 
 Why it matters: in 2025, 48,636 Year One pupils had still not mastered reading, writing and counting, and the yearly fall had slowed to 1,041 (Deputy Education Minister, Dewan Rakyat, 28 Oct 2026, reported by [The Star](https://www.thestar.com.my/news/nation/2026/10/28/progress-in-tackling-year-one-pupils039-basic-skills-issues-has-slowed-dewan-rakyat-told)). School starts again on 4 January 2027, so December is practice time at home. Duolingo's course list has Indonesian but no Malay (checked 8 December 2026).
 
@@ -39,7 +39,8 @@ The learning rules (boxes, review days, placement, when a level is passed, the p
 - A slow Malay voice for every item and every word of every sentence, and the spoken prompts (`ilmu-tts-v2.1`), cached so each text is made once.
 - Parent note in Bahasa Melayu, English, Chinese and Tamil: built from numbers and card ids only, rewritten by `ilmu-mini-v3.3` for Bahasa Melayu, English and Chinese, checked, and read aloud. The child's nickname is added on the phone and never sent to the model. Tamil uses the written template and the phone's own voice.
 - Parent area behind a 2-second hold: week view with one rest day a week, minutes, words the child can read, top confusion with a tip, level − / ＋, an optional parent-marked mode (off by default), spoken prompts on or off, theme, languages, how to add the app to the home screen, and delete everything.
-- Teacher view: create a class, share the 6-character code, see each child's level, minutes and confusions. Open demo class with sample data at [/guru/demo](https://baca-kuat.harithnabilf.workers.dev/guru/demo).
+- Teacher view: a sample class with made-up pupils at [/guru/demo](https://baca-kuat.harithnabilf.workers.dev/guru/demo) (and at /guru). Creating a class and joining it from the parent area are planned; the Worker routes for them remain.
+- "Cuba sekarang" goes straight in: the first visit gets a ready-made profile ("Aina", the cat) and lands on "how do you want to start"; more children can be added from the profiles screen.
 - **Add to home screen** on Android and iPhone: a web app manifest, PNG icons and an apple-touch-icon. No service worker and no offline mode: the listening runs on ILMU's servers, so the app needs the internet.
 - Works when ILMU does not: the browser's own speech recognition and voice. If there is no listener at all (or the microphone is refused), letters and syllables still work by tapping, and the reading levels switch to parent-marked for that session, with one line saying why. The parent note falls back to the written template.
 - Light by default with a dark-mode button, phone and laptop, Bahasa Melayu and English interface. **The Bahasa Melayu interface text is written by ILMU** (see below).

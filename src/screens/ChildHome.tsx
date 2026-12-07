@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { loc, plainSkill, rungs } from "../../shared/curriculum";
 import { dueCount } from "../../shared/scheduler";
 import { pathFor } from "../../shared/path";
@@ -94,51 +95,65 @@ export function ChildHome({ pid }: { pid: string }) {
 const ZIG = [0, 44, 64, 44, 0, -44, -64, -44];
 
 /**
- * The levels as a path. The current level shows one node per lesson (a new card): done ones ticked, "Mula" on
- * the next, later ones locked. Levels below fold to one line each (tap to practise); levels above are locked.
+ * The levels as a path. The child's level shows one node per lesson (a new card): done ones ticked, "Mula" on
+ * the next, later ones locked. Levels below fold to one line each and open to show their nodes when tapped
+ * (owner, 8 Dec); a node starts that level. Levels above are locked.
  */
 function Path({ pid }: { pid: string }) {
   const p = useProfile(pid)!;
   const lang = uiLang();
   const cur = rungIdxOf(p);
   const units = pathFor(p.boxes, cur);
+  const [opened, setOpened] = useState<Set<string>>(() => new Set());
   const start = (id: string) => navigate(`/app/c/${pid}/baca?rung=${encodeURIComponent(id)}`);
+  const toggle = (id: string) =>
+    setOpened((s) => {
+      const n = new Set(s);
+      if (n.has(id)) n.delete(id);
+      else n.add(id);
+      return n;
+    });
   return (
     <div className="path">
       {units.map((u) => {
         // The child's level always shows its nodes, even when every lesson is done but the level is not passed yet.
         const current = u.index === cur;
+        const open = current || opened.has(u.rung.id);
         const doneCount = u.nodes.filter((n) => n === "done").length;
-        if (!current) {
-          return (
-            <button key={u.rung.id} className={`path-unit path-line ${u.locked ? "locked" : ""}`} disabled={u.locked} onClick={() => start(u.rung.id)}>
-              <span className="path-num">{u.passed ? "✓" : u.locked ? <Icon.lock /> : u.index + 1}</span>
-              <span className="grow">{loc(u.rung.name, lang)}</span>
-              {!u.locked && <span className="small muted">{doneCount}/{u.nodes.length}</span>}
-            </button>
-          );
-        }
+        const head = (
+          <>
+            <span className="path-num">{u.passed ? "✓" : u.locked ? <Icon.lock /> : u.index + 1}</span>
+            <span className="grow">{loc(u.rung.name, lang)}</span>
+            {!u.locked && !current && <span className="small muted">{doneCount}/{u.nodes.length}</span>}
+            {!u.locked && !current && <span className={`path-chev ${open ? "up" : ""}`} aria-hidden="true"><Icon.chev /></span>}
+          </>
+        );
         return (
           <div key={u.rung.id} className="path-unit">
-            <p className="path-head">
-              <span className="path-num">{u.index + 1}</span>
-              {loc(u.rung.name, lang)}
-            </p>
-            <div className="path-nodes">
-              {u.nodes.map((st, k) => (
-                <button
-                  key={k}
-                  className={`path-node ${st}`}
-                  style={{ "--x": `${ZIG[k % ZIG.length]}px` } as React.CSSProperties}
-                  disabled={st === "locked"}
-                  onClick={() => start(u.rung.id)}
-                  aria-label={`${loc(u.rung.name, lang)} ${k + 1}${st === "done" ? " ✓" : st === "current" ? `, ${tr("Start", "Mula")}` : ""}`}
-                >
-                  {st === "done" ? <Icon.tick /> : st === "current" ? <Icon.star /> : st === "locked" ? <Icon.lock /> : k + 1}
-                  {st === "current" && <span className="path-start">{tr("Start", "Mula")}</span>}
-                </button>
-              ))}
-            </div>
+            {current ? (
+              <p className="path-head">{head}</p>
+            ) : (
+              <button className={`path-line ${u.locked ? "locked" : ""}`} disabled={u.locked} aria-expanded={open} onClick={() => toggle(u.rung.id)}>
+                {head}
+              </button>
+            )}
+            {open && (
+              <div className="path-nodes">
+                {u.nodes.map((st, k) => (
+                  <button
+                    key={k}
+                    className={`path-node ${st}`}
+                    style={{ "--x": `${ZIG[k % ZIG.length]}px` } as React.CSSProperties}
+                    disabled={st === "locked"}
+                    onClick={() => start(u.rung.id)}
+                    aria-label={`${loc(u.rung.name, lang)} ${k + 1}${st === "done" ? " ✓" : st === "current" ? `, ${tr("Start", "Mula")}` : ""}`}
+                  >
+                    {st === "done" ? <Icon.star /> : st === "current" ? <Icon.star /> : st === "locked" ? <Icon.lock /> : k + 1}
+                    {st === "current" && <span className="path-start">{tr("Start", "Mula")}</span>}
+                  </button>
+                ))}
+              </div>
+            )}
           </div>
         );
       })}

@@ -8,7 +8,7 @@ import { ChildHome, Album, StartChoice } from "./screens/ChildHome";
 import { Session } from "./screens/Session";
 import { Story } from "./screens/Story";
 import { ParentArea } from "./screens/Parent";
-import { TeacherHome, ClassView } from "./screens/Teacher";
+import { ClassView } from "./screens/Teacher";
 import { setPromptsMuted, unlockAudio } from "./engines";
 
 export default function App() {
@@ -33,7 +33,8 @@ export default function App() {
   if (a === "terma") return <Terms />;
   if (a === "ibubapa") return <ParentArea />;
   if (a === "guru") {
-    if (!b) return <TeacherHome />;
+    // Creating a class is a planned feature now (owner, 8 Dec): /guru opens the sample class.
+    if (!b) return <ClassView code="demo" />;
     return <ClassView code={b} />;
   }
   if (a === "app") {

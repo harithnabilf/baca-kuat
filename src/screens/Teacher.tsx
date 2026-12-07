@@ -164,7 +164,7 @@ export function ClassView({ code: raw }: { code: string }) {
               </div>
               {data.demo ? (
                 <p className="muted body-text">
-                  {tr("This is a demo class with made-up pupils, so anyone can see what a teacher sees. Create your own class on the previous page.", "Ini kelas contoh dengan murid rekaan, supaya sesiapa boleh melihat apa yang guru lihat. Buat kelas anda sendiri di halaman sebelum ini.")}
+                  {tr("This is a sample class with made-up pupils, so anyone can see what a teacher would see. Creating your own class is planned.", "Ini kelas contoh dengan murid rekaan, supaya sesiapa boleh lihat apa yang guru akan lihat. Membuat kelas sendiri sedang dirancang.")}
                 </p>
               ) : (
                 <div className="card stack">
