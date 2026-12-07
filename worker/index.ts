@@ -39,6 +39,7 @@ const mem = {
   balance: null as { myr: number; at: string } | null,
   balanceDirty: false,
   balanceReadAt: 0,
+  balanceSavedAt: 0,
 };
 
 // ILMU sends the account's pay-as-you-go balance (MYR, before the call, up to a minute old) in a header on
@@ -90,8 +91,10 @@ async function loadTotals(env: Env): Promise<Totals> {
 }
 
 async function flush(env: Env, force = false): Promise<void> {
-  if (mem.balanceDirty && mem.balance) {
+  // At most one KV write a minute per isolate for the balance (KV writes are limited; the value is a minute old anyway).
+  if (mem.balanceDirty && mem.balance && Date.now() - mem.balanceSavedAt > 60_000) {
     mem.balanceDirty = false;
+    mem.balanceSavedAt = Date.now();
     await env.BK.put(BALANCE_KEY, JSON.stringify(mem.balance)).catch(() => {});
   }
   const d = mem.delta;

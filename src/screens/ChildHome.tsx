@@ -93,41 +93,55 @@ export function ChildHome({ pid }: { pid: string }) {
 // Zig-zag offsets for the path's nodes, in px.
 const ZIG = [0, 44, 64, 44, 0, -44, -64, -44];
 
-/** The levels as a path: one node per lesson (a new card). Ticked when done, "Mula" on the next one, locked above. */
+/**
+ * The levels as a path. The current level shows one node per lesson (a new card): done ones ticked, "Mula" on
+ * the next, later ones locked. Levels below fold to one line each (tap to practise); levels above are locked.
+ */
 function Path({ pid }: { pid: string }) {
   const p = useProfile(pid)!;
   const lang = uiLang();
-  const units = pathFor(p.boxes, rungIdxOf(p));
-  let n = 0;
+  const cur = rungIdxOf(p);
+  const units = pathFor(p.boxes, cur);
+  const start = (id: string) => navigate(`/app/c/${pid}/baca?rung=${encodeURIComponent(id)}`);
   return (
     <div className="path">
-      {units.map((u) => (
-        <div key={u.rung.id} className={`path-unit ${u.locked ? "locked" : ""}`}>
-          <p className="path-head">
-            <span className="path-num">{u.passed ? "✓" : u.locked ? <Icon.lock /> : u.index + 1}</span>
-            {loc(u.rung.name, lang)}
-          </p>
-          {!u.locked && (
+      {units.map((u) => {
+        // The child's level always shows its nodes, even when every lesson is done but the level is not passed yet.
+        const current = u.index === cur;
+        const doneCount = u.nodes.filter((n) => n === "done").length;
+        if (!current) {
+          return (
+            <button key={u.rung.id} className={`path-unit path-line ${u.locked ? "locked" : ""}`} disabled={u.locked} onClick={() => start(u.rung.id)}>
+              <span className="path-num">{u.passed ? "✓" : u.locked ? <Icon.lock /> : u.index + 1}</span>
+              <span className="grow">{loc(u.rung.name, lang)}</span>
+              {!u.locked && <span className="small muted">{doneCount}/{u.nodes.length}</span>}
+            </button>
+          );
+        }
+        return (
+          <div key={u.rung.id} className="path-unit">
+            <p className="path-head">
+              <span className="path-num">{u.index + 1}</span>
+              {loc(u.rung.name, lang)}
+            </p>
             <div className="path-nodes">
-              {u.nodes.map((st, k) => {
-                const x = ZIG[n++ % ZIG.length];
-                return (
-                  <button
-                    key={k}
-                    className={`path-node ${st}`}
-                    style={{ "--x": `${x}px` } as React.CSSProperties}
-                    onClick={() => navigate(`/app/c/${pid}/baca?rung=${encodeURIComponent(u.rung.id)}`)}
-                    aria-label={`${loc(u.rung.name, lang)} ${k + 1}${st === "done" ? " ✓" : st === "current" ? `, ${tr("Start", "Mula")}` : ""}`}
-                  >
-                    {st === "done" ? <Icon.tick /> : st === "current" ? <Icon.star /> : k + 1}
-                    {st === "current" && <span className="path-start">{tr("Start", "Mula")}</span>}
-                  </button>
-                );
-              })}
+              {u.nodes.map((st, k) => (
+                <button
+                  key={k}
+                  className={`path-node ${st}`}
+                  style={{ "--x": `${ZIG[k % ZIG.length]}px` } as React.CSSProperties}
+                  disabled={st === "locked"}
+                  onClick={() => start(u.rung.id)}
+                  aria-label={`${loc(u.rung.name, lang)} ${k + 1}${st === "done" ? " ✓" : st === "current" ? `, ${tr("Start", "Mula")}` : ""}`}
+                >
+                  {st === "done" ? <Icon.tick /> : st === "current" ? <Icon.star /> : st === "locked" ? <Icon.lock /> : k + 1}
+                  {st === "current" && <span className="path-start">{tr("Start", "Mula")}</span>}
+                </button>
+              ))}
             </div>
-          )}
-        </div>
-      ))}
+          </div>
+        );
+      })}
     </div>
   );
 }

@@ -20,9 +20,9 @@ export function lessonsIn(rung: Rung): number {
 }
 
 /**
- * One unit per level. Levels above the child's current one are locked. In an open level, a lesson is done when
- * as many of the level's items have been read as that lesson and the ones before it hold; on the current level
- * the first lesson not done is "current" ("Mula"); other lessons are open.
+ * One unit per level. Levels above the child's current one are locked. A lesson is done when as many of the
+ * level's items have been read as that lesson and the ones before it hold. On the current level the first lesson
+ * not done is "current" ("Mula") and the ones after it are locked; on levels below, lessons not done are open.
  */
 export function pathFor(boxes: Boxes, currentIdx: number, list: Rung[] = allRungs): PathUnit[] {
   return list.map((rung, index) => {
@@ -34,7 +34,7 @@ export function pathFor(boxes: Boxes, currentIdx: number, list: Rung[] = allRung
     const nodes: NodeState[] = Array.from({ length: n }, (_, k) => {
       if (locked) return "locked";
       if (k < done) return "done";
-      if (index === currentIdx && k === done) return "current";
+      if (index === currentIdx) return k === done ? "current" : "locked";
       return "open";
     });
     return { rung, index, passed: rungPassed(rung, boxes), locked, nodes };

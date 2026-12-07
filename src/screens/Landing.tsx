@@ -261,7 +261,9 @@ const WHO: { art: string; title: Two; body: Two }[] = [
 ];
 
 const WORKS: { art: string; tone: string; text: Two }[] = [
-  { art: "levels", tone: "green", text: { ms: "14 tahap, semakan 2 minit dan ulang kaji berjarak", en: "14 levels, a 2-minute check and spaced review" } },
+  { art: "levels", tone: "green", text: { ms: "14 tahap sebagai satu laluan, dengan semakan 2 minit", en: "14 levels as a path, with a 2-minute check" } },
+  { art: "search", tone: "purple", text: { ms: "Ulang kaji: kad yang perlu diulang hari ini, dijarakkan seperti Anki", en: "Ulang kaji: the cards due today, spaced like Anki" } },
+  { art: "book", tone: "yellow", text: { ms: "Cerita saya: cerita pendek daripada perkataan anak sendiri, ditulis oleh ILMU", en: "Cerita saya: a short story ILMU writes from the child's own words" } },
   { art: "star", tone: "pink", text: { ms: "Bintang, album pelekat dan hari berturut", en: "Stars, sticker album and day streak" } },
   { art: "school", tone: "indigo", text: { ms: "Kod kelas dan paparan guru, dengan kelas contoh", en: "Class code and teacher view, with a demo class" } },
   { art: "phone", tone: "gray", text: { ms: "Tambah ke skrin utama telefon, mod cerah dan gelap", en: "Add to the phone's home screen, light and dark mode" } },
@@ -287,6 +289,10 @@ const LIMITS: { title: Two; body: Two }[] = [
   {
     title: { ms: "Suara menyebut perkataan kunci, bukan bunyi huruf.", en: "The voice says a key word, not the letter sound." },
     body: { ms: "Pada tahap huruf, suara menyebut \"emak\", bukan \"e\". Satu klip huruf didengar salah dan yang lain belum disemak dengan telinga.", en: "On letter levels the voice says \"emak\", not \"e\". One letter clip was heard wrong and the others were never checked by ear." },
+  },
+  {
+    title: { ms: "Cerita disemak perkataan demi perkataan, bukan maknanya.", en: "Stories are checked word by word, not for sense." },
+    body: { ms: "Setiap perkataan dalam cerita ILMU mesti ada dalam senarai perkataan aplikasi, tetapi sesuatu ayat masih boleh berbunyi pelik.", en: "Every word in ILMU's story must be in the app's word list, but a sentence can still come out odd." },
   },
   {
     title: { ms: "Belum disemak oleh guru, belum diuji pada iPhone.", en: "Not yet checked by a teacher, or on an iPhone." },
@@ -782,8 +788,8 @@ const POLICY: { h: Two; p: Two[] }[] = [
     h: { ms: "Cerita saya", en: "My story" },
     p: [
       {
-        ms: "Untuk \"Cerita saya\", telefon hanya menghantar nombor kad perkataan yang sudah dibaca. Pelayan mencari perkataan itu sendiri dan menghantarnya kepada model teks ILMU. Tiada nama, nama panggilan atau teks bebas dihantar, dan cerita tidak disimpan.",
-        en: "For \"My story\", the phone sends only the card numbers of words already read. The server looks the words up itself and sends them to ILMU's text model. No name, nickname or free text is sent, and the story is not stored.",
+        ms: "Untuk \"Cerita saya\", telefon hanya menghantar nombor kad perkataan yang sudah dibaca. Pelayan mencari perkataan itu sendiri dan menghantarnya kepada model teks ILMU. Tiada nama, nama panggilan atau teks bebas dihantar. Cerita tidak disimpan bersama apa-apa tentang anak; audionya disimpan dalam cache seperti audio kad.",
+        en: "For \"My story\", the phone sends only the card numbers of words already read. The server looks the words up itself and sends them to ILMU's text model. No name, nickname or free text is sent. The story is not stored with anything about the child; its spoken audio is cached like the cards' audio.",
       },
     ],
   },

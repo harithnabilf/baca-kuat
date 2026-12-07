@@ -2,7 +2,7 @@
 // already read; the Worker checks every word against the app's own word list before the child sees it.
 // The child reads it aloud and the listener marks it sentence by sentence (the passage reading screen).
 // It earns a star and never moves a review gap. Only item ids leave the phone; the nickname never does.
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { registerItem } from "../../shared/curriculum";
 import { childWords, fallbackStory, readWordIds, storyItem } from "../../shared/story";
 import { pickListenEngine, stopAudio, type ListenEngine } from "../engines";
@@ -21,6 +21,13 @@ export function Story({ pid }: { pid: string }) {
   const [engine, setEngine] = useState<ListenEngine | null>(null);
   const [reading, setReading] = useState(false);
   const [done, setDone] = useState(false);
+  // The story as a made-up passage item, built once per story and made findable for the voice.
+  const story = useMemo(() => {
+    if (!got) return null;
+    const x = storyItem(got.sentences);
+    registerItem(x.item, x.rung);
+    return x;
+  }, [got]);
 
   useEffect(() => {
     const p = getState().profiles.find((x) => x.id === pid);
@@ -61,8 +68,6 @@ export function Story({ pid }: { pid: string }) {
     );
   }
 
-  const story = got ? storyItem(got.sentences) : null;
-  if (story) registerItem(story.item, story.rung);
   const note = got?.ai
     ? trf("ILMU wrote this story from words {name} has already read. Every word was checked against the app's word list.", "ILMU menulis cerita ini daripada perkataan yang {name} sudah baca. Setiap perkataan disemak dengan senarai perkataan aplikasi.", { name: profile.nick })
     : tr("A sentence from the app's own cards, with a word your child has read.", "Satu ayat daripada kad aplikasi sendiri, dengan perkataan yang anak anda sudah baca.");
