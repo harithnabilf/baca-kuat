@@ -9,6 +9,7 @@
 Built by Claude Opus from the planning session's brief. Each slice was shipped on its own; this list says which are live.
 
 - **Slice 0, live (about 3.35am): "ayam" counts.** On the say-it-back step for letters and syllables, the check is now `saidWord` (drafted by the planning session): the exact key word, its heard forms from `content/heard-key.json` (your own "I am" is in there), or a word that sounds the same, such as "I am", "i, am" or "A, I am.". When the word was heard, the screen no longer prints what the listener wrote. Reading levels are unchanged and stay strict. Checked: 57 unit tests (four new for this), typecheck, build, and the live page loads the new script. Not checked: a real voice. You are the test: say "ayam" on **Huruf vokal**.
+- **Slice 1, live (about 4.45am): one action per screen on letters and syllables.** The "say it, then tap it" screen is gone. A card is now short exercises: **meet** (new letters only: the letter, the picture, "ayam" with the "a" picked out, the voice says "ayam"; tap the arrow), **hear** (the voice says "ayam"; tap a, e or u), **pick** (see "a"; tap the picture that starts with it), **say** ("Sebut: ayam"; practice only, two tries, Langkau). The voice now says only the key word ("emak"), never "e, emak". A wrong tap shows the right answer, says the word, and comes back once at the end of the card. The taps move the review gap; saying never does. The planner (`shared/lesson.ts`, drafted by the planning session) got its first tests (13) and two fixes: every pick choice has a picture (five key words have none, so those letters get a different exercise), and with no listener no letter is asked the same way twice. Checked: 70 unit tests, typecheck, build, a full session on Huruf vokal by tapping at phone size (meet, hear, pick, a wrong tap coming back, Langkau on the say screen, card summary, read-again card, finish screen), and the key-word clip on the live site. Not checked: the say step with a real voice, and how the 37 key-word clips sound (each is a whole word, which the voice says reliably, but nobody has listened to all of them).
 
 ## Check this first (10 minutes, on your own phones)
 
@@ -17,7 +18,7 @@ Nobody has read into the live app with a real child's voice yet. The listening w
 1. Open the live link, tap **Cuba sekarang**, make a profile, choose **Saya pilih sendiri → Perkataan dua suku kata**. Allow the microphone. Read five words normally and count how many turn green.
 2. Misread two on purpose ("buka" for "buku", "babu" for "dadu"). They should turn orange, show the syllables, say the word slowly, let you try once more, then **move on by themselves**.
 3. Pick **Ayat dan kefahaman** and read two sentences, then answer the question.
-4. Pick **Huruf vokal** and listen to a few letters (start with the ones marked in the table below). The voice says "a, ayam", the child says it back (or taps **Langkau**), then taps the letter they heard out of three. The learning spec warns the voice might say some letters by their English names. If it does, those cards need a different `say` text in `content/curriculum.json` (planning session's file).
+4. Pick **Huruf vokal**. One thing per screen: see "a 🐔 ayam" and hear "ayam"; hear "ayam" and tap the letter it starts with; see "a" and tap the picture that starts with it; see "Sebut: ayam" and say it (or tap **Langkau**). The voice says only the key word now ("ayam", "emak"), so the "e, emak" that sounded like "a, emak" is no longer played. Listen to a few key words: if one sounds wrong, that is the item to fix.
 5. Listen to the spoken prompts ("Tekan dan baca", "Bagus!", "Cuba lagi", "Dengar dulu", "Tekan yang kamu dengar", "Cukup untuk hari ini. Jumpa esok."). If one sounds unnatural, job 3 in `ILMUCODE_TASKS.md` is for that.
 6. **Add to home screen** on both phones (Android: Chrome menu ⋮ → Add to Home screen; iPhone: Share → Add to Home Screen). It should open full screen with the blue "B" icon. **Then do one reading session from the home-screen icon**: the microphone in a home-screen app on iPhone is the part most likely to misbehave, and I could not test it without a phone.
 
@@ -128,7 +129,7 @@ Nobody has listened to these clips yet. I sent each cached clip (exactly what th
 |---|---|
 | Landing (light and dark, phone and laptop), footer, Privacy Policy, Terms of Use | Live, screenshots |
 | Profile without email, level picker in plain words | Live, phone size |
-| Letters: hear, say it back (or Langkau), tap one of three; a wrong tap shows the right one and the letter comes back once | Live, phone size; unit tests for the choices (always 3 different, one a single letter away when possible) |
+| Letters and syllables, one action per screen: meet, hear (tap the letter it starts with), pick (tap the picture), say (practice, Langkau); a wrong tap shows the right one and comes back once at the end of the card | A full session by tapping at phone size (8 Dec, about 4.40am); 13 unit tests for the planner and 3 for the choices. The say step was not tried with a voice |
 | Sentences: read, all green, question; misread twice → orange, syllables, slow voice, "Cuba lagi", then moves on by itself; wrong answer highlights the answer words | Live, phone size, real ILMU listener with a stand-in microphone playing ILMU's voice |
 | Card summary with parent flip, read-again card, finish screen with tiles, sticker and the ILMU-rewritten note with read-aloud | Live, same run |
 | Parent area: 2-second touch hold (pointer events), week, level, top confusion and tip, last note, example reward, settings, mute switch, home-screen how-to | Live, phone size |
@@ -152,9 +153,9 @@ Nobody has listened to these clips yet. I sent each cached clip (exactly what th
 1. **Alias safety rule.** Calibration produced 87 "heard as" spellings. 27 could have let a real misreading turn green ("kaca" for "kacang", "bintu" for "pintu", "semua" for "semut"), so I dropped them by rule (`riskyAlias` in `shared/align.ts`); 60 remain. A correct "kacang" heard as "kaca" now goes orange and comes back tomorrow.
 2. **Asking to hear a word before reading counts as help**, so it is not "right on the first try" on reading levels.
 3. **Placement** uses 4 words per word level but **2 sentences** and **1 passage**, to stay near 2 minutes.
-4. **The tap step replays the full cached clip** ("a, ayam"), not the bare letter: a bare letter would need new audio nobody has heard, and could come out as an English letter name. The key word helps the child, which is the point at this stage.
-5. **The say-it-back step on letters has a "Langkau" (skip) button** and only one try, so a shy child never gets stuck.
-6. **A wrong tap brings the item back once** later in the same card; the second result is the one that counts.
+4. **Superseded 8 Dec (slice 1):** the voice now says only the key word on letter levels (`/api/say?part=key`), never the bare letter or "a, ayam".
+5. **The say step on letters has a "Langkau" (skip) button** and two tries, so a shy child never gets stuck.
+6. **A wrong tap brings the exercise back once** at the end of the same card; the second answer is the one that counts.
 7. **When there is no listener at all** (or the microphone is refused), reading levels switch to parent-marked for that session, as the learning spec says. The line on screen says why and how to allow the microphone. It is the only case where a parent marks.
 8. **A wrong answer to a comprehension question waits for the child's "Seterusnya"** so they can look at the highlighted answer; everything else moves on by itself.
 9. **The progress bar replaced the dots** the learning spec mentions, because you asked for a Duolingo feel.
@@ -192,7 +193,7 @@ This is the demo path from `BUILD_SPEC.md` section 2, in the order a judge will 
 
 1. **Landing page**, then **Cuba sekarang** (8 s). Let the top of "Kenapa ini penting" show under the hero.
 2. **Make a child profile**: nickname and avatar (6 s).
-3. **One letter or syllable**: the voice says "ba, baju", the child says it back, then taps "ba" out of three; "Bagus!" (12 s).
+3. **One letter or syllable lesson**: meet "ba 👕 baju", hear "baju" and tap "ba" out of three, see "ba" and tap the shirt, then "Sebut: baju" into the microphone; "Bagus!" (15 s).
 4. **One word card**: a word read right turns green; a misread word turns orange, shows its syllables, is said slowly, is tried again, and the app moves on by itself (15 s).
 5. **One sentence with its question** (10 s).
 6. **The finish screen**: stars, sticker, and "Perkataan yang saya boleh baca" (6 s).

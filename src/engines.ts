@@ -1,5 +1,6 @@
 // Speech in and out. ILMU first, then the browser's own speech, then the parent's taps.
-import { findItem, sayText, shortHash } from "../shared/curriculum";
+import { findItem, sayText, shortHash, type Item } from "../shared/curriculum";
+import { keyWordOf } from "../shared/choices";
 import { PROMPTS, type PromptKey } from "../shared/prompts";
 
 export interface Health {
@@ -222,30 +223,39 @@ export function speakBrowser(text: string, lang: string, rate: number, onProgres
   });
 }
 
-export function sayUrl(itemId: string, w?: number, speed = 0.8): string {
+/** What the voice says for an item: the whole `say` text, one word of it, or (key) only the key word. */
+function spokenText(item: Item, w?: number, key?: boolean): string {
+  return key ? keyWordOf(item) : sayText(item, w);
+}
+
+export function sayUrl(itemId: string, w?: number, speed = 0.8, key = false): string {
   const found = findItem(itemId);
-  const text = found ? sayText(found.item, w) : "";
+  const text = found ? spokenText(found.item, w, key) : "";
   const q = new URLSearchParams({ item: itemId, speed: String(speed), v: shortHash(text) });
-  if (w !== undefined) q.set("w", String(w));
+  if (key) q.set("part", "key");
+  else if (w !== undefined) q.set("w", String(w));
   return `/api/say?${q}`;
 }
 
 export type VoiceUsed = "ilmu" | "browser";
 
-/** Speak one curriculum item (or one word of it) slowly. Falls back to the browser voice. */
-export async function sayItem(itemId: string, opts: { w?: number; speed?: number; onProgress?: (f: number) => void } = {}): Promise<VoiceUsed> {
+/**
+ * Speak one curriculum item (or one word of it) slowly. Falls back to the browser voice.
+ * `key`: only the key word of a letter or syllable item ("ayam", not "a, ayam").
+ */
+export async function sayItem(itemId: string, opts: { w?: number; speed?: number; key?: boolean; onProgress?: (f: number) => void } = {}): Promise<VoiceUsed> {
   const speed = opts.speed ?? 0.8;
   const found = findItem(itemId);
   if (!found) return "browser";
   if (speakEngine() === "ilmu") {
     try {
-      await playUrl(sayUrl(itemId, opts.w, speed), opts.onProgress);
+      await playUrl(sayUrl(itemId, opts.w, speed, opts.key), opts.onProgress);
       return "ilmu";
     } catch {
       sessionDown.speak = true;
     }
   }
-  await speakBrowser(sayText(found.item, opts.w), "ms", speed === 1 ? 0.95 : 0.75, opts.onProgress);
+  await speakBrowser(spokenText(found.item, opts.w, opts.key), "ms", speed === 1 ? 0.95 : 0.75, opts.onProgress);
   return "browser";
 }
 

@@ -312,11 +312,24 @@ input.text:focus, select.text:focus { outline: none; border-color: var(--accent)
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
 
-/* ---------- letters and syllables: hear, say it back, tap the one you heard ---------- */
+/* ---------- letters and syllables: one action per screen (meet, hear, pick, say) ---------- */
 .echo-item { display: flex; flex-direction: column; align-items: center; gap: 10px; }
 .echo-text { font-size: 96px; font-weight: 600; line-height: 1; letter-spacing: -0.02em; }
-.echo-key { display: inline-flex; align-items: center; gap: 8px; font-size: 24px; color: var(--text-2); padding: 6px 14px; border-radius: 980px; }
-.echo-key.good { color: var(--good); background: var(--good-bg); }
+.ex-pic { font-size: 88px; line-height: 1.1; }
+.key-word { font-size: 32px; font-weight: 600; color: var(--text); letter-spacing: -0.01em; }
+.key-word.big { font-size: 40px; }
+.key-word .kw-lead { color: var(--on-accent); background: var(--accent); border-radius: 8px; padding: 0 4px; }
+.say-line { display: inline-flex; align-items: center; flex-wrap: wrap; justify-content: center; gap: 8px; font-size: 22px; color: var(--text-2); padding: 6px 14px; border-radius: 980px; }
+.say-line.good { color: var(--good); background: var(--good-bg); }
+.say-line.good .key-word { color: var(--good); }
+.say-line.try { background: var(--try-bg); }
+.ex-caption { font-size: 19px; font-weight: 600; color: var(--text); }
+.btn.go { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 72px; font-size: 22px; }
+.btn.go svg { width: 26px; height: 26px; }
+.choice.pic { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; min-height: 120px; padding: 8px 4px; }
+.choice-pic { font-size: 52px; line-height: 1.1; }
+.choice-word { font-size: 17px; font-weight: 600; color: var(--text-2); }
+.choice.good .choice-word { color: var(--good); }
 .mark-inline { width: 22px; height: 22px; display: inline-flex; }
 .hear-again { width: 64px; height: 64px; align-self: center; }
 .hear-again svg { width: 30px; height: 30px; }
@@ -520,4 +533,3 @@ input.text:focus, select.text:focus { outline: none; border-color: var(--accent)
 @media (max-width: 370px) { .topbar .title { font-size: 15px; } .lang-btn { font-size: 12px; } .topbar .side.end .icon-btn { width: 32px; } }
 .plan-feature .vouchers { grid-template-columns: repeat(2, 1fr); }
 @media (min-width: 720px) { .plan-feature .vouchers { grid-template-columns: repeat(4, 1fr); } }
-.echo-key.try { color: var(--try); background: var(--try-bg); }

@@ -9,8 +9,11 @@ const SOURCES = {
   good: { en: "Well done!", ms: "Bagus!" },
   again: { en: "Try again.", ms: "Cuba lagi." },
   listen: { en: "Listen first.", ms: "Dengar dulu." },
-  repeat: { en: "Now say it back.", ms: "Sekarang sebut semula." },
-  tap: { en: "Tap the one you heard.", ms: "Tekan yang kamu dengar." },
+  start: { en: "What letter does it start with?", ms: "Ia bermula dengan huruf apa?" },
+  startSyl: { en: "What syllable does it start with?", ms: "Ia bermula dengan suku kata apa?" },
+  which: { en: "Which picture starts with this letter?", ms: "Gambar mana yang bermula dengan huruf ini?" },
+  whichSyl: { en: "Which picture starts with this syllable?", ms: "Gambar mana yang bermula dengan suku kata ini?" },
+  say: { en: "Say the word.", ms: "Sebut perkataan ini." },
   enough: { en: "That is enough for today. See you tomorrow.", ms: "Cukup untuk hari ini. Jumpa esok." },
 } as const;
 

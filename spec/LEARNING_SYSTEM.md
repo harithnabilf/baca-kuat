@@ -81,10 +81,20 @@ Words on screen for the child, also spoken aloud: "Bagus", "Cuba lagi", "Dengar 
 
 ### Letter and syllable rungs (r1 to r3, `mode: "echo"`)
 
-These used to be marked by the parent. They are now marked by the app in two short steps:
+Changed 8 Dec, about 4.30am, at the owner's request (`spec/NEXT_BUILD.md` D1 to D6): **one action per screen**, like Duolingo's short lessons. The old screen asked the child to say the item and then tap what they heard; that is gone. A card is a short run of exercises planned by `exercisesFor` in `shared/lesson.ts`:
 
-1. **Dengar dan ulang.** The voice says the item with its key word ("ba, baju"). The child repeats it. The listener checks only that the key word was heard (exact or calibrated alias). This step is practice: it earns the star but does not move the item's box, because single sounds are where the listener is least reliable.
-2. **Tekan yang kamu dengar.** The voice says the letter or syllable once more. Three choices appear, drawn from the same rung (for example ba, da, bu). The child taps the one they heard. This tap is what moves the box. A wrong tap shows the right one, says it again, and the item comes back later in the card.
+| Exercise | The child | Marks |
+| - | - | - |
+| `meet` (new items only) | Sees the letter, the picture and the key word with the letter picked out. Hears the key word. Taps the arrow. | Nothing |
+| `hear` | Hears the key word ("ayam"). Taps what it starts with, out of three (a, e, u). | Yes |
+| `pick` | Sees the letter ("a"). Taps the picture word that starts with it, out of three pictured words. | Yes |
+| `say` | Sees the picture and "Sebut: ayam". Says it. Two tries, a "Langkau" button, then it moves on. | Practice only |
+
+1. **The voice says only the key word** ("emak", never "e, emak"; D2). One letter clip was heard wrong by the owner ("e, emak" sounded like "a, emak") and the others were never checked by ear; a whole word is something the voice says reliably. The `say` field in `content/curriculum.json` is unchanged; the key word is read from it (`keyWordOf`) and spoken through `/api/say?item=<id>&part=key`.
+2. **The taps decide** (`outcomeFor`). Right every time: right first time. Wrong, then right when it came back: right after help. Still wrong when it came back: not yet. A wrong tap shows the right answer, says its word, and the exercise comes back once at the end of the card with the choices in new places.
+3. **Saying the word is practice** and never moves a review gap, so its check is forgiving (`saidWord` in `shared/align.ts`): the exact word, a heard form from `content/heard-key.json`, or a word that sounds the same ("I am" counts for "ayam"; D5). When the word was heard the screen does not print what the listener wrote. With no listener (no microphone, or ILMU and the browser both unavailable) the plan has no `say` step; if the microphone is refused mid-card the remaining `say` steps are skipped.
+4. **Pairs.** Items come two at a time: each is met (if new) and tapped once, then both come back another way (the other tap, or say). Placement and "read again" cards on these rungs are `hear` only.
+5. Every instruction is spoken the first time its kind appears in a card ("Huruf apa permulaannya?", "Gambar mana yang bermula dengan huruf ini?", "Sebut perkataan itu."), and every exercise has a speaker button to hear it again.
 
 Pick the wrong choices so that at least one differs by a single letter from the target when the rung allows it (b and d, a and u). That is where the learning is.
 
@@ -159,7 +169,7 @@ Sending the rung's word list as the `prompt` did not fix "buku" → "book". It d
 6. **Amber means "not heard clearly", not "wrong".** Say "Cuba lagi". After the second try the app moves on by itself (section 4). **There is no "Ibu bapa, betul ke?" prompt.** The parent may tap a word's mark to flip it whenever they like; if they do, their mark is what the box rules use.
 7. **Sentences and passages: one sentence per clip.** Split a passage at full stops and record each sentence separately. Calibrate sentences the same way.
 8. **Parent-marked mode is a setting, off by default** ("Biar ibu bapa yang tanda"). If the parent flipped more than a third of the marks in a session, mention the setting once, quietly, in the parent area afterwards. Never during the session.
-9. Echo rungs (r1–r3) use the listener only to check the key word in the repeat step. Their boxes move on the tap step (section 4).
+9. Echo rungs (r1–r3) use the listener only in the `say` exercise, which is practice and uses the forgiving `saidWord` check; no prompt is sent to the listener on these rungs (it changed nothing: 68 of 74 key-word clips accepted with or without it). Their boxes move on the taps (section 4).
 10. If no listener is available at all (ILMU down and no browser speech recognition): r1–r3 still work through the tap step, and the word and sentence rungs switch to parent-marked mode for that session, with one line saying why. This is the only time the parent is needed to mark.
 
 ### What may be said about the AI

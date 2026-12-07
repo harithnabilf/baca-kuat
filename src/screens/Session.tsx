@@ -1,14 +1,12 @@
 // The reading session: the core of the product (BUILD_SPEC 2 P0, LEARNING_SYSTEM 3, 4 and 8).
 import { useEffect, useMemo, useRef, useState } from "react";
-import { align, saidWord } from "../../shared/align";
-import { choicesFor, keyWordOf } from "../../shared/choices";
+import { align } from "../../shared/align";
 import {
   aliasesFor,
   curriculum,
   findConfusion,
   findItem,
   findRung,
-  keyAliasesFor,
   loc,
   plainSkill,
   rungs,
@@ -53,6 +51,7 @@ import { t, uiLang, tr, trf } from "../i18n";
 import { STICKERS, avatarEmoji, getState, rungIdxOf, stickerById, streak, today, updateProfile, useStore, type Profile } from "../store";
 import { Icon, TopBar, navigate } from "../ui";
 import { Missing } from "./ChildHome";
+import { FeedbackStrip, Lesson } from "./Lesson";
 import { ParentLine } from "./ParentLine";
 
 type PlayMode = "echo" | "listen" | "parent";
@@ -569,267 +568,6 @@ function ItemPlayer({
 }
 
 /** Green "Bagus!" or a gentle orange line, sliding up from the bottom for about a second (LEARNING_SYSTEM 2a). */
-function FeedbackStrip({ good, text }: { good: boolean; text?: string }) {
-  const en = uiLang() === "en";
-  return (
-    <div className={`feedback ${good ? "good" : "try"}`} role="status">
-      <span className="feedback-ico" aria-hidden="true">{good ? <Icon.tick /> : <Icon.loop />}</span>
-      <span>
-        <b>{good ? "Bagus!" : tr("Not yet", "Belum lagi")}</b>
-        <span className="feedback-sub">{text ?? (good ? (tr("You read it well.", "Bacaan yang baik.")) : tr("We will read it again tomorrow.", "Kita baca lagi esok."))}</span>
-      </span>
-    </div>
-  );
-}
-
-// ---------- letters and syllables: hear, say it back, tap the one you heard (LEARNING_SYSTEM 4) ----------
-
-type EchoStep = "hear" | "repeat" | "rec" | "check" | "heardOk" | "missed" | "moveOn" | "tap" | "tapped";
-
-function EchoPlayer({
-  item,
-  rung,
-  engine,
-  coach,
-  retry,
-  onDone,
-  onListenFail,
-}: {
-  item: Item;
-  rung: Rung;
-  engine: ListenEngine;
-  /** Speak the instructions (first item of a card, or a second go). */
-  coach: boolean;
-  /** This item already came back once in this card: no further second chance. */
-  retry: boolean;
-  onDone: (r: ItemResult, again: boolean) => void;
-  onListenFail: (why: "unavailable" | "mic") => void;
-}) {
-  const choices = useMemo(() => choicesFor(item, rung), [item, rung]);
-  const keyWord = useMemo(() => keyWordOf(item), [item]);
-  const [step, setStep] = useState<EchoStep>("hear");
-  const [keyOk, setKeyOk] = useState(false);
-  const [keyMiss, setKeyMiss] = useState(false);
-  const [sayTries, setSayTries] = useState(0);
-  const [echoHeard, setEchoHeard] = useState<string | null>(null);
-  const [picked, setPicked] = useState<string | null>(null);
-  const [level, setLevel] = useState(0);
-  const recRef = useRef<Recorder | null>(null);
-  const brRef = useRef<BrowserListener | null>(null);
-  const stopping = useRef(false);
-  const alive = useRef(true);
-  const lang = uiLang();
-  const en = lang === "en";
-
-  useEffect(() => {
-    alive.current = true;
-    return () => {
-      alive.current = false;
-      recRef.current?.cancel();
-      brRef.current?.cancel();
-      stopAudio();
-    };
-  }, []);
-
-  // 1. Dengar: the voice says the item with its key word ("ba, baju").
-  useEffect(() => {
-    if (step !== "hear") return;
-    (async () => {
-      await sleep(250);
-      if (coach) await sayPrompt("listen");
-      if (!alive.current) return;
-      await sayItem(item.id, { speed: 0.8 });
-      if (!alive.current) return;
-      if (engine === "none") return setStep("tap");
-      if (coach) await sayPrompt("repeat");
-      if (alive.current) setStep("repeat");
-    })();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [step]);
-
-  // 2. Tekan yang kamu dengar: the voice says it once more and three choices appear.
-  useEffect(() => {
-    if (step !== "tap") return;
-    (async () => {
-      await sleep(200);
-      if (coach) await sayPrompt("tap");
-      if (alive.current) await sayItem(item.id, { speed: 0.8 });
-    })();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [step]);
-
-  // The repeat is practice: the listener checks only the key word, once, and never marks anything amber.
-  const startRec = async () => {
-    stopAudio();
-    stopping.current = false;
-    setEchoHeard(null);
-    setKeyMiss(false);
-    try {
-      if (engine === "ilmu") {
-        const r = new Recorder();
-        recRef.current = r;
-        await r.start({ maxMs: 6000, silenceMs: 1100, onAutoStop: () => void stopRec(), onLevel: (v) => alive.current && setLevel(v) });
-      } else {
-        const b = new BrowserListener();
-        brRef.current = b;
-        b.start(() => void stopRec(), 6000, false);
-        b.ended().then(() => void stopRec());
-      }
-      setStep("rec");
-    } catch (e) {
-      const name = (e as { name?: string })?.name ?? "";
-      if (name === "NotAllowedError" || name === "SecurityError" || name === "NotFoundError") onListenFail("mic");
-      else onListenFail("unavailable");
-    }
-  };
-
-  const stopRec = async () => {
-    if (stopping.current) return;
-    stopping.current = true;
-    setStep("check");
-    setLevel(0);
-    let text = "";
-    try {
-      if (engine === "ilmu" && recRef.current) {
-        const blob = await recRef.current.stop();
-        text = blob.size > 1000 ? await transcribe(blob, rung.id) : "";
-      } else if (brRef.current) {
-        text = await brRef.current.stop();
-      }
-    } catch (e) {
-      if (e instanceof ListenError) markListenDown();
-    }
-    if (!alive.current) return;
-    // Forgiving on purpose: saying the key word is practice and never moves a review gap ("I am" counts for "ayam").
-    const ok = saidWord(keyWord, text, keyAliasesFor(keyWord));
-    setEchoHeard(text.trim());
-    if (ok) {
-      setKeyOk(true);
-      setStep("heardOk");
-      await sayPrompt("good");
-      if (alive.current) setStep("tap");
-      return;
-    }
-    if (sayTries === 0) {
-      // Not heard clearly: say so, play it again, and let the child try once more (LEARNING_SYSTEM 4: two tries).
-      setSayTries(1);
-      setKeyMiss(true);
-      setStep("missed");
-      await sayPrompt("again");
-      if (!alive.current) return;
-      await sayItem(item.id, { speed: 0.8 });
-      if (alive.current) setStep("repeat");
-      return;
-    }
-    // Second try still not clear: no mark against the child; move on to the tap, which is what counts.
-    setStep("moveOn");
-    await sleep(1600);
-    if (alive.current) setStep("tap");
-  };
-
-  const pick = async (c: string) => {
-    if (picked) return;
-    stopAudio();
-    setPicked(c);
-    setStep("tapped");
-    const right = c === item.text;
-    const result: ItemResult = {
-      itemId: item.id,
-      rungId: rung.id,
-      good: right,
-      firstTry: right && !retry,
-      aiWords: 0,
-      overrides: 0,
-      questionWrong: false,
-      mode: "echo",
-    };
-    if (right) {
-      await sayPrompt("good");
-      await sleep(300);
-    } else {
-      // Show the right one and say it again. The item comes back later in the card.
-      await sleep(400);
-      if (alive.current) await sayItem(item.id, { speed: 0.8 });
-      await sleep(500);
-    }
-    if (alive.current) onDone(result, !right && !retry);
-  };
-
-  const tapping = step === "tap" || step === "tapped";
-  const caption =
-    step === "hear" ? (tr("Listen first", "Dengar dulu")) :
-    step === "repeat" ? (tr("Now say it back", "Sekarang sebut semula")) :
-    step === "rec" ? t("recording") :
-    step === "check" ? t("checking") :
-    step === "heardOk" ? "Bagus" :
-    step === "missed" ? tr("Not heard clearly yet. Listen, then say it once more.", "Belum didengar dengan jelas. Dengar, kemudian sebut sekali lagi.") :
-    step === "moveOn" ? tr("Good try. Now tap the one you heard.", "Cubaan yang baik. Sekarang tekan yang kamu dengar.") :
-    picked && picked !== item.text ? (tr("This one", "Yang ini")) :
-    picked ? "Bagus" :
-    tr("Tap the one you heard", "Tekan yang kamu dengar");
-
-  return (
-    <div className="stack" style={{ gap: 20 }}>
-      <div className="read-card">
-        {tapping ? (
-          <>
-            <button className="icon-btn hear-again" aria-label={tr("Hear it again", "Dengar lagi")} onClick={() => void sayItem(item.id, { speed: 0.8 })} disabled={!!picked}>
-              <Icon.speaker />
-            </button>
-            <div className={`choices ${rung.unit === "letter" ? "letters" : ""}`} role="group" aria-label={caption}>
-              {choices.map((c) => (
-                <button
-                  key={c}
-                  className={`choice ${picked && c === item.text ? "good" : picked === c ? "dim" : ""}`}
-                  onClick={() => void pick(c)}
-                  disabled={!!picked}
-                >
-                  {c}
-                </button>
-              ))}
-            </div>
-          </>
-        ) : (
-          <div className="echo-item">
-            <span className="echo-text">{item.text}</span>
-            <span className={`echo-key ${keyOk ? "good" : keyMiss ? "try" : ""}`}>
-              {item.emoji && <span aria-hidden="true">{item.emoji}</span>} {keyWord}
-              {keyOk && <span className="mark-inline" aria-hidden="true"><Icon.tick /></span>}
-              {keyMiss && <span className="mark-inline" aria-hidden="true"><Icon.loop /></span>}
-            </span>
-            {echoHeard !== null && (step === "missed" || step === "moveOn" || (step === "repeat" && sayTries > 0)) && (
-              <p className="heard">
-                {echoHeard ? `${t("heard")}: “${echoHeard}”` : tr("No voice heard. Hold the phone closer and speak a little louder.", "Tiada suara didengar. Dekatkan telefon dan bercakap lebih kuat sedikit.")}
-              </p>
-            )}
-          </div>
-        )}
-      </div>
-
-      {(step === "repeat" || step === "rec") && (
-        <div className="record-wrap">
-          <button
-            className={`record ${step === "rec" ? "on" : ""}`}
-            aria-label={step === "rec" ? t("recording") : caption}
-            onClick={() => (step === "rec" ? void stopRec() : void startRec())}
-            style={step === "rec" ? { transform: `scale(${1 + level * 0.12})` } : undefined}
-          >
-            {step === "rec" ? <Icon.stop /> : <Icon.mic />}
-          </button>
-          <p className="muted" style={{ fontWeight: 600 }}>{caption}</p>
-          {step === "repeat" && (
-            <button className="btn plain small" onClick={() => setStep("tap")}>{tr("Skip", "Langkau")}</button>
-          )}
-        </div>
-      )}
-      {step !== "repeat" && step !== "rec" && !picked && (
-        <p className="notice" style={{ fontSize: 19, fontWeight: 600, color: step === "heardOk" ? "var(--good)" : "var(--text)" }}>{caption}</p>
-      )}
-      {picked && <FeedbackStrip good={picked === item.text} text={picked === item.text ? (tr("You heard it right.", "Betul, itu yang kamu dengar.")) : trf("This is {letter}. We will try it again soon.", "Ini {letter}. Kita cuba lagi sekejap lagi.", { letter: item.text })} />}
-    </div>
-  );
-}
-
 // ---------- a card of items ----------
 
 function CardPlayer({
@@ -837,6 +575,7 @@ function CardPlayer({
   engine,
   parentMarked,
   learningMalay,
+  isNew,
   onDone,
   onListenFail,
 }: {
@@ -844,64 +583,61 @@ function CardPlayer({
   engine: ListenEngine;
   parentMarked: boolean;
   learningMalay: boolean;
+  /** Not read before this card (letter and syllable levels meet it first). */
+  isNew: (itemId: string) => boolean;
   onDone: (r: ItemResult[]) => void;
   onListenFail: (why: "unavailable" | "mic") => void;
 }) {
   const [idx, setIdx] = useState(0);
-  const [queue, setQueue] = useState<string[]>(card.itemIds);
+  const [queue] = useState<string[]>(card.itemIds);
   const [results, setResults] = useState<ItemResult[]>([]);
-  const cameBack = useRef(new Set<string>());
+  const [lessonDone, setLessonDone] = useState(false);
   const rung = findRung(card.rungId)!;
   const mode = modeFor(rung, engine, parentMarked);
 
-  if (idx < queue.length) {
+  // Letters and syllables: short exercises, one action each (components in Lesson.tsx).
+  if (mode === "echo" && !lessonDone) {
+    return (
+      <Lesson
+        card={card}
+        rung={rung}
+        engine={engine}
+        isNew={isNew}
+        onListenFail={onListenFail}
+        onDone={(rs) => {
+          setResults(rs);
+          setLessonDone(true);
+        }}
+      />
+    );
+  }
+
+  if (mode !== "echo" && idx < queue.length) {
     const id = queue[idx];
     const found = findItem(id);
     if (!found) {
       setIdx(idx + 1);
       return null;
     }
-    const retry = cameBack.current.has(id);
     return (
       <div className="stack" style={{ gap: 16 }}>
         <div className="progress-bar" role="progressbar" aria-valuemin={0} aria-valuemax={queue.length} aria-valuenow={idx} aria-label={`${idx + 1} / ${queue.length}`}>
           <i style={{ width: `${Math.max(4, Math.round((idx / queue.length) * 100))}%` }} />
         </div>
-        {mode === "echo" ? (
-          <EchoPlayer
-            key={`${id}-${idx}-${engine}`}
-            item={found.item}
-            rung={rung}
-            engine={engine}
-            coach={idx === 0 || retry}
-            retry={retry}
-            onListenFail={onListenFail}
-            onDone={(r, again) => {
-              if (again) {
-                cameBack.current.add(id);
-                setQueue((q) => [...q, id]);
-              } else {
-                setResults((x) => [...x, r]);
-              }
-              setIdx((i) => i + 1);
-            }}
-          />
-        ) : (
-          <ItemPlayer
-            key={`${id}-${idx}-${mode}-${engine}`}
-            item={found.item}
-            rung={rung}
-            mode={mode}
-            engine={engine}
-            coach={idx === 0}
-            learningMalay={learningMalay}
-            onListenFail={onListenFail}
-            onDone={(r) => {
-              setResults((x) => [...x, r]);
-              setIdx((i) => i + 1);
-            }}
-          />
-        )}
+        <ItemPlayer
+          key={`${id}-${idx}-${mode}-${engine}`}
+          item={found.item}
+          rung={rung}
+          mode={mode}
+          engine={engine}
+          coach={idx === 0}
+          learningMalay={learningMalay}
+          onListenFail={onListenFail}
+          onDone={(r) => {
+            setResults((x) => [...x, r]);
+            setIdx((i) => i + 1);
+          }}
+        />
       </div>
     );
   }
@@ -1259,6 +995,7 @@ export function Session({ pid, kind }: { pid: string; kind: "session" | "placeme
             engine={engine}
             parentMarked={parentMarked}
             learningMalay={learningMalay}
+            isNew={(id) => (getState().profiles.find((x) => x.id === pid)?.boxes[id]?.seen ?? 0) === 0}
             onDone={onCardDone}
             onListenFail={onListenFail}
           />

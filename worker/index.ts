@@ -4,6 +4,7 @@ import { ALLOWED_SPEEDS, findItem, findRung, rungWordList, sayText, shortHash, r
 import { MAX_LINE, sanitizeLineInput, systemPrompt, templateLine, userPrompt, validateRewrite, withName } from "../shared/line";
 import { demoClass } from "../shared/demo";
 import { PROMPTS, isPromptKey } from "../shared/prompts";
+import { keyWordOf } from "../shared/choices";
 
 interface Env {
   BK: KVNamespace;
@@ -237,10 +238,13 @@ async function say(req: Request, env: Env, ctx: ExecutionContext): Promise<Respo
     const id = url.searchParams.get("item") ?? "";
     const found = findItem(id);
     if (!found) return json({ error: "unknown item" }, 404);
+    const part = url.searchParams.get("part");
     const wRaw = url.searchParams.get("w");
     const w = wRaw === null || wRaw === "" ? undefined : Number(wRaw);
     if (w !== undefined && (!Number.isInteger(w) || w < 0 || w > 200)) return json({ error: "bad word index" }, 400);
-    text = sayText(found.item, w);
+    if (part !== null && part !== "key") return json({ error: "unknown part" }, 400);
+    // part=key: only the key word of a letter or syllable ("ayam", never "a, ayam"; NEXT_BUILD D2).
+    text = part === "key" ? keyWordOf(found.item) : sayText(found.item, w);
   }
   const key = `tts:${shortHash(`${text}|${speed}|${VOICE}`)}:${await sha(`${text}|${speed}|${VOICE}`)}`;
 

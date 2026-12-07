@@ -28,7 +28,7 @@ const LADDER_GROUPS: { units: string[]; title: { ms: string; en: string }; body:
   {
     units: ["letter", "syllable"],
     title: { ms: "Bunyi", en: "Sounds" },
-    body: { ms: "Dengar, ulang, kemudian tekan huruf atau suku kata yang didengar.", en: "Listen, repeat, then tap the letter or syllable you heard." },
+    body: { ms: "Satu tindakan setiap skrin: dengar perkataan kunci, tekan huruf permulaannya, pilih gambar, sebut perkataan.", en: "One action per screen: hear a key word, tap the letter it starts with, pick the picture, say the word." },
   },
   {
     units: ["word"],

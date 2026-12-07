@@ -20,7 +20,7 @@ Why it matters: in 2025, 48,636 Year One pupils had still not mastered reading, 
 The child runs it. The app speaks its instructions aloud in Malay ("Tekan dan baca", "Bagus!", "Cuba lagi", "Dengar dulu", "Tekan yang kamu dengar", "Cukup untuk hari ini. Jumpa esok."), so a child who cannot read the buttons yet can carry on alone. A parent can switch the voice off in settings.
 
 1. The child picks their avatar. No account, no email.
-2. **Letters and syllables (levels 1 to 3):** the voice says the item with its key word ("ba, baju"). The child says it back; the listener only checks the key word, and this step never marks anything wrong. Then the voice says it again and three choices appear ("ba", "da", "bu"). The child taps the one they heard. **The tap is what counts.** A wrong tap shows the right one, says it again, and the item comes back once later in the card.
+2. **Letters and syllables (levels 1 to 3): one action per screen.** A new letter is met first (the letter, its picture and its key word, "a 🐔 ayam", with the voice saying "ayam"). Then short exercises: hear "ayam" and tap the letter it starts with; see "a" and tap the picture that starts with it; see "Sebut: ayam" and say it. **The taps are what count.** Saying the word is practice: it never marks anything wrong, and "I am" counts for "ayam". A wrong tap shows the right answer, says the word, and comes back once at the end of the card. The voice says only the key word, never a bare letter.
 3. **Words, sentences and short passages (levels 4 to 14):** the child taps the microphone and reads; recording stops by itself after a short silence. ILMU speech-to-text listens. Words it heard clearly turn green; words it did not hear clearly turn orange. Orange means "not heard clearly", not "wrong".
 4. Help comes in steps: wait, show the syllables, say it slowly, try again. **After the second try the app moves on by itself.** It never stops to ask a parent anything. A parent may tap any word's mark to flip it at any time, and on the card summary.
 5. Each item ends with a short green "Bagus!" or a gentle orange "Kita baca lagi esok" strip, and a bar at the top shows progress through the card.
@@ -35,7 +35,7 @@ The learning rules (boxes, review days, placement, when a level is passed, the p
 
 - 14 levels, 248 cards, from vowels to short passages with a comprehension question.
 - A 2-minute placement check, or pick a level by hand.
-- Listening with ILMU (`ilmu-asr-v4.2`), one word per clip on word levels and one sentence per clip above that, lined up with the card by exact match or a **calibrated alias** (see below). No fuzzy letter matching, because a real misreading like "buka" for "buku" must stay orange.
+- Listening with ILMU (`ilmu-asr-v4.2`), one word per clip on word levels and one sentence per clip above that, lined up with the card by exact match or a **calibrated alias** (see below). No fuzzy letter matching on reading levels, because a real misreading like "buka" for "buku" must stay orange. Only the say-the-key-word practice on letter levels, which never moves a review gap, accepts a word that sounds the same.
 - A slow Malay voice for every item and every word of every sentence, and the spoken prompts (`ilmu-tts-v2.1`), cached so each text is made once.
 - Parent note in Bahasa Melayu, English, Chinese and Tamil: built from numbers and card ids only, rewritten by `ilmu-mini-v3.3` for Bahasa Melayu, English and Chinese, checked, and read aloud. The child's nickname is added on the phone and never sent to the model. Tamil uses the written template and the phone's own voice.
 - Parent area behind a 2-second hold: week view with one rest day a week, minutes, words the child can read, top confusion with a tip, level − / ＋, an optional parent-marked mode (off by default), spoken prompts on or off, family rewards (made-up examples, each marked *Contoh*), theme, languages, learning-Malay mode, how to add the app to the home screen, and delete everything.
@@ -102,7 +102,7 @@ npx wrangler dev                  # app and API on http://localhost:8787
 Tests:
 
 ```sh
-npm test                 # unit tests: matching, scheduler, tap-step choices, curriculum, parent note
+npm test                 # unit tests (70): matching, the lesson planner, scheduler, tap choices, curriculum, parent note
 npm run typecheck
 npm run test:roundtrip   # speak, listen and match through the live site (uses a little ILMU credit)
 npx tsx scripts/filter-aliases.ts   # re-apply the alias safety rule to content/heard-as.json (no ILMU calls)
@@ -110,6 +110,7 @@ node scripts/warm.mjs --prompts-only   # cache the spoken prompts (node scripts/
 node scripts/make-icons.mjs            # remake the home-screen PNG icons from public/icon.svg (needs Chrome or Edge)
 node scripts/translate-ui.mjs          # Bahasa Melayu interface text from ilmu-v3.1 (new strings only; --all for every string)
 npx tsx scripts/hear-letters.ts        # what the listener hears for each letter and syllable clip (a couple of sen)
+npx tsx scripts/hear-keywords.ts       # what the listener writes for each key word said alone; writes content/heard-key.json
 ```
 
 Test flags, for demos: `?ilmu=off` makes the app act as if ILMU were down for that tab (`?ilmu=on` undoes it). `?today=2026-12-11` sets a test date on that device (`?today=clear` removes it).
@@ -118,7 +119,7 @@ Deploy: `npx wrangler deploy` with a Cloudflare token in the environment. The Wo
 
 ## Spending limits
 
-The ILMU key has a small amount of credit, so the Worker enforces daily caps before calling ILMU: 4,000 seconds of listening, 20,000 characters of speech and 300 parent notes a day for the whole site, plus per-visitor limits of 1,500 clips and 150 notes a day (generous, because judges in one office may share an address). When a cap is reached or ILMU is down, the app moves to the fallbacks above. The key never reaches the browser. The speech route only speaks curriculum items and the fixed prompt list, nothing else.
+The ILMU key has a small amount of credit, so the Worker enforces daily caps before calling ILMU: 4,000 seconds of listening, 20,000 characters of speech and 300 parent notes a day for the whole site, plus per-visitor limits of 1,500 clips and 150 notes a day (generous, because judges in one office may share an address). When a cap is reached or ILMU is down, the app moves to the fallbacks above. The key never reaches the browser. The speech route only speaks curriculum items (`/api/say?item=<id>`, or `&part=key` for a letter's key word alone) and the fixed prompt list, nothing else.
 
 ## Privacy
 
@@ -132,9 +133,9 @@ Details at [/privasi](https://baca-kuat.harithnabilf.workers.dev/privasi).
 ## How it was built
 
 - **Code:** written by **Claude Opus** (Anthropic), working overnight from the build spec in a Claude Code session.
-- **Planning, research, the build spec, the learning rules and the reading content:** Claude, in a separate planning session.
+- **Planning, research, the build spec, the learning rules and the reading content:** Claude, in a separate planning session. On 8 Dec that session (Claude Fable) also drafted, and Opus reviewed, tested and wired in: the forgiving say-the-word check `saidWord` in `shared/align.ts`, the key words' heard forms in `content/heard-key.json` and the script that made them (`scripts/hear-keywords.ts`), `keyAliasesFor` in `shared/curriculum.ts`, and the lesson planner `shared/lesson.ts` (Opus wrote its tests and fixed two gaps they found).
 - **The product runs on the ILMU API** (YTL AI Labs): `ilmu-asr-v4.2` listens, `ilmu-tts-v2.1` speaks, `ilmu-mini-v3.3` rewrites the parent note.
-- **The Bahasa Melayu interface text was written by `ilmu-v3.1`** from the English source, through `scripts/translate-ui.mjs`, with a glossary of fixed phrases from the specs: all 401 interface strings and the spoken prompts. The reading content in `content/curriculum.json` was written in the planning session and reviewed by ILMU there; the parent note is rewritten by `ilmu-mini-v3.3` at runtime.
+- **The Bahasa Melayu interface text was written by `ilmu-v3.1`** from the English source, through `scripts/translate-ui.mjs`, with a glossary of fixed phrases from the specs: all 405 interface strings and the spoken prompts. The reading content in `content/curriculum.json` was written in the planning session and reviewed by ILMU there; the parent note is rewritten by `ilmu-mini-v3.3` at runtime.
 - **Work done in ILMUcode:** _(none recorded yet; the owner adds a line here for anything ILMUcode actually does)_
 
 The commit history is the real, unedited history of the build.
