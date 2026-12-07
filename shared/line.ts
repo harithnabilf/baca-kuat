@@ -31,7 +31,8 @@ const UNIT_WORDS: Record<Lang, Record<Unit, string>> = {
 };
 
 export function practiceTexts(ids: string[]): string[] {
-  return ids.map((id) => findItem(id)?.item.text).filter((t): t is string => !!t);
+  // A sentence is quoted without its full stop, so the note does not read '...di kedai.', ...'.
+  return ids.map((id) => findItem(id)?.item.text?.replace(/[.!?]+$/u, "")).filter((t): t is string => !!t);
 }
 
 function quoteList(items: string[], lang: Lang): string {
