@@ -178,7 +178,7 @@ function ItemPlayer({
   const [tries, setTries] = useState(0);
   const [showSyl, setShowSyl] = useState<Set<number>>(new Set());
   const [hi, setHi] = useState<{ w: number; s: number } | null>(null);
-  const [heard, setHeard] = useState("");
+  const [heard, setHeard] = useState<string | null>(null);
   const [revealed, setRevealed] = useState(false);
   const [level, setLevel] = useState(0);
   const [qPick, setQPick] = useState<number | null>(null);
@@ -266,7 +266,7 @@ function ItemPlayer({
       setSeg(seg + 1);
       setTries(0);
       setShowSyl(new Set());
-      setHeard("");
+      setHeard(null);
       setStep(mode === "parent" ? "mark" : "ready");
       return;
     }
@@ -308,7 +308,7 @@ function ItemPlayer({
   const startRec = async () => {
     stopAudio();
     stopping.current = false;
-    setHeard("");
+    setHeard(null);
     try {
       if (engine === "ilmu") {
         const r = new Recorder();
@@ -491,8 +491,8 @@ function ItemPlayer({
             {gloss}
           </p>
         )}
-        {heard && (step === "result" || step === "help" || step === "again") && (
-          <p className="heard">{t("heard")}: “{heard}”</p>
+        {heard !== null && (step === "result" || step === "help" || step === "again") && (
+          <p className="heard">{heard.trim() ? `${t("heard")}: “${heard}”` : tr("No voice heard. Hold the phone closer and speak a little louder.", "Tiada suara didengar. Dekatkan telefon dan bercakap lebih kuat sedikit.")}</p>
         )}
       </div>
 
@@ -583,7 +583,7 @@ function FeedbackStrip({ good, text }: { good: boolean; text?: string }) {
 
 // ---------- letters and syllables: hear, say it back, tap the one you heard (LEARNING_SYSTEM 4) ----------
 
-type EchoStep = "hear" | "repeat" | "rec" | "check" | "heardOk" | "tap" | "tapped";
+type EchoStep = "hear" | "repeat" | "rec" | "check" | "heardOk" | "missed" | "moveOn" | "tap" | "tapped";
 
 function EchoPlayer({
   item,
@@ -608,6 +608,9 @@ function EchoPlayer({
   const keyWord = useMemo(() => keyWordOf(item), [item]);
   const [step, setStep] = useState<EchoStep>("hear");
   const [keyOk, setKeyOk] = useState(false);
+  const [keyMiss, setKeyMiss] = useState(false);
+  const [sayTries, setSayTries] = useState(0);
+  const [echoHeard, setEchoHeard] = useState<string | null>(null);
   const [picked, setPicked] = useState<string | null>(null);
   const [level, setLevel] = useState(0);
   const recRef = useRef<Recorder | null>(null);
@@ -658,6 +661,8 @@ function EchoPlayer({
   const startRec = async () => {
     stopAudio();
     stopping.current = false;
+    setEchoHeard(null);
+    setKeyMiss(false);
     try {
       if (engine === "ilmu") {
         const r = new Recorder();
@@ -695,11 +700,28 @@ function EchoPlayer({
     }
     if (!alive.current) return;
     const ok = align([{ text: keyWord, aliases: aliasesFor(item.id, keyWord) }], text).matched[0];
+    setEchoHeard(text.trim());
     if (ok) {
       setKeyOk(true);
       setStep("heardOk");
       await sayPrompt("good");
+      if (alive.current) setStep("tap");
+      return;
     }
+    if (sayTries === 0) {
+      // Not heard clearly: say so, play it again, and let the child try once more (LEARNING_SYSTEM 4: two tries).
+      setSayTries(1);
+      setKeyMiss(true);
+      setStep("missed");
+      await sayPrompt("again");
+      if (!alive.current) return;
+      await sayItem(item.id, { speed: 0.8 });
+      if (alive.current) setStep("repeat");
+      return;
+    }
+    // Second try still not clear: no mark against the child; move on to the tap, which is what counts.
+    setStep("moveOn");
+    await sleep(1600);
     if (alive.current) setStep("tap");
   };
 
@@ -738,6 +760,8 @@ function EchoPlayer({
     step === "rec" ? t("recording") :
     step === "check" ? t("checking") :
     step === "heardOk" ? "Bagus" :
+    step === "missed" ? tr("Not heard clearly yet. Listen, then say it once more.", "Belum didengar dengan jelas. Dengar, kemudian sebut sekali lagi.") :
+    step === "moveOn" ? tr("Good try. Now tap the one you heard.", "Cubaan yang baik. Sekarang tekan yang kamu dengar.") :
     picked && picked !== item.text ? (tr("This one", "Yang ini")) :
     picked ? "Bagus" :
     tr("Tap the one you heard", "Tekan yang kamu dengar");
@@ -766,10 +790,16 @@ function EchoPlayer({
         ) : (
           <div className="echo-item">
             <span className="echo-text">{item.text}</span>
-            <span className={`echo-key ${keyOk ? "good" : ""}`}>
+            <span className={`echo-key ${keyOk ? "good" : keyMiss ? "try" : ""}`}>
               {item.emoji && <span aria-hidden="true">{item.emoji}</span>} {keyWord}
               {keyOk && <span className="mark-inline" aria-hidden="true"><Icon.tick /></span>}
+              {keyMiss && <span className="mark-inline" aria-hidden="true"><Icon.loop /></span>}
             </span>
+            {echoHeard !== null && (step === "missed" || step === "moveOn" || step === "heardOk" || (step === "repeat" && sayTries > 0)) && (
+              <p className="heard">
+                {echoHeard ? `${t("heard")}: “${echoHeard}”` : tr("No voice heard. Hold the phone closer and speak a little louder.", "Tiada suara didengar. Dekatkan telefon dan bercakap lebih kuat sedikit.")}
+              </p>
+            )}
           </div>
         )}
       </div>
