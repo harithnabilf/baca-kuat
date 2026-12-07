@@ -1,9 +1,9 @@
 // Pre-warm the speech cache for the whole curriculum, so nobody waits for a first synthesis.
-// Usage: node scripts/warm.mjs [base-url]
+// Usage: node scripts/warm.mjs [base-url] [--prompts-only]
 // Calls the live Worker, which synthesises with ILMU once and keeps the MP3 in KV for good.
 import fs from "node:fs";
 
-const base = process.argv[2] ?? "https://baca-kuat.harithnabilf.workers.dev";
+const base = process.argv.slice(2).find((a) => a.startsWith("http")) ?? "https://baca-kuat.harithnabilf.workers.dev";
 const cur = JSON.parse(fs.readFileSync(new URL("../content/curriculum.json", import.meta.url), "utf8"));
 const words = (t) => t.split(/\s+/).filter((w) => w.replace(/[^\p{L}\p{N}]/gu, "").length > 0);
 
@@ -16,6 +16,10 @@ for (const r of cur.rungs) {
     }
   }
 }
+
+// The fixed spoken prompts (shared/prompts.ts), at normal speed.
+for (const k of ["read", "good", "again", "listen", "repeat", "tap", "enough"]) urls.push(`${base}/api/say?p=${k}&speed=1`);
+if (process.argv.includes("--prompts-only")) urls.splice(0, urls.length - 7);
 
 let ok = 0, fresh = 0, failed = 0;
 const queue = [...urls];

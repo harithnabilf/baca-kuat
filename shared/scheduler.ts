@@ -52,10 +52,11 @@ export function applyOutcome(prev: ItemState | undefined, outcome: Outcome, toda
   if (outcome === "first" && prev?.up !== today) {
     next = Math.min(3, box + 1) as Box;
     if (next !== box) up = today;
-  } else if (outcome === "missed") {
-    next = Math.max(0, box - 1) as Box;
   }
-  const s: ItemState = { box: next, due: addDays(today, RULES.intervals[next]), seen: (prev?.seen ?? 0) + 1, first: prev?.first ?? today };
+  // Amber after two tries never moves an item down: with no parent checking, a listener mistake must not
+  // undo progress (LEARNING_SYSTEM 5, changed 8 Dec). The item stays in its box and comes back tomorrow.
+  const due = addDays(today, outcome === "missed" ? 1 : RULES.intervals[next]);
+  const s: ItemState = { box: next, due, seen: (prev?.seen ?? 0) + 1, first: prev?.first ?? today };
   if (up) s.up = up;
   return s;
 }

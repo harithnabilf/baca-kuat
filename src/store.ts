@@ -33,6 +33,8 @@ export interface Profile {
   classCode?: string;
   /** Rungs where the parent marks instead of the AI (LEARNING_SYSTEM 8.8). */
   parentMarked?: Record<string, boolean>;
+  /** Rung where the parent changed more than a third of the marks in the last session: mention the setting once in the parent area. */
+  markHint?: string;
   className?: string;
 }
 
@@ -41,6 +43,8 @@ export interface Settings {
   ui: "ms" | "en";
   lineLang: Lang;
   learningMalay: boolean;
+  /** Spoken prompts ("Bagus!", "Cuba lagi.") switched off in settings. */
+  mutePrompts?: boolean;
 }
 
 export interface State {

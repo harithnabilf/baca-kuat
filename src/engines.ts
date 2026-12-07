@@ -1,5 +1,6 @@
 // Speech in and out. ILMU first, then the browser's own speech, then the parent's taps.
 import { findItem, sayText, shortHash } from "../shared/curriculum";
+import { PROMPTS, type PromptKey } from "../shared/prompts";
 
 export interface Health {
   ok: boolean;
@@ -225,6 +226,30 @@ export async function sayItem(itemId: string, opts: { w?: number; speed?: number
   }
   await speakBrowser(sayText(found.item, opts.w), "ms", speed === 1 ? 0.95 : 0.75, opts.onProgress);
   return "browser";
+}
+
+let promptsMuted = false;
+export function setPromptsMuted(m: boolean) {
+  promptsMuted = m;
+}
+
+/** Speak one of the fixed prompts ("Bagus!", "Cuba lagi."...). Silent when muted in settings. Never throws. */
+export async function sayPrompt(key: PromptKey): Promise<void> {
+  if (promptsMuted) return;
+  const text = PROMPTS[key];
+  if (speakEngine() === "ilmu") {
+    try {
+      await playUrl(`/api/say?${new URLSearchParams({ p: key, speed: "1", v: shortHash(text) })}`);
+      return;
+    } catch {
+      sessionDown.speak = true;
+    }
+  }
+  try {
+    await speakBrowser(text, "ms", 0.95);
+  } catch {
+    /* no voice at all: the words are on screen too */
+  }
 }
 
 export async function playBlob(blob: Blob): Promise<void> {

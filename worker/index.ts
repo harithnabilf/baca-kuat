@@ -3,6 +3,7 @@
 import { ALLOWED_SPEEDS, findItem, findRung, rungWordList, sayText, shortHash, rungs } from "../shared/curriculum";
 import { MAX_LINE, sanitizeLineInput, systemPrompt, templateLine, userPrompt, validateRewrite, withName } from "../shared/line";
 import { demoClass } from "../shared/demo";
+import { PROMPTS, isPromptKey } from "../shared/prompts";
 
 interface Env {
   BK: KVNamespace;
@@ -223,15 +224,23 @@ async function listen(req: Request, env: Env, ctx: ExecutionContext): Promise<Re
 
 async function say(req: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
   const url = new URL(req.url);
-  const id = url.searchParams.get("item") ?? "";
-  const found = findItem(id);
-  if (!found) return json({ error: "unknown item" }, 404);
   const speed = Number(url.searchParams.get("speed") ?? "0.8");
   if (!(ALLOWED_SPEEDS as readonly number[]).includes(speed)) return json({ error: "speed must be 0.8 or 1" }, 400);
-  const wRaw = url.searchParams.get("w");
-  const w = wRaw === null || wRaw === "" ? undefined : Number(wRaw);
-  if (w !== undefined && (!Number.isInteger(w) || w < 0 || w > 200)) return json({ error: "bad word index" }, 400);
-  const text = sayText(found.item, w);
+  let text: string;
+  const p = url.searchParams.get("p");
+  if (p !== null) {
+    // One of the fixed spoken prompts. Nothing else can be spoken through this route.
+    if (!isPromptKey(p)) return json({ error: "unknown prompt" }, 404);
+    text = PROMPTS[p];
+  } else {
+    const id = url.searchParams.get("item") ?? "";
+    const found = findItem(id);
+    if (!found) return json({ error: "unknown item" }, 404);
+    const wRaw = url.searchParams.get("w");
+    const w = wRaw === null || wRaw === "" ? undefined : Number(wRaw);
+    if (w !== undefined && (!Number.isInteger(w) || w < 0 || w > 200)) return json({ error: "bad word index" }, 400);
+    text = sayText(found.item, w);
+  }
   const key = `tts:${shortHash(`${text}|${speed}|${VOICE}`)}:${await sha(`${text}|${speed}|${VOICE}`)}`;
 
   const cache = (caches as unknown as { default: Cache }).default;

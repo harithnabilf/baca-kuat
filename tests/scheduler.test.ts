@@ -21,9 +21,10 @@ describe("boxes", () => {
     const a = applyOutcome(undefined, "first", D);
     expect(applyOutcome(a, "first", D).box).toBe(1);
   });
-  it("amber after two tries moves down one; right after help stays", () => {
+  it("amber after two tries never moves down (8 Dec); right after help stays", () => {
     const a = { box: 2 as const, due: D, seen: 3 };
-    expect(applyOutcome(a, "missed", D).box).toBe(1);
+    expect(applyOutcome(a, "missed", D).box).toBe(2);
+    expect(applyOutcome(a, "missed", D).due).toBe(addDays(D, 1));
     expect(applyOutcome(a, "retry", D).box).toBe(2);
     expect(applyOutcome({ box: 0, due: D, seen: 0 }, "missed", D).box).toBe(0);
   });
