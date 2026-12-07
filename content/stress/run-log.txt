@@ -1,0 +1,24 @@
+2026-12-07T21:25:24.844Z start (pilot): 14 ILMU clips to go (0 already done), 6 Gemini clips, stop at 2026-12-08T00:30:00.000Z, floor RM 16
+2026-12-07T21:25:58.339Z stop: {"reason":"plan finished","minutes":0.56,"firstBalance":18.3119,"lastBalance":"18.3119","ttsChars":76,"asrSeconds":31,"ttsCalls":9,"asrCalls":20,"appFetches":5,"appNew":5,"clips":20,"gemini":{"model":"gemini-3.8-flash-tts","shape":"interactions","calls":4,"ok":4,"failed":0}}
+2026-12-07T21:32:32.977Z start: 2020 ILMU clips to go (14 already done), 755 Gemini clips, stop at 2026-12-08T00:30:00.000Z, floor RM 16
+2026-12-07T21:32:59.132Z gemini: 429, sleeping 60s, gap now 9750ms ({"error":{"message":"Rate limit exceeded for model gemini-3.8-flash-tts (limit: 3 requests per minute on Free Tier). Please retry in 1s or upgrade your tier at )
+2026-12-07T21:33:12.609Z progress: 25 clips, balance 18.3013, gemini 4 ok, gap 1000ms
+2026-12-07T21:34:02.953Z progress: 50 clips, balance 18.2944, gemini 4 ok, gap 1000ms
+2026-12-07T21:34:14.970Z gemini: daily quota reached on gemini-3.8-flash-tts ({"error":{"message":"Rate limit exceeded for model gemini-3.8-flash-tts (limit: 10 requests per day on Free Tier). Please retry in 10h25m45s or upgrade your tie); no switch (voices are labelled by model)
+2026-12-07T21:34:49.228Z progress: 75 clips, balance 18.2878, gemini 6 ok, gap 1000ms
+2026-12-07T21:35:39.579Z progress: 100 clips, balance 16.3988, gemini 6 ok, gap 1000ms
+2026-12-07T21:36:07.846Z stop: {"reason":"stop file","minutes":3.58,"firstBalance":18.3013,"lastBalance":"16.3988","ttsChars":0,"asrSeconds":191,"ttsCalls":0,"asrCalls":114,"appFetches":100,"appXttsNew":100,"clips":114,"gemini":{"model":"gemini-3.8-flash-tts","shape":"interactions","calls":8,"ok":6,"failed":0}}
+2026-12-07T21:37:22.132Z start: 1920 ILMU clips to go (114 already done), 1247 Gemini clips, stop at 2026-12-08T00:30:00.000Z, floor RM 16
+2026-12-07T21:39:02.209Z progress: 50 clips, balance 16.3891, gemini 0 made, gap 1000ms
+2026-12-07T21:39:18.313Z stop: {"reason":"stop file","minutes":1.94,"firstBalance":16.3953,"lastBalance":"16.3891","ttsChars":0,"asrSeconds":106,"ttsCalls":0,"asrCalls":58,"appFetches":58,"appXttsNew":58,"clips":58,"gemini":[{"model":"gemini-3.8-flash-tts","shape":"interactions","gap":21000,"calls":0,"ok":0,"failed":0},{"model":"gemini-3.8-flash-lite-tts","shape":"interactions","gap":21000,"calls":0,"ok":0,"failed":0}]}
+2026-12-07T21:42:39.950Z start: 298 ILMU clips to go (164 already done), 1247 Gemini clips, stop at 2026-12-08T00:30:00.000Z, floor RM 16
+2026-12-07T21:42:39.952Z stop: {"reason":"stop file","minutes":0,"firstBalance":null,"lastBalance":null,"ttsChars":0,"asrSeconds":0,"ttsCalls":0,"asrCalls":0,"appFetches":0,"clips":0,"gemini":[{"model":"gemini-3.8-flash-tts","shape":"interactions","gap":21000,"calls":0,"ok":0,"failed":0},{"model":"gemini-3.8-flash-lite-tts","shape":"interactions","gap":21000,"calls":0,"ok":0,"failed":0}]}
+2026-12-07T21:42:45.687Z start: 298 ILMU clips to go (164 already done), 1247 Gemini clips, stop at 2026-12-08T00:30:00.000Z, floor RM 16
+2026-12-07T21:44:25.728Z progress: 50 clips, balance 16.3763, gemini 0 made, gap 1000ms
+2026-12-07T21:46:06.489Z progress: 100 clips, balance 16.3528, gemini 0 made, gap 1000ms
+2026-12-07T21:47:27.161Z progress: 150 clips, balance 16.3378, gemini 0 made, gap 1000ms
+2026-12-07T21:49:03.891Z progress: 200 clips, balance 16.3054, gemini 0 made, gap 1000ms
+2026-12-07T21:50:44.611Z progress: 250 clips, balance 16.2680, gemini 0 made, gap 1000ms
+2026-12-07T21:52:20.386Z stop: {"reason":"plan finished","minutes":9.58,"firstBalance":16.3822,"lastBalance":"16.2452","ttsChars":976,"asrSeconds":455,"ttsCalls":188,"asrCalls":298,"appFetches":85,"clips":298,"gemini":[{"model":"gemini-3.8-flash-tts","shape":"interactions","gap":21000,"calls":0,"ok":0,"failed":0},{"model":"gemini-3.8-flash-lite-tts","shape":"interactions","gap":21000,"calls":0,"ok":0,"failed":0}]}
+2026-12-07T21:53:47.819Z start: 0 ILMU clips to go (0 already done), 10 Gemini clips, stop at 2026-12-08T00:30:00.000Z, floor RM 16
+2026-12-07T21:57:18.421Z stop: {"reason":"plan finished","minutes":3.51,"firstBalance":16.2348,"lastBalance":"16.2329","ttsChars":0,"asrSeconds":15,"ttsCalls":0,"asrCalls":10,"appFetches":0,"clips":10,"gemini":[{"model":"gemini-3.8-flash-lite-tts","shape":"interactions","gap":21000,"calls":10,"ok":10,"failed":0}]}

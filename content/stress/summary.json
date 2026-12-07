@@ -1,0 +1,159 @@
+{
+ "note": "Synthetic adult voices, not children; no real microphone, no room noise. Not for the site.",
+ "clips": 500,
+ "bySource": {
+  "app": 248,
+  "ilmu": 222,
+  "gemini": 30
+ },
+ "voices": [
+  "gemini:gemini-3.8-flash-lite-tts/Charon",
+  "gemini:gemini-3.8-flash-tts/Kore",
+  "gemini:gemini-3.8-flash-tts/Puck",
+  "ilmu:voice_1",
+  "ilmu:voice_2",
+  "ilmu:voice_3",
+  "ilmu:voice_4",
+  "ilmu:voice_5"
+ ],
+ "cards": 285,
+ "readingSegmentsCovered": 201,
+ "firstClip": "2026-12-07T21:25:26.147Z",
+ "lastClip": "2026-12-07T21:57:03.364Z",
+ "balance": {
+  "first": {
+   "at": "2026-12-07T21:25:23.495Z",
+   "myr": 18.312,
+   "raw": "18.3120"
+  },
+  "last": {
+   "at": "2026-12-07T21:58:43.001Z",
+   "myr": 16.2327,
+   "raw": "16.2327",
+   "clips": 0
+  }
+ },
+ "secondsHeard": 798,
+ "appClips": {
+  "total": 248,
+  "heardAsTarget": 233
+ },
+ "readingByVoice": {
+  "gemini:gemini-3.8-flash-lite-tts/Charon@1": {
+   "clips": 10,
+   "green": 5,
+   "exact": 5,
+   "words": 10,
+   "wordGreen": 5
+  },
+  "gemini:gemini-3.8-flash-tts/Kore@0.8": {
+   "clips": 1,
+   "green": 1,
+   "exact": 1,
+   "words": 1,
+   "wordGreen": 1
+  },
+  "gemini:gemini-3.8-flash-tts/Kore@1": {
+   "clips": 8,
+   "green": 7,
+   "exact": 7,
+   "words": 10,
+   "wordGreen": 9
+  },
+  "gemini:gemini-3.8-flash-tts/Puck@0.8": {
+   "clips": 1,
+   "green": 0,
+   "exact": 0,
+   "words": 1,
+   "wordGreen": 0
+  },
+  "gemini:gemini-3.8-flash-tts/Puck@1": {
+   "clips": 2,
+   "green": 2,
+   "exact": 1,
+   "words": 4,
+   "wordGreen": 4
+  },
+  "ilmu:voice_1@0.8 (app clip)": {
+   "clips": 201,
+   "green": 186,
+   "exact": 159,
+   "words": 282,
+   "wordGreen": 267
+  },
+  "ilmu:voice_2@1": {
+   "clips": 178,
+   "green": 138,
+   "exact": 121,
+   "words": 180,
+   "wordGreen": 140
+  },
+  "ilmu:voice_3@0.8": {
+   "clips": 2,
+   "green": 2,
+   "exact": 1,
+   "words": 4,
+   "wordGreen": 4
+  },
+  "ilmu:voice_4@1": {
+   "clips": 2,
+   "green": 1,
+   "exact": 0,
+   "words": 4,
+   "wordGreen": 2
+  },
+  "ilmu:voice_5@0.8": {
+   "clips": 2,
+   "green": 0,
+   "exact": 0,
+   "words": 4,
+   "wordGreen": 2
+  }
+ },
+ "keyByVoice": {
+  "gemini:gemini-3.8-flash-tts/Kore@1": {
+   "clips": 7,
+   "green": 7,
+   "exact": 6,
+   "words": 0,
+   "wordGreen": 0
+  },
+  "gemini:gemini-3.8-flash-tts/Puck@1": {
+   "clips": 1,
+   "green": 1,
+   "exact": 0,
+   "words": 0,
+   "wordGreen": 0
+  },
+  "ilmu:voice_1@0.8 (app clip)": {
+   "clips": 42,
+   "green": 42,
+   "exact": 35,
+   "words": 0,
+   "wordGreen": 0
+  },
+  "ilmu:voice_2@1": {
+   "clips": 37,
+   "green": 33,
+   "exact": 24,
+   "words": 0,
+   "wordGreen": 0
+  },
+  "ilmu:voice_4@0.8": {
+   "clips": 1,
+   "green": 1,
+   "exact": 0,
+   "words": 0,
+   "wordGreen": 0
+  }
+ },
+ "aliasCandidates": {
+  "reading": 0,
+  "geminiOnly": 0,
+  "rejected": 2,
+  "keyWords": 0
+ },
+ "falseGreenPairs": 0,
+ "aliasCollisions": 2,
+ "neighbourPairsChecked": 258
+}

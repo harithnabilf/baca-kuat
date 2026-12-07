@@ -1,0 +1,30 @@
+{
+ "note": "Synthetic adult voices, not children. Candidates only: nothing here is applied. 'mergeIntoHeardAs' has the shape of content/heard-as.json (item id -> word -> heard forms). Rule: heard for a correct reading in 2+ distinct voices (1+ of them ILMU), not rejected by riskyAlias, not a curriculum word or an existing alias, never heard for another card's word.",
+ "mergeIntoHeardAs": {},
+ "reading": [],
+ "geminiOnly": [],
+ "rejected": [
+  {
+   "id": "r6-lapar",
+   "word": "lapar",
+   "form": "lapor",
+   "voices": 2,
+   "ilmuVoices": 1,
+   "geminiVoices": 1,
+   "clips": 2,
+   "why": "riskyAlias"
+  },
+  {
+   "id": "r8-tingkap",
+   "word": "tingkap",
+   "form": "tinkap",
+   "voices": 2,
+   "ilmuVoices": 2,
+   "geminiVoices": 0,
+   "clips": 2,
+   "why": "riskyAlias"
+  }
+ ],
+ "keyWords": [],
+ "keyWordsRejected": []
+}

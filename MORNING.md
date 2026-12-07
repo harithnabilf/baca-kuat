@@ -4,6 +4,12 @@
 - **Repo:** https://github.com/harithnabilf/baca-kuat (every commit pushed; the live site matches the last commit)
 - **Demo class (no sign-in):** https://baca-kuat.harithnabilf.workers.dev/guru/demo
 
+**Overnight voice stress run (05:25 to 05:57, measurement only, nothing deployed): read [`spec/VOICE_STRESS.md`](spec/VOICE_STRESS.md).**
+- **What ran:** ILMU's listener heard all 248 of the app's own clips (233 as the card) plus a second ILMU voice and a few Gemini clips, 500 clips in all, for about RM 0.19.
+- **Worth acting on before 11:00:** `content/heard-as.json` lets "buku" mark the *pokok* card green (alias "book") and "ikan" the *kasut* card (alias "can"). That is a one-line fix each, your call.
+- **Please listen to 15 clips** (links in the page); nine cards are rarely heard right in any voice.
+- **The ILMU balance fell RM 1.89 in one step at 5:34 to 5:35am, and it was not this run or the live site.** Did you use the account then? Only the ILMU console can say.
+
 ## This morning's build (8 Dec, from `spec/NEXT_BUILD.md`)
 
 Built by Claude Opus from the planning session's brief (`spec/NEXT_BUILD.md`, now committed). **All seven slices (0 to 6) and your two cuts are live**, each shipped on its own with typecheck, tests (89 at the end) and build passing at its commit, pushed, deployed and looked at on the live site at phone size. Nothing was skipped: the story and the path were started at about 4.00am and 4.10am, well before their 8.30am and 9.30am gates. In order below.
