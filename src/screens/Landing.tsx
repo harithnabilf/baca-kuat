@@ -81,7 +81,7 @@ const MODELS: { id: string; body: Two }[] = [
 
 const PLANNED: { title: Two; body: Two }[] = [
   {
-    title: { ms: "Ketiga-tiga 3M", en: "All three Rs" },
+    title: { ms: "Ketiga-tiga 3M", en: "All three basics: reading, writing and counting" },
     body: {
       ms: "Cadangan: tangga yang sama untuk mengira dan menulis, supaya membaca, menulis dan mengira dilatih di rumah lima minit sehari, dengan nota yang sama untuk ibu bapa.",
       en: "Proposal: the same ladder for counting and writing, so reading, writing and counting are all practised at home five minutes a day, with the same note for parents.",
@@ -457,7 +457,7 @@ export function Landing() {
         {/* What works: compact tiles */}
         <section className="sec">
           <div className="inner">
-            <Head strong={{ ms: "Apa yang berfungsi hari ini.", en: "What works today." }} soft={{ ms: "Semuanya di pautan ini, tanpa log masuk.", en: "All of it at this link, with no sign-in." }} />
+            <Head strong={{ ms: "Apa yang boleh digunakan hari ini.", en: "What you can use today." }} soft={{ ms: "Semuanya di pautan ini, tanpa log masuk.", en: "All of it at this link, with no sign-in." }} />
             <ul className="works">
               {WORKS.map((x) => (
                 <li key={x.text.en}>
