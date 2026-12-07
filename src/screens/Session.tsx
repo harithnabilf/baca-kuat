@@ -793,7 +793,7 @@ function EchoPlayer({
       {step !== "repeat" && step !== "rec" && !picked && (
         <p className="notice" style={{ fontSize: 19, fontWeight: 600, color: step === "heardOk" ? "var(--good)" : "var(--text)" }}>{caption}</p>
       )}
-      {picked && <FeedbackStrip good={picked === item.text} text={picked === item.text ? undefined : en ? `This one: ${item.text}. It comes back in a moment.` : `Yang ini: ${item.text}. Ia datang lagi sekejap lagi.`} />}
+      {picked && <FeedbackStrip good={picked === item.text} text={picked === item.text ? (en ? "You heard it right." : "Betul, itu yang kamu dengar.") : en ? `This is ${item.text}. We will try it again soon.` : `Ini ${item.text}. Kita cuba lagi sekejap lagi.`} />}
     </div>
   );
 }
@@ -1232,7 +1232,7 @@ export function Session({ pid, kind }: { pid: string; kind: "session" | "placeme
           />
         )}
         <div style={{ flex: 1 }} />
-        {card && findRung(card.rungId)?.mode === "listen" && (
+        {card && (findRung(card.rungId)?.mode === "listen" || notice) && (
           <p className="tiny" style={{ textAlign: "center" }}>
             {notice ?? (engine === "ilmu" ? t("engineIlmu") : "")}
             {sessionStorage.getItem("bk:ilmu-off") === "1" ? ` · ${t("ilmuOffDemo")}` : ""}

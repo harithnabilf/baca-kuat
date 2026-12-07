@@ -238,7 +238,7 @@ export function ClassView({ code: raw }: { code: string }) {
                       <tr>
                         <th>{lang === "en" ? "Pupil" : "Murid"}</th>
                         <th>{t("ladder")}</th>
-                        <th>{t("minutes")}</th>
+                        <th>{lang === "en" ? "Minutes" : "Minit"}</th>
                         <th>{lang === "en" ? "Can read" : "Boleh baca"}</th>
                         <th>{t("topConfusion")}</th>
                       </tr>

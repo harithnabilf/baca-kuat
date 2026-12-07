@@ -159,11 +159,13 @@ export function Toggle({ checked, onChange, label }: { checked: boolean; onChang
 }
 
 /** Parent gate: press and hold for 2 seconds. Keeps a young child out without asking for a password. */
-export function HoldButton({ onDone, label }: { onDone: () => void; label: string }) {
+export function HoldButton({ onDone, label, onNudge }: { onDone: () => void; label: string; onNudge?: () => void }) {
   const [p, setP] = useState(0);
   const raf = useRef<number | null>(null);
   const start = useRef(0);
   const stop = () => {
+    // Let go too early (or just tapped): say how to open it.
+    if (raf.current && performance.now() - start.current < 2000) onNudge?.();
     if (raf.current) cancelAnimationFrame(raf.current);
     raf.current = null;
     setP(0);

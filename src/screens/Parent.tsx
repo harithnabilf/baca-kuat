@@ -31,6 +31,7 @@ function gateOpen(): boolean {
 }
 
 export function ParentArea() {
+  const [nudge, setNudge] = useState(false);
   const [open, setOpen] = useState(gateOpen());
   useStore((s) => s.settings.ui);
   if (!open) {
@@ -42,12 +43,18 @@ export function ParentArea() {
             <h1 className="headline">{t("parentArea")}</h1>
             <HoldButton
               label={t("holdToEnter")}
+              onNudge={() => {
+                setNudge(false);
+                requestAnimationFrame(() => setNudge(true));
+              }}
               onDone={() => {
                 sessionStorage.setItem(GATE_KEY, String(Date.now()));
                 setOpen(true);
               }}
             />
-            <p className="muted">{t("holdToEnter")}</p>
+            <p className={`muted hold-hint ${nudge ? "nudge" : ""}`} aria-live="polite">
+              {nudge ? (uiLang() === "en" ? "Keep your finger on the lock until the ring is full." : "Tahan jari pada kunci sehingga bulatan penuh.") : t("holdToEnter")}
+            </p>
           </div>
         </main>
       </div>
@@ -373,7 +380,7 @@ function ChildCard({ p }: { p: Profile }) {
         {p.lastLine && (
           <div className="list-row" style={{ cursor: "default" }}>
             <span className="grow stack" style={{ gap: 2 }}>
-              <span className="small muted">{t("lastLine")} · {p.lastLine.day}</span>
+              <span className="small muted">{t("lastLine")} · {new Date(p.lastLine.day + "T12:00:00").toLocaleDateString(lang === "en" ? "en-GB" : "ms-MY", { day: "numeric", month: "long" })}</span>
               <span lang={p.lastLine.lang}>{withName(p.lastLine.text, p.nick)}</span>
             </span>
           </div>

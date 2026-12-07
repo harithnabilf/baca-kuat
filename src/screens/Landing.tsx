@@ -202,6 +202,17 @@ function Tile({ eyebrow, title, body, art, big, children, cls }: { eyebrow?: str
   );
 }
 
+/** A picture of a screen, not a control: framed, flat, and not clickable. */
+function Mock({ children }: { children: React.ReactNode }) {
+  const en = uiLang() === "en";
+  return (
+    <figure className="mock" aria-hidden="true">
+      <figcaption>{en ? "Example screen" : "Contoh skrin"}</figcaption>
+      {children}
+    </figure>
+  );
+}
+
 const HELP_ICONS: { art: string; title: Two; body: Two }[] = [
   { art: "home", title: { ms: "Di rumah", en: "At home" }, body: { ms: "Lima minit sehari, pada telefon yang sudah ada.", en: "Five minutes a day, on the phone you already have." } },
   { art: "search", title: { ms: "Tiada meneka", en: "No guesswork" }, body: { ms: "Ibu bapa nampak perkataan mana yang perlu diulang.", en: "Parents see which words need another go." } },
@@ -310,72 +321,84 @@ export function Landing() {
           </div>
         </section>
 
-        {/* How it works: a bento of mixed sizes */}
+        {/* How it works: four equal steps in reading order; the pictures are framed so they do not look like buttons */}
         <section className="sec">
           <div className="inner">
             <Head strong={{ ms: "Cara ia berfungsi.", en: "How it works." }} soft={{ ms: "Anak yang memandu sesi. Ibu bapa menemani.", en: "The child runs the session. The parent keeps them company." }} />
-            <div className="bento">
+            <div className="how-grid">
               <Tile
-                cls="span-2"
-                eyebrow={L({ ms: "Perkataan dan ayat", en: "Words and sentences" })}
+                eyebrow={L({ ms: "Langkah 1 · Huruf dan suku kata", en: "Step 1 · Letters and syllables" })}
+                title={L({ ms: "Dengar, sebut, tekan.", en: "Listen, say, tap." })}
+                body={L({ ms: "Suara ILMU menyebut \"ba, baju\". Anak menyebutnya semula, kemudian menekan yang didengar daripada tiga pilihan.", en: "The ILMU voice says \"ba, baju\". Your child says it back, then taps the one they heard out of three." })}
+              >
+                <Mock>
+                  <div className="demo-choices">
+                    <span>da</span>
+                    <span className="good">ba</span>
+                    <span>bu</span>
+                  </div>
+                </Mock>
+              </Tile>
+              <Tile
+                eyebrow={L({ ms: "Langkah 2 · Perkataan dan ayat", en: "Step 2 · Words and sentences" })}
                 title={L({ ms: "Baca dengan kuat. AI mendengar.", en: "Read aloud. The AI listens." })}
                 body={L({
                   ms: "Perkataan yang didengar dengan jelas jadi hijau. Yang lain jadi oren, menunjukkan suku katanya, disebut perlahan dan dicuba sekali lagi. Kemudian aplikasi terus sendiri.",
                   en: "Words heard clearly turn green. The rest turn orange, show their syllables, are said slowly and tried once more. Then the app moves on by itself.",
                 })}
               >
-                <div className="demo-words" aria-hidden="true">
-                  {["buku", "bola", "pisang", "nyamuk"].map((w, i) => (
-                    <span key={w} className={`word ${i === 3 ? "try" : "good"}`}>
-                      <span className="mark">{i === 3 ? <Icon.loop /> : <Icon.tick />}</span>
-                      {i === 3 ? "nya·muk" : w}
-                    </span>
-                  ))}
-                </div>
+                <Mock>
+                  <div className="demo-words">
+                    {["buku", "bola", "pisang", "nyamuk"].map((w, i) => (
+                      <span key={w} className={`word ${i === 3 ? "try" : "good"}`}>
+                        <span className="mark">{i === 3 ? <Icon.loop /> : <Icon.tick />}</span>
+                        {i === 3 ? "nya·muk" : w}
+                      </span>
+                    ))}
+                  </div>
+                </Mock>
               </Tile>
               <Tile
-                eyebrow={L({ ms: "Huruf dan suku kata", en: "Letters and syllables" })}
-                title={L({ ms: "Dengar, sebut, tekan.", en: "Listen, say, tap." })}
-                body={L({ ms: "Suara ILMU menyebut \"ba, baju\". Anak menyebutnya semula, kemudian menekan yang didengar.", en: "The ILMU voice says \"ba, baju\". Your child says it back, then taps the one they heard." })}
-              >
-                <div className="demo-choices" aria-hidden="true">
-                  <span>da</span>
-                  <span className="good">ba</span>
-                  <span>bu</span>
-                </div>
-              </Tile>
-              <Tile
-                eyebrow={L({ ms: "Anak yang memandu", en: "The child leads" })}
+                eyebrow={L({ ms: "Langkah 3 · Anak yang memandu", en: "Step 3 · The child leads" })}
                 title={L({ ms: "Ibu bapa hanya menemani.", en: "The parent just sits nearby." })}
                 body={L({
                   ms: "Kanak-kanak cepat hilang fokus. Aplikasi menyebut arahan dengan suara, jadi anak boleh teruskan sendiri, dan ibu bapa atau guru hanya memastikan dia fokus.",
                   en: "Young children lose focus fast. The app speaks its instructions so the child can carry on alone, and a parent or teacher just keeps them on task.",
                 })}
               >
-                <div className="demo-coach" aria-hidden="true">
-                  <span className="dc-bubble">
-                    <Glyph name="speaker" size={20} /> “Tekan dan baca.”
-                  </span>
-                  <span className="dc-mic">
-                    <Glyph name="mic" size={34} color="#fff" />
-                  </span>
-                </div>
+                <Mock>
+                  <div className="demo-coach">
+                    <span className="dc-bubble">
+                      <Glyph name="speaker" size={20} /> “Tekan dan baca.”
+                    </span>
+                    <span className="dc-mic">
+                      <Glyph name="mic" size={30} color="#fff" />
+                    </span>
+                  </div>
+                </Mock>
               </Tile>
               <Tile
-                cls="span-2"
-                eyebrow={L({ ms: "Selepas setiap sesi", en: "After each session" })}
+                eyebrow={L({ ms: "Langkah 4 · Selepas setiap sesi", en: "Step 4 · After each session" })}
                 title={L({ ms: "Satu nota untuk esok, dalam bahasa ibu bapa.", en: "One note for tomorrow, in the parent's language." })}
                 body={L({
                   ms: "Apa yang dibaca, bunyi yang paling mengelirukan, dan 3 hingga 5 perkataan untuk dilatih. Boleh dibacakan.",
                   en: "What was read, the sound that confused most, and 3 to 5 words to practise. It can be read aloud.",
                 })}
               >
-                <div className="lang-row" aria-hidden="true">
-                  <span>BM</span>
-                  <span>English</span>
-                  <span>中文</span>
-                  <span>தமிழ்</span>
-                </div>
+                <Mock>
+                  <p className="demo-note">
+                    {L({
+                      ms: "Aina membaca 5 perkataan hari ini. Esok, latih \"bola\" dan \"dadu\".",
+                      en: "Aina read 5 words today. Tomorrow, practise \"bola\" and \"dadu\".",
+                    })}
+                  </p>
+                  <div className="lang-row">
+                    <span className="on">BM</span>
+                    <span>English</span>
+                    <span>中文</span>
+                    <span>தமிழ்</span>
+                  </div>
+                </Mock>
               </Tile>
             </div>
           </div>
@@ -559,6 +582,41 @@ function PrivacyText() {
   );
 }
 
+/** A legal page laid out like apple.com's: title, date, a short lead, contents, then numbered sections in one column. */
+function LegalDoc({ title, lead, sections, footer }: { title: string; lead: Two; sections: { h: Two; p: Two[] }[]; footer?: React.ReactNode }) {
+  return (
+    <div className="shell legal">
+      <TopBar title={title} back="/" end={<LangToggle />} />
+      <main className="doc">
+        <p className="doc-eyebrow">Baca Kuat</p>
+        <h1 className="doc-title">{title}</h1>
+        <p className="doc-date">{L({ ms: "Dikemas kini 8 Disember 2026", en: "Updated 8 December 2026" })}</p>
+        <p className="doc-lead">{L(lead)}</p>
+        <nav className="doc-toc" aria-label={L({ ms: "Kandungan", en: "Contents" })}>
+          <p className="doc-toc-h">{L({ ms: "Dalam halaman ini", en: "On this page" })}</p>
+          <ol>
+            {sections.map((x, i) => (
+              <li key={x.h.en}>
+                <a href={`#s${i + 1}`}>{L(x.h)}</a>
+              </li>
+            ))}
+          </ol>
+        </nav>
+        {sections.map((x, i) => (
+          <section key={x.h.en} id={`s${i + 1}`} className="doc-sec">
+            <h2>{L(x.h)}</h2>
+            {x.p.map((q) => (
+              <p key={q.en}>{L(q)}</p>
+            ))}
+          </section>
+        ))}
+        {footer}
+      </main>
+      <Footer />
+    </div>
+  );
+}
+
 const POLICY: { h: Two; p: Two[] }[] = [
   {
     h: { ms: "Apa yang disimpan di telefon", en: "What is kept on the phone" },
@@ -581,8 +639,8 @@ const POLICY: { h: Two; p: Two[] }[] = [
         en: "Only if a parent enters a class code: the class code, a random profile number, the nickname, picture number, level, minutes, number of sessions, number of words the child can read, confusion counts and the last day practised. No full name, no email, no phone number.",
       },
       {
-        ms: "Untuk guru: nama kelas dan cincangan pautan peribadi guru (bukan pautan itu sendiri).",
-        en: "For teachers: the class name and a hash of the private teacher link (not the link itself).",
+        ms: "Untuk guru: nama kelas, dan pautan peribadi guru dalam bentuk berkod yang tidak boleh dibaca semula (bukan pautan itu sendiri).",
+        en: "For teachers: the class name, and the private teacher link in a scrambled form that cannot be turned back into the link.",
       },
     ],
   },
@@ -594,7 +652,7 @@ const POLICY: { h: Two; p: Two[] }[] = [
         en: "Each recording is sent once, through our server, to ILMU (YTL AI Labs) to be turned into text, then dropped. Baca Kuat keeps no recordings, on the phone or on the server. The text that comes back is used on the phone to mark the words and is not kept on the server.",
       },
       {
-        ms: "Jika ILMU tidak tersedia dan aplikasi menggunakan pengecam suara pelayar, pelayar anda mungkin menghantar suara kepada penyedia pelayar itu, mengikut dasar mereka.",
+        ms: "Jika ILMU tidak tersedia dan aplikasi menggunakan pengecam suara pelayar, pelayar anda mungkin menghantar suara kepada penyedianya sendiri, mengikut dasar mereka.",
         en: "If ILMU is unavailable and the app uses the browser's speech recognition, your browser may send the voice to its own provider, under that provider's policy.",
       },
     ],
@@ -603,8 +661,8 @@ const POLICY: { h: Two; p: Two[] }[] = [
     h: { ms: "Nota ibu bapa", en: "The parent note" },
     p: [
       {
-        ms: "Model teks ILMU hanya menerima nombor dan nombor kad (contohnya 5 dibaca, 4 betul, kekeliruan b-d). Nama anak ditambah di telefon selepas itu dan tidak pernah dihantar.",
-        en: "ILMU's text model receives only numbers and card numbers (for example 5 read, 4 right, confusion b-d). The child's name is added on the phone afterwards and is never sent.",
+        ms: "Model teks ILMU hanya menerima nombor dan nombor kad, contohnya 5 dibaca, 4 betul, dan kekeliruan b dan d. Nama anak ditambah di telefon selepas itu dan tidak pernah dihantar.",
+        en: "ILMU's text model receives only numbers and card numbers, for example 5 read, 4 right, and a b and d confusion. The child's name is added on the phone afterwards and is never sent.",
       },
     ],
   },
@@ -612,8 +670,8 @@ const POLICY: { h: Two; p: Two[] }[] = [
     h: { ms: "Had penggunaan dan log teknikal", en: "Usage limits and technical logs" },
     p: [
       {
-        ms: "Untuk had perbelanjaan harian, pelayan mengira permintaan bagi setiap alamat IP dalam memori sahaja; ia tidak ditulis ke storan. Jumlah harian (saat mendengar, aksara suara, bilangan nota) disimpan tanpa alamat IP selama tiga hari.",
-        en: "For the daily spending limits, the server counts requests per IP address in memory only; this is not written to storage. Daily totals (seconds of listening, characters of speech, number of notes) are kept without IP addresses for three days.",
+        ms: "Untuk had perbelanjaan harian, pelayan mengira permintaan bagi setiap alamat IP dalam memori sahaja; ia tidak ditulis ke storan. Jumlah harian (saat mendengar, aksara suara dan bilangan nota) disimpan tanpa alamat IP selama tiga hari.",
+        en: "For the daily spending limits, the server counts requests per IP address in memory only; this is not written to storage. Daily totals (seconds of listening, characters of speech and number of notes) are kept without IP addresses for three days.",
       },
       {
         ms: "Cloudflare, yang menjadi hos laman ini, menyimpan log teknikal permintaan untuk beberapa hari bagi menjalankan dan membaiki perkhidmatan.",
@@ -631,15 +689,15 @@ const POLICY: { h: Two; p: Two[] }[] = [
     ],
   },
   {
-    h: { ms: "Berapa lama dan cara memadam", en: "How long, and how to delete" },
+    h: { ms: "Berapa lama, dan cara memadam", en: "How long, and how to delete" },
     p: [
       {
         ms: "Data di telefon kekal sehingga anda memadamnya. Rekod kelas kekal sehingga ibu bapa memadamnya. Prototaip ini mungkin ditutup selepas pertandingan, dan datanya bersama.",
         en: "Data on the phone stays until you delete it. Class records stay until a parent deletes them. This prototype may be taken down after the competition, and its data with it.",
       },
       {
-        ms: "Ruang ibu bapa → \"Padam semua data\" memadam profil di telefon dan rekod anak dalam kelas di pelayan.",
-        en: "Parent area → \"Delete all data\" removes the profiles on the phone and the child's record in the class on the server.",
+        ms: "Dalam ruang ibu bapa, butang \"Padam semua data\" memadam profil di telefon dan rekod anak dalam kelas di pelayan.",
+        en: "In the parent area, the \"Delete all data\" button removes the profiles on the phone and the child's record in the class on the server.",
       },
     ],
   },
@@ -647,8 +705,8 @@ const POLICY: { h: Two; p: Two[] }[] = [
     h: { ms: "Hubungi", en: "Contact" },
     p: [
       {
-        ms: "Soalan tentang privasi: buka isu di repositori GitHub projek ini.",
-        en: "Questions about privacy: open an issue on this project's GitHub repository.",
+        ms: "Ada soalan tentang privasi? Buka isu di repositori GitHub projek ini: github.com/harithnabilf/baca-kuat/issues.",
+        en: "Questions about privacy? Open an issue on this project's GitHub repository: github.com/harithnabilf/baca-kuat/issues.",
       },
     ],
   },
@@ -657,59 +715,103 @@ const POLICY: { h: Two; p: Two[] }[] = [
 export function Privacy() {
   useStore((s) => s.settings.ui);
   return (
-    <div className="shell">
-      <TopBar title={t("privacyPolicy")} back="/" end={<LangToggle />} />
-      <main className="main stack-lg">
-        <div className="stack">
-          <h1 className="headline">{t("privacyPolicy")}</h1>
-          <p className="muted small">{L({ ms: "Dikemas kini 8 Disember 2026.", en: "Updated 8 December 2026." })}</p>
-        </div>
-        <PrivacyText />
-        {POLICY.map((x) => (
-          <section key={x.h.en} className="stack policy">
-            <h2 className="title">{L(x.h)}</h2>
-            {x.p.map((q) => (
-              <p key={q.en} className="body-text">{L(q)}</p>
-            ))}
-          </section>
-        ))}
-        <p className="small muted">
-          <a href="https://github.com/harithnabilf/baca-kuat/issues" target="_blank" rel="noopener noreferrer">github.com/harithnabilf/baca-kuat/issues</a> ·{" "}
-          <Link to="/terma">{t("terms")}</Link>
-        </p>
-      </main>
-      <Footer />
-    </div>
+    <LegalDoc
+      title={t("privacyPolicy")}
+      lead={{
+        ms: "Baca Kuat dibina supaya menyimpan sesedikit mungkin. Tiada rakaman suara disimpan, tiada akaun, dan kemajuan anak kekal di telefon anda.",
+        en: "Baca Kuat is built to keep as little as possible. No voice recordings are kept, there are no accounts, and your child's progress stays on your phone.",
+      }}
+      sections={POLICY}
+    />
   );
 }
 
-const TERMS: { ms: string; en: string }[] = [
-  { ms: "Baca Kuat ialah prototaip pelajar yang percuma, dibina untuk ILMUcode: Jom Bina. Ia mungkin berubah, perlahan atau tidak tersedia pada bila-bila masa.", en: "Baca Kuat is a free student prototype built for ILMUcode: Jom Bina. It may change, slow down or be unavailable at any time." },
-  { ms: "Ia latihan membaca di rumah. Ia bukan ujian, bukan diagnosis, dan tidak menyediakan anak untuk mana-mana saringan rasmi.", en: "It is reading practice at home. It is not a test, not a diagnosis, and does not prepare a child for any official screening." },
-  { ms: "AI kadang-kadang salah dengar. Tanda oren bermaksud perkataan itu tidak didengar dengan jelas, bukan salah. Ibu bapa boleh menukar mana-mana tanda.", en: "The AI sometimes mishears. An orange mark means a word was not heard clearly, not that it was wrong. Parents can change any mark." },
-  { ms: "Anak berlatih dengan ibu bapa atau penjaga berdekatan.", en: "A child practises with a parent or carer nearby." },
-  { ms: "Gunakan nama panggilan sahaja. Jangan masukkan nama penuh, nombor kad pengenalan atau maklumat peribadi lain dalam nama panggilan atau nama kelas.", en: "Use a nickname only. Do not put a full name, an IC number or other personal details in a nickname or class name." },
-  { ms: "Tiada pembelian dan tiada bayaran. Ganjaran keluarga ialah contoh rekaan, bukan tawaran sebenar.", en: "There is nothing to buy and nothing to pay. Family rewards are made-up examples, not real offers." },
-  { ms: "Penggunaan ILMU dihadkan setiap hari. Apabila had dicapai, aplikasi beralih kepada suara telefon sendiri.", en: "Use of ILMU is capped each day. When the cap is reached, the app switches to the phone's own voice." },
-  { ms: "Tidak bergabung dengan atau disokong oleh Kementerian Pendidikan Malaysia.", en: "Not affiliated with or endorsed by the Ministry of Education Malaysia." },
+const TERMS: { h: Two; p: Two[] }[] = [
+  {
+    h: { ms: "Apa itu Baca Kuat", en: "What Baca Kuat is" },
+    p: [
+      {
+        ms: "Baca Kuat ialah prototaip pelajar yang percuma, dibina untuk ILMUcode: Jom Bina. Ia mungkin berubah, perlahan atau tidak tersedia pada bila-bila masa.",
+        en: "Baca Kuat is a free student prototype built for ILMUcode: Jom Bina. It may change, slow down or be unavailable at any time.",
+      },
+    ],
+  },
+  {
+    h: { ms: "Latihan, bukan ujian", en: "Practice, not a test" },
+    p: [
+      {
+        ms: "Ia latihan membaca di rumah. Ia bukan ujian, bukan diagnosis, dan tidak menyediakan anak untuk mana-mana saringan rasmi.",
+        en: "It is reading practice at home. It is not a test, not a diagnosis, and does not prepare a child for any official screening.",
+      },
+    ],
+  },
+  {
+    h: { ms: "Tentang AI yang mendengar", en: "About the AI that listens" },
+    p: [
+      {
+        ms: "AI dengar bacaan dan tandakan perkataan yang ia tidak dengar dengan jelas. Tanda oren bermaksud perkataan itu belum didengar dengan jelas, dan ia akan kembali esok. Ibu bapa boleh betulkan mana-mana tanda bila-bila masa.",
+        en: "The AI listens to the reading and marks the words it did not hear clearly. An orange mark means a word was not heard clearly yet, and it comes back tomorrow. A parent can correct any mark at any time.",
+      },
+    ],
+  },
+  {
+    h: { ms: "Anak dan orang dewasa", en: "Children and adults" },
+    p: [
+      {
+        ms: "Anak berlatih dengan ibu bapa, penjaga atau guru berdekatan, yang menemani anak dan memastikan dia fokus.",
+        en: "A child practises with a parent, carer or teacher nearby, who keeps them company and keeps them focused.",
+      },
+    ],
+  },
+  {
+    h: { ms: "Maklumat peribadi", en: "Personal details" },
+    p: [
+      {
+        ms: "Gunakan nama panggilan sahaja. Jangan masukkan nama penuh, nombor kad pengenalan atau maklumat peribadi lain dalam nama panggilan atau nama kelas. Lihat Dasar Privasi untuk apa yang disimpan.",
+        en: "Use a nickname only. Do not put a full name, an IC number or other personal details in a nickname or class name. See the Privacy Policy for what is kept.",
+      },
+    ],
+  },
+  {
+    h: { ms: "Tiada pembayaran", en: "Nothing to pay" },
+    p: [
+      {
+        ms: "Tiada pembelian dan tiada bayaran. Ganjaran keluarga ialah contoh rekaan, bukan tawaran sebenar.",
+        en: "There is nothing to buy and nothing to pay. Family rewards are made-up examples, not real offers.",
+      },
+    ],
+  },
+  {
+    h: { ms: "Had harian", en: "Daily limits" },
+    p: [
+      {
+        ms: "Penggunaan ILMU dihadkan setiap hari. Apabila had dicapai, aplikasi beralih kepada suara telefon sendiri.",
+        en: "Use of ILMU is capped each day. When the cap is reached, the app switches to the phone's own voice.",
+      },
+    ],
+  },
+  {
+    h: { ms: "Tiada gabungan rasmi", en: "No official link" },
+    p: [
+      {
+        ms: "Baca Kuat tidak bergabung dengan atau disokong oleh Kementerian Pendidikan Malaysia.",
+        en: "Baca Kuat is not affiliated with or endorsed by the Ministry of Education Malaysia.",
+      },
+    ],
+  },
 ];
 
 export function Terms() {
   useStore((s) => s.settings.ui);
   return (
-    <div className="shell">
-      <TopBar title={t("terms")} back="/" end={<LangToggle />} />
-      <main className="main stack-lg">
-        <h1 className="headline">{t("terms")}</h1>
-        <ol className="terms">
-          {TERMS.map((x) => (
-            <li key={x.en}>{L(x)}</li>
-          ))}
-        </ol>
-        <p className="muted small">{L({ ms: "Lihat juga ", en: "See also the " })}<Link to="/privasi">{t("privacyPolicy")}</Link>.</p>
-      </main>
-      <Footer />
-    </div>
+    <LegalDoc
+      title={t("terms")}
+      lead={{
+        ms: "Terma ringkas untuk menggunakan Baca Kuat. Dengan menggunakan laman ini, anda bersetuju dengan perkara di bawah.",
+        en: "Short terms for using Baca Kuat. By using this site, you agree to the points below.",
+      }}
+      sections={TERMS}
+    />
   );
 }
 
