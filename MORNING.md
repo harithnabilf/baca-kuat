@@ -18,12 +18,14 @@ Built by Claude Opus from the planning session's brief (`spec/NEXT_BUILD.md`, no
 
 Nobody could check from a build session: a child's voice, any voice into the microphone (the say step, reading a new-word card, reading a story), an iPhone, or how the new key-word clips sound.
 
-**Your requests at about 4.40am, all live (about 4.50am):**
+**Your requests at about 4.40am, all live (about 4.50am), checked on the live site at phone size (and the level lists at laptop size):**
 - The "What we know and what we do not" section and its "Next" list are off the landing. The same limits stay in the README for anyone reading the code.
 - On the path, tapping a level below yours (for example Huruf vokal once you have moved on) now opens it to show its lesson nodes: done lessons are gold stars, the rest numbered; tapping a node starts that level. Your current level shows its nodes as before, with the blue "Mula" star.
 - The tile now reads "Add to the phone's home screen" (no "light and dark mode").
 - Classes: "Buat kelas" is gone from the landing; the hero's second button is "Lihat kelas contoh" (the sample class), /guru opens the sample class too, and the parent area no longer offers to join a class (a child already in one can still leave it). "Classes for teachers" is on the planned page. Wording that promised a class code now says "a sample class shows what a teacher would see".
 - The "ILMU credit left" readout is off the landing (you asked at about 4.45am). The app's own daily allowance stays there, and `/api/health` still reports the balance if you want to look: https://baca-kuat.harithnabilf.workers.dev/api/health
+- The three level lists under "The learning system" now start on one line on a laptop (you asked at about 4.48am).
+- A bug I found while checking the drill, fixed: opening /app directly as a new visitor (not through the landing) left the screen on the profiles list. The router now re-reads the address once it starts listening.
 - "Cuba sekarang" goes straight in: on a first visit it makes a profile called "Aina" with the cat picture, without the form, and opens "Macam mana nak mula?" (the 2-minute check or pick a level). More children can still be added.
 
 **Summary of the slices:**
@@ -209,7 +211,7 @@ Nobody has read into the live app with a real child's voice yet. The listening w
 
 ## Things to know
 
-- **After any deploy, wait about a minute before testing.** For about 60 seconds Cloudflare can serve the new page with the old script. The page retries itself up to three times, but don't demo in the minute after a deploy. Seen this morning: right after the slice 6 deploy, one load came up **unstyled** (an old cached page pointing at a stylesheet the deploy had replaced); a reload fixed it. The last deploy was at about 4.23am (commit 1b79d35).
+- **After any deploy, wait about a minute before testing.** For about 60 seconds Cloudflare can serve the new page with the old script. The page retries itself up to three times, but don't demo in the minute after a deploy. Seen this morning: right after the slice 6 deploy, one load came up **unstyled** (an old cached page pointing at a stylesheet the deploy had replaced); a reload fixed it. The last deploy was at about 4.50am (commit with the level lists, after 06282a8).
 - Per-visitor limits are now 1,500 clips and 150 notes a day, because judges in one office may share an address. The site-wide daily caps below still bound the spend.
 - Daily caps reset at midnight Malaysia time: 4,000 seconds of listening, 20,000 characters of speech, 300 notes. Usage an isolate has not flushed (up to a minute's worth) can be lost, so the counter can drift slightly low. Your real limit is the ILMU credit.
 - **ILMU balance: RM18.47 at 3.56am on 8 Dec**, read from ILMU's own header (the landing shows it live). This morning's build spent a few sen: about 60 new short clips (key words, prompts), about 30 translation calls, a dozen story requests.
