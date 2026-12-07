@@ -17,6 +17,8 @@ export function usePath(): string {
     const f = () => setP(location.pathname);
     routeListeners.add(f);
     window.addEventListener("popstate", f);
+    // A child may navigate in its first effect, before this listener exists (Cuba sekarang on a direct /app load).
+    f();
     return () => {
       routeListeners.delete(f);
       window.removeEventListener("popstate", f);
