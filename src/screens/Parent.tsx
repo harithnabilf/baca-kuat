@@ -190,6 +190,11 @@ function ParentHome() {
           {settings.learningMalay && (
             <p className="small muted">{lang === "en" ? "In this mode there are no stickers; stars and the ladder stay." : "Dalam mod ini tiada pelekat; bintang dan tahap kekal."}</p>
           )}
+          <p className="small muted body-text">
+            {lang === "en"
+              ? "Add to home screen: on Android, open the Chrome menu (⋮) and tap Add to Home screen. On iPhone, tap Share in Safari, then Add to Home Screen. The app still needs the internet, because the listening runs on ILMU's servers."
+              : "Tambah ke skrin utama: di Android, buka menu Chrome (⋮) dan tekan Tambah ke skrin utama. Di iPhone, tekan Kongsi dalam Safari, kemudian Tambah ke Skrin Utama. Aplikasi masih perlukan internet kerana pendengaran berlaku di pelayan ILMU."}
+          </p>
         </section>
 
         <section className="stack">

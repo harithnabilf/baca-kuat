@@ -33,8 +33,9 @@ export function ChildHome({ pid }: { pid: string }) {
         back="/app"
         title={p.nick}
         end={
-          <Link to="/ibubapa" className="icon-btn" aria-label={t("parentArea")}>
+          <Link to="/ibubapa" className="btn ghost parent-link" aria-label={t("parentArea")}>
             <Icon.people />
+            <span>{uiLang() === "en" ? "Parents" : "Ibu bapa"}</span>
           </Link>
         }
       />

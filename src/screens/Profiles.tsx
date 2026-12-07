@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { rungs } from "../../shared/curriculum";
-import { t } from "../i18n";
+import { t, uiLang } from "../i18n";
 import { AVATARS, avatarEmoji, getState, newId, setState, today, useStore } from "../store";
 import { Footer, Icon, Link, TopBar, navigate } from "../ui";
 import { LangToggle } from "./Landing";
@@ -16,8 +16,9 @@ export function Profiles() {
         end={
           <>
             <LangToggle />
-            <Link to="/ibubapa" className="icon-btn" aria-label={t("parentArea")}>
-              <Icon.people />
+            <Link to="/ibubapa" className="btn ghost parent-link" aria-label={t("parentArea")}>
+            <Icon.people />
+            <span>{uiLang() === "en" ? "Parents" : "Ibu bapa"}</span>
             </Link>
           </>
         }

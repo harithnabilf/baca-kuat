@@ -170,6 +170,12 @@ export function HoldButton({ onDone, label }: { onDone: () => void; label: strin
   };
   const begin = (e: React.PointerEvent) => {
     e.preventDefault();
+    // Keep the pointer while the finger wobbles a little, so a long press on a phone is not cut short.
+    try {
+      (e.currentTarget as Element).setPointerCapture(e.pointerId);
+    } catch {
+      /* older browsers */
+    }
     start.current = performance.now();
     const step = () => {
       const f = Math.min(1, (performance.now() - start.current) / 2000);
