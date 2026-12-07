@@ -22,14 +22,16 @@ Nobody could check from a build session: a child's voice, any voice into the mic
 - The "What we know and what we do not" section and its "Next" list are off the landing. The same limits stay in the README for anyone reading the code.
 - On the path, tapping a level below yours (for example Huruf vokal once you have moved on) now opens it to show its lesson nodes: done lessons are gold stars, the rest numbered; tapping a node starts that level. Your current level shows its nodes as before, with the blue "Mula" star.
 - The tile now reads "Add to the phone's home screen" (no "light and dark mode").
-- Classes: "Buat kelas" is gone from the landing; the hero's second button is "Lihat kelas contoh" (the sample class), /guru opens the sample class too, and the parent area no longer offers to join a class (a child already in one can still leave it). "Classes for teachers" is on the planned page. Wording that promised a class code now says "a sample class shows what a teacher would see".
+- Classes: "Buat kelas" is gone from the landing; the sample class is now a quiet "Lihat kelas contoh" link in the landing's Guru tile, /guru opens the sample class too, and the parent area no longer offers to join a class (a child already in one can still leave it). "Classes for teachers" is on the planned page. Wording that promised a class code now says "a sample class shows what a teacher would see".
 - The "ILMU credit left" readout is off the landing (you asked at about 4.45am). The app's own daily allowance stays there, and `/api/health` still reports the balance if you want to look: https://baca-kuat.harithnabilf.workers.dev/api/health
 - The three level lists under "The learning system" now start on one line on a laptop (you asked at about 4.48am).
 - **"How it compares" is rebuilt like Apple's compare-models page, with all six shown at once** (you asked at about 4.52am, then for no dropdowns): Baca Kuat first, then Learn Malay (BNR), Duolingo, Google Read Along, Microsoft Reading Coach and Cikgu ILMU side by side. Each feature is a row with a mark (✓ yes, ● partly, – no) and one short line: who it is for, listens to a child reading aloud, Bahasa Melayu, shows what to practise next. On a laptop all six fit in one view (the section is a little wider); on a phone the Baca Kuat column stays pinned and the other five swipe sideways, with a "swipe" hint. Every value is the same sourced fact as before; only the "who it is for" line is new, from each product's own description, and each column links to its source.
 - A bug I found while checking the drill, fixed: opening /app directly as a new visitor (not through the landing) left the screen on the profiles list. The router now re-reads the address once it starts listening.
-- "Cuba sekarang" goes straight in: on a first visit it makes a profile called "Aina" with the cat picture, without the form, and opens "Macam mana nak mula?" (the 2-minute check or pick a level). More children can still be added.
+- "Cuba sekarang" goes straight in (changed again at about 5.15am, below): on a first visit it makes a profile called "Aina" with the cat picture, without the form, and starts the first letters lesson; it used to open "Macam mana nak mula?" (the 2-minute check or pick a level). More children can still be added.
 
 **Your "Heard: 低gate" report (fixed about 5.05am):** the listener sometimes answers in Chinese script or unrelated English, and request settings do not stop it (the planning session tried six settings on 26 clips; details and caveats in `spec/LEARNING_SYSTEM.md` section 8). The marks were right and are unchanged; only what is printed changed. A green word prints nothing; a near miss such as "buka" for "buku" still prints "Didengar: buka"; anything in another script or unrelated ("低gate", "the gay", "学校", "scholar") shows "Tidak didengar dengan jelas." instead. Tests use those real strings.
+
+**One button, straight into reading (about 5.15am, your request through the planning session):** the landing has one action, **Cuba sekarang**, big (full width on a phone up to 360px, 72px tall), in the hero and once more at the end of the page. A first visit goes straight into the first letters lesson ("a 🐔 ayam") with no screen between; a phone with one child saved goes to that child's home; several go to the picker. "Lihat kelas contoh" is a small link in the Guru tile. Because the level chooser and the 2-minute check are no longer shown first, the child's home has one small line for the parent, "Sudah boleh baca? Semakan ringkas (2 minit) · Pilih tahap", and the finish screen links the check too: that is how to reach the word and sentence levels. The parent area can now change a child's name and picture ("Tukar nama atau gambar"), so the ready-made "Aina" can be renamed.
 
 **Summary of the slices:**
 - **Slice 0, live (about 3.35am): "ayam" counts.** On the say-it-back step for letters and syllables, the check is now `saidWord` (drafted by the planning session): the exact key word, its heard forms from `content/heard-key.json` (your own "I am" is in there), or a word that sounds the same, such as "I am", "i, am" or "A, I am.". When the word was heard, the screen no longer prints what the listener wrote. Reading levels are unchanged and stay strict. Checked: 57 unit tests (four new for this), typecheck, build, and the live page loads the new script. Not checked: a real voice. You are the test: say "ayam" on **Huruf vokal**.
@@ -46,7 +48,7 @@ Nobody could check from a build session: a child's voice, any voice into the mic
 
 Nobody has read into the live app with a real child's voice yet. The listening was tested with ILMU's own synthetic voice played through a stand-in microphone, and you said "ayam" into it at 3am. Do this before anything else, ideally on one Android phone with Chrome **and** one iPhone with Safari:
 
-1. Open the live link, tap **Cuba sekarang** (it makes a profile called Aina for you), choose **Saya pilih sendiri → Perkataan dua suku kata**. Allow the microphone. Read five words normally and count how many turn green.
+1. Open the live link, tap **Cuba sekarang** (it makes a profile called Aina and starts a letters lesson), then on the child's home tap **Pilih tahap → Perkataan dua suku kata**. Allow the microphone. Read five words normally and count how many turn green.
 2. Misread two on purpose ("buka" for "buku", "babu" for "dadu"). They should turn orange, show the syllables, say the word slowly, let you try once more, then **move on by themselves**.
 3. Pick **Ayat dan kefahaman** and read two sentences, then answer the question.
 4. Pick **Huruf vokal**. One thing per screen: see "a 🐔 ayam" and hear "ayam"; hear "ayam" and tap the letter it starts with; see "a" and tap the picture that starts with it; see "Sebut: ayam" and say it (or tap **Langkau**). The voice says only the key word now ("ayam", "emak"), so the "e, emak" that sounded like "a, emak" is no longer played. Listen to a few key words: if one sounds wrong, that is the item to fix.
@@ -229,25 +231,25 @@ Nobody has read into the live app with a real child's voice yet. The listening w
 
 ## 5-minute test script (for you or a real user)
 
-1. Home page → **Cuba sekarang** (a profile called Aina is made for you, no form).
+1. Home page → **Cuba sekarang**: straight into the first letters lesson (a profile called Aina is made for you, no form).
 2. **Semakan ringkas** (2 minutes), or pick a level.
 3. On a word card, misread one word on purpose. Watch: orange, syllables, slow voice, "Cuba lagi", then it moves on by itself.
 4. Finish: stars, sticker, tiles, the parent note. Switch the note to English, then 中文. Tap **Bacakan**.
 5. **Ibu bapa** (top right) → hold the lock 2 seconds → week dots, today's new and due counts, level, top confusion and tip, settings.
-6. Home → **Lihat kelas contoh**: the sample class a teacher would see (creating and joining classes is planned).
+6. Landing → "Untuk siapa" → Guru → **Lihat kelas contoh**: the sample class a teacher would see (creating and joining classes is planned).
 
 ## Video shot list: the nine-step demo path (about 90 seconds)
 
 This is the demo path from `BUILD_SPEC.md` section 2, in the order a judge will follow it.
 
 1. **Landing page**, then **Cuba sekarang** (8 s). Let the top of "Kenapa ini penting" show under the hero.
-2. **Cuba sekarang** goes straight in (no profile form), then the home: the path with "Mula", and "Ulang kaji: N" (8 s).
+2. **Cuba sekarang** goes straight into the first letters lesson (no profile form); later, the home: the path with "Mula", "Ulang kaji: N", and "Semakan ringkas" for a child who can already read (8 s).
 3. **One letter or syllable lesson**: meet "ba 👕 baju", hear "baju" and tap "ba" out of three, see "ba" and tap the shirt, then "Sebut: baju" into the microphone; "Bagus!" (15 s).
 4. **One word card**: a word read right turns green; a misread word turns orange, shows its syllables, is said slowly, is tried again, and the app moves on by itself (15 s).
 5. **One sentence with its question** (10 s).
 6. **The finish screen**: stars, sticker, and "Perkataan yang saya boleh baca"; then **Cerita saya**: ILMU's three-sentence story from the child's own words, with the line saying every word was checked (12 s).
 7. **The parent area**: tomorrow's note in Bahasa Melayu and one other language, read aloud; the week; today's new and due counts (15 s).
-8. **The sample class** in the teacher view, from "Lihat kelas contoh" on the landing (8 s).
+8. **The sample class** in the teacher view, from the "Lihat kelas contoh" link in the landing's Guru tile (8 s).
 9. **Light and dark mode**, and the app opening from the **home screen** (10 s).
 
 End on the live link.

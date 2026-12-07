@@ -5,6 +5,7 @@ import { withName } from "../../shared/line";
 import { canReadCount, dueCount, newToday } from "../../shared/scheduler";
 import { t, uiLang, tr, trf } from "../i18n";
 import {
+  AVATARS,
   avatarEmoji,
   rungIdxOf,
   setState,
@@ -183,7 +184,52 @@ function ParentHome() {
   );
 }
 
+/** Change a child's nickname and picture: the same rules as the new-profile form (first name only, 12 letters). */
+function EditProfile({ p, onDone }: { p: Profile; onDone: () => void }) {
+  const [nick, setNick] = useState(p.nick);
+  const [avatar, setAvatar] = useState(p.avatar);
+  const clean = nick.replace(/[^\p{L}\p{M}' -]/gu, "").trim().slice(0, 12);
+  const save = () => {
+    if (!clean) return;
+    updateProfile(p.id, (x) => {
+      x.nick = clean;
+      x.avatar = avatar;
+    });
+    onDone();
+  };
+  return (
+    <div className="stack" style={{ gap: 12 }}>
+      <label className="field">
+        {t("nickname")}
+        <input
+          className="text"
+          value={nick}
+          maxLength={12}
+          autoComplete="off"
+          autoCapitalize="words"
+          enterKeyHint="done"
+          onChange={(e) => setNick(e.target.value.slice(0, 12))}
+          onKeyDown={(e) => e.key === "Enter" && save()}
+        />
+        <span className="tiny" style={{ fontWeight: 400 }}>{t("nicknameHint")}</span>
+      </label>
+      <div className="avatar-grid">
+        {AVATARS.map((a) => (
+          <button key={a.id} className="avatar-pick" aria-pressed={avatar === a.id} aria-label={a.ms} onClick={() => setAvatar(a.id)}>
+            <span className="avatar">{a.emoji}</span>
+          </button>
+        ))}
+      </div>
+      <div className="row">
+        <button className="btn" disabled={!clean} onClick={save}>{t("save")}</button>
+        <button className="btn ghost" onClick={onDone}>{tr("Cancel", "Batal")}</button>
+      </div>
+    </div>
+  );
+}
+
 function ChildCard({ p }: { p: Profile }) {
+  const [editing, setEditing] = useState(false);
   const lang = uiLang();
   const day = today();
   const week = weekDays(day);
@@ -266,6 +312,14 @@ function ChildCard({ p }: { p: Profile }) {
           {t("read")}
         </button>
       </div>
+
+      {editing ? (
+        <EditProfile p={p} onDone={() => setEditing(false)} />
+      ) : (
+        <button className="btn ghost small" style={{ alignSelf: "flex-start", paddingLeft: 0, minHeight: 36 }} onClick={() => setEditing(true)}>
+          {tr("Change name or picture", "Tukar nama atau gambar")}
+        </button>
+      )}
 
       <p className="small">
         {trf("Today: {fresh} new, {due} due for review (spaced like Anki). Words your child can read: {read}.", "Hari ini: {fresh} baharu, {due} untuk ulang kaji (dijarakkan seperti Anki). Perkataan yang anak boleh baca: {read}.", { fresh: newToday(p.boxes, day), due: dueCount(p.boxes, day), read: canReadCount(p.boxes) })}

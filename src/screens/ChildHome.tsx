@@ -79,6 +79,12 @@ export function ChildHome({ pid }: { pid: string }) {
               : tr("Nothing to review today. Cards come back on the day they are due.", "Tiada ulang kaji hari ini. Kad akan kembali pada hari ia perlu diulang.")}
           </p>
           <p className="small muted" style={{ maxWidth: 320 }}>{tr("Parents and teachers: sit nearby and keep your child focused. The AI does the listening.", "Ibu bapa dan guru: duduk berdekatan dan pastikan anak fokus. AI yang mendengar.")}</p>
+          {/* For the parent, out of the child's way: the 2-minute check and the level chooser are no longer shown first. */}
+          <p className="small muted way-back">
+            {tr("Can already read?", "Sudah boleh membaca?")}{" "}
+            <Link to={`/app/c/${pid}/semak`}>{tr("Quick check (2 minutes)", "Semakan ringkas (2 minit)")}</Link> ·{" "}
+            <Link to={`/app/c/${pid}/mula`}>{tr("Pick a level", "Pilih tahap")}</Link>
+          </p>
         </div>
 
         <section className="stack">

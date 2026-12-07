@@ -46,12 +46,16 @@ export function Profiles() {
   );
 }
 
-/** A first visit: make a profile called "Aina" with the cat picture and go to "how do you want to start". */
+/**
+ * A first visit: make a profile called "Aina" with the cat picture and go straight into the first lesson of
+ * level 1 (letters: taps and one forgiving "Sebut: ayam"). The parent can rename it; the 2-minute check and the
+ * level chooser are linked from the child's home.
+ */
 function QuickStart() {
   useEffect(() => {
     if (getState().profiles.length) return navigate("/app", true);
     const id = addProfile("Aina", AVATARS[0].id);
-    navigate(`/app/c/${id}/mula`, true);
+    navigate(`/app/c/${id}/baca`, true);
   }, []);
   return null;
 }

@@ -50,7 +50,7 @@ import {
 } from "../engines";
 import { t, uiLang, tr, trf } from "../i18n";
 import { STICKERS, avatarEmoji, getState, rungIdxOf, stickerById, streak, today, updateProfile, useStore, type Profile } from "../store";
-import { Icon, TopBar, navigate } from "../ui";
+import { Icon, Link, TopBar, navigate } from "../ui";
 import { Missing } from "./ChildHome";
 import { FeedbackStrip, Lesson } from "./Lesson";
 import { storyReady } from "../../shared/story";
@@ -1091,6 +1091,10 @@ function Finish({ pid, done, header }: { pid: string; done: Done; header: React.
           <button className="btn big block secondary" onClick={() => navigate(`/app/c/${pid}/cerita`)}>📖 {tr("My story", "Cerita saya")}</button>
         )}
         <button className="btn big block" onClick={() => navigate(`/app/c/${pid}`)}>{t("finish")}</button>
+        <p className="small muted" style={{ textAlign: "center" }}>
+          {tr("Can already read?", "Sudah boleh membaca?")}{" "}
+          <Link to={`/app/c/${pid}/semak`}>{tr("Quick check (2 minutes)", "Semakan ringkas (2 minit)")}</Link>
+        </p>
       </main>
     </div>
   );

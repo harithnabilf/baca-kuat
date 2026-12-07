@@ -6,15 +6,16 @@ You are the tester: an adult reading into the live app on your own phone, saying
 - Phone and browser: ____________________ (one Android with Chrome; an iPhone with Safari too if you have one)
 - Where: quiet room / some noise: ____________________
 - Start time: ________
-- Open https://baca-kuat.harithnabilf.workers.dev in a private tab, so you start as a new visitor. Tap **Cuba sekarang**: a profile called Aina is made for you. On "Macam mana nak mula?" choose **Saya akan pilih → Ayat dan kefahaman**. That opens every level below it on the home path: tap a level's line to open it, then tap one of its round nodes to start that level. Allow the microphone when asked.
-- **One test date per part.** A child gets new cards only in the first session of a day, so each part below starts with a link that sets a test date (`?today=…`) and opens the profiles screen; tap Aina. From part B on, a short review card ("Ulang kaji") may come first: that is the spaced review working. Read it or tap through.
+- Open https://baca-kuat.harithnabilf.workers.dev in a private tab, so you start as a new visitor. Tap **Cuba sekarang** (the only button): a profile called Aina is made and the first letters lesson starts at once. That is part A. Allow the microphone when asked.
+- After part A, finish the session, go to the child's home, and tap **Pilih tahap** in the small line under the buttons ("Sudah boleh baca? … · Pilih tahap"). Choose **Ayat dan kefahaman**. That opens every level below it on the home path: tap a level's line to open it, then tap one of its round nodes to start that level.
+- **One test date per part from B on.** A child gets new cards only in the first session of a day, so each part after A starts with a link that sets a test date (`?today=…`) and opens the profiles screen; tap Aina. From part B on, a short review card ("Ulang kaji") may come first: that is the spaced review working. Read it or tap through.
 - When you finish, open https://baca-kuat.harithnabilf.workers.dev/?today=clear to remove the test date.
 
 Marks: ✅ as expected · ⚠️ worked, but something was odd (write what) · ❌ did not work.
 
 ## A. Letters: Huruf vokal
 
-Open https://baca-kuat.harithnabilf.workers.dev/app?today=2026-12-09 → Aina → on the path, open **Huruf vokal** → tap a node.
+It starts by itself when you tap **Cuba sekarang** on the landing (no link, no test date needed).
 
 | # | Do this | Expected | Got |
 |---|---|---|---|

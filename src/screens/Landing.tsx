@@ -2,8 +2,8 @@ import { Fragment, useEffect, useState } from "react";
 import { loc, rungs } from "../../shared/curriculum";
 import { getHealth, type Health } from "../engines";
 import { bm, uiLang, t, tr, trf } from "../i18n";
-import { setState, useStore } from "../store";
-import { Footer, Icon, Link, TopBar } from "../ui";
+import { getState, setState, useStore } from "../store";
+import { Footer, Icon, Link, TopBar, navigate } from "../ui";
 import { Glyph } from "../art";
 
 type Two = { ms: string; en: string };
@@ -453,6 +453,29 @@ function IlmuLive() {
   );
 }
 
+/**
+ * The landing's one action, big. A first visit goes straight into the first lesson of level 1 (the quick start on
+ * /app); a phone with one child saved goes to that child's home; several go to the picker.
+ */
+function TryNow() {
+  const go = () => {
+    const ps = getState().profiles;
+    navigate(ps.length === 1 ? `/app/c/${ps[0].id}` : "/app");
+  };
+  return (
+    <a
+      href="/app"
+      className="btn big cta"
+      onClick={(e) => {
+        e.preventDefault();
+        go();
+      }}
+    >
+      {t("tryNow")}
+    </a>
+  );
+}
+
 export function Landing() {
   useStore((s) => s.settings.ui);
   const en = uiLang() === "en";
@@ -481,14 +504,7 @@ export function Landing() {
               <li>{L({ ms: "Nota ibu bapa dalam 4 bahasa", en: "A parent note in 4 languages" })}</li>
               <li>{L({ ms: "Kelas contoh untuk guru", en: "A sample class for teachers" })}</li>
             </ul>
-            <div className="row wrap" style={{ justifyContent: "center", marginTop: 8 }}>
-              <Link to="/app" className="btn big">
-                {t("tryNow")}
-              </Link>
-              <Link to="/guru/demo" className="btn secondary big">
-                {tr("See the demo class", "Lihat kelas contoh")}
-              </Link>
-            </div>
+            <TryNow />
             <p className="tiny">{L({ ms: "Tiada log masuk. Tiada e-mel. Tiada pemasangan.", en: "No login. No email. Nothing to install." })}</p>
           </div>
         </section>
@@ -534,6 +550,9 @@ export function Landing() {
                   <span className="ir-art"><Glyph name={x.art} size={44} stroke={1.6} /></span>
                   <h3 className="tile-title">{L(x.title)}</h3>
                   <p className="tile-body">{L(x.body)}</p>
+                  {x.art === "teacher" && (
+                    <Link to="/guru/demo" className="tile-link">{tr("See the demo class", "Lihat kelas contoh")} →</Link>
+                  )}
                 </div>
               ))}
             </div>
@@ -728,6 +747,13 @@ export function Landing() {
           <div className="inner">
             <Head strong={{ ms: "Privasi.", en: "Privacy." }} soft={{ ms: "Tiada rakaman disimpan. Tiada akaun.", en: "No audio stored. No accounts." }} />
             <PrivacyText />
+          </div>
+        </section>
+
+        {/* The same one action again, so a reader who has scrolled does not have to go back up. */}
+        <section className="sec cta-end">
+          <div className="inner stack center" style={{ alignItems: "center" }}>
+            <TryNow />
           </div>
         </section>
       </main>
