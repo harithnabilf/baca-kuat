@@ -36,15 +36,17 @@ The learning rules (boxes, review days, placement, when a rung is passed, the pa
 - Parent area behind a 2-second hold: week view with one rest day a week, minutes, words the child can read, top confusion with a tip, manual rung moves, parent-marked mode, family rewards (made-up examples, each marked *Contoh*), theme, languages, learning-Malay mode, and delete everything.
 - Teacher view: create a class, share the 6-character code, see each child's rung, minutes and confusions. Open demo class with sample data at [/guru/demo](https://baca-kuat.harithnabilf.workers.dev/guru/demo).
 - Works when ILMU does not: the browser's own speech recognition and voice, and if those fail too, the parent taps. The parent note falls back to the written template.
-- Light and dark, phone and laptop, BM and English interface.
+- Light by default with a dark-mode button, phone and laptop, BM and English interface.
 
 What is planned and not built is listed on the site at [/rancangan](https://baca-kuat.harithnabilf.workers.dev/rancangan), each item labelled *Dirancang / Planned*.
 
 ## Calibration and the round-trip test
 
-The speech model sometimes writes a correctly read Malay word another way: "buku" comes back as "book", "kucing" as "kuching". `scripts/calibrate.ts` speaks every reading item with two ILMU voices, sends it through the listener exactly as the app does, and records what came back for a correct reading. Anything that is not the word itself, and is not another word in the curriculum, becomes an alias in [`content/heard-as.json`](content/heard-as.json). The run on 8 Dec: 432 clips, 87 aliases across 69 items.
+The speech model sometimes writes a correctly read Malay word another way: "buku" comes back as "book", "kucing" as "kuching". `scripts/calibrate.ts` speaks every reading item with two ILMU voices, sends it through the listener exactly as the app does, and records what came back for a correct reading. Anything that is not the word itself, and is not another word in the curriculum, becomes an alias in [`content/heard-as.json`](content/heard-as.json).
 
-`scripts/roundtrip.ts` checks the whole path on the live site: the app's own voice for a card goes through `/api/listen` and the app's matcher, and so do deliberate misreadings. Result on 8 Dec: **12/12 passed**, including "buka" said for "buku" and "babu" for "dadu" (both amber), and a sentence with one word swapped (only that word amber).
+An alias must never be what a child says when they misread the word, or a real mistake would turn green. So `riskyAlias()` in `shared/align.ts` drops any alias that is the word with its ending cut off ("kaca" for "kacang"; a nearly silent final "h" is allowed), the word with its first consonant swapped among b, p, d, t and f ("bintu" for "pintu"), the word without its "ng" or "ny", or one of a short list of real words ("semua" for "semut"). The run on 8 Dec: 432 clips gave 87 aliases; 27 were dropped by that rule and **60 aliases across 50 items** remain. A unit test checks every alias in the file against the rule.
+
+`scripts/roundtrip.ts` checks the whole path on the live site: the app's own voice for a card goes through `/api/listen` and the app's matcher, and so do deliberate misreadings. Result on 8 Dec: **13/13 passed**, including "buka" said for "buku", "babu" for "dadu" and "kaca" for "kacang" (all amber), and a sentence with one word swapped (only that word amber).
 
 These tests use a synthetic adult voice. **The listener has not yet been tested with real children's voices**, which is the main open question.
 
@@ -67,6 +69,7 @@ Tests:
 npm test                 # unit tests: matching, scheduler, curriculum, parent note
 npm run typecheck
 npm run test:roundtrip   # speak, listen and match through the live site (uses a little ILMU credit)
+npx tsx scripts/filter-aliases.ts   # re-apply the alias safety rule to content/heard-as.json (no ILMU calls)
 ```
 
 Test flags, for demos: `?ilmu=off` makes the app act as if ILMU were down for that tab (`?ilmu=on` undoes it). `?today=2026-12-11` sets a test date on that device (`?today=clear` removes it).
