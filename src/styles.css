@@ -297,54 +297,10 @@ input.text:focus, select.text:focus { outline: none; border-color: var(--accent)
 
 /* ---------- landing ---------- */
 .land section { padding: 64px 20px; }
-.land section.alt { background: var(--bg-2); }
 .land .inner { max-width: 980px; margin: 0 auto; }
 .land .hero { text-align: center; padding-top: 56px; display: flex; flex-direction: column; align-items: center; gap: 20px; }
 .demo-card { margin: 16px auto 0; max-width: 420px; width: 100%; }
-/* How it works: four numbered steps in one row on a laptop, two on a tablet, stacked on a phone. */
-.steps { list-style: none; padding: 0; margin: 40px 0 0; display: grid; grid-template-columns: 1fr; gap: 36px 32px; }
-@media (min-width: 600px) { .steps { grid-template-columns: repeat(2, 1fr); } }
-@media (min-width: 960px) { .steps { grid-template-columns: repeat(4, 1fr); } }
-.step { display: flex; flex-direction: column; gap: 10px; padding-top: 20px; border-top: 1px solid var(--line); }
-.step .title { font-size: 19px; line-height: 1.25; }
-.step p { font-size: 15px; line-height: 1.5; margin: 0; }
-@media (min-width: 760px) { .steps.three { grid-template-columns: repeat(3, 1fr); } }
-/* Why this matters: headline numbers, plain (no boxes), four across on a laptop. */
-.stats { list-style: none; padding: 0; margin: 16px 0 8px; display: grid; grid-template-columns: 1fr; gap: 28px 32px; }
-@media (min-width: 560px) { .stats { grid-template-columns: repeat(2, 1fr); } }
-@media (min-width: 960px) { .stats { grid-template-columns: repeat(4, 1fr); } }
-.stats li { display: flex; flex-direction: column; gap: 8px; padding-top: 16px; border-top: 1px solid var(--line); }
-.stat-value { font-size: clamp(34px, 6vw, 44px); line-height: 1.05; font-weight: 600; letter-spacing: -0.01em; color: var(--text); }
-.stat-label { font-size: 15px; line-height: 1.45; color: var(--text-2); }
-.two-col { display: grid; grid-template-columns: 1fr; gap: 32px 48px; margin-top: 16px; }
-@media (min-width: 820px) { .two-col { grid-template-columns: 1fr 1fr; } }
-/* How the learning system works: the rungs as numbered chips, then the rules in a plain grid. */
-.ladder-groups { display: grid; grid-template-columns: 1fr; gap: 32px; margin-top: 8px; }
-@media (min-width: 760px) { .ladder-groups { grid-template-columns: repeat(3, 1fr); gap: 40px; } }
-.lg { border-top: 1px solid var(--line); padding-top: 16px; }
-.lg-k { margin: 0; font-size: 12px; font-weight: 600; letter-spacing: 0.02em; text-transform: uppercase; color: var(--accent); }
-.lg h3 { margin: 4px 0 4px; font-size: 21px; font-weight: 600; letter-spacing: -0.01em; }
-.lg p.small { margin: 0 0 12px; }
-.lg ol { list-style: none; margin: 0; padding: 0; }
-.lg li { display: flex; gap: 12px; align-items: baseline; padding: 9px 0; border-top: 1px solid var(--line); font-size: 16px; line-height: 1.35; }
-.lg-n { min-width: 1.4em; color: var(--text-2); font-variant-numeric: tabular-nums; font-size: 14px; }
-.terms { margin: 0; padding-left: 1.3em; display: flex; flex-direction: column; gap: 14px; font-size: 17px; line-height: 1.5; max-width: 40em; }
-.rules { list-style: none; padding: 0; margin: 24px 0 0; display: grid; grid-template-columns: 1fr; gap: 28px 40px; }
-@media (min-width: 640px) { .rules { grid-template-columns: repeat(2, 1fr); } }
-@media (min-width: 960px) { .rules { grid-template-columns: repeat(3, 1fr); } }
-.rules li { padding-top: 16px; border-top: 1px solid var(--line); }
-.rules h3 { font-size: 17px; font-weight: 600; margin: 0 0 6px; line-height: 1.3; }
-.rules h3 code { font-size: 16px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
-.rules p { margin: 0; font-size: 15px; line-height: 1.5; }
-/* Planned, not built: every idea shown in full, two columns on wider screens. */
-.plan-grid { list-style: none; padding: 0; margin: 8px 0 0; display: grid; grid-template-columns: 1fr; gap: 24px 40px; }
-@media (min-width: 720px) { .plan-grid { grid-template-columns: repeat(2, 1fr); } }
-.plan-grid li { padding-top: 16px; border-top: 1px solid var(--line); }
-.plan-grid h4 { font-size: 17px; font-weight: 600; margin: 0 0 4px; line-height: 1.3; }
-.plan-grid p { margin: 0; line-height: 1.5; }
-.status-list { display: grid; grid-template-columns: 1fr; column-gap: 40px; margin: 16px 0 0; padding: 0; }
-.status-list li { list-style: none; padding: 13px 0; border-top: 1px solid var(--line); font-size: 17px; line-height: 1.45; }
-@media (min-width: 720px) { .status-list.two { grid-template-columns: repeat(2, 1fr); } }
+
 
 @media (min-width: 768px) {
   .main { padding: 32px 32px 64px; }
@@ -373,3 +329,58 @@ input.text:focus, select.text:focus { outline: none; border-color: var(--accent)
 .choice.dim { opacity: 0.35; }
 .choice:disabled { cursor: default; }
 .link-btn { background: none; border: 0; padding: 0; color: var(--accent-text); font: inherit; cursor: pointer; text-decoration: underline; }
+
+/* ---------- landing, in the apple.com shop style: grey page, white cards in rows that scroll sideways ---------- */
+:root { --land-bg: var(--bg-2); --tile-bg: #ffffff; --tile-shadow: 2px 4px 12px rgba(0, 0, 0, 0.08); --tile-shadow-hover: 2px 4px 16px rgba(0, 0, 0, 0.16); }
+:root[data-theme="dark"] { --land-bg: #000000; --tile-bg: #1d1d1f; --tile-shadow: none; --tile-shadow-hover: none; }
+.land main { background: var(--land-bg); }
+.land .hero { padding-bottom: 32px; }
+.land .demo-card { background: var(--tile-bg); box-shadow: var(--tile-shadow); }
+.land section.shelf-sec { padding: 44px 0 4px; }
+.land section.shelf-sec .inner { padding: 0 20px; }
+.land section.shelf-sec.last { padding-bottom: 64px; }
+.shelf-h { font-size: clamp(24px, 5vw, 32px); line-height: 1.15; font-weight: 600; letter-spacing: -0.01em; margin: 0 0 8px; max-width: 32em; }
+.shelf-h .soft { color: var(--text-2); }
+.shelf-wrap { position: relative; }
+.shelf {
+  --pad: max(20px, calc((100vw - 980px) / 2 + 20px));
+  display: flex; gap: 20px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-left: var(--pad);
+  padding: 20px var(--pad) 36px; scrollbar-width: none; -webkit-overflow-scrolling: touch;
+}
+.shelf::-webkit-scrollbar { display: none; }
+.shelf-end { flex: 0 0 1px; }
+.tile {
+  flex: 0 0 auto; width: min(80vw, 340px); min-height: 400px; scroll-snap-align: start;
+  background: var(--tile-bg); color: var(--text); border-radius: 18px; padding: 30px 28px 26px;
+  box-shadow: var(--tile-shadow); display: flex; flex-direction: column; gap: 10px;
+  transition: transform 0.3s cubic-bezier(0, 0, 0.5, 1), box-shadow 0.3s cubic-bezier(0, 0, 0.5, 1);
+}
+@media (hover: hover) { .tile:hover { transform: scale(1.012); box-shadow: var(--tile-shadow-hover); } }
+.tile.dark { background: #1d1d1f; color: #f5f5f7; }
+:root[data-theme="dark"] .tile.dark { background: #2c2c2e; }
+.tile.dark .tile-body, .tile.dark .tile-eyebrow { color: #a1a1a6; }
+.tile-eyebrow { margin: 0; font-size: 12px; font-weight: 600; letter-spacing: 0.02em; text-transform: uppercase; color: var(--text-2); }
+.tile-title { margin: 0; font-size: 24px; line-height: 1.17; font-weight: 600; letter-spacing: 0.009em; }
+.tile-big { margin: 0; font-size: 56px; line-height: 1.05; font-weight: 600; letter-spacing: -0.015em; }
+.tile-body { margin: 0; font-size: 17px; line-height: 1.47; color: var(--text-2); }
+.tile-art { margin-top: auto; padding-top: 24px; font-size: 88px; line-height: 1; text-align: right; }
+.tile-list { margin: 6px 0 0; font-size: 15px; line-height: 1.65; }
+.paddles { display: none; }
+@media (hover: hover) and (min-width: 900px) {
+  .paddles { display: flex; gap: 14px; justify-content: flex-end; max-width: 980px; margin: -20px auto 0; padding: 0 20px 8px; }
+  .paddles button { width: 36px; height: 36px; border-radius: 50%; border: 0; background: var(--bg-3); color: var(--text); cursor: pointer; display: inline-flex; align-items: center; justify-content: center; }
+  .paddles button:hover { background: var(--line); }
+  .paddles svg { width: 18px; height: 18px; }
+}
+.shelf-note { margin: 0; padding-bottom: 8px; }
+.works { list-style: none; padding: 0; margin: 20px 0 16px; display: grid; grid-template-columns: 1fr; gap: 14px; }
+@media (min-width: 640px) { .works { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 960px) { .works { grid-template-columns: repeat(3, 1fr); } }
+.works li { display: flex; gap: 16px; align-items: center; background: var(--tile-bg); border-radius: 18px; padding: 20px 22px; box-shadow: var(--tile-shadow); font-size: 17px; line-height: 1.35; font-weight: 600; }
+.works-art { font-size: 34px; flex: none; line-height: 1; }
+.shell:not(.land) .works li { background: var(--bg-2); box-shadow: none; }
+.vouchers { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+.voucher-chip { display: flex; flex-direction: column; gap: 2px; border: 1.5px dashed var(--line); border-radius: 12px; padding: 10px 12px; }
+.voucher-chip b { font-size: 26px; line-height: 1.1; }
+.voucher-chip span { font-size: 13px; line-height: 1.3; color: var(--text-2); }
+.voucher-chip em { font-style: normal; font-size: 11px; font-weight: 600; letter-spacing: 0.02em; text-transform: uppercase; color: var(--try); }

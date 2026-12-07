@@ -1,3 +1,4 @@
+import { useRef } from "react";
 import { loc, rungs } from "../../shared/curriculum";
 import { uiLang, t } from "../i18n";
 import { setState, useStore } from "../store";
@@ -13,12 +14,6 @@ const STATS: { value: Two; label: Two }[] = [
   { value: { ms: "1 dalam 4", en: "1 in 4" }, label: { ms: "kanak-kanak Malaysia kurang kemahiran kesediaan sekolah walaupun selepas prasekolah. Bank Dunia menyebut hampir suku (2024).", en: "Malaysian children lack school-readiness skills even after preschool. The World Bank says almost a quarter (2024)." } },
 ];
 
-const HELPS: Two[] = [
-  { ms: "Lima minit sehari di rumah, pada telefon yang keluarga sudah ada. Tiada akaun, tiada pemasangan.", en: "Five minutes a day at home, on the phone the family already has. No account, nothing to install." },
-  { ms: "AI mendengar setiap perkataan, jadi latihan tidak lagi meneka: ibu bapa nampak perkataan mana yang perlu diulang.", en: "The AI listens to every word, so practice is no longer guesswork: the parent sees which words need another go." },
-  { ms: "Satu nota untuk esok dalam BM, Inggeris, Cina atau Tamil, supaya ibu bapa yang kurang yakin dengan Bahasa Melayu tetap boleh membantu.", en: "One note for tomorrow in BM, English, Chinese or Tamil, so parents less confident in Bahasa Melayu can still help." },
-  { ms: "Guru boleh melihat bunyi yang mengelirukan seluruh kelas melalui kod kelas, tanpa data tambahan.", en: "Teachers can see which sounds confuse the whole class through a class code, with nothing else collected." },
-];
 
 const SOURCES: { name: string; url: string }[] = [
   { name: "The Star, 28 Okt 2026", url: "https://www.thestar.com.my/news/nation/2026/10/28/progress-in-tackling-year-one-pupils039-basic-skills-issues-has-slowed-dewan-rakyat-told" },
@@ -51,8 +46,8 @@ const RULES_TEXT: { title: Two; body: Two }[] = [
   {
     title: { ms: "Dengar dahulu, kemudian baca", en: "Listen first, then read" },
     body: {
-      ms: "Untuk huruf dan suku kata, suara memberi contoh dan ibu bapa menanda, kerana bunyi tunggal ialah tempat model pertuturan paling kurang tepat. Dari perkataan ke atas, AI mendengar.",
-      en: "On letters and syllables the voice models the sound and the parent marks, because single sounds are where speech models are least reliable. From whole words up, the AI listens.",
+      ms: "Untuk huruf dan suku kata, suara memberi contoh, anak menyebutnya semula, kemudian menekan yang didengar. Tekanan itu yang dikira, kerana bunyi tunggal ialah tempat model pertuturan paling kurang tepat. Dari perkataan ke atas, AI mendengar.",
+      en: "On letters and syllables the voice models the sound, the child says it back, then taps the one they heard. The tap is what counts, because single sounds are where speech models are least reliable. From whole words up, the AI listens.",
     },
   },
   {
@@ -100,38 +95,52 @@ const MODELS: { id: string; body: Two }[] = [
 
 const PLANNED: { title: Two; body: Two }[] = [
   {
-    title: { ms: "Harga", en: "Pricing" },
+    title: { ms: "Bahasa Melayu dahulu", en: "Malay first" },
     body: {
-      ms: "Cadangan: percuma untuk murid di sekolah Malaysia. Langganan kecil untuk keluarga di luar sistem sekolah, pusat tuisyen dan tadika swasta. Tiada pembayaran dalam prototaip ini dan tiada borang kad.",
-      en: "Proposal: free for pupils in Malaysian schools. A small subscription for families outside the school system, tuition centres and private kindergartens. There is no payment in this prototype and no card form.",
+      ms: "Senarai kursus Duolingo ada Bahasa Indonesia tetapi tiada Bahasa Melayu (disemak 8 Disember 2026). Baca Kuat bermula dengan Bahasa Melayu, di atas model pertuturan Malaysia, dan boleh menjadi tempat utama keluarga belajar membacanya.",
+      en: "Duolingo's course list has Indonesian but no Malay (checked 8 December 2026). Baca Kuat starts with Malay, on a Malaysian speech model, and could become the place families go to learn to read it.",
+    },
+  },
+  {
+    title: { ms: "Ketiga-tiga 3M", en: "All three Rs" },
+    body: {
+      ms: "Cadangan: tangga yang sama untuk mengira dan menulis, supaya membaca, menulis dan mengira dilatih di rumah lima minit sehari, dengan nota yang sama untuk ibu bapa.",
+      en: "Proposal: the same ladder for counting and writing, so reading, writing and counting are all practised at home five minutes a day, with the same note for parents.",
+    },
+  },
+  {
+    title: { ms: "Untuk sekolah dan daerah", en: "For schools and districts" },
+    body: {
+      ms: "Cadangan: gambaran tanpa nama untuk sekolah dan daerah, contohnya berapa ramai murid berlatih minggu ini dan bunyi mana yang paling kerap mengelirukan, supaya bantuan sampai lebih awal. Ini hanya cadangan. Tiada perjanjian dengan mana-mana kementerian.",
+      en: "Proposal: an anonymised picture for schools and districts, such as how many pupils practised this week and which sounds confuse most often, so help arrives earlier. This is a proposal only. There is no agreement with any ministry.",
+    },
+  },
+  {
+    title: { ms: "Ganjaran daripada perniagaan kecil", en: "Rewards from small businesses" },
+    body: {
+      ms: "Cadangan: kedai buku, kedai runcit, kedai roti dan kolam renang komuniti menaja ganjaran keluarga untuk hari berlatih, jadi membaca turut menyokong ekonomi setempat. Nilai di bawah ialah contoh sahaja; tiada rakan sebenar lagi.",
+      en: "Proposal: bookshops, grocers, bakeries and community pools sponsor family rewards for days practised, so reading also supports local business. The values below are examples only; there are no real partners yet.",
     },
   },
   {
     title: { ms: "Log masuk dengan akaun sekolah", en: "Sign in with a school account" },
     body: {
-      ms: "Cadangan: guru dan ibu bapa boleh log masuk dengan akaun sekolah supaya kelas disambung secara automatik. Belum dibina. Hari ini, kod kelas 6 aksara digunakan dan tiada log masuk diperlukan, supaya sesiapa boleh mencuba.",
-      en: "Proposal: teachers and parents sign in with a school account so the class links up on its own. Not built. Today a 6-character class code is used and no sign-in is needed, so anyone can try it.",
+      ms: "Cadangan: guru dan ibu bapa log masuk dengan akaun sekolah supaya kelas disambung sendiri. Hari ini kod kelas 6 aksara digunakan dan tiada log masuk diperlukan, supaya sesiapa boleh mencuba.",
+      en: "Proposal: teachers and parents sign in with a school account so the class links up on its own. Today a 6-character class code is used and no sign-in is needed, so anyone can try it.",
     },
   },
   {
-    title: { ms: "Untuk sekolah dan kerajaan", en: "For schools and government" },
+    title: { ms: "Harga", en: "Pricing" },
     body: {
-      ms: "Cadangan: gambaran daerah tanpa nama. Contohnya, berapa ramai murid berlatih minggu ini dan bunyi mana yang paling kerap mengelirukan, tanpa nama murid. Ini hanya cadangan. Tiada perjanjian dengan mana-mana kementerian.",
-      en: "Proposal: an anonymised picture of a district. For example, how many pupils practised this week and which sounds confuse most often, with no pupil names. This is a proposal only. There is no agreement with any ministry.",
+      ms: "Cadangan: percuma untuk murid di sekolah Malaysia, kerana lima minit mendengar berharga kira-kira 6 sen. Langganan kecil untuk tadika swasta dan pusat tuisyen. Tiada pembayaran dalam prototaip ini.",
+      en: "Proposal: free for pupils in Malaysian schools, since five minutes of listening costs about 6 sen. A small subscription for private kindergartens and tuition centres. There is no payment in this prototype.",
     },
   },
   {
-    title: { ms: "Rakan perniagaan kecil yang sebenar", en: "Real small-business partners" },
+    title: { ms: "Aplikasi di gedung aplikasi", en: "An app in the app stores" },
     body: {
-      ms: "Cadangan: kedai buku, kedai roti dan kolam renang komuniti menaja ganjaran keluarga untuk hari berlatih. Ganjaran dalam aplikasi hari ini ialah contoh rekaan.",
-      en: "Proposal: bookshops, bakeries and community pools sponsor family rewards for days practised. The rewards in the app today are made-up examples.",
-    },
-  },
-  {
-    title: { ms: "Nombor dan aplikasi telefon", en: "Numeracy and a phone app" },
-    body: {
-      ms: "Cadangan: tangga yang sama untuk mengira, dan aplikasi telefon yang boleh digunakan tanpa talian untuk kad yang sudah dimuat turun.",
-      en: "Proposal: the same ladder for counting, and a phone app that works offline for cards already downloaded.",
+      ms: "Cadangan: aplikasi telefon yang menyimpan kad yang sudah dimuat turun untuk luar talian. Hari ini anda boleh menambah Baca Kuat ke skrin utama, tetapi ia perlukan internet kerana pendengaran berlaku di pelayan ILMU.",
+      en: "Proposal: a phone app that keeps downloaded cards for offline use. Today you can add Baca Kuat to the home screen, but it needs the internet because the listening runs on ILMU's servers.",
     },
   },
 ];
@@ -162,8 +171,129 @@ export function LangToggle() {
   );
 }
 
+/** Section heading in the apple.com shop style: a bold lead, then a grey continuation. */
+function ShelfHead({ strong, soft }: { strong: Two; soft: Two }) {
+  return (
+    <h2 className="shelf-h">
+      <span className="strong">{L(strong)}</span> <span className="soft">{L(soft)}</span>
+    </h2>
+  );
+}
+
+/** A row of cards that scrolls sideways, with arrow buttons for a mouse. */
+function Shelf({ label, children }: { label: string; children: React.ReactNode }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const by = (d: number) => ref.current?.scrollBy({ left: d * Math.max(280, ref.current.clientWidth * 0.75), behavior: "smooth" });
+  const en = uiLang() === "en";
+  return (
+    <div className="shelf-wrap">
+      <div className="shelf" ref={ref} role="list" aria-label={label}>
+        {children}
+        <span className="shelf-end" aria-hidden="true" />
+      </div>
+      <div className="paddles">
+        <button type="button" aria-label={en ? "Previous" : "Sebelumnya"} onClick={() => by(-1)}>
+          <Icon.back />
+        </button>
+        <button type="button" aria-label={en ? "Next" : "Seterusnya"} onClick={() => by(1)}>
+          <span style={{ display: "inline-flex", transform: "scaleX(-1)" }}><Icon.back /></span>
+        </button>
+      </div>
+    </div>
+  );
+}
+
+function Tile({ eyebrow, title, body, art, big, children, tone }: { eyebrow?: string; title: React.ReactNode; body?: string; art?: string; big?: boolean; children?: React.ReactNode; tone?: "dark" | "accent" }) {
+  return (
+    <div className={`tile ${tone ?? ""}`} role="listitem">
+      {eyebrow && <p className="tile-eyebrow">{eyebrow}</p>}
+      <h3 className={big ? "tile-big" : "tile-title"}>{title}</h3>
+      {body && <p className="tile-body">{body}</p>}
+      {children}
+      {art && (
+        <div className="tile-art" aria-hidden="true">
+          {art}
+        </div>
+      )}
+    </div>
+  );
+}
+
+const HOW: { eyebrow: Two; title: Two; body: Two; art: string }[] = [
+  {
+    eyebrow: { ms: "Huruf dan suku kata", en: "Letters and syllables" },
+    title: { ms: "Dengar, sebut, tekan.", en: "Listen, say, tap." },
+    body: {
+      ms: "Suara ILMU menyebut \"ba, baju\". Anak menyebutnya semula, kemudian menekan suku kata yang didengar daripada tiga pilihan.",
+      en: "The ILMU voice says \"ba, baju\". Your child says it back, then taps the syllable they heard out of three.",
+    },
+    art: "👂",
+  },
+  {
+    eyebrow: { ms: "Perkataan dan ayat", en: "Words and sentences" },
+    title: { ms: "Baca dengan kuat. AI mendengar.", en: "Read aloud. The AI listens." },
+    body: {
+      ms: "Perkataan yang didengar dengan jelas jadi hijau. Yang lain jadi oren, menunjukkan suku katanya, disebut perlahan dan dicuba sekali lagi. Kemudian aplikasi terus sendiri.",
+      en: "Words heard clearly turn green. The rest turn orange, show their syllables, are said slowly and tried once more. Then the app moves on by itself.",
+    },
+    art: "📖",
+  },
+  {
+    eyebrow: { ms: "Anak yang memandu", en: "The child leads" },
+    title: { ms: "Ibu bapa hanya menemani.", en: "The parent just sits nearby." },
+    body: {
+      ms: "Aplikasi menyebut arahan dengan suara, jadi anak yang belum boleh membaca butang pun boleh teruskan sendiri. Ibu bapa boleh betulkan mana-mana tanda bila-bila masa.",
+      en: "The app speaks its instructions, so a child who cannot read the buttons yet can carry on alone. A parent can correct any mark at any time.",
+    },
+    art: "🧒",
+  },
+  {
+    eyebrow: { ms: "Selepas setiap sesi", en: "After each session" },
+    title: { ms: "Satu nota untuk esok.", en: "One note for tomorrow." },
+    body: {
+      ms: "Apa yang dibaca, bunyi yang paling mengelirukan, dan 3 hingga 5 perkataan untuk dilatih. Dalam BM, Inggeris, Cina atau Tamil, dan boleh dibacakan.",
+      en: "What was read, the sound that confused most, and 3 to 5 words to practise. In BM, English, Chinese or Tamil, and it can be read aloud.",
+    },
+    art: "📝",
+  },
+];
+
+const HELP_TILES: { eyebrow: Two; title: Two; art: string }[] = [
+  { eyebrow: { ms: "Di rumah", en: "At home" }, title: { ms: "Lima minit sehari, pada telefon yang sudah ada.", en: "Five minutes a day, on the phone you already have." }, art: "🏠" },
+  { eyebrow: { ms: "Tiada meneka", en: "No guesswork" }, title: { ms: "Ibu bapa nampak perkataan mana yang perlu diulang.", en: "Parents see which words need another go." }, art: "🔍" },
+  { eyebrow: { ms: "Empat bahasa", en: "Four languages" }, title: { ms: "Ibu bapa yang kurang yakin dengan BM tetap boleh membantu.", en: "Parents less sure of Malay can still help." }, art: "💬" },
+  { eyebrow: { ms: "Untuk guru", en: "For teachers" }, title: { ms: "Bunyi yang mengelirukan seluruh kelas, melalui kod kelas.", en: "The sounds that confuse a whole class, through a class code." }, art: "🏫" },
+];
+
+const WHO: { eyebrow: Two; title: Two; body: Two; art: string }[] = [
+  { eyebrow: { ms: "Ibu bapa", en: "Parents" }, title: { ms: "Anak 5 hingga 8 tahun yang masih belajar membaca.", en: "A child of 5 to 8 still learning to read." }, body: { ms: "Lima minit sehari di rumah. Tiada akaun, tiada e-mel.", en: "Five minutes a day at home. No account, no email." }, art: "👨‍👩‍👧" },
+  { eyebrow: { ms: "Guru", en: "Teachers" }, title: { ms: "Tahap, minit dan kekeliruan setiap murid.", en: "Each pupil's level, minutes and confusions." }, body: { ms: "Melalui kod kelas 6 aksara. Tiada log masuk.", en: "Through a 6-character class code. No sign-in." }, art: "🧑‍🏫" },
+  { eyebrow: { ms: "Pelajar Bahasa Melayu", en: "Learners of Malay" }, title: { ms: "Termasuk pelajar antarabangsa.", en: "Including international students." }, body: { ms: "Hidupkan \"Saya belajar Bahasa Melayu\" untuk melihat maksud dalam bahasa Inggeris.", en: "Switch on \"I am learning Malay\" to see English meanings." }, art: "🌏" },
+];
+
+const WORKS: { art: string; text: Two }[] = [
+  { art: "👂", text: { ms: "Huruf dan suku kata: dengar, sebut dan tekan", en: "Letters and syllables: listen, say and tap" } },
+  { art: "📖", text: { ms: "Perkataan, ayat dan petikan: AI ILMU mendengar", en: "Words, sentences and passages: the ILMU AI listens" } },
+  { art: "📝", text: { ms: "Nota ibu bapa dalam BM, Inggeris, Cina dan Tamil, dibacakan", en: "Parent note in BM, English, Chinese and Tamil, read aloud" } },
+  { art: "🪜", text: { ms: "14 tahap, semakan 2 minit dan ulang kaji berjarak", en: "14 levels, a 2-minute check and spaced review" } },
+  { art: "⭐", text: { ms: "Bintang, album pelekat dan hari berturut", en: "Stars, sticker album and day streak" } },
+  { art: "🏫", text: { ms: "Kod kelas dan paparan guru, dengan kelas contoh", en: "Class code and teacher view, with a demo class" } },
+  { art: "🎁", text: { ms: "Ganjaran keluarga untuk 5 hari seminggu (contoh)", en: "Family rewards for 5 days a week (examples)" } },
+  { art: "📱", text: { ms: "Tambah ke skrin utama telefon, mod cerah dan gelap", en: "Add to the phone's home screen, light and dark mode" } },
+  { art: "🛟", text: { ms: "Masih berfungsi jika ILMU tidak tersedia", en: "Still works when ILMU is unavailable" } },
+];
+
+/** Placeholder rewards for the partners idea. Made-up values, no real business names. */
+const PLACEHOLDER_REWARDS: { value: string; what: Two }[] = [
+  { value: "RM5", what: { ms: "baucar buku cerita", en: "storybook voucher" } },
+  { value: "RM3", what: { ms: "kredit kedai runcit", en: "grocery credit" } },
+  { value: "50%", what: { ms: "tiket kolam keluarga", en: "family pool ticket" } },
+  { value: "2", what: { ms: "kuih percuma", en: "free kuih" } },
+];
+
 export function Landing() {
   useStore((s) => s.settings.ui);
+  const en = uiLang() === "en";
   return (
     <div className="shell land">
       <TopBar title={<span className="brand">Baca Kuat</span>} end={<LangToggle />} />
@@ -200,54 +330,50 @@ export function Landing() {
                   </span>
                 ))}
               </div>
-              <p className="small muted">{L({ ms: "Hijau: AI dengar dengan jelas. Oren: AI tidak dengar dengan jelas, cuba lagi. Ibu bapa yang memutuskan.", en: "Green: the AI heard it clearly. Orange: the AI did not hear it clearly, so try again. The parent decides." })}</p>
+              <p className="small muted">
+                {L({
+                  ms: "Hijau: AI dengar dengan jelas. Oren: AI tidak dengar dengan jelas, cuba lagi. Ibu bapa boleh betulkan bila-bila masa.",
+                  en: "Green: the AI heard it clearly. Orange: the AI did not hear it clearly, so try again. A parent can correct it at any time.",
+                })}
+              </p>
             </div>
           </div>
         </section>
 
-        <section className="alt">
-          <div className="inner stack">
-            <h2 className="headline">{L({ ms: "Kenapa ini penting", en: "Why this matters" })}</h2>
-            <p className="lead">
-              {L({
-                ms: "Membaca ialah asas untuk setiap mata pelajaran lain. Ramai kanak-kanak di Malaysia masih masuk dan melalui Tahun Satu tanpa asas itu, dan kemajuan sudah mula perlahan.",
-                en: "Reading is the base for every other subject. Many Malaysian children still start and leave Year One without it, and progress has begun to stall.",
+        <section className="shelf-sec">
+          <div className="inner">
+            <ShelfHead strong={{ ms: "Cara ia berfungsi.", en: "How it works." }} soft={{ ms: "Anak yang memandu sesi. Ibu bapa menemani.", en: "The child runs the session. The parent keeps them company." }} />
+          </div>
+          <Shelf label={L({ ms: "Cara ia berfungsi", en: "How it works" })}>
+            {HOW.map((x) => (
+              <Tile key={x.title.en} eyebrow={L(x.eyebrow)} title={L(x.title)} body={L(x.body)} art={x.art} />
+            ))}
+          </Shelf>
+        </section>
+
+        <section className="shelf-sec">
+          <div className="inner">
+            <ShelfHead
+              strong={{ ms: "Kenapa ini penting.", en: "Why this matters." }}
+              soft={{ ms: "Membaca ialah asas untuk setiap mata pelajaran lain, dan kemajuan sudah mula perlahan.", en: "Reading is the base for every other subject, and progress has begun to stall." }}
+            />
+          </div>
+          <Shelf label={L({ ms: "Kenapa ini penting", en: "Why this matters" })}>
+            {STATS.map((x, i) => (
+              <Tile key={x.value.en} eyebrow={[L({ ms: "Tahun Satu, 2025", en: "Year One, 2025" }), L({ ms: "Penurunan, 2025", en: "The fall, 2025" }), L({ ms: "Pendaftaran awal, 2027", en: "Early entry, 2027" }), L({ ms: "Bank Dunia, 2024", en: "World Bank, 2024" })][i]} title={L(x.value)} big body={L(x.label)} />
+            ))}
+            <Tile
+              tone="dark"
+              eyebrow={L({ ms: "Kenapa sekarang", en: "Why now" })}
+              title={L({ ms: "Sekolah bermula 4 Januari. Disember ialah masa berlatih.", en: "School starts on 4 January. December is practice time." })}
+              body={L({
+                ms: "Mulai 2027 kanak-kanak boleh masuk Tahun Satu pada umur enam tahun. Pakar berkata latihan 3M perlu bermula di rumah, setiap hari.",
+                en: "From 2027 children may start Year One at six. Experts say 3M practice has to start at home, every day.",
               })}
-            </p>
-            <ul className="stats">
-              {STATS.map((x) => (
-                <li key={x.value.en}>
-                  <span className="stat-value">{L(x.value)}</span>
-                  <span className="stat-label">{L(x.label)}</span>
-                </li>
-              ))}
-            </ul>
-            <div className="two-col">
-              <div className="stack" style={{ gap: 10 }}>
-                <h3 className="title">{L({ ms: "Kenapa sekarang", en: "Why now" })}</h3>
-                <p className="muted body-text">
-                  {L({
-                    ms: "Bilangan murid Tahun Satu yang belum menguasai 3M turun daripada 76,762 (2023) kepada 49,677 (2024), tetapi hanya kepada 48,636 pada 2025. Mulai 2027, kanak-kanak boleh masuk Tahun Satu pada umur enam tahun, dan sasarannya menjadikannya wajib pada 2029. Lebih ramai kanak-kanak yang lebih muda akan masuk sekolah, dan pakar berkata mereka perlukan asas membaca yang lebih kukuh dahulu.",
-                    en: "The number of Year One pupils who had not mastered reading, writing and counting fell from 76,762 (2023) to 49,677 (2024), but only to 48,636 in 2025. From 2027 children may start Year One at six, with a target of making that compulsory in 2029. More, younger children will start school, and experts say they first need a stronger reading foundation.",
-                  })}
-                </p>
-                <p className="muted body-text">
-                  {L({
-                    ms: "Pakar pendidikan berkata latihan 3M perlu bermula di rumah, setiap hari, dan cuti sekolah ialah masanya. Sesi persekolahan 2027 bermula 4 Januari.",
-                    en: "Education experts say 3M practice has to start at home, every day, and the school holidays are the time for it. The 2027 school year starts on 4 January.",
-                  })}
-                </p>
-              </div>
-              <div className="stack" style={{ gap: 10 }}>
-                <h3 className="title">{L({ ms: "Bagaimana Baca Kuat membantu", en: "How Baca Kuat helps" })}</h3>
-                <ul className="status-list" style={{ marginTop: 0 }}>
-                  {HELPS.map((x) => (
-                    <li key={x.en} className="muted body-text">{L(x)}</li>
-                  ))}
-                </ul>
-              </div>
-            </div>
-            <p className="tiny">
+            />
+          </Shelf>
+          <div className="inner">
+            <p className="tiny shelf-note">
               {L({ ms: "Sumber: ", en: "Sources: " })}
               {SOURCES.map((x, i) => (
                 <span key={x.url}>
@@ -259,178 +385,125 @@ export function Landing() {
           </div>
         </section>
 
-        <section>
+        <section className="shelf-sec">
           <div className="inner">
-            <h2 className="headline">{L({ ms: "Cara ia berfungsi", en: "How it works" })}</h2>
-            <ol className="steps">
-              {[
-                {
-                  title: { ms: "Dengar, kemudian sebut", en: "Listen, then say it" },
-                  body: {
-                    ms: "Untuk huruf dan suku kata, suara ILMU menyebutnya perlahan-lahan dan anak mengulang. Ibu bapa tekan Bagus atau Cuba lagi.",
-                    en: "For letters and syllables, a slow ILMU voice says each one and your child repeats it. You tap Bagus or Cuba lagi.",
-                  },
-                },
-                {
-                  title: { ms: "Baca dengan kuat, AI mendengar", en: "Read aloud, the AI listens" },
-                  body: {
-                    ms: "Dari perkataan hingga petikan, anak membaca satu kad. Perkataan yang AI dengar dengan jelas jadi hijau; yang lain jadi oren untuk dicuba lagi. Ibu bapa boleh tukar mana-mana tanda.",
-                    en: "From words to short passages, your child reads a card. Words the AI heard clearly turn green; the rest turn orange to try again. You can change any mark.",
-                  },
-                },
-                {
-                  title: { ms: "Bintang dan pelekat", en: "Stars and stickers" },
-                  body: {
-                    ms: "Bintang untuk setiap kad, pelekat Malaysia untuk sesi pertama setiap hari, dan rangkaian hari membaca. Tiada papan markah, tiada perbandingan.",
-                    en: "A star for every card, a Malaysian sticker for the first session each day, and a reading streak. No leaderboards, no comparing.",
-                  },
-                },
-                {
-                  title: { ms: "Satu nota untuk esok", en: "One note for tomorrow" },
-                  body: {
-                    ms: "Ibu bapa terima nota ringkas: apa yang dibaca, bunyi yang paling mengelirukan, dan 3 hingga 5 perkataan untuk dilatih. Dalam BM, Inggeris, Cina atau Tamil, dan boleh dibacakan.",
-                    en: "You get a short note: what was read, the sound that confused most, and 3 to 5 words to practise. In BM, English, Chinese or Tamil, and it can be read aloud.",
-                  },
-                },
-              ].map((x) => (
-                <li key={x.title.en} className="step">
-                  <h3 className="title">{L(x.title)}</h3>
-                  <p className="muted">{L(x.body)}</p>
+            <ShelfHead strong={{ ms: "Bagaimana ia membantu.", en: "How it helps." }} soft={{ ms: "Latihan kecil, setiap hari, dengan maklum balas yang jelas.", en: "Small practice, every day, with clear feedback." }} />
+          </div>
+          <Shelf label={L({ ms: "Bagaimana ia membantu", en: "How it helps" })}>
+            {HELP_TILES.map((x) => (
+              <Tile key={x.title.en} eyebrow={L(x.eyebrow)} title={L(x.title)} art={x.art} />
+            ))}
+          </Shelf>
+        </section>
+
+        <section className="shelf-sec">
+          <div className="inner">
+            <ShelfHead
+              strong={{ ms: "Sistem pembelajaran.", en: "The learning system." }}
+              soft={{
+                ms: `${rungs.length} tahap, ${rungs.reduce((n, r) => n + r.items.length, 0)} kad tetap yang disemak. AI tidak mereka apa yang anak baca.`,
+                en: `${rungs.length} levels, ${rungs.reduce((n, r) => n + r.items.length, 0)} fixed, checked cards. The AI never makes up what a child reads.`,
+              }}
+            />
+          </div>
+          <Shelf label={L({ ms: "Tahap", en: "Levels" })}>
+            {LADDER_GROUPS.map((g) => {
+              const list = rungs.map((r, i) => ({ r, n: i + 1 })).filter(({ r }) => g.units.includes(r.unit));
+              if (!list.length) return null;
+              return (
+                <Tile
+                  key={g.title.en}
+                  eyebrow={L({ ms: `Tahap ${list[0].n} hingga ${list[list.length - 1].n}`, en: `Levels ${list[0].n} to ${list[list.length - 1].n}` })}
+                  title={L(g.title)}
+                  body={L(g.body)}
+                >
+                  <p className="tile-list">{list.map(({ r }) => loc(r.name, uiLang())).join(" · ")}</p>
+                </Tile>
+              );
+            })}
+          </Shelf>
+          <Shelf label={L({ ms: "Peraturan", en: "Rules" })}>
+            {RULES_TEXT.map((x) => (
+              <Tile key={x.title.en} eyebrow={L({ ms: "Peraturan", en: "Rule" })} title={L(x.title)} body={L(x.body)} />
+            ))}
+          </Shelf>
+        </section>
+
+        <section className="shelf-sec">
+          <div className="inner">
+            <ShelfHead strong={{ ms: "Untuk siapa.", en: "Who it is for." }} soft={{ ms: "Keluarga dahulu. Guru dan pelajar Bahasa Melayu juga.", en: "Families first. Teachers and learners of Malay too." }} />
+          </div>
+          <Shelf label={L({ ms: "Untuk siapa", en: "Who it is for" })}>
+            {WHO.map((x) => (
+              <Tile key={x.title.en} eyebrow={L(x.eyebrow)} title={L(x.title)} body={L(x.body)} art={x.art} />
+            ))}
+          </Shelf>
+        </section>
+
+        <section className="shelf-sec">
+          <div className="inner">
+            <ShelfHead strong={{ ms: "Apa yang berfungsi hari ini.", en: "What works today." }} soft={{ ms: "Semuanya di pautan ini, tanpa log masuk.", en: "All of it at this link, with no sign-in." }} />
+            <ul className="works">
+              {WORKS.map((x) => (
+                <li key={x.text.en}>
+                  <span className="works-art" aria-hidden="true">{x.art}</span>
+                  <span>{L(x.text)}</span>
                 </li>
               ))}
-            </ol>
+            </ul>
           </div>
         </section>
 
-        <section className="alt">
-          <div className="inner stack">
-            <h2 className="headline">{L({ ms: "Cara sistem pembelajaran dibina", en: "How the learning system works" })}</h2>
-            <p className="lead">
-              {L({
-                ms: "Setiap kad bacaan ialah kandungan tetap yang disemak. AI tidak mereka apa yang anak baca. Ia hanya mendengar, dan peraturan di bawah menentukan apa yang datang seterusnya.",
-                en: "Every reading card is fixed, checked content. The AI never makes up what a child reads. It only listens, and the rules below decide what comes next.",
-              })}
-            </p>
-            <div className="ladder-groups">
-              {LADDER_GROUPS.map((g) => {
-                const list = rungs.map((r, i) => ({ r, n: i + 1 })).filter(({ r }) => g.units.includes(r.unit));
-                if (!list.length) return null;
-                return (
-                  <div key={g.title.en} className="lg">
-                    <p className="lg-k">{L({ ms: `Tahap ${list[0].n} hingga ${list[list.length - 1].n}`, en: `Levels ${list[0].n} to ${list[list.length - 1].n}` })}</p>
-                    <h3>{L(g.title)}</h3>
-                    <p className="muted small">{L(g.body)}</p>
-                    <ol>
-                      {list.map(({ r, n }) => (
-                        <li key={r.id}>
-                          <span className="lg-n">{n}</span>
-                          <span>{loc(r.name, uiLang())}</span>
-                        </li>
-                      ))}
-                    </ol>
+        <section className="shelf-sec">
+          <div className="inner">
+            <ShelfHead strong={{ ms: "Dirancang.", en: "Planned." }} soft={{ ms: "Idea sahaja. Tiada satu pun di bawah dibina dalam prototaip ini.", en: "Ideas only. None of these is built in this prototype." }} />
+          </div>
+          <Shelf label={L({ ms: "Dirancang", en: "Planned" })}>
+            {PLANNED.map((b, i) => (
+              <Tile key={b.title.en} eyebrow={L({ ms: "Dirancang", en: "Planned" })} title={L(b.title)} body={L(b.body)}>
+                {i === 3 && (
+                  <div className="vouchers" aria-label={en ? "Placeholder rewards" : "Contoh ganjaran"}>
+                    {PLACEHOLDER_REWARDS.map((v) => (
+                      <span key={v.value + v.what.en} className="voucher-chip">
+                        <b>{v.value}</b>
+                        <span>{L(v.what)}</span>
+                        <em>{en ? "Example" : "Contoh"}</em>
+                      </span>
+                    ))}
                   </div>
-                );
-              })}
-            </div>
-            <p className="tiny">
-              {L({
-                ms: `${rungs.length} tahap, ${rungs.reduce((n, r) => n + r.items.length, 0)} kad, daripada huruf vokal hingga petikan pendek dengan soalan kefahaman.`,
-                en: `${rungs.length} levels, ${rungs.reduce((n, r) => n + r.items.length, 0)} cards, from the vowels to short passages with a comprehension question.`,
-              })}
-            </p>
-            <ul className="rules">
-              {RULES_TEXT.map((x) => (
-                <li key={x.title.en}>
-                  <h3>{L(x.title)}</h3>
-                  <p className="muted">{L(x.body)}</p>
-                </li>
-              ))}
-            </ul>
-          </div>
+                )}
+              </Tile>
+            ))}
+          </Shelf>
         </section>
 
-        <section>
-          <div className="inner stack">
-            <h2 className="headline">{L({ ms: "Untuk siapa", en: "Who it is for" })}</h2>
-            <ul className="steps three">
-              {[
-                { title: { ms: "Ibu bapa", en: "Parents" }, body: { ms: "Dengan anak berumur 5 hingga 8 tahun yang masih belajar membaca. Lima minit sehari, di rumah.", en: "With a child aged 5 to 8 who is still learning to read. Five minutes a day, at home." } },
-                { title: { ms: "Guru", en: "Teachers" }, body: { ms: "Lihat tahap, minit dan kekeliruan setiap murid melalui kod kelas. Tiada log masuk.", en: "See each pupil's level, minutes and confusions through a class code. No sign-in." } },
-                { title: { ms: "Pelajar Bahasa Melayu", en: "Learners of Malay" }, body: { ms: "Termasuk pelajar antarabangsa: hidupkan \"Saya belajar Bahasa Melayu\" untuk melihat maksud dalam bahasa Inggeris.", en: "Including international students: switch on \"I am learning Malay\" to see English meanings." } },
-              ].map((x) => (
-                <li key={x.title.en} className="step">
-                  <h3 className="title">{L(x.title)}</h3>
-                  <p className="muted">{L(x.body)}</p>
-                </li>
-              ))}
-            </ul>
+        <section className="shelf-sec">
+          <div className="inner">
+            <ShelfHead strong={{ ms: "Dibina dengan ILMU.", en: "Built on ILMU." }} soft={{ ms: "API ILMU daripada YTL AI Labs, dibina untuk pertuturan dan bahasa Malaysia.", en: "The ILMU API from YTL AI Labs, built for Malaysian speech and language." }} />
           </div>
-        </section>
-
-        <section className="alt">
-          <div className="inner stack">
-            <h2 className="headline">{L({ ms: "Apa yang berfungsi hari ini", en: "What works today" })}</h2>
-            <ul className="status-list two">
-              {[
-                { ms: "Sesi membaca: mod dengar-dan-sebut dan mod AI mendengar", en: "Reading sessions: listen-and-say mode and AI listening mode" },
-                { ms: "Nota ibu bapa dalam BM, Inggeris, Cina dan Tamil, dengan butang bacakan", en: "Parent note in BM, English, Chinese and Tamil, with read aloud" },
-                { ms: "Tahap, semakan penempatan dan ulang kaji berjadual", en: "Ladder, placement check and spaced review" },
-                { ms: "Bintang, album pelekat dan rangkaian hari", en: "Stars, sticker album and day streak" },
-                { ms: "Profil tanpa e-mel (hingga 4 anak), mod cerah dan gelap", en: "Profiles with no email (up to 4 children), light and dark mode" },
-                { ms: "Kod kelas dan paparan guru", en: "Class code and teacher view" },
-                { ms: "Ganjaran keluarga (contoh rekaan) untuk 5 hari membaca seminggu", en: "Family rewards (made-up examples) for reading 5 days a week" },
-                { ms: "Masih berfungsi jika ILMU tidak tersedia: suara pelayar, kemudian tekanan ibu bapa", en: "Still works if ILMU is unavailable: browser speech, then parent taps" },
-              ].map((x) => (
-                <li key={x.en}>{L(x)}</li>
-              ))}
-            </ul>
-            <h3 className="title" style={{ marginTop: 32 }}>{L({ ms: "Dirancang, belum dibina", en: "Planned, not built" })}</h3>
-            <p className="muted small">{L({ ms: "Idea sahaja. Tiada satu pun di bawah dibina dalam prototaip ini.", en: "Ideas only. None of these is built in this prototype." })}</p>
-            <ul className="plan-grid">
-              {PLANNED.map((b) => (
-                <li key={b.title.en}>
-                  <h4>{L(b.title)}</h4>
-                  <p className="muted small">{L(b.body)}</p>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </section>
-
-        <section>
-          <div className="inner stack">
-            <h2 className="headline">{L({ ms: "Dibina dengan ILMU", en: "Built on ILMU" })}</h2>
-            <p className="lead">
-              {L({
-                ms: "Baca Kuat berjalan di atas API ILMU daripada YTL AI Labs, yang dibina untuk pertuturan dan bahasa Malaysia.",
-                en: "Baca Kuat runs on the ILMU API from YTL AI Labs, built for Malaysian speech and language.",
+          <Shelf label="ILMU">
+            {MODELS.map((x) => (
+              <Tile key={x.id} eyebrow={x.id} title={L(x.body).split(". ")[0] + "."} body={L(x.body).split(". ").slice(1).join(". ")} />
+            ))}
+            <Tile
+              eyebrow={L({ ms: "Kos", en: "Cost" })}
+              title={L({ ms: "6 sen", en: "6 sen" })}
+              big
+              body={L({
+                ms: "untuk lima minit mendengar (kira-kira RM0.0002 sesaat). Cukup murah untuk percuma bagi murid. Jika ILMU tidak tersedia, aplikasi terus dengan suara telefon sendiri.",
+                en: "for five minutes of listening (about RM0.0002 a second). Cheap enough to be free for pupils. If ILMU is unavailable, the app carries on with the phone's own voice.",
               })}
-            </p>
-            <ul className="rules">
-              {MODELS.map((x) => (
-                <li key={x.id}>
-                  <h3><code>{x.id}</code></h3>
-                  <p className="muted">{L(x.body)}</p>
-                </li>
-              ))}
-            </ul>
-            <p className="muted body-text">
-              {L({
-                ms: "Mendengar berharga kira-kira RM0.0002 sesaat, jadi lima minit mendengar kira-kira 6 sen. Itu cukup murah untuk menjadikannya percuma bagi murid. Jika ILMU tidak tersedia, aplikasi terus berfungsi dengan suara telefon sendiri, kemudian dengan tekanan ibu bapa.",
-                en: "Listening costs about RM0.0002 a second, so five minutes of listening is about 6 sen. That is cheap enough to be free for pupils. If ILMU is unavailable, the app keeps working with the phone's own speech, then with parent taps.",
-              })}
-            </p>
-            <p className="small muted">
-              {L({ ms: "Kod sumber: ", en: "Source code: " })}
-              <a href="https://github.com/harithnabilf/baca-kuat" target="_blank" rel="noopener noreferrer">github.com/harithnabilf/baca-kuat</a>
-            </p>
-          </div>
+            />
+          </Shelf>
         </section>
 
-        <section className="alt">
-          <div className="inner stack">
-            <h2 className="headline">{t("privacy")}</h2>
+        <section className="shelf-sec last">
+          <div className="inner">
+            <ShelfHead strong={{ ms: "Privasi.", en: "Privacy." }} soft={{ ms: "Tiada rakaman disimpan. Tiada akaun.", en: "No audio stored. No accounts." }} />
             <PrivacyText />
+            <p className="small">
+              <Link to="/privasi">{t("privacyPolicy")} ›</Link>
+            </p>
           </div>
         </section>
       </main>
@@ -441,15 +514,18 @@ export function Landing() {
 
 function PrivacyText() {
   return (
-    <ul className="status-list">
+    <ul className="works">
       {[
-        { ms: "Tiada rakaman suara disimpan, di telefon atau di pelayan. Klip dihantar ke ILMU untuk ditukar kepada teks, kemudian dibuang.", en: "No audio is stored, on the phone or on the server. Clips go to ILMU to be turned into text, then dropped." },
-        { ms: "Profil disimpan di telefon ini sahaja: nama panggilan dan gambar haiwan. Tiada e-mel, tiada nama penuh.", en: "Profiles stay on this phone: a nickname and an animal picture. No email, no full name." },
-        { ms: "Jika anda sertai kelas, pelayan hanya menyimpan kod kelas, nama panggilan, gambar, tahap, minit, kiraan kad dan kekeliruan.", en: "If you join a class, the server keeps only the class code, nickname, picture, level, minutes, card counts and confusions." },
-        { ms: "Butang \"Padam semua data\" dalam ruang ibu bapa memadam telefon dan rekod kelas anak.", en: "The \"Delete all data\" button in the parent area wipes the phone and the child's class record." },
-        { ms: "Tiada analitik, tiada skrip pihak ketiga, tiada kuki.", en: "No analytics, no third-party scripts, no cookies." },
+        { art: "🎙️", ms: "Tiada rakaman suara disimpan, di telefon atau di pelayan. Klip dihantar ke ILMU untuk ditukar kepada teks, kemudian dibuang.", en: "No audio is stored, on the phone or on the server. Clips go to ILMU to be turned into text, then dropped." },
+        { art: "📱", ms: "Profil disimpan di telefon ini sahaja: nama panggilan dan gambar haiwan. Tiada e-mel, tiada nama penuh.", en: "Profiles stay on this phone: a nickname and an animal picture. No email, no full name." },
+        { art: "🏫", ms: "Jika anda sertai kelas, pelayan hanya menyimpan kod kelas, nama panggilan, gambar, tahap, minit, kiraan kad dan kekeliruan.", en: "If you join a class, the server keeps only the class code, nickname, picture, level, minutes, card counts and confusions." },
+        { art: "🗑️", ms: "Butang \"Padam semua data\" dalam ruang ibu bapa memadam telefon dan rekod kelas anak.", en: "The \"Delete all data\" button in the parent area wipes the phone and the child's class record." },
+        { art: "🚫", ms: "Tiada analitik, tiada skrip pihak ketiga, tiada kuki.", en: "No analytics, no third-party scripts, no cookies." },
       ].map((x) => (
-        <li key={x.en}>{L(x)}</li>
+        <li key={x.en} style={{ fontWeight: 400 }}>
+          <span className="works-art" aria-hidden="true">{x.art}</span>
+          <span>{L(x)}</span>
+        </li>
       ))}
     </ul>
   );
