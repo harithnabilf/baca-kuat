@@ -55,7 +55,14 @@ describe("cards", () => {
     const r = rungs.find((x) => x.unit === "word")!;
     expect(newCard(r, {}, D, new Set(), 8)!.itemIds.length).toBe(4);
     const limited = newCard(r, {}, D, new Set(), 2)!;
-    expect(limited.itemIds.length).toBe(4); // tops up with other items, but only 2 are new
+    expect(limited.itemIds.length).toBe(2); // only 2 new allowed, and nothing seen to top up with
+  });
+  it("with no new items allowed (second session the same day) it never adds unseen items", () => {
+    const r = rungs.find((x) => x.unit === "word")!;
+    expect(newCard(r, {}, D, new Set(), 0)).toBeNull();
+    const seen: Boxes = { [r.items[0].id]: { box: 3, due: addDays(D, 7), seen: 2 }, [r.items[1].id]: { box: 1, due: addDays(D, 1), seen: 1 } };
+    const c = newCard(r, seen, D, new Set(), 0)!;
+    expect(c.itemIds.every((id) => id in seen)).toBe(true);
   });
   it("read again takes up to 3 amber items from the last rung", () => {
     const c = rereadCard([{ itemId: "a", rungId: rungs[5].id }, { itemId: "b", rungId: rungs[5].id }, { itemId: "c", rungId: rungs[5].id }, { itemId: "d", rungId: rungs[5].id }]);

@@ -126,8 +126,9 @@ export function newCard(rung: Rung, boxes: Boxes, today: string, exclude: Set<st
   const take: Item[] = unseen.slice(0, Math.max(0, Math.min(size, maxNew)));
   for (const w of weak) if (take.length < size) take.push(w);
   if (take.length < size) {
-    // Rung mastered and nothing due: practise items from it anyway.
-    for (const it of rung.items) if (take.length < size && !exclude.has(it.id) && !take.includes(it)) take.push(it);
+    // Nothing new allowed or left, and nothing due: practise items already seen. Never unseen ones, so the
+    // daily limit on new items and "second session is review only" hold.
+    for (const it of rung.items) if (take.length < size && !exclude.has(it.id) && !take.includes(it) && (boxes[it.id]?.seen ?? 0) > 0) take.push(it);
   }
   return take.length ? { kind: "new", rungId: rung.id, itemIds: take.map((t) => t.id) } : null;
 }
