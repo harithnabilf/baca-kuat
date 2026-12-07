@@ -337,53 +337,66 @@ function MarkIcon({ m }: { m: Mark }) {
   );
 }
 
-/** Baca Kuat in the first column; the other columns each have a picker, like Apple's "compare models". Two columns on a phone, three on a laptop. */
+/**
+ * All six side by side, like Apple's compare page: Baca Kuat first, one row per feature with a mark and a short
+ * sourced line. A table, so on a phone the Baca Kuat column can stay pinned while the others swipe sideways.
+ */
 function Compare() {
-  const [picks, setPicks] = useState<string[]>(["bnr", "readalong"]);
-  const us = PRODUCTS[0];
-  const cols = [us, ...picks.map((id) => PRODUCTS.find((p) => p.id === id) ?? PRODUCTS[1])];
+  const us = (i: number) => (i === 0 ? "us" : undefined);
+  const n = PRODUCTS.length;
   return (
     <div className="panel cmp-wrap">
-      <div className="cmp">
-        {cols.map((p, i) => (
-          <div key={`h${i}`} className={`cmp-head ${i === 0 ? "us" : ""} ${i === 2 ? "c3" : ""}`}>
-            {i === 0 ? (
-              <p className="cmp-name">{p.name}</p>
-            ) : (
-              <label className="cmp-pick">
-                <span className="sr-only">{tr("Compare with", "Bandingkan dengan")}</span>
-                <select value={p.id} onChange={(e) => setPicks((x) => x.map((v, j) => (j === i - 1 ? e.target.value : v)))}>
-                  {PRODUCTS.slice(1).map((o) => (
-                    <option key={o.id} value={o.id}>{o.short}</option>
+      <p className="cmp-swipe tiny">{tr("Swipe to see all six →", "Leret untuk lihat keenam-enamnya →")}</p>
+      <div className="cmp-scroll">
+        <table className="cmp">
+          <thead>
+            <tr>
+              {PRODUCTS.map((p, i) => (
+                <th key={p.id} scope="col" className={us(i)}>
+                  <div className="cmp-head">
+                    <p className="cmp-name">{p.short}</p>
+                    {p.short !== p.name && <p className="cmp-full">{p.name}</p>}
+                    {p.note && <p className="cmp-note">{L(p.note)}</p>}
+                    {p.url && (
+                      <a className="cmp-src" href={p.url} target="_blank" rel="noopener noreferrer">
+                        {tr("Source", "Sumber")} ↗
+                      </a>
+                    )}
+                  </div>
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            <tr className="cmp-label">
+              <td colSpan={n}><span>{L({ ms: "Untuk siapa", en: "Who it is for" })}</span></td>
+            </tr>
+            <tr>
+              {PRODUCTS.map((p, i) => (
+                <td key={p.id} className={us(i)}>
+                  <p className="cmp-cell who">{L(p.who)}</p>
+                </td>
+              ))}
+            </tr>
+            {CMP_ROWS.map((r) => (
+              <Fragment key={r.key}>
+                <tr className="cmp-label">
+                  <td colSpan={n}><span>{L(r.label)}</span></td>
+                </tr>
+                <tr>
+                  {PRODUCTS.map((p, i) => (
+                    <td key={p.id} className={us(i)}>
+                      <div className="cmp-cell">
+                        <MarkIcon m={p[r.key][0]} />
+                        <span>{L(p[r.key][1])}</span>
+                      </div>
+                    </td>
                   ))}
-                </select>
-                <Icon.chev />
-              </label>
-            )}
-            {i > 0 && p.short !== p.name && <p className="cmp-full">{p.name}</p>}
-            {p.note && <p className="cmp-note">{L(p.note)}</p>}
-            {p.url && (
-              <a className="cmp-src" href={p.url} target="_blank" rel="noopener noreferrer">
-                {tr("Source", "Sumber")} ↗
-              </a>
-            )}
-          </div>
-        ))}
-        <p className="cmp-label">{L({ ms: "Untuk siapa", en: "Who it is for" })}</p>
-        {cols.map((p, i) => (
-          <p key={`w${i}`} className={`cmp-cell who ${i === 0 ? "us" : ""} ${i === 2 ? "c3" : ""}`}>{L(p.who)}</p>
-        ))}
-        {CMP_ROWS.map((r) => (
-          <Fragment key={r.key}>
-            <p className="cmp-label">{L(r.label)}</p>
-            {cols.map((p, i) => (
-              <div key={`${r.key}${i}`} className={`cmp-cell ${i === 0 ? "us" : ""} ${i === 2 ? "c3" : ""}`}>
-                <MarkIcon m={p[r.key][0]} />
-                <span>{L(p[r.key][1])}</span>
-              </div>
+                </tr>
+              </Fragment>
             ))}
-          </Fragment>
-        ))}
+          </tbody>
+        </table>
       </div>
       <p className="cmp-legend tiny">
         <MarkIcon m="yes" /> {tr("Yes", "Ya")} <MarkIcon m="part" /> {tr("Partly", "Sebahagian")} <MarkIcon m="no" /> {tr("No", "Tidak")}
@@ -649,9 +662,9 @@ export function Landing() {
           </div>
         </section>
 
-        {/* How it compares: Apple-style, Baca Kuat against products the reader picks; sourced cells only */}
+        {/* How it compares: all six side by side, Apple-style; sourced cells only */}
         <section className="sec">
-          <div className="inner">
+          <div className="inner wide">
             <Head strong={{ ms: "Bagaimana ia berbeza.", en: "How it compares." }} soft={{ ms: "Kursus \"belajar Bahasa Melayu\" di gedung aplikasi mengajar Bahasa Melayu sebagai bahasa baharu kepada orang yang sudah boleh membaca. Antara yang kami semak, tiada satu pun untuk kanak-kanak yang belajar membaca, dan tiada satu pun mendengar pelajarnya bercakap. Baca Kuat untuk kanak-kanak Tahun Satu yang belajar membaca, dan ia mendengar.", en: "The app stores' \"learn Malay\" courses teach Malay as a new language to people who can already read. Of those we checked, none is for a child learning to read, and none listens to the learner speak. Baca Kuat is for a Year One child learning to read, and it listens." }} />
             <Compare />
             <p className="tiny shelf-note" style={{ marginTop: 12 }}>

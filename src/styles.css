@@ -539,27 +539,29 @@ input.text:focus, select.text:focus { outline: none; border-color: var(--accent)
 .research ol { margin: 0; padding-left: 1.3em; display: grid; gap: 10px; font-size: 15px; line-height: 1.5; color: var(--text-2); }
 .research b { color: var(--text); font-weight: 600; }
 .research a { color: var(--accent-text); }
-/* How it compares: Apple-style columns. Two on a phone (Baca Kuat and one pick), three from 820px. */
-.cmp-wrap { display: block; padding: 24px 16px; }
-@media (min-width: 820px) { .cmp-wrap { padding: 36px 40px; } }
-.cmp-wrap > .cmp { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 16px; gap: 0 16px; }
-@media (min-width: 820px) { .cmp-wrap > .cmp { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 32px; } }
-.cmp .c3 { display: none; }
-@media (min-width: 820px) { .cmp .c3 { display: flex; } .cmp p.c3 { display: block; } }
+/* How it compares: all six side by side in a table. A wider section on laptops; on a phone the first column is pinned and the rest swipe. */
+.land .inner.wide { max-width: 1180px; }
+.cmp-wrap { display: block; padding: 20px 0 20px 12px; --cmp-col: 150px; }
+@media (min-width: 820px) { .cmp-wrap { padding: 32px 28px; --cmp-col: 140px; } }
+.cmp-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.cmp-swipe { margin: 0 0 10px; color: var(--text-2); }
+@media (min-width: 1060px) { .cmp-swipe { display: none; } }
+.cmp { width: 100%; min-width: calc(6 * var(--cmp-col)); table-layout: fixed; border-collapse: separate; border-spacing: 0; }
+.cmp th, .cmp td { text-align: left; vertical-align: top; padding: 0 10px; font-weight: 400; }
+.cmp th.us, .cmp td.us { position: sticky; left: 0; z-index: 1; background: var(--tile-bg); box-shadow: 8px 0 8px -8px rgba(0, 0, 0, 0.14); }
+@media (min-width: 1060px) { .cmp th.us, .cmp td.us { position: static; box-shadow: none; } }
 .cmp-head { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; padding-bottom: 18px; }
-.cmp-name { margin: 0; font-size: 22px; font-weight: 700; line-height: 1.2; color: var(--accent-text); }
-.cmp-head.us::before { content: ""; display: block; width: 36px; height: 4px; border-radius: 2px; background: var(--accent); margin-bottom: 4px; }
-.cmp-head:not(.us) { padding-top: 14px; }
-.cmp-pick { position: relative; display: inline-flex; align-items: center; max-width: 100%; border-bottom: 2px solid var(--line); }
-.cmp-pick select { appearance: none; -webkit-appearance: none; background: transparent; border: 0; color: var(--text); font: inherit; font-size: 20px; font-weight: 700; line-height: 1.2; padding: 4px 26px 4px 0; max-width: 100%; text-overflow: ellipsis; cursor: pointer; }
-.cmp-pick svg { position: absolute; right: 2px; width: 16px; height: 16px; transform: rotate(90deg); pointer-events: none; color: var(--text-2); }
+.cmp th:not(.us) .cmp-head { padding-top: 14px; }
+.cmp th.us .cmp-head::before { content: ""; display: block; width: 36px; height: 4px; border-radius: 2px; background: var(--accent); margin-bottom: 4px; }
+.cmp-name { margin: 0; font-size: 19px; font-weight: 700; line-height: 1.2; color: var(--text); }
+.cmp th.us .cmp-name { color: var(--accent-text); font-size: 22px; }
 .cmp-full { margin: 0; font-size: 13px; color: var(--text-2); }
 .cmp-note { margin: 0; font-size: 13px; color: var(--text-2); line-height: 1.35; }
 .cmp-src { font-size: 13px; color: var(--accent-text); }
-.cmp-label { grid-column: 1 / -1; margin: 0; padding: 14px 0 8px; border-top: 1px solid var(--line); font-size: 13px; font-weight: 600; letter-spacing: 0.02em; text-transform: uppercase; color: var(--text-2); }
+.cmp-label td { padding: 14px 10px 8px; border-top: 1px solid var(--line); font-size: 13px; font-weight: 600; letter-spacing: 0.02em; text-transform: uppercase; color: var(--text-2); }
+.cmp-label span { position: sticky; left: 10px; }
 .cmp-cell { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; margin: 0; padding: 0 0 18px; font-size: 16px; line-height: 1.4; color: var(--text); }
-.cmp-cell.who { font-weight: 600; }
-.cmp-cell.us { color: var(--text); }
+.cmp-cell.who { display: block; font-weight: 600; }
 .cmp-mark { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 50%; flex: none; vertical-align: middle; }
 .cmp-mark.yes { background: var(--good-bg); color: var(--good); }
 .cmp-mark.yes svg { width: 18px; height: 18px; }
