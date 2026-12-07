@@ -1,5 +1,5 @@
 // Pre-warm the speech cache for the whole curriculum, so nobody waits for a first synthesis.
-// Usage: node scripts/warm.mjs [base-url] [--prompts-only]
+// Usage: node scripts/warm.mjs [base-url] [--prompts-only | --keys]  (--keys: the key words and the prompts)
 // Calls the live Worker, which synthesises with ILMU once and keeps the MP3 in KV for good.
 import fs from "node:fs";
 
@@ -17,9 +17,16 @@ for (const r of cur.rungs) {
   }
 }
 
+// Letter and syllable levels: the key word alone ("ayam"), which is what those levels play.
+const keys = [];
+for (const r of cur.rungs) if (r.mode === "echo") for (const it of r.items) keys.push(`${base}/api/say?item=${encodeURIComponent(it.id)}&part=key&speed=0.8`);
+urls.push(...keys);
+
 // The fixed spoken prompts (shared/prompts.ts), at normal speed.
-for (const k of ["read", "good", "again", "listen", "repeat", "tap", "enough"]) urls.push(`${base}/api/say?p=${k}&speed=1`);
-if (process.argv.includes("--prompts-only")) urls.splice(0, urls.length - 7);
+const PROMPT_KEYS = ["read", "good", "again", "listen", "start", "startSyl", "which", "whichSyl", "say", "enough"];
+for (const k of PROMPT_KEYS) urls.push(`${base}/api/say?p=${k}&speed=1`);
+if (process.argv.includes("--prompts-only")) urls.splice(0, urls.length - PROMPT_KEYS.length);
+else if (process.argv.includes("--keys")) urls.splice(0, urls.length - PROMPT_KEYS.length - keys.length);
 
 let ok = 0, fresh = 0, failed = 0;
 const queue = [...urls];

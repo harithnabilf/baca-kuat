@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { rungs, type Rung } from "../shared/curriculum";
-import { type Boxes, addDays, applyOutcome, isDue, neededToPass, placementNext, placementRung, rungPassed, startPlacement, newCard, rereadCard } from "../shared/scheduler";
+import { type Boxes, RULES, addDays, applyOutcome, dueCount, isDue, neededToPass, placementNext, placementRung, rungPassed, startPlacement, newCard, rereadCard, reviewSessionCard } from "../shared/scheduler";
 
 const D = "2026-12-08";
 
@@ -131,5 +131,54 @@ describe("placement (LEARNING_SYSTEM 5)", () => {
     s = placementNext(s, 0, 4);
     expect(s.done).toBe(true);
     expect(s.result).toBe(rungs[0].id);
+  });
+});
+
+describe("review session (NEXT_BUILD slice 2: Anki made visible)", () => {
+  const day = "2026-12-08";
+  const seenDue = (ids: string[], due = day): Boxes => Object.fromEntries(ids.map((id) => [id, { box: 1 as const, due, seen: 1, ivl: 1, ease: 2.5 }]));
+  const r1 = rungs.find((r) => r.id === "r1")!;
+  const r4 = rungs.find((r) => r.id === "r4")!;
+
+  it("counts the items due today, and none that are not due or never seen", () => {
+    const boxes: Boxes = { ...seenDue(r4.items.slice(0, 3).map((i) => i.id)), ...seenDue([r4.items[3].id], addDays(day, 2)) };
+    boxes[r4.items[4].id] = { box: 0, due: day, seen: 0 };
+    expect(dueCount(boxes, day)).toBe(3);
+  });
+
+  it("takes all due items card after card, each card from one level, then stops", () => {
+    const ids = [...r4.items.slice(0, 12).map((i) => i.id), ...r1.items.slice(0, 2).map((i) => i.id)];
+    let boxes = seenDue(ids);
+    const used = new Set<string>();
+    const cards = [];
+    for (let n = 0; n < 10; n++) {
+      const c = reviewSessionCard(boxes, day, used);
+      if (!c) break;
+      cards.push(c);
+      for (const id of c.itemIds) {
+        used.add(id);
+        boxes = { ...boxes, [id]: applyOutcome(boxes[id], "first", day) };
+      }
+      const rung = rungs.find((r) => r.id === c.rungId)!;
+      for (const id of c.itemIds) expect(rung.items.some((i) => i.id === id)).toBe(true);
+      expect(c.kind).toBe("review");
+    }
+    expect([...used].sort()).toEqual([...ids].sort());
+    expect(cards.every((c) => c.itemIds.length <= RULES.reviewCardSize)).toBe(true);
+  });
+
+  it("never more than the session cap, and an item is never asked twice", () => {
+    const ids = r4.items.map((i) => i.id); // 28 due
+    const boxes = seenDue(ids);
+    const used = new Set<string>();
+    for (let n = 0; n < 20; n++) {
+      const c = reviewSessionCard(boxes, day, used); // outcomes not applied: only `used` keeps them out
+      if (!c) break;
+      for (const id of c.itemIds) {
+        expect(used.has(id)).toBe(false);
+        used.add(id);
+      }
+    }
+    expect(used.size).toBe(RULES.reviewSessionMax);
   });
 });

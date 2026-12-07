@@ -27,6 +27,7 @@ import {
   placementNext,
   placementRung,
   reviewCard,
+  reviewSessionCard,
   rereadCard,
   rungPassed,
   startPlacement,
@@ -713,7 +714,7 @@ export function Session({ pid, kind }: { pid: string; kind: "session" | "placeme
   const started = useRef(Date.now());
   const all = useRef<{ card: Card; results: ItemResult[] }[]>([]);
   const placement = useRef<PlacementState | null>(null);
-  const plan = useRef({ rungId: "", secondToday: false, firstDay: false, usedNew: 0, newCards: 0, didReread: false, wasDay: false });
+  const plan = useRef({ rungId: "", secondToday: false, firstDay: false, usedNew: 0, newCards: 0, didReread: false, wasDay: false, review: false });
   const lang = uiLang();
 
   useEffect(() => {
@@ -730,7 +731,8 @@ export function Session({ pid, kind }: { pid: string; kind: "session" | "placeme
         setCard({ kind: "placement", rungId: rid, itemIds: placementItems(rid) });
         return;
       }
-      const q = new URLSearchParams(location.search).get("rung");
+      const params = new URLSearchParams(location.search);
+      const q = params.get("rung");
       const rung = (q && findRung(q)) || rungs[rungIdxOf(profile)];
       plan.current = {
         rungId: rung.id,
@@ -740,6 +742,8 @@ export function Session({ pid, kind }: { pid: string; kind: "session" | "placeme
         newCards: 0,
         didReread: false,
         wasDay: profile.days.includes(day),
+        // "Ulang kaji" on the child's home: a review-only session that takes every due item (up to 15).
+        review: params.get("review") === "1",
       };
       const first = nextCard(null);
       if (first) setCard(first);
@@ -759,14 +763,17 @@ export function Session({ pid, kind }: { pid: string; kind: "session" | "placeme
     const usedIds = new Set(all.current.flatMap((c) => c.card.itemIds));
     const kinds = all.current.map((c) => c.card.kind);
 
-    if (!prev && !plan.current.firstDay) {
+    if (plan.current.review) {
+      const rc = reviewSessionCard(p.boxes, day, usedIds);
+      if (rc) return rc;
+    } else if (!prev && !plan.current.firstDay) {
       const rc = reviewCard(Math.max(rIdx, rungIdxOf(p)), p.boxes, day);
       if (rc) return rc;
     }
-    // New cards (none on a second session the same day: review only).
+    // New cards (none on a second session the same day: review only; none in a review-only session).
     const allowNew = Math.max(0, RULES.maxNewPerDay - newToday(p.boxes, day));
     const newCount = kinds.filter((k) => k === "new").length;
-    if (minutes < RULES.stopNewAfterMin) {
+    if (minutes < RULES.stopNewAfterMin && !plan.current.review) {
       if (newCount === 0) {
         const nc = newCard(rung, p.boxes, day, usedIds, plan.current.secondToday ? 0 : allowNew);
         if (nc) return nc;

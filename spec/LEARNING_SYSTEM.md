@@ -64,6 +64,7 @@ Written 8 Dec 2026 from research and from tests against the ILMU API. Where this
 - Never more than 8 new items in a day.
 - After 8 minutes, offer no new card. Say "Cukup untuk hari ini. Jumpa esok."
 - A second short session later the same day is allowed and counts toward nothing extra. It is review only.
+- **Ulang kaji (review only), added 8 Dec.** The child's home shows how many items are due today ("Ulang kaji: N", `dueCount`). Tapping it starts a session of review cards only: every due item from any level, card after card (each card from one level, up to 5 items), up to 15 items (`reviewSessionCard`, `RULES.reviewSessionMax`), then the usual "read again" card. No new items. The parent area shows the same count with today's new items and the words the child can read. The gaps are Anki's SM-2 (section 5).
 
 ---
 
@@ -81,7 +82,7 @@ Words on screen for the child, also spoken aloud: "Bagus", "Cuba lagi", "Dengar 
 
 ### Letter and syllable rungs (r1 to r3, `mode: "echo"`)
 
-Changed 8 Dec, about 4.30am, at the owner's request (`spec/NEXT_BUILD.md` D1 to D6): **one action per screen**, like Duolingo's short lessons. The old screen asked the child to say the item and then tap what they heard; that is gone. A card is a short run of exercises planned by `exercisesFor` in `shared/lesson.ts`:
+Changed 8 Dec, about 3.40am, at the owner's request (`spec/NEXT_BUILD.md` D1 to D6): **one action per screen**, like Duolingo's short lessons. The old screen asked the child to say the item and then tap what they heard; that is gone. A card is a short run of exercises planned by `exercisesFor` in `shared/lesson.ts`:
 
 | Exercise | The child | Marks |
 | - | - | - |

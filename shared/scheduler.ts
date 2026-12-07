@@ -32,6 +32,8 @@ export type Outcome = "first" | "retry" | "missed";
 export const RULES = {
   maxTries: 2,
   reviewCardSize: 5,
+  /** A review-only session ("Ulang kaji") takes every due item, card after card, up to this many. */
+  reviewSessionMax: 15,
   newCardSize: { letter: 4, syllable: 4, word: 4, sentence: 3, passage: 1 } as Record<Unit, number>,
   /** A second new card only if the first went this well on the first try... */
   secondCardShare: 0.75,
@@ -160,6 +162,25 @@ export function reviewCard(rungIdx: number, boxes: Boxes, today: string, list: R
   const size = Math.min(RULES.reviewCardSize, r.unit === "passage" ? 1 : r.unit === "sentence" ? 3 : RULES.reviewCardSize);
   const pick = [...best[1]].sort((a, b) => (boxes[a.id].due < boxes[b.id].due ? -1 : boxes[a.id].due > boxes[b.id].due ? 1 : boxes[a.id].box - boxes[b.id].box)).slice(0, size);
   return { kind: "review", rungId: r.id, itemIds: pick.map((p) => p.id) };
+}
+
+/** Items due for review today (seen before, due today or earlier). Shown on the child's home as "Ulang kaji: N". */
+export function dueCount(boxes: Boxes, today: string): number {
+  return Object.values(boxes).filter((s) => isDue(s, today)).length;
+}
+
+/**
+ * The next card of a review-only session: due items from any level (the level with the most first), never one
+ * already used in this session, and never past `RULES.reviewSessionMax` items in all. null when there is none.
+ */
+export function reviewSessionCard(boxes: Boxes, today: string, used: Set<string>, list: Rung[] = rungs): Card | null {
+  const left = RULES.reviewSessionMax - used.size;
+  if (left <= 0) return null;
+  const open: Boxes = {};
+  for (const [id, s] of Object.entries(boxes)) if (!used.has(id)) open[id] = s;
+  const c = reviewCard(list.length - 1, open, today, list);
+  if (!c) return null;
+  return { ...c, itemIds: c.itemIds.slice(0, left) };
 }
 
 /** Next new card on a rung: unseen items first, then the weakest seen ones not already used today. */

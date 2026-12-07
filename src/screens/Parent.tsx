@@ -2,8 +2,8 @@
 import { useState } from "react";
 import { findConfusion, loc, rungs } from "../../shared/curriculum";
 import { withName } from "../../shared/line";
-import { canReadCount } from "../../shared/scheduler";
-import { t, uiLang, tr } from "../i18n";
+import { canReadCount, dueCount, newToday } from "../../shared/scheduler";
+import { t, uiLang, tr, trf } from "../i18n";
 import {
   VOUCHERS,
   avatarEmoji,
@@ -317,6 +317,10 @@ function ChildCard({ p }: { p: Profile }) {
           {t("read")}
         </button>
       </div>
+
+      <p className="small">
+        {trf("Today: {fresh} new, {due} due for review (spaced like Anki). Words your child can read: {read}.", "Hari ini: {fresh} baharu, {due} perlu diulang (dijarakkan seperti Anki). Perkataan yang anak boleh baca: {read}.", { fresh: newToday(p.boxes, day), due: dueCount(p.boxes, day), read: canReadCount(p.boxes) })}
+      </p>
 
       <div className="week" aria-label={t("thisWeek")}>
         {week.map((d, i) => {

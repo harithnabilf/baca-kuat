@@ -1,6 +1,6 @@
 import { loc, plainSkill, rungs } from "../../shared/curriculum";
-import { rungPassed, rungProgress } from "../../shared/scheduler";
-import { t, uiLang, tr } from "../i18n";
+import { dueCount, rungPassed, rungProgress } from "../../shared/scheduler";
+import { t, uiLang, tr, trf } from "../i18n";
 import { STICKERS, avatarEmoji, rungIdxOf, streak, today, updateProfile, useStore } from "../store";
 import { Footer, Icon, Link, TopBar, navigate } from "../ui";
 
@@ -27,6 +27,7 @@ export function ChildHome({ pid }: { pid: string }) {
   const cur = rungIdxOf(p);
   const st = streak(p.days, today());
   const lang = uiLang();
+  const due = dueCount(p.boxes, today());
   return (
     <div className="shell">
       <TopBar
@@ -56,6 +57,19 @@ export function ChildHome({ pid }: { pid: string }) {
             {t("readNow")}
           </button>
           <p className="tiny">{loc(rungs[cur].name, lang)}</p>
+          <button
+            className="btn review-btn"
+            disabled={due === 0}
+            onClick={() => navigate(`/app/c/${pid}/baca?review=1`)}
+            aria-label={trf("Review: {n}", "Ulang kaji: {n}", { n: due })}
+          >
+            <Icon.loop /> {trf("Review: {n}", "Ulang kaji: {n}", { n: due })}
+          </button>
+          <p className="tiny" style={{ marginTop: -8 }}>
+            {due > 0
+              ? tr("Due today. Like Anki, a card read right comes back after a longer gap each time.", "Perlu diulang hari ini. Seperti Anki, kad yang dibaca betul kembali selepas jarak yang lebih panjang setiap kali.")
+              : tr("Nothing to review today. Cards come back on the day they are due.", "Tiada ulang kaji hari ini. Kad akan kembali pada hari ia perlu diulang.")}
+          </p>
           <p className="small muted" style={{ maxWidth: 320 }}>{tr("Parents and teachers: sit nearby and keep your child focused. The AI does the listening.", "Ibu bapa dan guru: duduk berdekatan dan pastikan anak fokus. AI yang mendengar.")}</p>
         </div>
 

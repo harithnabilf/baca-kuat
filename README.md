@@ -27,7 +27,7 @@ The child runs it. The app speaks its instructions aloud in Malay ("Tekan dan ba
 6. A session is a short review, one new card, sometimes a second, then the orange items again. New items stop after about 8 minutes.
 7. At the end: stars, a Malaysian sticker for the first session of the day, tiles for stars, days in a row and words the child can read, and the parent's note for tomorrow, which can be read aloud.
 
-**Spaced repetition works like Anki's SM-2 scheduler.** Each item has an ease (2.5 to start). Read right first time (Anki's Good), its gap grows by the ease: 1 day, then 3, then 8, then 20. Right only after help (Hard), the gap grows by 1.2 and the ease drops by 0.15. Still orange after two tries (Again), the ease drops by 0.2 and the item comes back tomorrow, but its gap is kept (Anki's lapse "new interval" at 100%), so a listener mistake can never undo progress. At most one step of growth per item per day. The review boxes used for passing a level and for "perkataan yang saya boleh baca" are derived from the gap (box 2 means it was read right on two different days). See `shared/scheduler.ts`.
+**Spaced repetition works like Anki's SM-2 scheduler.** Each item has an ease (2.5 to start). Read right first time (Anki's Good), its gap grows by the ease: 1 day, then 3, then 8, then 20. Right only after help (Hard), the gap grows by 1.2 and the ease drops by 0.15. Still orange after two tries (Again), the ease drops by 0.2 and the item comes back tomorrow, but its gap is kept (Anki's lapse "new interval" at 100%), so a listener mistake can never undo progress. At most one step of growth per item per day. The review boxes used for passing a level and for "perkataan yang saya boleh baca" are derived from the gap (box 2 means it was read right on two different days). See `shared/scheduler.ts`. The child's home shows **Ulang kaji: N**, the items due today; tapping it runs a review-only session of every due item, up to 15. The parent area shows new today, due today and words the child can read.
 
 The learning rules (boxes, review days, placement, when a level is passed, the parent note) are in [`spec/LEARNING_SYSTEM.md`](spec/LEARNING_SYSTEM.md). The reading content is in [`content/curriculum.json`](content/curriculum.json).
 
@@ -102,7 +102,7 @@ npx wrangler dev                  # app and API on http://localhost:8787
 Tests:
 
 ```sh
-npm test                 # unit tests (70): matching, the lesson planner, scheduler, tap choices, curriculum, parent note
+npm test                 # unit tests (73): matching, the lesson planner, scheduler, tap choices, curriculum, parent note
 npm run typecheck
 npm run test:roundtrip   # speak, listen and match through the live site (uses a little ILMU credit)
 npx tsx scripts/filter-aliases.ts   # re-apply the alias safety rule to content/heard-as.json (no ILMU calls)

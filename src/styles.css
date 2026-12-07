@@ -129,6 +129,9 @@ img, svg { display: block; }
   transition: transform 0.12s ease, opacity 0.12s ease, background 0.2s;
 }
 .btn:hover { text-decoration: none; opacity: 0.92; }
+.btn.review-btn { min-height: 64px; min-width: 220px; font-size: 20px; background: var(--bg-3); color: var(--text); display: inline-flex; align-items: center; justify-content: center; gap: 10px; }
+.btn.review-btn svg { width: 24px; height: 24px; }
+.btn.review-btn:disabled { opacity: 0.5; cursor: default; }
 .btn:active { transform: scale(0.97); }
 .btn[disabled] { opacity: 0.4; cursor: default; transform: none; }
 .btn.secondary { background: transparent; color: var(--accent-text); border-color: var(--accent); }
