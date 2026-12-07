@@ -27,8 +27,8 @@ People and their screens:
 
 | Who | What they do | Sign-in |
 | - | - | - |
-| Child (5–8) | Reads cards aloud, collects stars and stickers | None. A profile on the parent's phone: nickname and an avatar. Or joins a class with a 6-character code. |
-| Parent | Sits with the child, overrules the AI, reads the daily line, sees the week, opens family rewards | None. A parent gate (hold a button for 2 seconds) keeps the child out. |
+| Child (5–8) | Runs the session themselves: listens, reads aloud, taps, collects stars and stickers | None. A profile on the parent's phone: nickname and an avatar. Or joins a class with a 6-character code. |
+| Parent | Sits nearby and keeps the child on task. May correct a mark but never has to. Reads the daily line, sees the week, opens family rewards | None. A parent gate (hold a button for 2 seconds) keeps the child out. |
 | Teacher | Sees each child's rung, minutes and common confusions for a class | None tonight. Creating a class gives a private teacher link. An open demo class is always available. |
 | Learner of Malay (older child or adult, including foreigners) | Same ladder, with English meanings shown | None. A switch in settings: "I am learning Malay". |
 
@@ -38,19 +38,40 @@ The child never chats with an AI. The cards are fixed content from `content/curr
 
 ## 2. Features
 
+### Two changes from the owner at about 1.20am on 8 Dec (these override anything below that disagrees)
+
+**A. The child runs the session and the parent only supervises.** Children have short attention, so the parent's job is to keep the child going, not to check words. The app never stops to ask a parent anything. Full rules: `spec/LEARNING_SYSTEM.md` sections 2a, 4, 5 and 8.
+
+**B. Build for what will be shown, not for completeness.** Stop adding breadth. The demo path below must be flawless on a phone. Anything already built that works may stay. Anything half-built or shaky that is off the demo path gets hidden or removed, not finished. Nothing visible on the live site may be broken, because judges open the link themselves.
+
+The demo path, in the order the video and a judge's visit will follow it:
+
+1. Landing page, then "Cuba sekarang".
+2. Make a child profile: nickname and avatar.
+3. One letter or syllable item: hear it, repeat it, tap the one you heard. Marked by the app.
+4. One word card: a word read right turns green; a misread word turns amber, shows its syllables, is said slowly, and is tried again. The app moves on by itself.
+5. One sentence with its question.
+6. The finish screen: stars, sticker, "perkataan yang saya boleh baca".
+7. The parent area: tomorrow's note in Malay and one other language, read aloud; the week; one example family reward.
+8. The open demo class in the teacher view.
+9. Light and dark mode, and adding the app to the home screen.
+
+Work order from here: change A in the reading session, then home-screen install, then the ILMU-written Malay text, then tests and the cold-user check along the demo path, then README, `MORNING.md` and `ILMUCODE_TASKS.md`. Aim to be finished by 5.30am rather than 7.00am.
+
 ### Live and working (judged)
 
 **P0 — must work on a phone on the live link**
 
 1. **Reading session.** Pick rung → card of 4–6 items → child reads.
-   - `mode: "echo"` rungs (letters, single syllables): app plays the slow ILMU voice, child repeats, parent taps *betul* or *cuba lagi*. No speech recognition here.
+   - `mode: "echo"` rungs (letters, single syllables): the app says the item with its key word and the child repeats it (the listener checks only the key word); then the app says it again and the child taps the one they heard out of three. The tap is what counts. No parent marking. See `spec/LEARNING_SYSTEM.md` section 4.
    - `mode: "listen"` rungs (words and up): record → ILMU speech-to-text → line the transcript up against the card (section 3.2) → each word turns green (heard right) or amber (try again). Amber words: tap to hear slowly with the syllables highlighted, then try again, at most twice.
-   - The parent can tap any word to flip the AI's verdict. The parent's verdict wins.
+   - The parent can tap any word to flip the AI's mark, and their mark then wins. The app never asks for this and never waits for it.
+   - The app speaks its prompts aloud in Malay so a child who cannot read the buttons can run the session alone.
    - Never show red, a cross, "salah" or a score against other children.
 2. **Parent line.** After a session: one or two sentences on what went well, the confusion that showed up most, and the 3–5 items to practise tomorrow. BM, English, Chinese or Tamil. A "read aloud" button speaks it. Built from a fixed template first; the ILMU text model only rephrases it (section 4.3). If the model fails, the template is shown.
 3. **Profiles with no email.** Up to 4 children per phone. Nickname (first name only, max 12 characters) and an avatar. Stored on the device.
 4. **Light and dark mode.** Follows the system, with a manual switch.
-5. **Works when ILMU does not.** If the ILMU API is down, out of credit or over the daily cap, fall back to the browser's own speech recognition (`ms-MY`) and speech synthesis, and say so in small text. If neither is available, every rung falls back to echo mode with parent taps. The session never dead-ends.
+5. **Works when ILMU does not.** If the ILMU API is down, out of credit or over the daily cap, fall back to the browser's own speech recognition (`ms-MY`) and speech synthesis, and say so in small text. If neither is available, rungs r1 to r3 still work by tapping, and the reading rungs switch to parent-marked mode for that session with one line saying why. The session never dead-ends.
 
 **P1 — live, after P0 is solid**
 
@@ -60,6 +81,7 @@ The child never chats with an AI. The cards are fixed content from `content/curr
 9. **Class code and teacher view.** A teacher creates a class and gets a code plus a private link. A parent enters the code in settings; from then on the child's nickname, rung, minutes and confusions sync to the class. `/guru/demo` is an open demo class with sample data, marked "Data contoh". Judges must be able to open it without signing in.
 10. **Learning-Malay switch.** Shows the English meaning under each word after it is read.
 11. **Landing page.** What it is, who it is for, a "try it now" button, what is live and what is planned, how it was built, privacy.
+12. **Add to home screen** (added 8 Dec at the owner's request). A web app manifest (name "Baca Kuat", `display: standalone`, `start_url`, light and dark theme colours), PNG icons at 192 and 512 px plus a maskable 512, and an `apple-touch-icon` at 180 px with the iOS web-app meta tags, so the app can be added to an Android or iPhone home screen and opens full screen. **No service worker tonight**: it adds nothing the demo needs and a stale cache during judging would be worse than no offline mode. Say plainly that the app needs an internet connection, because the listening runs on ILMU's servers. A one-line hint in the parent area tells parents how to add it to the home screen. "A phone app in the app stores" stays on the planned list.
 
 ### Planned pages (P2 — text only, clearly labelled "Dirancang / Planned")
 
@@ -128,7 +150,7 @@ ILMU speech-to-text returns plain text only. No word timings, no confidence. Do 
 3. Two words match only if they are **equal, or the heard word is a calibrated alias of the target** from `content/heard-as.json`. **No letter edit-distance matching at all.** (Tested: "buka" said for "buku" comes back as "buka", so fuzzy matching would turn real misreadings green. And a correct "buku" sometimes comes back as "book", which is what the aliases are for.)
 4. Sounded-out reading: if the child says "bu ku buku" or "bu ku", join neighbouring heard pieces and compare the joined form with the target. A word built from its own syllables counts as read.
 5. Repeats and fillers ("aaa", "emm") are ignored. Extra heard words never turn a target word amber.
-6. A target word with no match is amber, which means "not heard clearly", not "wrong". After the second try, ask the parent.
+6. A target word with no match is amber, which means "not heard clearly", not "wrong". After the second try the app moves on by itself. It does not ask the parent.
 
 Word rungs record **one word per clip**. Sentences record one sentence per clip; passages are split at full stops. On word rungs send the rung's **whole word list** as the `prompt` (it helped sounded-out reading in tests). Never send only the card's own words: that would bias the model toward hearing the right answer.
 
@@ -139,7 +161,7 @@ Send `language=ms`. Record with `MediaRecorder` (webm/opus on Chrome and Android
 ### 3.3 Session, mastery and review (default rules, may be tuned by `spec/LEARNING_SYSTEM.md`)
 
 - A session is about 5 minutes: one review card (items that are due), one or two new cards, then a short re-read for fluency. Stop offering new cards after 8 minutes and say "cukup untuk hari ini".
-- Each item sits in a box: 0 new, 1, 2, 3 mastered. Read right on the first try moves it up a box; amber after two tries moves it down one. An item comes back after 1 day in box 1, 3 days in box 2, 7 days in box 3.
+- Each item sits in a box: 0 new, 1, 2, 3 mastered. Read right on the first try moves it up a box; amber after two tries leaves it where it is (it never moves down, so a listener mistake cannot undo progress). An item comes back after 1 day in box 1, 3 days in box 2, 7 days in box 3.
 - A rung is passed when the share of its items in box 2 or higher reaches `passMark`. The next rung then opens. The parent can move the child up or down a rung by hand.
 - Placement: start at the middle rung with 4 items. All right, jump up two rungs; half or fewer right, drop one. Stop after three steps.
 - A confusion is counted when an amber item carries that `focus` tag. The parent line names the top one.

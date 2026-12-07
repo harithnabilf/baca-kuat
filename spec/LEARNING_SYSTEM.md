@@ -42,6 +42,18 @@ Written 8 Dec 2026 from research and from tests against the ILMU API. Where this
 
 ---
 
+## 2a. Who does what (changed 8 Dec, about 1.15am, at the owner's request)
+
+**The child runs the session. The parent supervises.** A young child's attention is short, so the parent's job is to sit nearby and keep the child on task. The parent is not a checker. The app must never stop and wait for a parent to confirm, mark or decide anything.
+
+- The AI's verdict stands on its own and the session moves on by itself.
+- The parent **may** tap any word's mark to flip it, at any time, without being asked. Nothing depends on them doing so.
+- The app speaks its prompts aloud in Malay, so a child who cannot yet read the buttons can still use it: "Tekan dan baca", "Bagus", "Cuba lagi", "Dengar dulu", "Tekan yang kamu dengar", "Cukup untuk hari ini. Jumpa esok." These are fixed phrases spoken by the ILMU voice and cached. A mute switch sits in settings.
+- One large button per screen. Recording stops by itself after a short silence, or on a tap. Cards show progress as dots. Any celebration lasts under two seconds. No screen is a dead end.
+- Because the listener is sometimes wrong (section 8), an amber mark must cost the child nothing: it only means the word comes back.
+
+---
+
 ## 3. A session
 
 1. **Review card.** Up to 5 items that are due. Skipped on the first day.
@@ -63,9 +75,18 @@ Do this in order, and never interrupt while the child is still speaking:
 2. **Show.** The word splits into its syllables (bu·ku).
 3. **Say.** The slow voice reads it once (speed 0.8).
 4. **Again.** The child reads it once more. Two tries at most.
-5. **Move on.** Whatever happens, go to the next item. The word comes back in "read again" and tomorrow.
+5. **Move on.** Whatever happens, go to the next item by itself. The word comes back in "read again" and tomorrow. The app does not ask the parent anything.
 
-Words on screen for the child: "Bagus", "Cuba lagi", "Dengar dulu". Never "salah", never a cross, never red.
+Words on screen for the child, also spoken aloud: "Bagus", "Cuba lagi", "Dengar dulu". Never "salah", never a cross, never red.
+
+### Letter and syllable rungs (r1 to r3, `mode: "echo"`)
+
+These used to be marked by the parent. They are now marked by the app in two short steps:
+
+1. **Dengar dan ulang.** The voice says the item with its key word ("ba, baju"). The child repeats it. The listener checks only that the key word was heard (exact or calibrated alias). This step is practice: it earns the star but does not move the item's box, because single sounds are where the listener is least reliable.
+2. **Tekan yang kamu dengar.** The voice says the letter or syllable once more. Three choices appear, drawn from the same rung (for example ba, da, bu). The child taps the one they heard. This tap is what moves the box. A wrong tap shows the right one, says it again, and the item comes back later in the card.
+
+Pick the wrong choices so that at least one differs by a single letter from the target when the rung allows it (b and d, a and u). That is where the learning is.
 
 For sentence items with a `question`: after the sentence is read, show the question with its three options as large buttons. The parent may read the question aloud. A wrong choice shows the sentence again with the answer words highlighted; it is not marked as a reading error. It counts toward the `faham` confusion.
 
@@ -75,7 +96,8 @@ For sentence items with a `question`: after the sentence is read, show the quest
 
 ## 5. Boxes, passing a rung, placement
 
-- Boxes 0 to 3 as in `BUILD_SPEC.md` 3.3: right on the first try moves up one; amber after two tries moves down one; back after 1, 3 and 7 days.
+- Boxes 0 to 3: right on the first try moves up one; back after 1, 3 and 7 days.
+- **Amber after two tries does not move the item down.** It stays in its box and comes back tomorrow. With no parent checking, a listener mistake must never undo a child's progress. (This replaces "moves down one" in `BUILD_SPEC.md` 3.3.)
 - **At most one box up per item per day.** A rung cannot be passed in a single sitting.
 - A rung is passed when at least 80% of its items are in box 2 or 3. For rungs with more than 20 items, 16 items in box 2 or 3 is enough.
 - When a rung is passed, the next opens and the child gets a larger sticker. The parent can move the child up or down by hand at any time.
@@ -134,14 +156,15 @@ Sending the rung's word list as the `prompt` did not fix "buku" → "book". It d
 3. **Calibration pass.** After the speech cache is warmed, run every `listen` item's audio back through the listener (both `voice_1` and `voice_3`) and record what comes back for each target word. Write the result to `content/heard-as.json` as `{ "<item id>": { "<target word>": ["alias", ...] } }` and commit it. A heard word that equals the target or one of its aliases is green. Drop any alias that is itself another word in the curriculum. This is how "book" comes to count for "buku".
 4. **Sounded-out reading counts.** Join neighbouring heard pieces and compare with the target ("bu ku" or "bu ku buku" is a read of "buku"). Send the rung's whole word list as `prompt` on word rungs, since it helped this case. Still never send only the card's own words.
 5. **Stray extra words are ignored.**
-6. **Amber means "not heard clearly", not "wrong".** Say "Cuba lagi", and after the second try show "Ibu bapa, betul ke?" with two buttons. The parent's answer is final and is what the box rules use.
+6. **Amber means "not heard clearly", not "wrong".** Say "Cuba lagi". After the second try the app moves on by itself (section 4). **There is no "Ibu bapa, betul ke?" prompt.** The parent may tap a word's mark to flip it whenever they like; if they do, their mark is what the box rules use.
 7. **Sentences and passages: one sentence per clip.** Split a passage at full stops and record each sentence separately. Calibrate sentences the same way.
-8. **Know when to step back.** If the parent overrules the AI on more than a third of the words in a session, offer to switch that child to parent-marked mode ("Biar ibu bapa yang tanda") for that rung. Keep a switch for it in settings.
-9. Echo rungs (r1–r3) never use the listener.
+8. **Parent-marked mode is a setting, off by default** ("Biar ibu bapa yang tanda"). If the parent flipped more than a third of the marks in a session, mention the setting once, quietly, in the parent area afterwards. Never during the session.
+9. Echo rungs (r1–r3) use the listener only to check the key word in the repeat step. Their boxes move on the tap step (section 4).
+10. If no listener is available at all (ILMU down and no browser speech recognition): r1–r3 still work through the tap step, and the word and sentence rungs switch to parent-marked mode for that session, with one line saying why. This is the only time the parent is needed to mark.
 
 ### What may be said about the AI
 
-Say: "AI dengar bacaan dan tandakan perkataan yang ia tidak dengar dengan jelas. Ibu bapa yang memutuskan." Do not say the AI assesses, grades, tests or diagnoses reading.
+Say: "AI dengar bacaan dan tandakan perkataan yang ia tidak dengar dengan jelas. Ibu bapa boleh betulkan bila-bila masa." Say that the parent's part is to sit with the child and keep them going ("teman anak dan pastikan dia fokus"), not to check every word. Do not say the AI assesses, grades, tests or diagnoses reading, and do not give an accuracy figure.
 
 ---
 
