@@ -311,10 +311,10 @@ input.text:focus, select.text:focus { outline: none; border-color: var(--accent)
 .stat-label { font-size: 15px; line-height: 1.45; color: var(--text-2); }
 .two-col { display: grid; grid-template-columns: 1fr; gap: 32px 48px; margin-top: 16px; }
 @media (min-width: 820px) { .two-col { grid-template-columns: 1fr 1fr; } }
-/* How the learning system works: the ladder as numbered chips, then the rules in a plain grid. */
-.ladder { list-style: none; padding: 0; margin: 8px 0 0; display: flex; flex-wrap: wrap; gap: 8px; }
-.ladder li { display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px 6px 6px; border-radius: 999px; background: var(--bg); font-size: 15px; color: var(--text); }
-.land section:not(.alt) .ladder li { background: var(--bg-2); }
+/* How the learning system works: the rungs as numbered chips, then the rules in a plain grid. */
+.rung-chips { list-style: none; padding: 0; margin: 8px 0 0; display: flex; flex-direction: row; flex-wrap: wrap; gap: 8px; }
+.rung-chips li { display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px 6px 6px; border-radius: 999px; background: var(--bg); font-size: 15px; color: var(--text); }
+.land section:not(.alt) .rung-chips li { background: var(--bg-2); }
 .ladder-n { width: 24px; height: 24px; border-radius: 50%; background: var(--accent); color: #fff; font-size: 13px; font-weight: 600; display: inline-flex; align-items: center; justify-content: center; }
 .rules { list-style: none; padding: 0; margin: 24px 0 0; display: grid; grid-template-columns: 1fr; gap: 28px 40px; }
 @media (min-width: 640px) { .rules { grid-template-columns: repeat(2, 1fr); } }

@@ -8,9 +8,9 @@ const L = (x: Two) => (uiLang() === "en" ? x.en : x.ms);
 
 const STATS: { value: Two; label: Two }[] = [
   { value: { ms: "48,636", en: "48,636" }, label: { ms: "murid Tahun Satu belum menguasai membaca, menulis dan mengira pada 2025", en: "Year One pupils had not mastered reading, writing and counting in 2025" } },
-  { value: { ms: "1,041", en: "1,041" }, label: { ms: "sahaja pengurangan pada 2025, selepas turun kira-kira 27,000 setahun sebelumnya", en: "was all that number fell in 2025, after a drop of about 27,000 the year before" } },
+  { value: { ms: "1,041", en: "1,041" }, label: { ms: "sahaja penurunan bilangan itu pada 2025, berbanding kira-kira 27,000 setahun sebelumnya", en: "is all that number fell in 2025, against about 27,000 the year before" } },
   { value: { ms: "73,498", en: "73,498" }, label: { ms: "kanak-kanak enam tahun memohon untuk masuk Tahun Satu setahun lebih awal pada 2027", en: "six-year-olds applied to start Year One a year early in 2027" } },
-  { value: { ms: "Hampir 1 daripada 4", en: "Almost 1 in 4" }, label: { ms: "kanak-kanak Malaysia kurang kemahiran kesediaan sekolah walaupun selepas prasekolah (Bank Dunia, 2024)", en: "Malaysian children lack school-readiness skills even after preschool (World Bank, 2024)" } },
+  { value: { ms: "1 dalam 4", en: "1 in 4" }, label: { ms: "kanak-kanak Malaysia kurang kemahiran kesediaan sekolah walaupun selepas prasekolah. Bank Dunia menyebut hampir suku (2024).", en: "Malaysian children lack school-readiness skills even after preschool. The World Bank says almost a quarter (2024)." } },
 ];
 
 const HELPS: Two[] = [
@@ -294,7 +294,7 @@ export function Landing() {
                 en: "Every reading card is fixed, checked content. The AI never makes up what a child reads. It only listens, and the rules below decide what comes next.",
               })}
             </p>
-            <ol className="ladder" aria-label={L({ ms: "Tangga bacaan", en: "Reading ladder" })}>
+            <ol className="rung-chips" aria-label={L({ ms: "Tangga bacaan", en: "Reading ladder" })}>
               {rungs.map((r, i) => (
                 <li key={r.id}>
                   <span className="ladder-n">{i + 1}</span>
