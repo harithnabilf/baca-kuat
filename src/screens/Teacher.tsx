@@ -246,13 +246,13 @@ export function ClassView({ code: raw }: { code: string }) {
                           const top = Object.entries(c.confusions ?? {}).sort((a, b) => b[1] - a[1])[0]?.[0];
                           return (
                             <tr key={c.id}>
-                              <td>
+                              <td className="nw">
                                 <span className="row" style={{ gap: 8 }}>
                                   <span className="avatar sm">{avatarEmoji(c.avatar)}</span>
                                   <span style={{ fontWeight: 600 }}>{c.nick}</span>
                                 </span>
                               </td>
-                              <td>
+                              <td className="nw">
                                 {r ? `${rungs.indexOf(r) + 1}. ${loc(r.name, lang)}` : c.rung}
                                 {k && <span className="small muted"> · K{k}</span>}
                               </td>

@@ -9,6 +9,19 @@
     <meta name="description" content="Anak membaca Bahasa Melayu dengan kuat. AI ILMU mendengar. Ibu bapa tahu apa yang perlu dilatih esok." />
     <link rel="icon" href="/icon.svg" type="image/svg+xml" />
     <title>Baca Kuat</title>
+    <script>
+      // A page cached from before a deploy points at a script that no longer exists. Reload once.
+      addEventListener("error", function (e) {
+        var t = e.target;
+        if (t && t.tagName === "SCRIPT" && !sessionStorage.getItem("bk:reloaded")) {
+          sessionStorage.setItem("bk:reloaded", "1");
+          location.reload();
+        }
+      }, true);
+      addEventListener("load", function () {
+        setTimeout(function () { sessionStorage.removeItem("bk:reloaded"); }, 5000);
+      });
+    </script>
   </head>
   <body>
     <div id="root"></div>
