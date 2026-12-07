@@ -29,6 +29,24 @@ const SOURCES: { name: string; url: string }[] = [
   { name: "RTM, 2026", url: "https://berita.rtm.gov.my/nasional/senarai-berita-nasional/senarai-artikel/kpm-umum-sesi-persekolahan-2027-bermula-4-januari/" },
 ];
 
+const LADDER_GROUPS: { units: string[]; title: { ms: string; en: string }; body: { ms: string; en: string } }[] = [
+  {
+    units: ["letter", "syllable"],
+    title: { ms: "Bunyi", en: "Sounds" },
+    body: { ms: "Dengar, ulang, kemudian tekan huruf atau suku kata yang didengar.", en: "Listen, repeat, then tap the letter or syllable you heard." },
+  },
+  {
+    units: ["word"],
+    title: { ms: "Perkataan", en: "Words" },
+    body: { ms: "Baca satu perkataan dengan kuat. AI ILMU mendengar.", en: "Read one word aloud. The ILMU AI listens." },
+  },
+  {
+    units: ["sentence", "passage"],
+    title: { ms: "Ayat dan petikan", en: "Sentences and passages" },
+    body: { ms: "Baca satu ayat pada satu masa, kemudian jawab soalan.", en: "Read one sentence at a time, then answer a question." },
+  },
+];
+
 const RULES_TEXT: { title: Two; body: Two }[] = [
   {
     title: { ms: "Dengar dahulu, kemudian baca", en: "Listen first, then read" },
@@ -294,18 +312,31 @@ export function Landing() {
                 en: "Every reading card is fixed, checked content. The AI never makes up what a child reads. It only listens, and the rules below decide what comes next.",
               })}
             </p>
-            <ol className="rung-chips" aria-label={L({ ms: "Tangga bacaan", en: "Reading ladder" })}>
-              {rungs.map((r, i) => (
-                <li key={r.id}>
-                  <span className="ladder-n">{i + 1}</span>
-                  {loc(r.name, uiLang())}
-                </li>
-              ))}
-            </ol>
+            <div className="ladder-groups">
+              {LADDER_GROUPS.map((g) => {
+                const list = rungs.map((r, i) => ({ r, n: i + 1 })).filter(({ r }) => g.units.includes(r.unit));
+                if (!list.length) return null;
+                return (
+                  <div key={g.title.en} className="lg">
+                    <p className="lg-k">{L({ ms: `Tahap ${list[0].n} hingga ${list[list.length - 1].n}`, en: `Levels ${list[0].n} to ${list[list.length - 1].n}` })}</p>
+                    <h3>{L(g.title)}</h3>
+                    <p className="muted small">{L(g.body)}</p>
+                    <ol>
+                      {list.map(({ r, n }) => (
+                        <li key={r.id}>
+                          <span className="lg-n">{n}</span>
+                          <span>{loc(r.name, uiLang())}</span>
+                        </li>
+                      ))}
+                    </ol>
+                  </div>
+                );
+              })}
+            </div>
             <p className="tiny">
               {L({
-                ms: `${rungs.length} anak tangga, ${rungs.reduce((n, r) => n + r.items.length, 0)} kad, daripada huruf vokal hingga petikan pendek dengan soalan kefahaman.`,
-                en: `${rungs.length} rungs, ${rungs.reduce((n, r) => n + r.items.length, 0)} cards, from the vowels to short passages with a comprehension question.`,
+                ms: `${rungs.length} tahap, ${rungs.reduce((n, r) => n + r.items.length, 0)} kad, daripada huruf vokal hingga petikan pendek dengan soalan kefahaman.`,
+                en: `${rungs.length} levels, ${rungs.reduce((n, r) => n + r.items.length, 0)} cards, from the vowels to short passages with a comprehension question.`,
               })}
             </p>
             <ul className="rules">
@@ -387,7 +418,7 @@ export function Landing() {
               })}
             </p>
             <p className="small muted">
-              {L({ ms: "Sumber terbuka: ", en: "Open source: " })}
+              {L({ ms: "Kod sumber: ", en: "Source code: " })}
               <a href="https://github.com/harithnabilf/baca-kuat" target="_blank" rel="noopener noreferrer">github.com/harithnabilf/baca-kuat</a>
             </p>
           </div>
@@ -425,11 +456,40 @@ export function Privacy() {
   useStore((s) => s.settings.ui);
   return (
     <div className="shell">
-      <TopBar title={t("privacy")} back="/" end={<LangToggle />} />
+      <TopBar title={t("privacyPolicy")} back="/" end={<LangToggle />} />
       <main className="main stack-lg">
-        <h1 className="headline">{t("privacy")}</h1>
+        <h1 className="headline">{t("privacyPolicy")}</h1>
         <PrivacyText />
-        <p className="muted small">{t("footer")}</p>
+      </main>
+      <Footer />
+    </div>
+  );
+}
+
+const TERMS: { ms: string; en: string }[] = [
+  { ms: "Baca Kuat ialah prototaip pelajar yang percuma, dibina untuk ILMUcode: Jom Bina. Ia mungkin berubah, perlahan atau tidak tersedia pada bila-bila masa.", en: "Baca Kuat is a free student prototype built for ILMUcode: Jom Bina. It may change, slow down or be unavailable at any time." },
+  { ms: "Ia latihan membaca di rumah. Ia bukan ujian, bukan diagnosis, dan tidak menyediakan anak untuk mana-mana saringan rasmi.", en: "It is reading practice at home. It is not a test, not a diagnosis, and does not prepare a child for any official screening." },
+  { ms: "AI kadang-kadang salah dengar. Tanda oren bermaksud perkataan itu tidak didengar dengan jelas, bukan salah. Ibu bapa boleh menukar mana-mana tanda.", en: "The AI sometimes mishears. An orange mark means a word was not heard clearly, not that it was wrong. Parents can change any mark." },
+  { ms: "Anak berlatih dengan ibu bapa atau penjaga berdekatan.", en: "A child practises with a parent or carer nearby." },
+  { ms: "Gunakan nama panggilan sahaja. Jangan masukkan nama penuh, nombor kad pengenalan atau maklumat peribadi lain dalam nama panggilan atau nama kelas.", en: "Use a nickname only. Do not put a full name, an IC number or other personal details in a nickname or class name." },
+  { ms: "Tiada pembelian dan tiada bayaran. Ganjaran keluarga ialah contoh rekaan, bukan tawaran sebenar.", en: "There is nothing to buy and nothing to pay. Family rewards are made-up examples, not real offers." },
+  { ms: "Penggunaan ILMU dihadkan setiap hari. Apabila had dicapai, aplikasi beralih kepada suara telefon sendiri.", en: "Use of ILMU is capped each day. When the cap is reached, the app switches to the phone's own voice." },
+  { ms: "Tidak bergabung dengan atau disokong oleh Kementerian Pendidikan Malaysia.", en: "Not affiliated with or endorsed by the Ministry of Education Malaysia." },
+];
+
+export function Terms() {
+  useStore((s) => s.settings.ui);
+  return (
+    <div className="shell">
+      <TopBar title={t("terms")} back="/" end={<LangToggle />} />
+      <main className="main stack-lg">
+        <h1 className="headline">{t("terms")}</h1>
+        <ol className="terms">
+          {TERMS.map((x) => (
+            <li key={x.en}>{L(x)}</li>
+          ))}
+        </ol>
+        <p className="muted small">{L({ ms: "Lihat juga ", en: "See also the " })}<Link to="/privasi">{t("privacyPolicy")}</Link>.</p>
       </main>
       <Footer />
     </div>

@@ -2,7 +2,7 @@ import { useEffect } from "react";
 import { setUiLang } from "./i18n";
 import { useStore } from "./store";
 import { usePath, useTheme } from "./ui";
-import { Landing, Planned, Privacy } from "./screens/Landing";
+import { Landing, Planned, Privacy, Terms } from "./screens/Landing";
 import { Profiles, NewProfile } from "./screens/Profiles";
 import { ChildHome, Album, StartChoice } from "./screens/ChildHome";
 import { Session } from "./screens/Session";
@@ -28,6 +28,7 @@ export default function App() {
   if (!a) return <Landing />;
   if (a === "privasi") return <Privacy />;
   if (a === "rancangan") return <Planned />;
+  if (a === "terma") return <Terms />;
   if (a === "ibubapa") return <ParentArea />;
   if (a === "guru") {
     if (!b) return <TeacherHome />;

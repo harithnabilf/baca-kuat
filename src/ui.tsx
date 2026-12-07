@@ -122,13 +122,17 @@ export function TopBar({ title, back, end }: { title?: ReactNode; back?: string 
 export function Footer() {
   return (
     <footer className="footer">
-      <p>{t("footer")}</p>
-      <nav>
-        <Link to="/">{t("home")}</Link>
-        <Link to="/privasi">{t("privacy")}</Link>
-        <Link to="/rancangan">{t("plannedPages")}</Link>
-        <Link to="/guru">{t("forTeachers")}</Link>
-      </nav>
+      <div className="footer-inner">
+        <p className="fine">{t("footerFine")}</p>
+        <div className="legal">
+          <span>© 2026 Baca Kuat</span>
+          <nav aria-label={t("terms")}>
+            <Link to="/privasi">{t("privacyPolicy")}</Link>
+            <Link to="/terma">{t("terms")}</Link>
+            <a href="https://github.com/harithnabilf/baca-kuat" target="_blank" rel="noopener noreferrer">{t("sourceCode")}</a>
+          </nav>
+        </div>
+      </div>
     </footer>
   );
 }
