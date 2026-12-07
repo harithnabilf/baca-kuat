@@ -199,7 +199,7 @@ Nobody has read into the live app with a real child's voice yet. The listening w
 
 ## Things to know
 
-- **After any deploy, wait about a minute before testing.** For about 60 seconds Cloudflare can serve the new page with the old script. The page retries itself up to three times, but don't demo in the minute after a deploy. Seen this morning: right after the slice 6 deploy, one load came up **unstyled** (an old cached page pointing at a stylesheet the deploy had replaced); a reload fixed it. The last deploy was at about 4.17am.
+- **After any deploy, wait about a minute before testing.** For about 60 seconds Cloudflare can serve the new page with the old script. The page retries itself up to three times, but don't demo in the minute after a deploy. Seen this morning: right after the slice 6 deploy, one load came up **unstyled** (an old cached page pointing at a stylesheet the deploy had replaced); a reload fixed it. The last deploy was at about 4.23am (commit 1b79d35).
 - Per-visitor limits are now 1,500 clips and 150 notes a day, because judges in one office may share an address. The site-wide daily caps below still bound the spend.
 - Daily caps reset at midnight Malaysia time: 4,000 seconds of listening, 20,000 characters of speech, 300 notes. Usage an isolate has not flushed (up to a minute's worth) can be lost, so the counter can drift slightly low. Your real limit is the ILMU credit.
 - **ILMU balance: RM18.47 at 3.56am on 8 Dec**, read from ILMU's own header (the landing shows it live). This morning's build spent a few sen: about 60 new short clips (key words, prompts), about 30 translation calls, a dozen story requests.
