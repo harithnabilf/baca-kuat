@@ -1,6 +1,6 @@
 # Baca Kuat
 
-A child reads Malay aloud for about five minutes a day. The ILMU AI listens and marks the words it did not hear clearly, and the session moves on by itself. A parent or teacher just sits nearby and keeps the child focused, and gets one short note on what to practise tomorrow, in BM, English, Chinese or Tamil.
+A child reads Malay aloud for about five minutes a day. The ILMU AI listens and marks the words it did not hear clearly, and the session moves on by itself. A parent or teacher just sits nearby and keeps the child focused, and gets one short note on what to practise tomorrow, in Bahasa Melayu, English, Chinese or Tamil.
 
 **Live:** https://baca-kuat.harithnabilf.workers.dev
 
@@ -37,15 +37,43 @@ The learning rules (boxes, review days, placement, when a level is passed, the p
 - A 2-minute placement check, or pick a level by hand.
 - Listening with ILMU (`ilmu-asr-v4.2`), one word per clip on word levels and one sentence per clip above that, lined up with the card by exact match or a **calibrated alias** (see below). No fuzzy letter matching, because a real misreading like "buka" for "buku" must stay orange.
 - A slow Malay voice for every item and every word of every sentence, and the spoken prompts (`ilmu-tts-v2.1`), cached so each text is made once.
-- Parent note in BM, English, Chinese and Tamil: built from numbers and card ids only, rewritten by `ilmu-mini-v3.3` for BM, English and Chinese, checked, and read aloud. The child's nickname is added on the phone and never sent to the model. Tamil uses the written template and the phone's own voice.
+- Parent note in Bahasa Melayu, English, Chinese and Tamil: built from numbers and card ids only, rewritten by `ilmu-mini-v3.3` for Bahasa Melayu, English and Chinese, checked, and read aloud. The child's nickname is added on the phone and never sent to the model. Tamil uses the written template and the phone's own voice.
 - Parent area behind a 2-second hold: week view with one rest day a week, minutes, words the child can read, top confusion with a tip, level − / ＋, an optional parent-marked mode (off by default), spoken prompts on or off, family rewards (made-up examples, each marked *Contoh*), theme, languages, learning-Malay mode, how to add the app to the home screen, and delete everything.
 - Teacher view: create a class, share the 6-character code, see each child's level, minutes and confusions. Open demo class with sample data at [/guru/demo](https://baca-kuat.harithnabilf.workers.dev/guru/demo).
 - **Add to home screen** on Android and iPhone: a web app manifest, PNG icons and an apple-touch-icon. No service worker and no offline mode: the listening runs on ILMU's servers, so the app needs the internet.
 - Works when ILMU does not: the browser's own speech recognition and voice. If there is no listener at all (or the microphone is refused), letters and syllables still work by tapping, and the reading levels switch to parent-marked for that session, with one line saying why. The parent note falls back to the written template.
-- Light by default with a dark-mode button, phone and laptop, BM and English interface.
+- Light by default with a dark-mode button, phone and laptop, Bahasa Melayu and English interface. **The Bahasa Melayu interface text is written by ILMU** (see below).
 - [Privacy Policy](https://baca-kuat.harithnabilf.workers.dev/privasi) and [Terms of Use](https://baca-kuat.harithnabilf.workers.dev/terma) pages.
 
 What is planned and not built is on the home page and at [/rancangan](https://baca-kuat.harithnabilf.workers.dev/rancangan), each item labelled *Dirancang / Planned*.
+
+## The Bahasa Melayu interface text comes from ILMU
+
+English is the source of every interface string. `scripts/translate-ui.mjs` collects them, sends only the English to `ilmu-v3.1` in batches of 40 with a glossary of fixed phrases from the specs (for example "Bagus", "Cuba lagi", "Dengar dulu", "Tekan dan baca", "perkataan yang saya boleh baca", the footer line and the allowed claims about the AI), and checks every answer mechanically: same keys, numbers and quoted Malay words kept, no "salah", no new exclamation marks, the glossary kept, nothing much longer than the source. The result is `shared/ms-ui.json`; the app and the spoken prompts read the Malay from there. A string that fails twice keeps a hand-written draft and is listed when the script runs. Run it by hand at build time (`node scripts/translate-ui.mjs` sends only new strings; `--all` sends everything), never at runtime.
+
+## How it compares
+
+| | Listens to reading | Bahasa Melayu | Tells the parent what to do next |
+| - | - | - | - |
+| Baca Kuat | Yes | Yes | Yes, in 4 languages |
+| [ALIM](https://publisher.uthm.edu.my/periodicals/index.php/mari/article/download/21606/7275/138653) (UTHM student project, 2026) | Yes | Yes | Teacher report |
+| [Google Read Along](https://support.google.com/readalong/answer/12281788?hl=en) | Yes | No | No |
+| [Microsoft Reading Coach](https://support.microsoft.com/en-us/education/learning-accelerators/reading-coach-language-settings) | Yes | Text can be pasted in | No |
+| [Cikgu ILMU](https://www.ilmu.ai/cikguilmu) (YTL) | No | Yes | Explains homework |
+
+Duolingo's course list has Indonesian but no Malay (checked 8 December 2026). From each product's own pages and the ALIM paper; none is connected with Baca Kuat.
+
+## Research behind the learning system
+
+- Reading Malay starts from syllables: Lee, Low, Lee et al., *An Early Reading Assessment Battery for Multilingual Learners in Malaysia*, Frontiers in Psychology, 2020. https://pmc.ncbi.nlm.nih.gov/articles/PMC7365852
+- Phonics and syllables for Malaysian children: *Perbandingan Kaedah Huruf dan Kaedah Fonik Bacaan Pintar*, International Journal of Modern Education 8(30), 2026. https://gaexcellence.com/ijmoe/article/download/7851/6931/25086
+- A Malay phonics intervention: *Kajian Malaysia* 39(1), 2021. https://ejournal.usm.my/km/article/view/km_vol39-no-1-2021_4
+- Parents helping at home: Sénéchal, meta-analysis of parent involvement in learning to read (summary by Carleton University). https://carleton.ca/cllr/parents-and-educators/parent-involvement-and-learning-to-read-meta-analysis/
+- A reading tutor that listens: Mostow et al., Project LISTEN Reading Tutor, What Works Clearinghouse review. https://ies.ed.gov/ncee/WWC/Study/95240
+- Spaced review: Seabrook, Brown and Solity, 2005, on distributed practice in teaching reading. https://parentingscience.com/spaced-learning/
+- Rewards and motivation: Deci, Koestner and Ryan, 1999. https://pubmed.ncbi.nlm.nih.gov/10589297/
+
+The full notes, with what each source was used for, are in [`spec/LEARNING_SYSTEM.md`](spec/LEARNING_SYSTEM.md).
 
 ## Calibration and the round-trip test
 
@@ -79,6 +107,8 @@ npm run test:roundtrip   # speak, listen and match through the live site (uses a
 npx tsx scripts/filter-aliases.ts   # re-apply the alias safety rule to content/heard-as.json (no ILMU calls)
 node scripts/warm.mjs --prompts-only   # cache the spoken prompts (node scripts/warm.mjs for everything)
 node scripts/make-icons.mjs            # remake the home-screen PNG icons from public/icon.svg (needs Chrome or Edge)
+node scripts/translate-ui.mjs          # Bahasa Melayu interface text from ilmu-v3.1 (new strings only; --all for every string)
+npx tsx scripts/hear-letters.ts        # what the listener hears for each letter and syllable clip (a couple of sen)
 ```
 
 Test flags, for demos: `?ilmu=off` makes the app act as if ILMU were down for that tab (`?ilmu=on` undoes it). `?today=2026-12-11` sets a test date on that device (`?today=clear` removes it).
@@ -87,7 +117,7 @@ Deploy: `npx wrangler deploy` with a Cloudflare token in the environment. The Wo
 
 ## Spending limits
 
-The ILMU key has a small amount of credit, so the Worker enforces daily caps before calling ILMU: 4,000 seconds of listening, 20,000 characters of speech and 300 parent notes a day for the whole site, plus per-visitor limits. When a cap is reached or ILMU is down, the app moves to the fallbacks above. The key never reaches the browser. The speech route only speaks curriculum items and the fixed prompt list, nothing else.
+The ILMU key has a small amount of credit, so the Worker enforces daily caps before calling ILMU: 4,000 seconds of listening, 20,000 characters of speech and 300 parent notes a day for the whole site, plus per-visitor limits of 1,500 clips and 150 notes a day (generous, because judges in one office may share an address). When a cap is reached or ILMU is down, the app moves to the fallbacks above. The key never reaches the browser. The speech route only speaks curriculum items and the fixed prompt list, nothing else.
 
 ## Privacy
 
@@ -103,6 +133,7 @@ Details at [/privasi](https://baca-kuat.harithnabilf.workers.dev/privasi).
 - **Code:** written by **Claude Opus** (Anthropic), working overnight from the build spec in a Claude Code session.
 - **Planning, research, the build spec, the learning rules and the reading content:** Claude, in a separate planning session.
 - **The product runs on the ILMU API** (YTL AI Labs): `ilmu-asr-v4.2` listens, `ilmu-tts-v2.1` speaks, `ilmu-mini-v3.3` rewrites the parent note.
+- **The Bahasa Melayu interface text was written by `ilmu-v3.1`** from the English source, through `scripts/translate-ui.mjs`, with a glossary of fixed phrases from the specs. Any string it did not pass is listed in `MORNING.md` and keeps a hand-written draft.
 - **Work done in ILMUcode:** _(none recorded yet; the owner adds a line here for anything ILMUcode actually does)_
 
 The commit history is the real, unedited history of the build.

@@ -485,3 +485,20 @@ input.text:focus, select.text:focus { outline: none; border-color: var(--accent)
 .hold-hint.nudge { color: var(--accent-text); font-weight: 600; animation: nudge 0.4s; }
 @keyframes nudge { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
 .works-ico { display: inline-flex; flex: none; color: var(--accent-text); }
+
+/* research list and comparison table */
+.research { margin-top: 40px; padding-top: 24px; border-top: 1px solid var(--line); }
+.research h3 { margin: 0 0 12px; font-size: 19px; font-weight: 600; }
+.research ol { margin: 0; padding-left: 1.3em; display: grid; gap: 10px; font-size: 15px; line-height: 1.5; color: var(--text-2); }
+.research b { color: var(--text); font-weight: 600; }
+.research a { color: var(--accent-text); }
+.compare-wrap { display: block; overflow-x: auto; padding: 8px 8px; }
+@media (min-width: 820px) { .compare-wrap { padding: 16px 24px; } }
+.compare { width: 100%; min-width: 560px; border-collapse: collapse; font-size: 16px; }
+.compare th, .compare td { text-align: left; padding: 14px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.compare thead th { font-size: 13px; font-weight: 600; color: var(--text-2); }
+.compare tbody th { font-weight: 600; }
+.compare tbody th a { color: var(--text); }
+.compare tr:last-child th, .compare tr:last-child td { border-bottom: 0; }
+.compare tr.us th, .compare tr.us td { color: var(--accent-text); font-weight: 600; }
+.cmp-note { display: block; font-size: 13px; font-weight: 400; color: var(--text-2); }

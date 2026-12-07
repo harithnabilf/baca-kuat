@@ -1,4 +1,15 @@
 // Interface words. Bahasa Melayu by default, English as a switch. Sentence case, no exclamation marks.
+// English is the source of truth. The Malay shown to people comes from ILMU (ilmu-v3.1) through
+// scripts/translate-ui.mjs, written to shared/ms-ui.json; the Malay below is only the draft it was given,
+// and the fallback for a string ILMU did not pass.
+import ILMU_MS from "../shared/ms-ui.json";
+
+const MS = ILMU_MS as Record<string, string>;
+
+/** The Malay for an English interface string: ILMU's version if there is one, otherwise the draft. */
+export function bm(en: string, draft: string): string {
+  return MS[en] ?? draft;
+}
 export type UiLang = "ms" | "en";
 
 const ms = {
@@ -294,5 +305,10 @@ export function uiLang(): UiLang {
   return current;
 }
 export function t(k: Key): string {
-  return dicts[current][k] ?? ms[k];
+  return current === "en" ? en[k] ?? ms[k] : bm(en[k], ms[k]);
+}
+
+/** An inline interface string: English, or the Malay for it. */
+export function tr(english: string, malayDraft: string): string {
+  return current === "en" ? english : bm(english, malayDraft);
 }

@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import { findItem, type Lang, type Unit } from "../../shared/curriculum";
 import { sanitizeLineInput, templateLine, withName } from "../../shared/line";
 import { browserCanSpeak, ilmuForcedOff, playBlob, sayItem, speakBrowser, speakEngine } from "../engines";
-import { t, uiLang } from "../i18n";
+import { t, uiLang, tr } from "../i18n";
 import { setState, today, updateProfile, useStore } from "../store";
 import { Icon, Seg } from "../ui";
 
@@ -17,7 +17,7 @@ export interface LineData {
 }
 
 const LANGS: { v: Lang; label: string }[] = [
-  { v: "ms", label: "BM" },
+  { v: "ms", label: "Bahasa Melayu" },
   { v: "en", label: "English" },
   { v: "zh", label: "中文" },
   { v: "ta", label: "தமிழ்" },
@@ -99,12 +99,12 @@ export function ParentLine({ pid, input }: { pid: string; input: LineData }) {
         onChange={(v) => setState((s) => void (s.settings.lineLang = v))}
       />
       <p className="line-box" lang={res?.lang ?? lineLang} aria-live="polite">
-        {res ? text : <span className="muted">{uiLang() === "en" ? "Writing the note…" : "Menulis nota…"}</span>}
+        {res ? text : <span className="muted">{tr("Writing the note…", "Menulis nota…")}</span>}
       </p>
       {res && (
         <p className="tiny">
           {res.source === "ilmu" ? t("lineFromIlmu") : t("lineFromTemplate")}
-          {res.lang === "ta" && !browserCanSpeak("ta") ? (ui === "en" ? " No Tamil voice on this phone." : " Tiada suara Tamil pada telefon ini.") : ""}
+          {res.lang === "ta" && !browserCanSpeak("ta") ? (tr(" No Tamil voice on this phone.", " Tiada suara Tamil pada telefon ini.")) : ""}
         </p>
       )}
       <div className="row wrap">

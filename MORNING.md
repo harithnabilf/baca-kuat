@@ -11,9 +11,60 @@ Nobody has read into the live app with a real child's voice yet. The listening w
 1. Open the live link, tap **Cuba sekarang**, make a profile, choose **Saya pilih sendiri → Perkataan dua suku kata**. Allow the microphone. Read five words normally and count how many turn green.
 2. Misread two on purpose ("buka" for "buku", "babu" for "dadu"). They should turn orange, show the syllables, say the word slowly, let you try once more, then **move on by themselves**.
 3. Pick **Ayat dan kefahaman** and read two sentences, then answer the question.
-4. Pick **Huruf vokal** and listen to a few letters. The voice says "a, ayam", the child says it back (or taps **Langkau**), then taps the letter they heard out of three. The learning spec warns the voice might say some letters by their English names. If it does, those cards need a different `say` text in `content/curriculum.json` (planning session's file).
+4. Pick **Huruf vokal** and listen to a few letters (start with the ones marked in the table below). The voice says "a, ayam", the child says it back (or taps **Langkau**), then taps the letter they heard out of three. The learning spec warns the voice might say some letters by their English names. If it does, those cards need a different `say` text in `content/curriculum.json` (planning session's file).
 5. Listen to the spoken prompts ("Tekan dan baca", "Bagus!", "Cuba lagi", "Dengar dulu", "Tekan yang kamu dengar", "Cukup untuk hari ini. Jumpa esok."). If one sounds unnatural, job 3 in `ILMUCODE_TASKS.md` is for that.
-6. **Add to home screen** on both phones (Android: Chrome menu ⋮ → Add to Home screen; iPhone: Share → Add to Home Screen). It should open full screen with the blue "B" icon.
+6. **Add to home screen** on both phones (Android: Chrome menu ⋮ → Add to Home screen; iPhone: Share → Add to Home Screen). It should open full screen with the blue "B" icon. **Then do one reading session from the home-screen icon**: the microphone in a home-screen app on iPhone is the part most likely to misbehave, and I could not test it without a phone.
+
+### Letter and syllable audio, as the listener heard it
+
+Nobody has listened to these clips yet. I sent each cached clip (exactly what the app plays) once through ILMU's listener (`npx tsx scripts/hear-letters.ts`). Where the sound before the comma did not come back, the row says "yes": listen to those first. A listener writing "you" for "u" or "see" for "c" may only be the listener's spelling, so this list tells you where to listen, not what is wrong. I did not change any `say` text (that is the planning session's file).
+
+| Level | Said (`say`) | Heard by the listener | Listen first? |
+|---|---|---|---|
+| r1 | a, ayam | A, I am |  |
+| r1 | i, ikan | i ikan |  |
+| r1 | u, ubi | you ubi | yes |
+| r1 | o, oren | oh oren | yes |
+| r1 | e, emak | A, a mark | yes |
+| r1 | e, ekor | e e co |  |
+| r2 | b, bola | b bola |  |
+| r2 | k, kaki | k kaki |  |
+| r2 | m, mata | m mata |  |
+| r2 | s, susu | s susu |  |
+| r2 | t, topi | T topi |  |
+| r2 | l, lori | l lori |  |
+| r2 | n, nasi | e n nasi | yes |
+| r2 | p, pipi | pay pay | yes |
+| r2 | d, dadu | d dadu |  |
+| r2 | r, roti | R roti |  |
+| r2 | g, gigi | gig gig | yes |
+| r2 | h, hati | h hati |  |
+| r2 | j, jam | J jam |  |
+| r2 | c, cawan | see chow one | yes |
+| r2 | y, yoyo | 耶，yoyo | yes |
+| r2 | w, wau | we wow | yes |
+| r3 | ba, baju | baa baju | yes |
+| r3 | bi, biru | B, biru | yes |
+| r3 | bu, buku | bu buku |  |
+| r3 | ka, kaki | ka kaki |  |
+| r3 | ki, kita | key kita | yes |
+| r3 | ku, kuda | hu kuda | yes |
+| r3 | ma, mata | ma mata |  |
+| r3 | mu, muka | mu muka |  |
+| r3 | sa, sapu | sa sapu |  |
+| r3 | si, siku | see siku | yes |
+| r3 | su, susu | su susu |  |
+| r3 | ta, tali | ta tali |  |
+| r3 | ti, tiga | t tiga | yes |
+| r3 | la, lari | la lari |  |
+| r3 | li, lima | li lima |  |
+| r3 | pa, paku | pa pa ku |  |
+| r3 | da, dada | dah dadah | yes |
+| r3 | du, dua | du du |  |
+| r3 | ro, roti | ro roti |  |
+| r3 | to, topi | tu topi | yes |
+
+17 of 42 to listen to first.
 
 ## What changed overnight
 
@@ -33,6 +84,11 @@ Nobody has read into the live app with a real child's voice yet. The listening w
 
 ### What you asked for overnight (all live)
 
+- **The Malay on the website comes from ILMU (`ilmu-v3.1`), not from me.** English is the source of every interface string. `scripts/translate-ui.mjs` sends the English (only the English) in batches of 40, with a glossary of fixed phrases from the specs ("Bagus", "Cuba lagi", "Dengar dulu", "Tekan dan baca", "Tekan yang kamu dengar", "perkataan yang saya boleh baca", the footer line and the allowed claims), checks every answer (same keys, numbers, quoted Malay words, no "salah", no new exclamation marks, glossary kept, not much longer) and writes `shared/ms-ui.json`. The app shows ILMU's Malay; my draft is only the fallback. The spoken prompts come from the same file. See "Kept drafts" below for any string that failed the checks twice.
+- **No "BM" anywhere:** it is "Bahasa Melayu" in the language switch, the note's tabs and all copy.
+- **Comparison with ALIM** (UTHM student project, 2026), Google Read Along, Microsoft Reading Coach and Cikgu ILMU, as one plain table, from the planning session's sourced rows only.
+- **"Research behind it"** under the learning system: the seven studies the levels and rules draw on, with links.
+
 - **Landing, Apple style:**
   - A dark band of sourced numbers straight after the hero.
   - Bento tiles with small mock-ups of the real screens.
@@ -41,7 +97,7 @@ Nobody has read into the live app with a real child's voice yet. The listening w
   - No sideways scrolling, no number or tick badges, and no emoji on the landing: icons are drawn in code.
 - **Footer like apple.com:** fine print, then Privacy Policy, Terms of Use and Source Code. The landing no longer repeats links to things already on the page.
 - **New pages:** a fuller **Privacy Policy** (phone, server, voice, parent note, limits and logs, children, deletion, contact) and a short **Terms of Use**.
-- **No "rung" anywhere a person reads it.** It is "level" in English and "tahap" in BM. The "Construct 1:" prefix is gone from the level picker.
+- **No "rung" anywhere a person reads it.** It is "level" in English and "tahap" in Bahasa Melayu. The "Construct 1:" prefix is gone from the level picker.
 - **Duolingo-like feel in the session:**
   - a green progress bar that fills;
   - a "Bagus!" or "Belum lagi" strip that slides up for about a second;
@@ -100,6 +156,7 @@ Nobody has read into the live app with a real child's voice yet. The listening w
 ## Things to know
 
 - **After any deploy, wait about a minute before testing.** For about 60 seconds Cloudflare can serve the new page with the old script. The page retries itself up to three times, but don't demo in the minute after a deploy.
+- Per-visitor limits are now 1,500 clips and 150 notes a day, because judges in one office may share an address. The site-wide daily caps below still bound the spend.
 - Daily caps reset at midnight Malaysia time: 4,000 seconds of listening, 20,000 characters of speech, 300 notes. Usage an isolate has not flushed (up to a minute's worth) can be lost, so the counter can drift slightly low. Your real limit is the ILMU credit.
 - **ILMU spend overnight, my estimate: about RM1** (speech cache, calibration, two round-trip runs, a few dozen notes, 7 prompts, a few test sentences). Please check the balance in the ILMU console; I could not read it.
 - A test class **"Ujian malam" (43KPSK)** is left on the server with no pupils. Harmless.
@@ -119,23 +176,25 @@ Nobody has read into the live app with a real child's voice yet. The listening w
 5. **Ibu bapa** (top right) → hold the lock 2 seconds → week dots, level, top confusion and tip, example reward, settings.
 6. Home → **Buat kelas** → copy the code → in the parent area, join the class → refresh the teacher page: the child appears.
 
-## Video shot list (about 90 seconds)
+## Video shot list: the nine-step demo path (about 90 seconds)
 
-1. Home page: hero, then the dark band of numbers (5 s).
-2. Create a profile on a phone (5 s).
-3. A letter: the voice says "ba, baju", the child says it, taps "ba" out of three, "Bagus!" (10 s).
-4. A word read right turns green; a misread word turns orange, syllables light up, slow voice, then the app moves on by itself (15 s).
-5. A sentence and its question (10 s).
-6. Finish: stars, a Malaysian sticker, the tiles (5 s).
-7. Parent note in BM, then 中文, then **Bacakan** playing (10 s).
-8. Parent area: week dots and the family reward example (10 s).
-9. The demo class's confusions (5 s).
-10. Dark mode, and the app opening from the home screen (10 s).
-11. End on the live link (5 s).
+This is the demo path from `BUILD_SPEC.md` section 2, in the order a judge will follow it.
+
+1. **Landing page**, then **Cuba sekarang** (8 s). Let the top of "Kenapa ini penting" show under the hero.
+2. **Make a child profile**: nickname and avatar (6 s).
+3. **One letter or syllable**: the voice says "ba, baju", the child says it back, then taps "ba" out of three; "Bagus!" (12 s).
+4. **One word card**: a word read right turns green; a misread word turns orange, shows its syllables, is said slowly, is tried again, and the app moves on by itself (15 s).
+5. **One sentence with its question** (10 s).
+6. **The finish screen**: stars, sticker, and "Perkataan yang saya boleh baca" (6 s).
+7. **The parent area**: tomorrow's note in Bahasa Melayu and one other language, read aloud; the week; one example family reward (15 s).
+8. **The open demo class** in the teacher view (8 s).
+9. **Light and dark mode**, and the app opening from the **home screen** (10 s).
+
+End on the live link.
 
 ## Draft submission text (edit freely; I did not open the form)
 
-> **Baca Kuat** helps a child aged 5 to 8 practise reading Bahasa Melayu aloud for five minutes a day at home. The child runs the session: ILMU's speech model (`ilmu-asr-v4.2`) listens and marks each word it heard clearly in green, and words it did not hear clearly in orange to try again, with syllables and a slow ILMU voice (`ilmu-tts-v2.1`) as help. On letters and syllables the child hears, says and taps the one they heard. The app speaks its instructions, so a parent or teacher only sits nearby to keep the child focused, then gets one short note on what to practise tomorrow, in BM, English, Chinese or Tamil, reworded by `ilmu-mini-v3.3` from numbers only. Fourteen levels, spaced review and a class code for teachers complete it. No accounts, and no audio is stored.
+> **Baca Kuat** helps a child aged 5 to 8 practise reading Bahasa Melayu aloud for five minutes a day at home. The child runs the session: ILMU's speech model (`ilmu-asr-v4.2`) listens and marks each word it heard clearly in green, and words it did not hear clearly in orange to try again, with syllables and a slow ILMU voice (`ilmu-tts-v2.1`) as help. On letters and syllables the child hears, says and taps the one they heard. The app speaks its instructions, so a parent or teacher only sits nearby to keep the child focused, then gets one short note on what to practise tomorrow, in Bahasa Melayu, English, Chinese or Tamil, reworded by `ilmu-mini-v3.3` from numbers only. Fourteen levels, spaced review and a class code for teachers complete it. No accounts, and no audio is stored.
 >
 > Why: 48,636 Year One pupils had not mastered reading, writing and counting in 2025, and the yearly fall has slowed to 1,041. From 2027 children may start Year One at six. Duolingo's course list has no Malay.
 >

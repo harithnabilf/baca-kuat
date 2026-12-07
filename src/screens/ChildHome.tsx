@@ -1,6 +1,6 @@
 import { loc, plainSkill, rungs } from "../../shared/curriculum";
 import { rungPassed, rungProgress } from "../../shared/scheduler";
-import { t, uiLang } from "../i18n";
+import { t, uiLang, tr } from "../i18n";
 import { STICKERS, avatarEmoji, rungIdxOf, streak, today, updateProfile, useStore } from "../store";
 import { Footer, Icon, Link, TopBar, navigate } from "../ui";
 
@@ -35,7 +35,7 @@ export function ChildHome({ pid }: { pid: string }) {
         end={
           <Link to="/ibubapa" className="btn ghost parent-link" aria-label={t("parentArea")}>
             <Icon.people />
-            <span>{uiLang() === "en" ? "Parents" : "Ibu bapa"}</span>
+            <span>{tr("Parents", "Ibu bapa")}</span>
           </Link>
         }
       />
@@ -49,14 +49,14 @@ export function ChildHome({ pid }: { pid: string }) {
             </span>
             <span className="stat" aria-label={`${st.count} ${t("streakDays")}`}>🔥 {st.count} <span className="stat-l">{t("streakDays")}</span></span>
             <Link to={`/app/c/${pid}/album`} className="stat" aria-label={t("album")}>
-              📒 {p.stickers.length} <span className="stat-l">{lang === "en" ? "stickers" : "pelekat"}</span>
+              📒 {p.stickers.length} <span className="stat-l">{tr("stickers", "pelekat")}</span>
             </Link>
           </div>
           <button className="btn big" style={{ minWidth: 220, minHeight: 72, fontSize: 24 }} onClick={() => navigate(`/app/c/${pid}/baca`)}>
             {t("readNow")}
           </button>
           <p className="tiny">{loc(rungs[cur].name, lang)}</p>
-          <p className="small muted" style={{ maxWidth: 320 }}>{lang === "en" ? "Parents and teachers: sit nearby and keep your child focused. The AI does the listening." : "Ibu bapa dan guru: duduk berdekatan dan pastikan anak fokus. AI yang mendengar."}</p>
+          <p className="small muted" style={{ maxWidth: 320 }}>{tr("Parents and teachers: sit nearby and keep your child focused. The AI does the listening.", "Ibu bapa dan guru: duduk berdekatan dan pastikan anak fokus. AI yang mendengar.")}</p>
         </div>
 
         <section className="stack">
@@ -149,7 +149,7 @@ export function Album({ pid }: { pid: string }) {
       <TopBar back={`/app/c/${pid}`} title={t("stickerAlbum")} />
       <main className="main stack-lg">
         {p.stickers.length === 0 && <p className="muted" style={{ textAlign: "center" }}>{t("emptyAlbum")}</p>}
-        <p className="small muted" style={{ textAlign: "center" }}>{uiLang() === "en" ? "One new sticker for the first session each day, and a big one for each level passed." : "Satu pelekat baharu untuk sesi pertama setiap hari, dan pelekat besar untuk setiap tahap yang lulus."}</p>
+        <p className="small muted" style={{ textAlign: "center" }}>{tr("One new sticker for the first session each day, and a big one for each level passed.", "Satu pelekat baharu untuk sesi pertama setiap hari, dan pelekat besar untuk setiap tahap yang lulus.")}</p>
         <div className="album">
           {STICKERS.map((s) => {
             const n = counts.get(s.id) ?? 0;

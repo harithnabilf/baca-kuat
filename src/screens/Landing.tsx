@@ -1,11 +1,11 @@
 import { loc, rungs } from "../../shared/curriculum";
-import { uiLang, t } from "../i18n";
+import { bm, uiLang, t, tr } from "../i18n";
 import { setState, useStore } from "../store";
 import { Footer, Icon, Link, TopBar } from "../ui";
 import { Glyph } from "../art";
 
 type Two = { ms: string; en: string };
-const L = (x: Two) => (uiLang() === "en" ? x.en : x.ms);
+const L = (x: Two) => (uiLang() === "en" ? x.en : bm(x.en, x.ms));
 
 const STATS: { value: Two; label: Two }[] = [
   { value: { ms: "48,636", en: "48,636" }, label: { ms: "murid Tahun Satu belum menguasai membaca, menulis dan mengira pada 2025", en: "Year One pupils had not mastered reading, writing and counting in 2025" } },
@@ -90,7 +90,7 @@ const RULES_TEXT: { title: Two; body: Two }[] = [
 const MODELS: { id: string; body: Two }[] = [
   { id: "ilmu-asr-v4.2", body: { ms: "Mendengar. Menukar bacaan anak kepada teks, satu perkataan atau satu ayat setiap klip. Rakaman tidak disimpan.", en: "Listens. Turns the child's reading into text, one word or one sentence per clip. Audio is not stored." } },
   { id: "ilmu-tts-v2.1", body: { ms: "Bercakap. Suara Bahasa Melayu yang perlahan (0.8×) untuk setiap huruf, perkataan dan ayat, dibuat sekali dan disimpan dalam cache.", en: "Speaks. A slow Bahasa Melayu voice (0.8×) for every letter, word and sentence, made once and cached." } },
-  { id: "ilmu-mini-v3.3", body: { ms: "Menulis. Menulis semula nota ibu bapa dalam BM, Inggeris atau Cina daripada nombor sahaja, dan disemak sebelum dipaparkan. Nama anak tidak pernah meninggalkan telefon.", en: "Writes. Rewords the parent's note in BM, English or Chinese from numbers only, and it is checked before it is shown. The child's name never leaves the phone." } },
+  { id: "ilmu-mini-v3.3", body: { ms: "Menulis. Menulis semula nota ibu bapa dalam Bahasa Melayu, Inggeris atau Cina daripada nombor sahaja, dan disemak sebelum dipaparkan. Nama anak tidak pernah meninggalkan telefon.", en: "Writes. Rewords the parent's note in Bahasa Melayu, English or Chinese from numbers only, and it is checked before it is shown. The child's name never leaves the phone." } },
 ];
 
 const PLANNED: { title: Two; body: Two }[] = [
@@ -123,6 +123,13 @@ const PLANNED: { title: Two; body: Two }[] = [
     },
   },
   {
+    title: { ms: "Bersama platform pembelajaran Malaysia", en: "With Malaysian learning platforms" },
+    body: {
+      ms: "Cadangan: bekerjasama dengan platform seperti Pandai, yang melayani murid berumur 7 hingga 17 tahun. Baca Kuat merangkumi tahun-tahun anak masih belajar membaca, jadi satu pautan boleh membawa anak dari latihan membaca ke mata pelajaran sekolah. Ini hanya cadangan: belum ada hubungan atau perjanjian dengan Pandai.",
+      en: "Proposal: work with platforms such as Pandai, which serves students aged 7 to 17. Baca Kuat covers the years when a child is still learning to read, so a link between them could carry a child from reading practice into school subjects. This is a proposal only: there has been no contact and there is no agreement with Pandai.",
+    },
+  },
+  {
     title: { ms: "Log masuk dengan akaun sekolah", en: "Sign in with a school account" },
     body: {
       ms: "Cadangan: guru dan ibu bapa log masuk dengan akaun sekolah supaya kelas disambung sendiri. Hari ini kod kelas 6 aksara digunakan dan tiada log masuk diperlukan, supaya sesiapa boleh mencuba.",
@@ -145,7 +152,7 @@ const PLANNED: { title: Two; body: Two }[] = [
   },
 ];
 
-/** Top-bar buttons: light or dark, and BM or English. */
+/** Top-bar buttons: light or dark, and Bahasa Melayu or English. */
 export function LangToggle() {
   const ui = useStore((s) => s.settings.ui);
   const theme = useStore((s) => s.settings.theme);
@@ -154,8 +161,8 @@ export function LangToggle() {
     <>
       <button
         className="icon-btn"
-        aria-label={dark ? (ui === "ms" ? "Tukar ke mod cerah" : "Switch to light mode") : ui === "ms" ? "Tukar ke mod gelap" : "Switch to dark mode"}
-        title={dark ? (ui === "ms" ? "Mod cerah" : "Light mode") : ui === "ms" ? "Mod gelap" : "Dark mode"}
+        aria-label={dark ? (tr("Switch to light mode", "Tukar ke mod cerah")) : tr("Switch to dark mode", "Tukar ke mod gelap")}
+        title={dark ? (tr("Light mode", "Mod cerah")) : tr("Dark mode", "Mod gelap")}
         onClick={() => setState((s) => void (s.settings.theme = dark ? "light" : "dark"))}
       >
         {dark ? <Icon.sun /> : <Icon.moon />}
@@ -171,7 +178,7 @@ export function LangToggle() {
           })
         }
       >
-        {ui === "ms" ? "EN" : "BM"}
+        {ui === "ms" ? "English" : "Bahasa Melayu"}
       </button>
     </>
   );
@@ -207,16 +214,62 @@ function Mock({ children }: { children: React.ReactNode }) {
   const en = uiLang() === "en";
   return (
     <figure className="mock" aria-hidden="true">
-      <figcaption>{en ? "Example screen" : "Contoh skrin"}</figcaption>
+      <figcaption>{tr("Example screen", "Contoh skrin")}</figcaption>
       {children}
     </figure>
   );
 }
 
+const RESEARCH: { what: Two; cite: string; url?: string }[] = [
+  {
+    what: { ms: "Membaca Bahasa Melayu bermula dengan suku kata", en: "Reading Malay starts from syllables" },
+    cite: "Lee, Low, Lee et al., An Early Reading Assessment Battery for Multilingual Learners in Malaysia, Frontiers in Psychology, 2020",
+    url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC7365852",
+  },
+  {
+    what: { ms: "Fonik dan suku kata untuk kanak-kanak Malaysia", en: "Phonics and syllables for Malaysian children" },
+    cite: "Perbandingan Kaedah Huruf dan Kaedah Fonik Bacaan Pintar, International Journal of Modern Education 8(30), 2026",
+    url: "https://gaexcellence.com/ijmoe/article/download/7851/6931/25086",
+  },
+  {
+    what: { ms: "Intervensi fonik Bahasa Melayu", en: "A Malay phonics intervention" },
+    cite: "Effect of a Malay Language Phonics Intervention on the Decoding Skills of Older Primary School Students with Dyslexia, Kajian Malaysia 39(1), 2021",
+    url: "https://ejournal.usm.my/km/article/view/km_vol39-no-1-2021_4",
+  },
+  {
+    what: { ms: "Ibu bapa yang membantu di rumah", en: "Parents helping at home" },
+    cite: "Sénéchal, meta-analysis of parent involvement in learning to read, kindergarten to Grade 3 (summary by Carleton University)",
+    url: "https://carleton.ca/cllr/parents-and-educators/parent-involvement-and-learning-to-read-meta-analysis/",
+  },
+  {
+    what: { ms: "Tutor membaca yang mendengar", en: "A reading tutor that listens" },
+    cite: "Mostow et al., Project LISTEN Reading Tutor; What Works Clearinghouse review",
+    url: "https://ies.ed.gov/ncee/WWC/Study/95240",
+  },
+  {
+    what: { ms: "Ulang kaji berjarak", en: "Spaced review" },
+    cite: "Seabrook, Brown and Solity, distributed practice in teaching reading, Applied Cognitive Psychology, 2005",
+    url: "https://parentingscience.com/spaced-learning/",
+  },
+  {
+    what: { ms: "Ganjaran dan motivasi", en: "Rewards and motivation" },
+    cite: "Deci, Koestner and Ryan, meta-analysis of rewards and intrinsic motivation, Psychological Bulletin, 1999",
+    url: "https://pubmed.ncbi.nlm.nih.gov/10589297/",
+  },
+];
+
+const COMPARE: { name: string; note?: Two; listens: Two; malay: Two; parent: Two; url?: string }[] = [
+  { name: "Baca Kuat", listens: { ms: "Ya", en: "Yes" }, malay: { ms: "Ya", en: "Yes" }, parent: { ms: "Ya, dalam 4 bahasa", en: "Yes, in 4 languages" } },
+  { name: "ALIM", note: { ms: "projek pelajar UTHM, 2026", en: "UTHM student project, 2026" }, listens: { ms: "Ya", en: "Yes" }, malay: { ms: "Ya", en: "Yes" }, parent: { ms: "Laporan guru", en: "Teacher report" }, url: "https://publisher.uthm.edu.my/periodicals/index.php/mari/article/download/21606/7275/138653" },
+  { name: "Google Read Along", listens: { ms: "Ya", en: "Yes" }, malay: { ms: "Tidak", en: "No" }, parent: { ms: "Tidak", en: "No" }, url: "https://support.google.com/readalong/answer/12281788?hl=en" },
+  { name: "Microsoft Reading Coach", listens: { ms: "Ya", en: "Yes" }, malay: { ms: "Teks boleh ditampal", en: "Text can be pasted in" }, parent: { ms: "Tidak", en: "No" }, url: "https://support.microsoft.com/en-us/education/learning-accelerators/reading-coach-language-settings" },
+  { name: "Cikgu ILMU", note: { ms: "YTL", en: "YTL" }, listens: { ms: "Tidak", en: "No" }, malay: { ms: "Ya", en: "Yes" }, parent: { ms: "Menerangkan kerja rumah", en: "Explains homework" }, url: "https://www.ilmu.ai/cikguilmu" },
+];
+
 const HELP_ICONS: { art: string; title: Two; body: Two }[] = [
   { art: "home", title: { ms: "Di rumah", en: "At home" }, body: { ms: "Lima minit sehari, pada telefon yang sudah ada.", en: "Five minutes a day, on the phone you already have." } },
   { art: "search", title: { ms: "Tiada meneka", en: "No guesswork" }, body: { ms: "Ibu bapa nampak perkataan mana yang perlu diulang.", en: "Parents see which words need another go." } },
-  { art: "chat", title: { ms: "Empat bahasa", en: "Four languages" }, body: { ms: "Ibu bapa yang kurang yakin dengan BM tetap boleh membantu.", en: "Parents less sure of Malay can still help." } },
+  { art: "chat", title: { ms: "Empat bahasa", en: "Four languages" }, body: { ms: "Ibu bapa yang kurang yakin dengan Bahasa Melayu tetap boleh membantu.", en: "Parents less sure of Malay can still help." } },
   { art: "school", title: { ms: "Untuk guru", en: "For teachers" }, body: { ms: "Bunyi yang mengelirukan seluruh kelas, melalui kod kelas.", en: "The sounds that confuse a whole class, through a class code." } },
 ];
 
@@ -229,7 +282,7 @@ const WHO: { art: string; title: Two; body: Two }[] = [
 const WORKS: { art: string; tone: string; text: Two }[] = [
   { art: "wave", tone: "blue", text: { ms: "Huruf dan suku kata: dengar, sebut dan tekan", en: "Letters and syllables: listen, say and tap" } },
   { art: "book", tone: "orange", text: { ms: "Perkataan, ayat dan petikan: AI ILMU mendengar", en: "Words, sentences and passages: the ILMU AI listens" } },
-  { art: "note", tone: "yellow", text: { ms: "Nota ibu bapa dalam BM, Inggeris, Cina dan Tamil, dibacakan", en: "Parent note in BM, English, Chinese and Tamil, read aloud" } },
+  { art: "note", tone: "yellow", text: { ms: "Nota ibu bapa dalam Bahasa Melayu, Inggeris, Cina dan Tamil, dibacakan", en: "Parent note in Bahasa Melayu, English, Chinese and Tamil, read aloud" } },
   { art: "levels", tone: "green", text: { ms: "14 tahap, semakan 2 minit dan ulang kaji berjarak", en: "14 levels, a 2-minute check and spaced review" } },
   { art: "star", tone: "pink", text: { ms: "Bintang, album pelekat dan hari berturut", en: "Stars, sticker album and day streak" } },
   { art: "school", tone: "indigo", text: { ms: "Kod kelas dan paparan guru, dengan kelas contoh", en: "Class code and teacher view, with a demo class" } },
@@ -393,7 +446,7 @@ export function Landing() {
                     })}
                   </p>
                   <div className="lang-row">
-                    <span className="on">BM</span>
+                    <span className="on">Bahasa Melayu</span>
                     <span>English</span>
                     <span>中文</span>
                     <span>தமிழ்</span>
@@ -453,6 +506,60 @@ export function Landing() {
                 </div>
               ))}
             </div>
+            <div className="research">
+              <h3>{L({ ms: "Kajian di sebalik sistem ini", en: "Research behind it" })}</h3>
+              <ol>
+                {RESEARCH.map((x) => (
+                  <li key={x.cite}>
+                    <b>{L(x.what)}.</b>{" "}
+                    {x.url ? (
+                      <a href={x.url} target="_blank" rel="noopener noreferrer">{x.cite}</a>
+                    ) : (
+                      x.cite
+                    )}
+                  </li>
+                ))}
+              </ol>
+            </div>
+          </div>
+        </section>
+
+        {/* How it compares: one plain table, sourced rows only */}
+        <section className="sec">
+          <div className="inner">
+            <Head strong={{ ms: "Bagaimana ia berbeza.", en: "How it compares." }} soft={{ ms: "Ada aplikasi yang mendengar, ada yang berbahasa Melayu. Baca Kuat melakukan kedua-duanya, dan memberitahu ibu bapa apa yang perlu dilatih esok.", en: "Some apps listen, some speak Malay. Baca Kuat does both, and tells the parent what to practise tomorrow." }} />
+            <div className="panel compare-wrap">
+              <table className="compare">
+                <thead>
+                  <tr>
+                    <th scope="col"></th>
+                    <th scope="col">{L({ ms: "Mendengar bacaan", en: "Listens to reading" })}</th>
+                    <th scope="col">Bahasa Melayu</th>
+                    <th scope="col">{L({ ms: "Memberitahu ibu bapa langkah seterusnya", en: "Tells the parent what to do next" })}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {COMPARE.map((x) => (
+                    <tr key={x.name} className={x.name === "Baca Kuat" ? "us" : ""}>
+                      <th scope="row">
+                        {x.url ? (
+                          <a href={x.url} target="_blank" rel="noopener noreferrer">{x.name}</a>
+                        ) : (
+                          x.name
+                        )}
+                        {x.note && <span className="cmp-note">{L(x.note)}</span>}
+                      </th>
+                      <td>{L(x.listens)}</td>
+                      <td>{L(x.malay)}</td>
+                      <td>{L(x.parent)}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <p className="tiny shelf-note" style={{ marginTop: 12 }}>
+              {L({ ms: "Daripada halaman setiap produk dan kertas kajian ALIM, Disember 2026. Nama produk lain hanya untuk perbandingan; tiada kaitan dengan Baca Kuat.", en: "From each product's own pages and the ALIM paper, December 2026. Other products are named only to compare; none is connected with Baca Kuat." })}
+            </p>
           </div>
         </section>
 
@@ -502,12 +609,12 @@ export function Landing() {
               </Tile>
               {partners && (
                 <Tile eyebrow={L({ ms: "Dirancang", en: "Planned" })} title={L(partners.title)} body={L(partners.body)}>
-                  <div className="vouchers" aria-label={en ? "Placeholder rewards" : "Contoh ganjaran"}>
+                  <div className="vouchers" aria-label={tr("Placeholder rewards", "Contoh ganjaran")}>
                     {PLACEHOLDER_REWARDS.map((v) => (
                       <span key={v.value + v.what.en} className="voucher-chip">
                         <b>{v.value}</b>
                         <span>{L(v.what)}</span>
-                        <em>{en ? "Example" : "Contoh"}</em>
+                        <em>{tr("Example", "Contoh")}</em>
                       </span>
                     ))}
                   </div>

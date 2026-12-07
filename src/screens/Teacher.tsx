@@ -1,7 +1,7 @@
 // Teacher: create a class (code + private link) and see each child's rung, minutes and confusions.
 import { useEffect, useState } from "react";
 import { findConfusion, findRung, loc, rungs } from "../../shared/curriculum";
-import { t, uiLang } from "../i18n";
+import { t, uiLang, tr } from "../i18n";
 import { avatarEmoji, useStore } from "../store";
 import { Footer, Link, TopBar, navigate } from "../ui";
 import { LangToggle } from "./Landing";
@@ -57,9 +57,7 @@ export function TeacherHome() {
         <div className="stack">
           <h1 className="headline">{t("forTeachers")}</h1>
           <p className="muted body-text">
-            {lang === "en"
-              ? "Create a class and give the 6-character code to parents. When a child finishes a session at home, their nickname, level, minutes and most frequent confusions appear here. No audio and no full names are ever sent."
-              : "Buat kelas dan beri kod 6 aksara kepada ibu bapa. Apabila anak habis satu sesi di rumah, nama panggilan, tahap, minit dan kekeliruan yang paling kerap muncul di sini. Tiada rakaman suara dan tiada nama penuh dihantar."}
+            {tr("Create a class and give the 6-character code to parents. When a child finishes a session at home, their nickname, level, minutes and most frequent confusions appear here. No audio and no full names are ever sent.", "Buat kelas dan beri kod 6 aksara kepada ibu bapa. Apabila anak habis satu sesi di rumah, nama panggilan, tahap, minit dan kekeliruan yang paling kerap muncul di sini. Tiada rakaman suara dan tiada nama penuh dihantar.")}
           </p>
         </div>
 
@@ -75,7 +73,7 @@ export function TeacherHome() {
 
         {mine.length > 0 && (
           <section className="stack">
-            <h2 className="title">{lang === "en" ? "Your classes on this device" : "Kelas anda pada peranti ini"}</h2>
+            <h2 className="title">{tr("Your classes on this device", "Kelas anda pada peranti ini")}</h2>
             <div className="list">
               {mine.map((c) => (
                 <button key={c.code} className="list-row" onClick={() => navigate(`/guru/${c.code}#t=${c.token}`)}>
@@ -88,8 +86,8 @@ export function TeacherHome() {
         )}
 
         <p className="muted small">
-          {lang === "en" ? "Want to see what a class looks like with pupils first? " : "Mahu lihat rupa kelas yang sudah ada murid dahulu? "}
-          <Link to="/guru/demo">{lang === "en" ? "See the demo class" : "Lihat kelas contoh"} →</Link>
+          {tr("Want to see what a class looks like with pupils first? ", "Mahu lihat rupa kelas yang sudah ada murid dahulu? ")}
+          <Link to="/guru/demo">{tr("See the demo class", "Lihat kelas contoh")} →</Link>
         </p>
       </main>
       <Footer />
@@ -142,7 +140,7 @@ export function ClassView({ code: raw }: { code: string }) {
         if (!r.ok) throw new Error(String(r.status));
         setData((await r.json()) as ClassData);
       })
-      .catch(() => setErr(lang === "en" ? "No class with that code." : "Tiada kelas dengan kod itu."));
+      .catch(() => setErr(tr("No class with that code.", "Tiada kelas dengan kod itu.")));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [code]);
 
@@ -166,9 +164,7 @@ export function ClassView({ code: raw }: { code: string }) {
               </div>
               {data.demo ? (
                 <p className="muted body-text">
-                  {lang === "en"
-                    ? "This is a demo class with made-up pupils, so anyone can see what a teacher sees. Create your own class on the previous page."
-                    : "Ini kelas contoh dengan murid rekaan, supaya sesiapa boleh melihat apa yang guru lihat. Buat kelas anda sendiri di halaman sebelum ini."}
+                  {tr("This is a demo class with made-up pupils, so anyone can see what a teacher sees. Create your own class on the previous page.", "Ini kelas contoh dengan murid rekaan, supaya sesiapa boleh melihat apa yang guru lihat. Buat kelas anda sendiri di halaman sebelum ini.")}
                 </p>
               ) : (
                 <div className="card stack">
@@ -207,15 +203,15 @@ export function ClassView({ code: raw }: { code: string }) {
               <div className="stack" style={{ gap: 6 }}>
                 <p className="muted">{t("noPupils")}</p>
                 <p className="muted small">
-                  {lang === "en" ? "Meanwhile, see what this page looks like with pupils: " : "Sementara itu, lihat rupa halaman ini apabila ada murid: "}
-                  <Link to="/guru/demo">{lang === "en" ? "the demo class" : "kelas contoh"} →</Link>
+                  {tr("Meanwhile, see what this page looks like with pupils: ", "Sementara itu, lihat rupa halaman ini apabila ada murid: ")}
+                  <Link to="/guru/demo">{tr("the demo class", "kelas contoh")} →</Link>
                 </p>
               </div>
             )}
 
             {children && topConf.length > 0 && (
               <section className="card stack">
-                <h2 className="title">{lang === "en" ? "Most frequent confusions in the class" : "Kekeliruan paling kerap dalam kelas"}</h2>
+                <h2 className="title">{tr("Most frequent confusions in the class", "Kekeliruan paling kerap dalam kelas")}</h2>
                 {topConf.map(([id, n]) => {
                   const c = findConfusion(id);
                   return (
@@ -231,15 +227,15 @@ export function ClassView({ code: raw }: { code: string }) {
             {children && children.length > 0 && (
               <section className="stack">
                 <h2 className="title">{t("pupils")} · {children.length}</h2>
-                <p className="tiny scroll-hint">{lang === "en" ? "Swipe the table sideways to see every column →" : "Leret jadual ke tepi untuk melihat semua lajur →"}</p>
+                <p className="tiny scroll-hint">{tr("Swipe the table sideways to see every column →", "Leret jadual ke tepi untuk melihat semua lajur →")}</p>
                 <div style={{ overflowX: "auto" }}>
                   <table className="table">
                     <thead>
                       <tr>
-                        <th>{lang === "en" ? "Pupil" : "Murid"}</th>
+                        <th>{tr("Pupil", "Murid")}</th>
                         <th>{t("ladder")}</th>
-                        <th>{lang === "en" ? "Minutes" : "Minit"}</th>
-                        <th>{lang === "en" ? "Can read" : "Boleh baca"}</th>
+                        <th>{tr("Minutes", "Minit")}</th>
+                        <th>{tr("Can read", "Boleh baca")}</th>
                         <th>{t("topConfusion")}</th>
                       </tr>
                     </thead>
@@ -272,9 +268,7 @@ export function ClassView({ code: raw }: { code: string }) {
                   </table>
                 </div>
                 <p className="tiny">
-                  {lang === "en"
-                    ? "K = the skill number in that level's description. Practice only: this is not an assessment."
-                    : "K = nombor kemahiran dalam keterangan tahap itu. Latihan sahaja: ini bukan penilaian."}
+                  {tr("K = the skill number in that level's description. Practice only: this is not an assessment.", "K = nombor kemahiran dalam keterangan tahap itu. Latihan sahaja: ini bukan penilaian.")}
                 </p>
               </section>
             )}

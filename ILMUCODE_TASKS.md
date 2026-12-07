@@ -69,21 +69,20 @@ Then run `npm run typecheck` and `npm test`.
 
 ## 3. Check the Malay the child hears and reads
 
-**Why:** the app now speaks short instructions aloud so a child can run the session alone (`shared/prompts.ts`), and shows short Malay captions on the reading screens. They were written overnight by a model that is not a native speaker. ILMU knows Malaysian Malay as it is spoken to young children.
+**Why:** the Bahasa Melayu interface text and the spoken prompts are written by `ilmu-v3.1` through `scripts/translate-ui.mjs` (stored in `shared/ms-ui.json`), one string at a time without seeing the screen. A read-through in ILMUcode, with the screens in view, can catch a phrase that is right on its own but odd in place, such as a child being called "anda".
 
 **Prompt:**
 
 ```
 This is a reading-practice app for Malaysian children aged 5 to 8. The child runs the session alone; a parent
-only sits nearby. Read shared/prompts.ts (the phrases the app speaks aloud) and the Malay captions in
-src/screens/Session.tsx (search for strings such as "Dengar dulu", "Sekarang kamu sebut", "Tekan yang kamu
-dengar", "Yang ini", "Belum lagi", "Kita baca lagi esok", "Bacaan yang baik").
+only sits nearby. Read shared/ms-ui.json (English source -> Malay shown in the app). The child-facing strings are the ones used in
+src/screens/Session.tsx and shared/prompts.ts (the phrases the app speaks aloud).
 
 For each phrase, say whether a Year One teacher in Malaysia would say it that way to a 6-year-old. Keep them
 short (at most six words), warm and plain. Never use "salah" or any negative word about the child. If a phrase
-should change, change it in place and keep the same meaning. Do not touch any other code.
+should change, change its value in shared/ms-ui.json and keep the same meaning. Do not touch any other code.
 
-If you change a phrase in shared/prompts.ts, list the changed keys: their spoken audio must be made again
-afterwards with `node scripts/warm.mjs --prompts-only` (the cache key is the text, so new text gets new audio).
+If you change a spoken prompt (an English key used in shared/prompts.ts), its audio must be made again afterwards
+with `node scripts/warm.mjs --prompts-only` (the cache key is the text, so new text gets new audio).
 Then run `npm test` and `npm run typecheck`. Show me each change with an English back-translation.
 ```

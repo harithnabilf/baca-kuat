@@ -48,7 +48,7 @@ import {
   transcribe,
   type ListenEngine,
 } from "../engines";
-import { t, uiLang } from "../i18n";
+import { t, uiLang, tr } from "../i18n";
 import { STICKERS, avatarEmoji, getState, rungIdxOf, stickerById, streak, today, updateProfile, useStore, type Profile } from "../store";
 import { Icon, TopBar, navigate } from "../ui";
 import { Missing } from "./ChildHome";
@@ -522,7 +522,7 @@ function ItemPlayer({
       {step === "mark" && (
         <div className="stack center" style={{ alignItems: "center" }}>
           <p className="muted" style={{ textAlign: "center" }}>
-            {mode === "echo" ? t("echoListen") : lang === "en" ? "Your child reads it aloud." : "Anak baca dengan kuat."}
+            {mode === "echo" ? t("echoListen") : tr("Your child reads it aloud.", "Anak baca dengan kuat.")}
           </p>
           <p style={{ fontWeight: 600, textAlign: "center" }}>{t("echoParent")}</p>
           <div className="parent-bar">
@@ -574,8 +574,8 @@ function FeedbackStrip({ good, text }: { good: boolean; text?: string }) {
     <div className={`feedback ${good ? "good" : "try"}`} role="status">
       <span className="feedback-ico" aria-hidden="true">{good ? <Icon.tick /> : <Icon.loop />}</span>
       <span>
-        <b>{good ? "Bagus!" : en ? "Not yet" : "Belum lagi"}</b>
-        <span className="feedback-sub">{text ?? (good ? (en ? "Well read." : "Bacaan yang baik.") : en ? "We will read it again tomorrow." : "Kita baca lagi esok.")}</span>
+        <b>{good ? "Bagus!" : tr("Not yet", "Belum lagi")}</b>
+        <span className="feedback-sub">{text ?? (good ? (tr("You read it well.", "Bacaan yang baik.")) : tr("We will read it again tomorrow.", "Kita baca lagi esok."))}</span>
       </span>
     </div>
   );
@@ -733,21 +733,21 @@ function EchoPlayer({
 
   const tapping = step === "tap" || step === "tapped";
   const caption =
-    step === "hear" ? (en ? "Listen first" : "Dengar dulu") :
-    step === "repeat" ? (en ? "Now you say it" : "Sekarang kamu sebut") :
+    step === "hear" ? (tr("Listen first", "Dengar dulu")) :
+    step === "repeat" ? (tr("Now say it back", "Sekarang sebut semula")) :
     step === "rec" ? t("recording") :
     step === "check" ? t("checking") :
     step === "heardOk" ? "Bagus" :
-    picked && picked !== item.text ? (en ? "This one" : "Yang ini") :
+    picked && picked !== item.text ? (tr("This one", "Yang ini")) :
     picked ? "Bagus" :
-    en ? "Tap the one you heard" : "Tekan yang kamu dengar";
+    tr("Tap the one you heard", "Tekan yang kamu dengar");
 
   return (
     <div className="stack" style={{ gap: 20 }}>
       <div className="read-card">
         {tapping ? (
           <>
-            <button className="icon-btn hear-again" aria-label={en ? "Hear it again" : "Dengar lagi"} onClick={() => void sayItem(item.id, { speed: 0.8 })} disabled={!!picked}>
+            <button className="icon-btn hear-again" aria-label={tr("Hear it again", "Dengar lagi")} onClick={() => void sayItem(item.id, { speed: 0.8 })} disabled={!!picked}>
               <Icon.speaker />
             </button>
             <div className={`choices ${rung.unit === "letter" ? "letters" : ""}`} role="group" aria-label={caption}>
@@ -786,14 +786,14 @@ function EchoPlayer({
           </button>
           <p className="muted" style={{ fontWeight: 600 }}>{caption}</p>
           {step === "repeat" && (
-            <button className="btn plain small" onClick={() => setStep("tap")}>{en ? "Skip" : "Langkau"}</button>
+            <button className="btn plain small" onClick={() => setStep("tap")}>{tr("Skip", "Langkau")}</button>
           )}
         </div>
       )}
       {step !== "repeat" && step !== "rec" && !picked && (
         <p className="notice" style={{ fontSize: 19, fontWeight: 600, color: step === "heardOk" ? "var(--good)" : "var(--text)" }}>{caption}</p>
       )}
-      {picked && <FeedbackStrip good={picked === item.text} text={picked === item.text ? (en ? "You heard it right." : "Betul, itu yang kamu dengar.") : en ? `This is ${item.text}. We will try it again soon.` : `Ini ${item.text}. Kita cuba lagi sekejap lagi.`} />}
+      {picked && <FeedbackStrip good={picked === item.text} text={picked === item.text ? (tr("You heard it right.", "Betul, itu yang kamu dengar.")) : en ? `This is ${item.text}. We will try it again soon.` : `Ini ${item.text}. Kita cuba lagi sekejap lagi.`} />}
     </div>
   );
 }
@@ -1286,27 +1286,27 @@ function Finish({ pid, done, header }: { pid: string; done: Done; header: React.
           <h1 className="headline">{t("wellDone")}, {profile.nick}</h1>
           {passed && (
             <p className="lead" style={{ color: "var(--good)" }}>
-              {lang === "en" ? "New level open" : "Tahap baharu dibuka"}: {loc(rungs[rungs.indexOf(passed) + 1]?.name, lang)}
+              {tr("New level open", "Tahap baharu dibuka")}: {loc(rungs[rungs.indexOf(passed) + 1]?.name, lang)}
             </p>
           )}
           <div className="done-tiles">
             <div className="done-tile gold">
-              <span className="dt-head">{lang === "en" ? "Stars" : "Bintang"}</span>
+              <span className="dt-head">{tr("Stars", "Bintang")}</span>
               <span className="dt-val">⭐ {done.stars}</span>
             </div>
             <div className="done-tile orange">
-              <span className="dt-head">{lang === "en" ? "Days in a row" : "Hari berturut"}</span>
+              <span className="dt-head">{tr("Days in a row", "Hari berturut")}</span>
               <span className="dt-val">🔥 {done.streak}</span>
             </div>
             <div className="done-tile green">
-              <span className="dt-head">{lang === "en" ? "Words I can read" : "Perkataan yang saya boleh baca"}</span>
+              <span className="dt-head">{tr("Words I can read", "Perkataan yang saya boleh baca")}</span>
               <span className="dt-val">📖 {done.canRead}</span>
             </div>
           </div>
           {done.canRead === 0 && (
-            <p className="small muted">{lang === "en" ? "A word joins this list once it is read right on two different days." : "Perkataan masuk ke senarai ini selepas dibaca betul pada dua hari yang berbeza."}</p>
+            <p className="small muted">{tr("A word joins this list once it is read right on two different days.", "Perkataan masuk ke senarai ini selepas dibaca betul pada dua hari yang berbeza.")}</p>
           )}
-          {done.enough && <p className="muted">{t("enoughToday")} {lang === "en" ? "See you tomorrow." : "Jumpa esok."}</p>}
+          {done.enough && <p className="muted">{t("enoughToday")} {tr("See you tomorrow.", "Jumpa esok.")}</p>}
         </div>
 
         <section className="card stack">

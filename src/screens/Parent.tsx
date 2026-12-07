@@ -3,7 +3,7 @@ import { useState } from "react";
 import { findConfusion, loc, rungs } from "../../shared/curriculum";
 import { withName } from "../../shared/line";
 import { canReadCount } from "../../shared/scheduler";
-import { t, uiLang } from "../i18n";
+import { t, uiLang, tr } from "../i18n";
 import {
   VOUCHERS,
   avatarEmoji,
@@ -53,7 +53,7 @@ export function ParentArea() {
               }}
             />
             <p className={`muted hold-hint ${nudge ? "nudge" : ""}`} aria-live="polite">
-              {nudge ? (uiLang() === "en" ? "Keep your finger on the lock until the ring is full." : "Tahan jari pada kunci sehingga bulatan penuh.") : t("holdToEnter")}
+              {nudge ? (tr("Keep your finger on the lock until the ring is full.", "Tahan jari pada kunci sehingga bulatan penuh.")) : t("holdToEnter")}
             </p>
           </div>
         </main>
@@ -91,7 +91,7 @@ function ParentHome() {
       <main className="main stack-lg">
         {testDate && (
           <p className="pill" style={{ alignSelf: "flex-start" }}>
-            {lang === "en" ? "Test date" : "Tarikh ujian"}: {testDate} · <a href="?today=clear">{lang === "en" ? "clear" : "padam"}</a>
+            {tr("Test date", "Tarikh ujian")}: {testDate} · <a href="?today=clear">{tr("clear", "padam")}</a>
           </p>
         )}
 
@@ -124,13 +124,13 @@ function ParentHome() {
                 <span className="tag-planned" style={{ alignSelf: "flex-start" }}>Contoh</span>
                 <span style={{ fontWeight: 600 }}>{lang === "en" ? voucher.en : voucher.ms}</span>
                 <span className="small muted">
-                  {unlocked ? `${t("unlocked")} · ${lang === "en" ? "made-up example, not a real offer" : "contoh rekaan, bukan tawaran sebenar"}` : `${5 - weekCount} ${t("daysToGo")}`}
+                  {unlocked ? `${t("unlocked")} · ${tr("made-up example, not a real offer", "contoh rekaan, bukan tawaran sebenar")}` : `${5 - weekCount} ${t("daysToGo")}`}
                 </span>
               </span>
             </div>
             {pastWeeks.length > 0 && (
               <p className="small muted">
-                {lang === "en" ? "Earlier weeks unlocked" : "Minggu lepas yang dibuka"}: {pastWeeks.length}
+                {tr("Earlier weeks unlocked", "Minggu lepas yang dibuka")}: {pastWeeks.length}
               </p>
             )}
           </div>
@@ -159,7 +159,7 @@ function ParentHome() {
                 label={t("uiLanguage")}
                 value={settings.ui}
                 options={[
-                  { v: "ms", label: "BM" },
+                  { v: "ms", label: "Bahasa Melayu" },
                   { v: "en", label: "English" },
                 ]}
                 onChange={(v) => setState((s) => void (s.settings.ui = v))}
@@ -171,8 +171,8 @@ function ParentHome() {
                 label={t("lineLanguage")}
                 value={settings.lineLang}
                 options={[
-                  { v: "ms", label: "BM" },
-                  { v: "en", label: "EN" },
+                  { v: "ms", label: "Bahasa Melayu" },
+                  { v: "en", label: "English" },
                   { v: "zh", label: "中文" },
                   { v: "ta", label: "தமிழ்" },
                 ]}
@@ -188,19 +188,17 @@ function ParentHome() {
             </div>
             <div className="list-row" style={{ cursor: "default" }}>
               <span className="grow stack" style={{ gap: 2 }}>
-                <span>{lang === "en" ? "Spoken instructions" : "Arahan bersuara"}</span>
-                <span className="small muted">{lang === "en" ? "The app says \"Tekan dan baca\", \"Bagus!\" and \"Cuba lagi\" aloud, so a child who cannot read yet can carry on alone." : "Aplikasi menyebut \"Tekan dan baca\", \"Bagus!\" dan \"Cuba lagi\", supaya anak yang belum boleh membaca boleh teruskan sendiri."}</span>
+                <span>{tr("Spoken instructions", "Arahan bersuara")}</span>
+                <span className="small muted">{tr("The app says \"Tekan dan baca\", \"Bagus!\" and \"Cuba lagi\" aloud, so a child who cannot read yet can carry on alone.", "Aplikasi menyebut \"Tekan dan baca\", \"Bagus!\" dan \"Cuba lagi\", supaya anak yang belum boleh membaca boleh teruskan sendiri.")}</span>
               </span>
-              <Toggle label={lang === "en" ? "Spoken instructions" : "Arahan bersuara"} checked={!settings.mutePrompts} onChange={(v) => setState((s) => void (s.settings.mutePrompts = !v))} />
+              <Toggle label={tr("Spoken instructions", "Arahan bersuara")} checked={!settings.mutePrompts} onChange={(v) => setState((s) => void (s.settings.mutePrompts = !v))} />
             </div>
           </div>
           {settings.learningMalay && (
-            <p className="small muted">{lang === "en" ? "In this mode there are no stickers; stars and the ladder stay." : "Dalam mod ini tiada pelekat; bintang dan tahap kekal."}</p>
+            <p className="small muted">{tr("In this mode there are no stickers; stars and the ladder stay.", "Dalam mod ini tiada pelekat; bintang dan tahap kekal.")}</p>
           )}
           <p className="small muted body-text">
-            {lang === "en"
-              ? "Add to home screen: on Android, open the Chrome menu (⋮) and tap Add to Home screen. On iPhone, tap Share in Safari, then Add to Home Screen. The app still needs the internet, because the listening runs on ILMU's servers."
-              : "Tambah ke skrin utama: di Android, buka menu Chrome (⋮) dan tekan Tambah ke skrin utama. Di iPhone, tekan Kongsi dalam Safari, kemudian Tambah ke Skrin Utama. Aplikasi masih perlukan internet kerana pendengaran berlaku di pelayan ILMU."}
+            {tr("Add to home screen: on Android, open the Chrome menu (⋮) and tap Add to Home screen. On iPhone, tap Share in Safari, then Add to Home Screen. The app still needs the internet, because the listening runs on ILMU's servers.", "Tambah ke skrin utama: di Android, buka menu Chrome (⋮) dan tekan Tambah ke skrin utama. Di iPhone, tekan Kongsi dalam Safari, kemudian Tambah ke Skrin Utama. Aplikasi masih perlukan internet kerana pendengaran berlaku di pelayan ILMU.")}
           </p>
         </section>
 
@@ -228,7 +226,7 @@ function ParentHome() {
           >
             {t("deleteAll")}
           </button>
-          <p className="tiny">{lang === "en" ? "No audio is ever stored. This removes nicknames, progress and class records." : "Tiada rakaman suara pernah disimpan. Ini memadam nama panggilan, kemajuan dan rekod kelas."}</p>
+          <p className="tiny">{tr("No audio is ever stored. This removes nicknames, progress and class records.", "Tiada rakaman suara pernah disimpan. Ini memadam nama panggilan, kemajuan dan rekod kelas.")}</p>
         </section>
       </main>
       <Footer />
@@ -256,13 +254,13 @@ function ChildCard({ p }: { p: Profile }) {
   const join = async () => {
     const c = code.trim().toUpperCase().replace(/[^A-Z0-9]/g, "");
     if (c.length !== 6) {
-      setMsg(lang === "en" ? "The code has 6 characters." : "Kod ada 6 aksara.");
+      setMsg(tr("The code has 6 characters.", "Kod ada 6 aksara."));
       return;
     }
     try {
       const r = await fetch(`/api/class/${c}`);
       if (!r.ok) {
-        setMsg(lang === "en" ? "No class with that code." : "Tiada kelas dengan kod itu.");
+        setMsg(tr("No class with that code.", "Tiada kelas dengan kod itu."));
         return;
       }
       const j = (await r.json()) as { name?: string };
@@ -312,7 +310,7 @@ function ChildCard({ p }: { p: Profile }) {
         <div className="grow stack" style={{ gap: 2 }}>
           <span className="title">{p.nick}</span>
           <span className="small muted">
-            🔥 {st.count} {t("streakDays")} · {weekMinutes} {lang === "en" ? (weekMinutes === 1 ? "minute" : "minutes") : "minit"} · {lang === "en" ? "words your child can read" : "perkataan yang anak boleh baca"}: {canReadCount(p.boxes)}
+            🔥 {st.count} {t("streakDays")} · {weekMinutes} {lang === "en" ? (weekMinutes === 1 ? "minute" : "minutes") : "minit"} · {tr("words your child can read", "perkataan yang anak boleh baca")}: {canReadCount(p.boxes)}
           </span>
         </div>
         <button className="btn ghost" onClick={() => navigate(`/app/c/${p.id}`)} aria-label={`${t("readNow")} ${p.nick}`}>
@@ -349,17 +347,15 @@ function ChildCard({ p }: { p: Profile }) {
         </div>
         {p.markHint && rung.mode === "listen" && !marked && (
           <p className="small muted">
-            {lang === "en"
-              ? "You changed many of the AI's marks last time. If the listener often mishears your child, you can mark this level yourself below."
-              : "Anda banyak menukar tanda AI kali lalu. Jika AI kerap salah dengar suara anak, anda boleh tanda sendiri tahap ini di bawah."}{" "}
-            <button className="link-btn" onClick={() => updateProfile(p.id, (x) => void delete x.markHint)}>{lang === "en" ? "OK" : "Baik"}</button>
+            {tr("You changed many of the AI's marks last time. If the listener often mishears your child, you can mark this level yourself below.", "Anda banyak menukar tanda AI kali lalu. Jika AI kerap salah dengar suara anak, anda boleh tanda sendiri tahap ini di bawah.")}{" "}
+            <button className="link-btn" onClick={() => updateProfile(p.id, (x) => void delete x.markHint)}>{tr("OK", "Baik")}</button>
           </p>
         )}
         {rung.mode === "listen" && (
           <div className="list-row" style={{ cursor: "default" }}>
             <span className="grow stack" style={{ gap: 2 }}>
-              <span>{lang === "en" ? "Let the parent mark this level" : "Biar ibu bapa yang tanda tahap ini"}</span>
-              <span className="small muted">{lang === "en" ? "Off by default. When on, the AI does not listen and you tap right or try again." : "Tutup secara lalai. Jika dibuka, AI tidak mendengar dan anda tekan betul atau cuba lagi."}</span>
+              <span>{tr("Let the parent mark this level", "Biar ibu bapa yang tanda tahap ini")}</span>
+              <span className="small muted">{tr("Off by default. When on, the AI does not listen and you tap right or try again.", "Tutup secara lalai. Jika dibuka, AI tidak mendengar dan anda tekan betul atau cuba lagi.")}</span>
             </span>
             <Toggle
               label="parent marks"
