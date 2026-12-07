@@ -84,6 +84,8 @@ Nobody has listened to these clips yet. I sent each cached clip (exactly what th
 
 ### What you asked for overnight (all live)
 
+- **Saying the wrong thing now gets feedback.** On letters and syllables, the say-it-back step used to move on silently when the listener did not hear the key word. Now it shows what was heard, turns the key word orange, says "Cuba lagi", plays the sound again and gives one more try; after a second miss it moves gently to the tap, which is what counts. On every listening screen, if no voice reached the listener at all, it says "Tiada suara..." (hold the phone closer, speak louder): **if you see that line on your phone, the microphone is the problem, not the listener.**
+
 - **Spaced repetition like Anki (SM-2).** Each word has an ease (2.5). Read right first time = Good: the gap grows 1, 3, 8, 20 days. Right only after help = Hard: gap ×1.2, ease −0.15. Still orange = Again: ease −0.2, back tomorrow. One deliberate difference from Anki's default: a miss keeps the word's gap (Anki's lapse "new interval" set to 100%), because the listener sometimes mishears and the learning spec says a listener mistake must never undo progress. Boxes for passing a level and "perkataan yang saya boleh baca" are now derived from the gap; progress saved before carries on. Unit-tested (53 tests).
 - **Landing trimmed of repeats:** "How it helps" removed, "What works today" no longer repeats How it works, two rules that repeated the steps removed. **Duolingo moved into the comparison table** (no Malay course, it has Indonesian; speaking exercises; practice for learners of its own courses); the comparison column is now "Shows what to practise next", for parents, carers, teachers and learners of Malay, not only parents.
 
