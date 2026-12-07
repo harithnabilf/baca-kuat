@@ -45,7 +45,7 @@ export function ParentArea() {
               label={t("holdToEnter")}
               onNudge={() => {
                 setNudge(false);
-                requestAnimationFrame(() => setNudge(true));
+                setTimeout(() => setNudge(true), 30);
               }}
               onDone={() => {
                 sessionStorage.setItem(GATE_KEY, String(Date.now()));
