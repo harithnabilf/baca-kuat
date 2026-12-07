@@ -132,8 +132,8 @@ const PLANNED: { title: Two; body: Two }[] = [
   {
     title: { ms: "Harga", en: "Pricing" },
     body: {
-      ms: "Cadangan: percuma untuk murid di sekolah Malaysia, kerana lima minit mendengar berharga kira-kira 6 sen. Langganan kecil untuk tadika swasta dan pusat tuisyen. Tiada pembayaran dalam prototaip ini.",
-      en: "Proposal: free for pupils in Malaysian schools, since five minutes of listening costs about 6 sen. A small subscription for private kindergartens and tuition centres. There is no payment in this prototype.",
+      ms: "Cadangan: percuma untuk murid di sekolah Malaysia, kerana lima minit mendengar berharga kira-kira RM 0.06. Langganan kecil untuk tadika swasta dan pusat tuisyen. Tiada pembayaran dalam prototaip ini.",
+      en: "Proposal: free for pupils in Malaysian schools, since five minutes of listening costs about RM 0.06. A small subscription for private kindergartens and tuition centres. There is no payment in this prototype.",
     },
   },
   {
@@ -280,7 +280,7 @@ export function Landing() {
         </section>
 
         {/* Why it matters: a dark band of big numbers, no cards */}
-        <section className="band-dark">
+        <section className="band">
           <div className="inner">
             <Head center strong={{ ms: "Kenapa ini penting.", en: "Why this matters." }} soft={{ ms: "Membaca ialah asas untuk setiap mata pelajaran lain, dan kemajuan sudah mula perlahan.", en: "Reading is the base for every other subject, and progress has begun to stall." }} />
             <div className="big-stats">
@@ -469,7 +469,7 @@ export function Landing() {
           <div className="inner">
             <Head strong={{ ms: "Dirancang.", en: "Planned." }} soft={{ ms: "Ke mana Baca Kuat boleh pergi. Idea sahaja; tiada satu pun di bawah dibina lagi.", en: "Where Baca Kuat could go. Ideas only; none of this is built yet." }} />
             <div className="bento">
-              <Tile cls="span-2 dark" eyebrow={L(malayFirst.title)} title={L({ ms: "Tiada Bahasa Melayu di Duolingo.", en: "There is no Malay on Duolingo." })} body={L(malayFirst.body)}>
+              <Tile cls="span-2 feature" eyebrow={L(malayFirst.title)} title={L({ ms: "Tiada Bahasa Melayu di Duolingo.", en: "There is no Malay on Duolingo." })} body={L(malayFirst.body)}>
                 <div className="bm-art" aria-hidden="true">
                   <span className="bm-label">Duolingo</span>
                   <span className="bm-row off">Bahasa Indonesia</span>
@@ -516,7 +516,7 @@ export function Landing() {
               ))}
               <div className="cost">
                 <p className="tile-eyebrow">{L({ ms: "Kos", en: "Cost" })}</p>
-                <p className="bs-value">6 sen</p>
+                <p className="bs-value">RM 0.06</p>
                 <p className="tile-body">
                   {L({
                     ms: "untuk lima minit mendengar. Cukup murah untuk percuma bagi murid. Jika ILMU tidak tersedia, aplikasi terus dengan suara telefon sendiri.",
