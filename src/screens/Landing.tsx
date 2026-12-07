@@ -242,7 +242,7 @@ export function Landing() {
                 <h3 className="title">{L({ ms: "Bagaimana Baca Kuat membantu", en: "How Baca Kuat helps" })}</h3>
                 <ul className="status-list" style={{ marginTop: 0 }}>
                   {HELPS.map((x) => (
-                    <li key={x.en}><span className="ok-dot">✓</span><span className="muted body-text">{L(x)}</span></li>
+                    <li key={x.en} className="muted body-text">{L(x)}</li>
                   ))}
                 </ul>
               </div>
@@ -292,9 +292,8 @@ export function Landing() {
                     en: "You get a short note: what was read, the sound that confused most, and 3 to 5 words to practise. In BM, English, Chinese or Tamil, and it can be read aloud.",
                   },
                 },
-              ].map((x, i) => (
+              ].map((x) => (
                 <li key={x.title.en} className="step">
-                  <span className="step-n" aria-hidden="true">{i + 1}</span>
                   <h3 className="title">{L(x.title)}</h3>
                   <p className="muted">{L(x.body)}</p>
                 </li>
@@ -353,10 +352,17 @@ export function Landing() {
         <section>
           <div className="inner stack">
             <h2 className="headline">{L({ ms: "Untuk siapa", en: "Who it is for" })}</h2>
-            <ul className="status-list">
-              <li><span className="ok-dot">1</span><span>{L({ ms: "Ibu bapa dengan anak berumur 5 hingga 8 tahun yang masih belajar membaca.", en: "Parents with a child aged 5 to 8 who is still learning to read." })}</span></li>
-              <li><span className="ok-dot">2</span><span>{L({ ms: "Guru yang mahu melihat anak tangga dan kekeliruan kelas, melalui kod kelas.", en: "Teachers who want to see their class's rungs and confusions, through a class code." })}</span></li>
-              <li><span className="ok-dot">3</span><span>{L({ ms: "Sesiapa yang belajar Bahasa Melayu, termasuk pelajar antarabangsa: hidupkan \"Saya belajar Bahasa Melayu\" untuk melihat maksud dalam bahasa Inggeris.", en: "Anyone learning Malay, including international students: switch on \"I am learning Malay\" to see English meanings." })}</span></li>
+            <ul className="steps three">
+              {[
+                { title: { ms: "Ibu bapa", en: "Parents" }, body: { ms: "Dengan anak berumur 5 hingga 8 tahun yang masih belajar membaca. Lima minit sehari, di rumah.", en: "With a child aged 5 to 8 who is still learning to read. Five minutes a day, at home." } },
+                { title: { ms: "Guru", en: "Teachers" }, body: { ms: "Lihat tahap, minit dan kekeliruan setiap murid melalui kod kelas. Tiada log masuk.", en: "See each pupil's level, minutes and confusions through a class code. No sign-in." } },
+                { title: { ms: "Pelajar Bahasa Melayu", en: "Learners of Malay" }, body: { ms: "Termasuk pelajar antarabangsa: hidupkan \"Saya belajar Bahasa Melayu\" untuk melihat maksud dalam bahasa Inggeris.", en: "Including international students: switch on \"I am learning Malay\" to see English meanings." } },
+              ].map((x) => (
+                <li key={x.title.en} className="step">
+                  <h3 className="title">{L(x.title)}</h3>
+                  <p className="muted">{L(x.body)}</p>
+                </li>
+              ))}
             </ul>
           </div>
         </section>
@@ -364,7 +370,7 @@ export function Landing() {
         <section className="alt">
           <div className="inner stack">
             <h2 className="headline">{L({ ms: "Apa yang berfungsi hari ini", en: "What works today" })}</h2>
-            <ul className="status-list">
+            <ul className="status-list two">
               {[
                 { ms: "Sesi membaca: mod dengar-dan-sebut dan mod AI mendengar", en: "Reading sessions: listen-and-say mode and AI listening mode" },
                 { ms: "Nota ibu bapa dalam BM, Inggeris, Cina dan Tamil, dengan butang bacakan", en: "Parent note in BM, English, Chinese and Tamil, with read aloud" },
@@ -375,7 +381,7 @@ export function Landing() {
                 { ms: "Ganjaran keluarga (contoh rekaan) untuk 5 hari membaca seminggu", en: "Family rewards (made-up examples) for reading 5 days a week" },
                 { ms: "Masih berfungsi jika ILMU tidak tersedia: suara pelayar, kemudian tekanan ibu bapa", en: "Still works if ILMU is unavailable: browser speech, then parent taps" },
               ].map((x) => (
-                <li key={x.en}><span className="ok-dot">✓</span><span>{L(x)}</span></li>
+                <li key={x.en}>{L(x)}</li>
               ))}
             </ul>
             <h3 className="title" style={{ marginTop: 32 }}>{L({ ms: "Dirancang, belum dibina", en: "Planned, not built" })}</h3>
@@ -383,11 +389,8 @@ export function Landing() {
             <ul className="plan-grid">
               {PLANNED.map((b) => (
                 <li key={b.title.en}>
-                  <span className="plan-dot" aria-hidden="true" />
-                  <div>
-                    <h4>{L(b.title)}</h4>
-                    <p className="muted small">{L(b.body)}</p>
-                  </div>
+                  <h4>{L(b.title)}</h4>
+                  <p className="muted small">{L(b.body)}</p>
                 </li>
               ))}
             </ul>
@@ -446,7 +449,7 @@ function PrivacyText() {
         { ms: "Butang \"Padam semua data\" dalam ruang ibu bapa memadam telefon dan rekod kelas anak.", en: "The \"Delete all data\" button in the parent area wipes the phone and the child's class record." },
         { ms: "Tiada analitik, tiada skrip pihak ketiga, tiada kuki.", en: "No analytics, no third-party scripts, no cookies." },
       ].map((x) => (
-        <li key={x.en}><span className="ok-dot">✓</span><span>{L(x)}</span></li>
+        <li key={x.en}>{L(x)}</li>
       ))}
     </ul>
   );

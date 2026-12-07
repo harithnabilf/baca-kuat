@@ -307,7 +307,7 @@ input.text:focus, select.text:focus { outline: none; border-color: var(--accent)
 .step { display: flex; flex-direction: column; gap: 10px; padding-top: 20px; border-top: 1px solid var(--line); }
 .step .title { font-size: 19px; line-height: 1.25; }
 .step p { font-size: 15px; line-height: 1.5; margin: 0; }
-.step-n { width: 32px; height: 32px; border-radius: 50%; background: var(--accent); color: #fff; font-size: 15px; font-weight: 600; display: inline-flex; align-items: center; justify-content: center; }
+@media (min-width: 760px) { .steps.three { grid-template-columns: repeat(3, 1fr); } }
 /* Why this matters: headline numbers, plain (no boxes), four across on a laptop. */
 .stats { list-style: none; padding: 0; margin: 16px 0 8px; display: grid; grid-template-columns: 1fr; gap: 28px 32px; }
 @media (min-width: 560px) { .stats { grid-template-columns: repeat(2, 1fr); } }
@@ -338,14 +338,12 @@ input.text:focus, select.text:focus { outline: none; border-color: var(--accent)
 /* Planned, not built: every idea shown in full, two columns on wider screens. */
 .plan-grid { list-style: none; padding: 0; margin: 8px 0 0; display: grid; grid-template-columns: 1fr; gap: 24px 40px; }
 @media (min-width: 720px) { .plan-grid { grid-template-columns: repeat(2, 1fr); } }
-.plan-grid li { display: flex; gap: 14px; align-items: flex-start; }
+.plan-grid li { padding-top: 16px; border-top: 1px solid var(--line); }
 .plan-grid h4 { font-size: 17px; font-weight: 600; margin: 0 0 4px; line-height: 1.3; }
 .plan-grid p { margin: 0; line-height: 1.5; }
-.status-list { display: grid; gap: 10px; margin-top: 24px; }
-.status-list li { list-style: none; display: flex; gap: 10px; align-items: flex-start; }
-.status-list { padding: 0; }
-.ok-dot { flex: none; width: 22px; height: 22px; border-radius: 50%; background: var(--good-bg); color: var(--good); display: inline-flex; align-items: center; justify-content: center; font-size: 13px; margin-top: 2px; }
-.plan-dot { flex: none; width: 22px; height: 22px; border-radius: 50%; border: 1.5px dashed var(--text-2); margin-top: 2px; }
+.status-list { display: grid; grid-template-columns: 1fr; column-gap: 40px; margin: 16px 0 0; padding: 0; }
+.status-list li { list-style: none; padding: 13px 0; border-top: 1px solid var(--line); font-size: 17px; line-height: 1.45; }
+@media (min-width: 720px) { .status-list.two { grid-template-columns: repeat(2, 1fr); } }
 
 @media (min-width: 768px) {
   .main { padding: 32px 32px 64px; }
