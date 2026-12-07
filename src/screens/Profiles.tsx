@@ -92,6 +92,7 @@ export function NewProfile({ first }: { first?: boolean }) {
               <input
                 className="text"
                 value={nick}
+                autoFocus
                 maxLength={12}
                 autoComplete="off"
                 autoCapitalize="words"

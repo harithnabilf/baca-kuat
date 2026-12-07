@@ -65,7 +65,11 @@ export function Landing() {
         <section className="hero">
           <div className="inner stack center" style={{ alignItems: "center" }}>
             <p className="eyebrow">{L({ ms: "Latihan membaca Bahasa Melayu untuk kanak-kanak 5 hingga 8 tahun", en: "Bahasa Melayu reading practice for children aged 5 to 8" })}</p>
-            <h1 className="display">{L({ ms: "Baca dengan kuat. AI mendengar.", en: "Read aloud in Bahasa Melayu. The AI listens." })}</h1>
+            <h1 className="display">
+              {L({ ms: "Baca Bahasa Melayu dengan kuat.", en: "Read aloud in Bahasa Melayu." })}
+              <br />
+              {L({ ms: "AI mendengar.", en: "The AI listens." })}
+            </h1>
             <p className="lead" style={{ margin: "0 auto" }}>
               {L({
                 ms: "Lima minit sehari. Anak membaca kad Bahasa Melayu dengan kuat, model suara ILMU mendengar setiap perkataan, dan ibu bapa terima satu nota ringkas tentang apa yang perlu dilatih esok.",
@@ -76,8 +80,8 @@ export function Landing() {
               <Link to="/app" className="btn big">
                 {t("tryNow")}
               </Link>
-              <Link to="/guru/demo" className="btn secondary big">
-                {L({ ms: "Lihat kelas contoh", en: "See the demo class" })}
+              <Link to="/guru" className="btn secondary big">
+                {L({ ms: "Buat kelas", en: "Create a class" })}
               </Link>
             </div>
             <p className="tiny">{L({ ms: "Tiada log masuk. Tiada e-mel. Tiada pemasangan.", en: "No login. No email. Nothing to install." })}</p>

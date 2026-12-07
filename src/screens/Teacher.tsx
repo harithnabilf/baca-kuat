@@ -63,19 +63,11 @@ export function TeacherHome() {
           </p>
         </div>
 
-        <Link to="/guru/demo" className="card white stack" >
-          <span className="row between">
-            <span className="title">{t("demoClass")}</span>
-            <span className="tag-planned">{t("sampleData")}</span>
-          </span>
-          <span className="muted">{lang === "en" ? "An open class with sample data. No sign-in." : "Kelas terbuka dengan data contoh. Tiada log masuk."}</span>
-        </Link>
-
         <section className="card stack">
           <h2 className="title">{t("createClass")}</h2>
           <label className="field">
             {t("className")}
-            <input className="text" value={name} maxLength={40} placeholder="1 Bestari" onChange={(e) => setName(e.target.value)} />
+            <input className="text" value={name} autoFocus maxLength={40} placeholder="1 Bestari" onChange={(e) => setName(e.target.value)} onKeyDown={(e) => e.key === "Enter" && !busy && void create()} />
           </label>
           <button className="btn big" disabled={busy} onClick={() => void create()}>{t("createClass")}</button>
           {err && <p className="small" style={{ color: "var(--try)" }}>{err}</p>}
@@ -94,6 +86,11 @@ export function TeacherHome() {
             </div>
           </section>
         )}
+
+        <p className="muted small">
+          {lang === "en" ? "Want to see what a class looks like with pupils first? " : "Mahu lihat rupa kelas yang sudah ada murid dahulu? "}
+          <Link to="/guru/demo">{lang === "en" ? "See the demo class" : "Lihat kelas contoh"} →</Link>
+        </p>
       </main>
       <Footer />
     </div>
@@ -206,7 +203,15 @@ export function ClassView({ code: raw }: { code: string }) {
               </p>
             )}
 
-            {children && children.length === 0 && <p className="muted">{t("noPupils")}</p>}
+            {children && children.length === 0 && (
+              <div className="stack" style={{ gap: 6 }}>
+                <p className="muted">{t("noPupils")}</p>
+                <p className="muted small">
+                  {lang === "en" ? "Meanwhile, see what this page looks like with pupils: " : "Sementara itu, lihat rupa halaman ini apabila ada murid: "}
+                  <Link to="/guru/demo">{lang === "en" ? "the demo class" : "kelas contoh"} →</Link>
+                </p>
+              </div>
+            )}
 
             {children && topConf.length > 0 && (
               <section className="card stack">
