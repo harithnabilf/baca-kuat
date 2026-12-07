@@ -8,11 +8,12 @@ import { ChildHome, Album, StartChoice } from "./screens/ChildHome";
 import { Session } from "./screens/Session";
 import { ParentArea } from "./screens/Parent";
 import { TeacherHome, ClassView } from "./screens/Teacher";
-import { unlockAudio } from "./engines";
+import { setPromptsMuted, unlockAudio } from "./engines";
 
 export default function App() {
   const settings = useStore((s) => s.settings);
   setUiLang(settings.ui);
+  setPromptsMuted(!!settings.mutePrompts);
   useTheme(settings.theme);
   const path = usePath();
 

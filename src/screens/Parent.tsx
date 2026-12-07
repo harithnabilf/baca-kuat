@@ -179,6 +179,13 @@ function ParentHome() {
               </span>
               <Toggle label={t("learningMalay")} checked={settings.learningMalay} onChange={(v) => setState((s) => void (s.settings.learningMalay = v))} />
             </div>
+            <div className="list-row" style={{ cursor: "default" }}>
+              <span className="grow stack" style={{ gap: 2 }}>
+                <span>{lang === "en" ? "Spoken instructions" : "Arahan bersuara"}</span>
+                <span className="small muted">{lang === "en" ? "The app says \"Tekan dan baca\", \"Bagus!\" and \"Cuba lagi\" aloud, so a child who cannot read yet can carry on alone." : "Aplikasi menyebut \"Tekan dan baca\", \"Bagus!\" dan \"Cuba lagi\", supaya anak yang belum boleh membaca boleh teruskan sendiri."}</span>
+              </span>
+              <Toggle label={lang === "en" ? "Spoken instructions" : "Arahan bersuara"} checked={!settings.mutePrompts} onChange={(v) => setState((s) => void (s.settings.mutePrompts = !v))} />
+            </div>
           </div>
           {settings.learningMalay && (
             <p className="small muted">{lang === "en" ? "In this mode there are no stickers; stars and the ladder stay." : "Dalam mod ini tiada pelekat; bintang dan tahap kekal."}</p>
@@ -328,11 +335,19 @@ function ChildCard({ p }: { p: Profile }) {
             ＋
           </button>
         </div>
+        {p.markHint && rung.mode === "listen" && !marked && (
+          <p className="small muted">
+            {lang === "en"
+              ? "You changed many of the AI's marks last time. If the listener often mishears your child, you can mark this level yourself below."
+              : "Anda banyak menukar tanda AI kali lalu. Jika AI kerap salah dengar suara anak, anda boleh tanda sendiri tahap ini di bawah."}{" "}
+            <button className="link-btn" onClick={() => updateProfile(p.id, (x) => void delete x.markHint)}>{lang === "en" ? "OK" : "Baik"}</button>
+          </p>
+        )}
         {rung.mode === "listen" && (
           <div className="list-row" style={{ cursor: "default" }}>
             <span className="grow stack" style={{ gap: 2 }}>
               <span>{lang === "en" ? "Let the parent mark this level" : "Biar ibu bapa yang tanda tahap ini"}</span>
-              <span className="small muted">{lang === "en" ? "The AI does not listen; you tap right or try again." : "AI tidak mendengar; anda tekan betul atau cuba lagi."}</span>
+              <span className="small muted">{lang === "en" ? "Off by default. When on, the AI does not listen and you tap right or try again." : "Tutup secara lalai. Jika dibuka, AI tidak mendengar dan anda tekan betul atau cuba lagi."}</span>
             </span>
             <Toggle
               label="parent marks"
