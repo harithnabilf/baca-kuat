@@ -926,7 +926,7 @@ export function Session({ pid, kind }: { pid: string; kind: "session" | "placeme
           <span className="avatar sm">{avatarEmoji(profile.avatar)}</span>
           {card && !done && !placed ? (
             <span className="small muted" style={{ whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
-              {card.kind === "review" ? t("sessionReview") : card.kind === "reread" ? t("sessionReread") : card.kind === "placement" ? t("sessionPlacement") : t("sessionNew")}
+              {card.kind === "review" || card.practiceOnly ? t("sessionReview") : card.kind === "reread" ? t("sessionReread") : card.kind === "placement" ? t("sessionPlacement") : t("sessionNew")}
             </span>
           ) : (
             profile.nick

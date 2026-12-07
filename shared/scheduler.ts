@@ -97,6 +97,8 @@ export interface Card {
   kind: "review" | "new" | "reread" | "placement";
   rungId: string;
   itemIds: string[];
+  /** A "new" card that holds no unseen items (no new allowed today): shown to the child as review. */
+  practiceOnly?: boolean;
 }
 
 /** Review card: up to 5 due items from this rung and below, all from one rung so the card has one mode. */
@@ -130,7 +132,9 @@ export function newCard(rung: Rung, boxes: Boxes, today: string, exclude: Set<st
     // daily limit on new items and "second session is review only" hold.
     for (const it of rung.items) if (take.length < size && !exclude.has(it.id) && !take.includes(it) && (boxes[it.id]?.seen ?? 0) > 0) take.push(it);
   }
-  return take.length ? { kind: "new", rungId: rung.id, itemIds: take.map((t) => t.id) } : null;
+  if (!take.length) return null;
+  const practiceOnly = !take.some((it) => unseen.includes(it));
+  return { kind: "new", rungId: rung.id, itemIds: take.map((t) => t.id), ...(practiceOnly ? { practiceOnly } : {}) };
 }
 
 /** Read again: the 2-3 items that were amber today, once more. */
