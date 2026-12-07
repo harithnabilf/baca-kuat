@@ -284,7 +284,7 @@ const STAT_KEYS: Two[] = [
   { ms: "Bank Dunia, 2024", en: "World Bank, 2024" },
 ];
 
-/** Live from /api/health: the ILMU balance as ILMU last reported it, and today's allowance set by this app. */
+/** Live from /api/health: today's allowance set by this app. */
 function IlmuLive() {
   const [h, setH] = useState<Health | null>(null);
   useEffect(() => {
@@ -296,16 +296,9 @@ function IlmuLive() {
   }, []);
   if (!h?.left) return null;
   const fmt = (n: number) => n.toLocaleString("en-MY");
-  const at = h.balance ? new Date(h.balance.at).toLocaleTimeString("en-MY", { timeZone: "Asia/Kuala_Lumpur", hour: "numeric", minute: "2-digit" }) : "";
+  // The ILMU account balance is not shown on the site (owner, 8 Dec); /api/health still reports it.
   return (
-    <div className={`panel ilmu-live ${h.balance ? "" : "one"}`} aria-live="polite">
-      {h.balance && (
-        <div>
-          <p className="tile-eyebrow">{tr("ILMU credit left", "Baki kredit ILMU")}</p>
-          <p className="bs-value">RM {h.balance.myr.toFixed(2)}</p>
-          <p className="tile-body">{trf("As ILMU reported it on its last answer to this app, at {time} Malaysia time. Live, for the demo.", "Seperti yang dilaporkan ILMU pada jawapan terakhirnya kepada aplikasi ini, pada {time} waktu Malaysia. Langsung, untuk demo.", { time: at })}</p>
-        </div>
-      )}
+    <div className="panel ilmu-live one" aria-live="polite">
       <div>
         <p className="tile-eyebrow">{tr("Today's allowance, set by this app", "Had hari ini, ditetapkan oleh aplikasi ini")}</p>
         <p className="tile-body">
