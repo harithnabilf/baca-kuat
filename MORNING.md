@@ -86,7 +86,7 @@ Nobody has listened to these clips yet. I sent each cached clip (exactly what th
 
 - **The Malay on the website comes from ILMU (`ilmu-v3.1`), not from me.** English is the source of every interface string. `scripts/translate-ui.mjs` sends the English (only the English) in batches of 40, with a glossary of fixed phrases from the specs ("Bagus", "Cuba lagi", "Dengar dulu", "Tekan dan baca", "Tekan yang kamu dengar", "perkataan yang saya boleh baca", the footer line and the allowed claims), checks every answer (same keys, numbers, quoted Malay words, no "salah", no new exclamation marks, glossary kept, not much longer) and writes `shared/ms-ui.json`. The app shows ILMU's Malay; my draft is only the fallback. The spoken prompts come from the same file. See "Kept drafts" below for any string that failed the checks twice.
 - **No "BM" anywhere:** it is "Bahasa Melayu" in the language switch, the note's tabs and all copy.
-- **Comparison with ALIM** (UTHM student project, 2026), Google Read Along, Microsoft Reading Coach and Cikgu ILMU, as one plain table, from the planning session's sourced rows only.
+- **Comparison with ALIM** (an Android app in a 2026 paper from UTHM's Diploma Studies Centre; I found no public release), Google Read Along, Microsoft Reading Coach and Cikgu ILMU, as one plain table, from sourced rows only. Baca Kuat's row says it is live now with no sign-in. **Pandai** appears in Planned as a clearly labelled proposal: no contact, no agreement.
 - **"Research behind it"** under the learning system: the seven studies the levels and rules draw on, with links.
 
 - **Landing, Apple style:**

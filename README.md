@@ -55,8 +55,8 @@ English is the source of every interface string. `scripts/translate-ui.mjs` coll
 
 | | Listens to reading | Bahasa Melayu | Tells the parent what to do next |
 | - | - | - | - |
-| Baca Kuat | Yes | Yes | Yes, in 4 languages |
-| [ALIM](https://publisher.uthm.edu.my/periodicals/index.php/mari/article/download/21606/7275/138653) (UTHM student project, 2026) | Yes | Yes | Teacher report |
+| Baca Kuat (live now, no sign-in) | Yes | Yes | Yes, in 4 languages |
+| [ALIM](https://periodical.uthm.edu.my/index.php/mari/article/view/21606) (UTHM Diploma Studies Centre, 2026; an Android app described in a research paper; we found no public app) | Yes | Yes | Teacher report |
 | [Google Read Along](https://support.google.com/readalong/answer/12281788?hl=en) | Yes | No | No |
 | [Microsoft Reading Coach](https://support.microsoft.com/en-us/education/learning-accelerators/reading-coach-language-settings) | Yes | Text can be pasted in | No |
 | [Cikgu ILMU](https://www.ilmu.ai/cikguilmu) (YTL) | No | Yes | Explains homework |

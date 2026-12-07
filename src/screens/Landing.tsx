@@ -259,8 +259,8 @@ const RESEARCH: { what: Two; cite: string; url?: string }[] = [
 ];
 
 const COMPARE: { name: string; note?: Two; listens: Two; malay: Two; parent: Two; url?: string }[] = [
-  { name: "Baca Kuat", listens: { ms: "Ya", en: "Yes" }, malay: { ms: "Ya", en: "Yes" }, parent: { ms: "Ya, dalam 4 bahasa", en: "Yes, in 4 languages" } },
-  { name: "ALIM", note: { ms: "projek pelajar UTHM, 2026", en: "UTHM student project, 2026" }, listens: { ms: "Ya", en: "Yes" }, malay: { ms: "Ya", en: "Yes" }, parent: { ms: "Laporan guru", en: "Teacher report" }, url: "https://publisher.uthm.edu.my/periodicals/index.php/mari/article/download/21606/7275/138653" },
+  { name: "Baca Kuat", note: { ms: "Boleh digunakan sekarang di pautan ini, tanpa log masuk", en: "Live now at this link, no sign-in" }, listens: { ms: "Ya", en: "Yes" }, malay: { ms: "Ya", en: "Yes" }, parent: { ms: "Ya, dalam 4 bahasa", en: "Yes, in 4 languages" } },
+  { name: "ALIM", note: { ms: "Pusat Pengajian Diploma UTHM, 2026: aplikasi Android dalam satu kertas kajian. Kami tidak menemui aplikasi awam.", en: "UTHM Diploma Studies Centre, 2026: an Android app described in a research paper. We found no public app." }, listens: { ms: "Ya", en: "Yes" }, malay: { ms: "Ya", en: "Yes" }, parent: { ms: "Laporan guru", en: "Teacher report" }, url: "https://periodical.uthm.edu.my/index.php/mari/article/view/21606" },
   { name: "Google Read Along", listens: { ms: "Ya", en: "Yes" }, malay: { ms: "Tidak", en: "No" }, parent: { ms: "Tidak", en: "No" }, url: "https://support.google.com/readalong/answer/12281788?hl=en" },
   { name: "Microsoft Reading Coach", listens: { ms: "Ya", en: "Yes" }, malay: { ms: "Teks boleh ditampal", en: "Text can be pasted in" }, parent: { ms: "Tidak", en: "No" }, url: "https://support.microsoft.com/en-us/education/learning-accelerators/reading-coach-language-settings" },
   { name: "Cikgu ILMU", note: { ms: "YTL", en: "YTL" }, listens: { ms: "Tidak", en: "No" }, malay: { ms: "Ya", en: "Yes" }, parent: { ms: "Menerangkan kerja rumah", en: "Explains homework" }, url: "https://www.ilmu.ai/cikguilmu" },
