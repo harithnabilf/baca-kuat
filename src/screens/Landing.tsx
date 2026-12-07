@@ -375,6 +375,22 @@ export function Landing() {
           </div>
         </section>
 
+        {/* Who it is for: one wide tile split in three */}
+        <section className="sec">
+          <div className="inner">
+            <Head strong={{ ms: "Untuk siapa.", en: "Who it is for." }} soft={{ ms: "Keluarga dahulu. Guru dan pelajar Bahasa Melayu juga.", en: "Families first. Teachers and learners of Malay too." }} />
+            <div className="panel split3">
+              {WHO.map((x) => (
+                <div key={x.title.en}>
+                  <span className="ir-art"><Glyph name={x.art} size={44} stroke={1.6} /></span>
+                  <h3 className="tile-title">{L(x.title)}</h3>
+                  <p className="tile-body">{L(x.body)}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
         {/* How it works: four equal steps in reading order; the pictures are framed so they do not look like buttons */}
         <section className="sec">
           <div className="inner">
@@ -561,22 +577,6 @@ export function Landing() {
             <p className="tiny shelf-note" style={{ marginTop: 12 }}>
               {L({ ms: "Daripada halaman setiap produk dan kertas kajian ALIM, Disember 2026. Nama produk lain hanya untuk perbandingan; tiada kaitan dengan Baca Kuat.", en: "From each product's own pages and the ALIM paper, December 2026. Other products are named only to compare; none is connected with Baca Kuat." })}
             </p>
-          </div>
-        </section>
-
-        {/* Who it is for: one wide tile split in three */}
-        <section className="sec">
-          <div className="inner">
-            <Head strong={{ ms: "Untuk siapa.", en: "Who it is for." }} soft={{ ms: "Keluarga dahulu. Guru dan pelajar Bahasa Melayu juga.", en: "Families first. Teachers and learners of Malay too." }} />
-            <div className="panel split3">
-              {WHO.map((x) => (
-                <div key={x.title.en}>
-                  <span className="ir-art"><Glyph name={x.art} size={44} stroke={1.6} /></span>
-                  <h3 className="tile-title">{L(x.title)}</h3>
-                  <p className="tile-body">{L(x.body)}</p>
-                </div>
-              ))}
-            </div>
           </div>
         </section>
 
