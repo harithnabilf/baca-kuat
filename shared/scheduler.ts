@@ -6,6 +6,7 @@ import { rungs, type Item, type Rung, type Unit } from "./curriculum";
 export type Box = 0 | 1 | 2 | 3;
 
 export interface ItemState {
+  /** Derived from the gap (boxOf): used for passing a level and "perkataan yang saya boleh baca". */
   box: Box;
   /** Day the item is next due. */
   due: string;
@@ -13,8 +14,14 @@ export interface ItemState {
   seen: number;
   /** Day it was first read. */
   first?: string;
-  /** Last day it moved up a box (at most one box up per item per day). */
+  /** Last day its gap grew (at most one step per item per day). */
   up?: string;
+  /** Anki-style ease factor: 2.5 to start, never below 1.3. */
+  ease?: number;
+  /** Current gap in days between reviews; 0 until it is first read right. */
+  ivl?: number;
+  /** Times it was missed after it had been read right (Anki's "lapses"). */
+  lapses?: number;
 }
 
 export type Boxes = Record<string, ItemState>;
@@ -23,7 +30,6 @@ export type Boxes = Record<string, ItemState>;
 export type Outcome = "first" | "retry" | "missed";
 
 export const RULES = {
-  intervals: { 0: 1, 1: 1, 2: 3, 3: 7 } as Record<Box, number>,
   maxTries: 2,
   reviewCardSize: 5,
   newCardSize: { letter: 4, syllable: 4, word: 4, sentence: 3, passage: 1 } as Record<Unit, number>,
@@ -45,19 +51,56 @@ export function addDays(day: string, n: number): string {
   return new Date(Date.UTC(y, m - 1, d + n)).toISOString().slice(0, 10);
 }
 
+/**
+ * Spaced repetition in the style of Anki's SM-2 scheduler (owner's request, 8 Dec).
+ * Each item has an ease (start 2.5). Outcomes map to Anki's answer buttons:
+ * - "first" (read right first time) = Good: a new item graduates to 1 day; after that the gap is
+ *   multiplied by the ease (1, then 3, then 8, then 20 days at the starting ease).
+ * - "retry" (right only after help) = Hard: the gap grows by 1.2 and the ease drops by 0.15.
+ * - "missed" (still amber after two tries) = Again: the ease drops by 0.20 and the item comes back tomorrow.
+ *   Unlike Anki's default, the gap is kept (Anki's "new interval" lapse setting at 100%): with no parent
+ *   checking, a listener mistake must never undo progress (LEARNING_SYSTEM 5).
+ * At most one step of growth per item per day, so a level cannot be passed in one sitting.
+ */
+export const ANKI = { startEase: 2.5, minEase: 1.3, hardFactor: 1.2, hardEase: -0.15, againEase: -0.2, graduatingIvl: 1, maxIvl: 60 };
+
+/** The box an interval falls in: 0 not read right yet, 1 a day, 2 a few days (read right on two days), 3 a week or more. */
+export function boxOf(ivl: number): Box {
+  return ivl <= 0 ? 0 : ivl < 3 ? 1 : ivl < 7 ? 2 : 3;
+}
+
+/** Progress saved before the Anki scheduler had boxes only: start from the gap that box stood for. */
+const IVL_FROM_BOX: Record<Box, number> = { 0: 0, 1: 1, 2: 3, 3: 7 };
+
 export function applyOutcome(prev: ItemState | undefined, outcome: Outcome, today: string): ItemState {
-  const box = (prev?.box ?? 0) as Box;
-  let next: Box = box;
+  const ease0 = prev?.ease ?? ANKI.startEase;
+  const ivl0 = prev?.ivl ?? IVL_FROM_BOX[(prev?.box ?? 0) as Box];
+  const grewToday = prev?.up === today;
+  let ease = ease0;
+  let ivl = ivl0;
   let up = prev?.up;
-  if (outcome === "first" && prev?.up !== today) {
-    next = Math.min(3, box + 1) as Box;
-    if (next !== box) up = today;
+  let lapses = prev?.lapses ?? 0;
+  if (outcome === "first") {
+    if (!grewToday) {
+      ivl = ivl0 <= 0 ? ANKI.graduatingIvl : Math.max(ivl0 + 1, Math.round(ivl0 * ease0));
+      up = today;
+    }
+  } else if (outcome === "retry") {
+    ease = Math.max(ANKI.minEase, ease0 + ANKI.hardEase);
+    if (ivl0 > 0 && !grewToday) {
+      const grown = Math.max(ivl0, Math.round(ivl0 * ANKI.hardFactor));
+      if (grown > ivl0) up = today;
+      ivl = grown;
+    }
+  } else {
+    ease = Math.max(ANKI.minEase, ease0 + ANKI.againEase);
+    if (ivl0 > 0) lapses++;
   }
-  // Amber after two tries never moves an item down: with no parent checking, a listener mistake must not
-  // undo progress (LEARNING_SYSTEM 5, changed 8 Dec). The item stays in its box and comes back tomorrow.
-  const due = addDays(today, outcome === "missed" ? 1 : RULES.intervals[next]);
-  const s: ItemState = { box: next, due, seen: (prev?.seen ?? 0) + 1, first: prev?.first ?? today };
+  ivl = Math.min(ivl, ANKI.maxIvl);
+  const due = addDays(today, outcome === "missed" || ivl <= 0 ? 1 : ivl);
+  const s: ItemState = { box: boxOf(ivl), due, seen: (prev?.seen ?? 0) + 1, first: prev?.first ?? today, ease: Math.round(ease * 100) / 100, ivl };
   if (up) s.up = up;
+  if (lapses) s.lapses = lapses;
   return s;
 }
 

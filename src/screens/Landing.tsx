@@ -44,13 +44,6 @@ const LADDER_GROUPS: { units: string[]; title: { ms: string; en: string }; body:
 
 const RULES_TEXT: { title: Two; body: Two }[] = [
   {
-    title: { ms: "Dengar dahulu, kemudian baca", en: "Listen first, then read" },
-    body: {
-      ms: "Untuk huruf dan suku kata, suara memberi contoh, anak menyebutnya semula, kemudian menekan yang didengar. Tekanan itu yang dikira, kerana bunyi tunggal ialah tempat model pertuturan paling kurang tepat. Dari perkataan ke atas, AI mendengar.",
-      en: "On letters and syllables the voice models the sound, the child says it back, then taps the one they heard. The tap is what counts, because single sounds are where speech models are least reliable. From whole words up, the AI listens.",
-    },
-  },
-  {
     title: { ms: "Satu perkataan pada satu masa, tanpa meneka", en: "One word at a time, no guessing" },
     body: {
       ms: "Setiap perkataan dipadankan dengan tepat, atau dengan ejaan yang telah diuji keluar untuk bacaan yang betul (contohnya \"book\" untuk \"buku\"). Tiada padanan longgar, jadi \"buka\" yang dibaca untuk \"buku\" kekal oren.",
@@ -58,17 +51,10 @@ const RULES_TEXT: { title: Two; body: Two }[] = [
     },
   },
   {
-    title: { ms: "Bantuan langkah demi langkah", en: "Help in small steps" },
+    title: { ms: "Ulang kaji berjarak, gaya Anki", en: "Spaced repetition, Anki-style" },
     body: {
-      ms: "Jika perkataan tidak didengar dengan jelas: tunggu, tunjuk suku kata, sebut perlahan, cuba lagi. Selepas dua cubaan, aplikasi terus ke perkataan seterusnya dan perkataan itu kembali esok. Ibu bapa boleh betulkan mana-mana tanda bila-bila masa.",
-      en: "If a word is not heard clearly: wait, show the syllables, say it slowly, try again. After two tries the app moves on by itself and the word comes back tomorrow. A parent can correct any mark at any time.",
-    },
-  },
-  {
-    title: { ms: "Ulang kaji berjarak", en: "Spaced review" },
-    body: {
-      ms: "Perkataan yang betul pada cubaan pertama naik satu kotak dan kembali selepas 1, 3, kemudian 7 hari. Yang belum didengar dengan jelas kekal dalam kotaknya dan kembali esok, jadi kesilapan AI tidak menghapus kemajuan anak. Satu tahap lulus apabila 80% perkataannya kukuh, tidak sekali-kali dalam satu duduk.",
-      en: "A word read right the first time moves up a box and comes back after 1, 3, then 7 days. A word not yet heard clearly stays in its box and comes back tomorrow, so a listening mistake never undoes a child's progress. A level is passed when 80% of its words are secure, never in one sitting.",
+      ms: "Setiap perkataan ada tahap kemudahan. Jika dibaca betul pada kali pertama, jaraknya bertambah: 1 hari, kemudian kira-kira 3, kemudian 8, kemudian lebih lama. Jika betul selepas dibantu, jaraknya bertambah sedikit. Jika belum didengar dengan jelas, ia kembali esok tanpa menghapus kemajuannya, kerana AI kadang-kadang salah dengar. Satu tahap lulus apabila 80% perkataannya dibaca betul pada dua hari yang berbeza.",
+      en: "Each word has an ease. Read right the first time, its gap grows: 1 day, then about 3, then 8, then longer. Right only after help, the gap grows a little. Not heard clearly, it comes back tomorrow without losing its progress, because the listener can mishear. A level is passed when 80% of its words have been read right on two different days.",
     },
   },
   {
@@ -94,13 +80,6 @@ const MODELS: { id: string; body: Two }[] = [
 ];
 
 const PLANNED: { title: Two; body: Two }[] = [
-  {
-    title: { ms: "Bahasa Melayu dahulu", en: "Malay first" },
-    body: {
-      ms: "Senarai kursus Duolingo ada Bahasa Indonesia tetapi tiada Bahasa Melayu (disemak 8 Disember 2026). Baca Kuat bermula dengan Bahasa Melayu, di atas model pertuturan Malaysia, dan boleh menjadi tempat utama keluarga belajar membacanya.",
-      en: "Duolingo's course list has Indonesian but no Malay (checked 8 December 2026). Baca Kuat starts with Malay, on a Malaysian speech model, and could become the place families go to learn to read it.",
-    },
-  },
   {
     title: { ms: "Ketiga-tiga 3M", en: "All three Rs" },
     body: {
@@ -273,16 +252,10 @@ const RESEARCH: { what: Two; cite: string; url?: string }[] = [
 
 const COMPARE: { name: string; note?: Two; listens: Two; malay: Two; parent: Two; url?: string }[] = [
   { name: "Baca Kuat", note: { ms: "Boleh digunakan sekarang di pautan ini, tanpa log masuk", en: "Ready to use now at this link, no sign-in" }, listens: { ms: "Ya", en: "Yes" }, malay: { ms: "Ya", en: "Yes" }, parent: { ms: "Ya, untuk ibu bapa, penjaga, guru dan pelajar Bahasa Melayu", en: "Yes, for parents, carers, teachers and learners of Malay" } },
+  { name: "Duolingo", note: { ms: "Tiada kursus Bahasa Melayu; ada Bahasa Indonesia (disemak 8 Disember 2026)", en: "No Malay course; it has Indonesian (checked 8 December 2026)" }, listens: { ms: "Latihan bertutur", en: "Speaking exercises" }, malay: { ms: "Tidak", en: "No" }, parent: { ms: "Untuk pelajar kursusnya", en: "For learners of its courses" }, url: "https://www.duolingo.com/courses/all" },
   { name: "Google Read Along", listens: { ms: "Ya", en: "Yes" }, malay: { ms: "Tidak", en: "No" }, parent: { ms: "Tidak", en: "No" }, url: "https://support.google.com/readalong/answer/12281788?hl=en" },
   { name: "Microsoft Reading Coach", listens: { ms: "Ya", en: "Yes" }, malay: { ms: "Teks boleh ditampal", en: "Text can be pasted in" }, parent: { ms: "Latihan perkataan", en: "Word practice" }, url: "https://support.microsoft.com/en-us/education/learning-accelerators/reading-coach-language-settings" },
   { name: "Cikgu ILMU", note: { ms: "YTL", en: "YTL" }, listens: { ms: "Tidak", en: "No" }, malay: { ms: "Ya", en: "Yes" }, parent: { ms: "Menerangkan kerja rumah", en: "Explains homework" }, url: "https://www.ilmu.ai/cikguilmu" },
-];
-
-const HELP_ICONS: { art: string; title: Two; body: Two }[] = [
-  { art: "home", title: { ms: "Di rumah", en: "At home" }, body: { ms: "Lima minit sehari, pada telefon yang sudah ada.", en: "Five minutes a day, on the phone you already have." } },
-  { art: "search", title: { ms: "Tiada meneka", en: "No guesswork" }, body: { ms: "Ibu bapa nampak perkataan mana yang perlu diulang.", en: "Parents see which words need another go." } },
-  { art: "chat", title: { ms: "Empat bahasa", en: "Four languages" }, body: { ms: "Ibu bapa yang kurang yakin dengan Bahasa Melayu tetap boleh membantu.", en: "Parents less sure of Malay can still help." } },
-  { art: "school", title: { ms: "Untuk guru", en: "For teachers" }, body: { ms: "Bunyi yang mengelirukan seluruh kelas, melalui kod kelas.", en: "The sounds that confuse a whole class, through a class code." } },
 ];
 
 const WHO: { art: string; title: Two; body: Two }[] = [
@@ -292,9 +265,6 @@ const WHO: { art: string; title: Two; body: Two }[] = [
 ];
 
 const WORKS: { art: string; tone: string; text: Two }[] = [
-  { art: "wave", tone: "blue", text: { ms: "Huruf dan suku kata: dengar, sebut dan tekan", en: "Letters and syllables: listen, say and tap" } },
-  { art: "book", tone: "orange", text: { ms: "Perkataan, ayat dan petikan: AI ILMU mendengar", en: "Words, sentences and passages: the ILMU AI listens" } },
-  { art: "note", tone: "yellow", text: { ms: "Nota ibu bapa dalam Bahasa Melayu, Inggeris, Cina dan Tamil, dibacakan", en: "Parent note in Bahasa Melayu, English, Chinese and Tamil, read aloud" } },
   { art: "levels", tone: "green", text: { ms: "14 tahap, semakan 2 minit dan ulang kaji berjarak", en: "14 levels, a 2-minute check and spaced review" } },
   { art: "star", tone: "pink", text: { ms: "Bintang, album pelekat dan hari berturut", en: "Stars, sticker album and day streak" } },
   { art: "school", tone: "indigo", text: { ms: "Kod kelas dan paparan guru, dengan kelas contoh", en: "Class code and teacher view, with a demo class" } },
@@ -322,9 +292,8 @@ export function Landing() {
   useStore((s) => s.settings.ui);
   const en = uiLang() === "en";
   const cards = rungs.reduce((n, r) => n + r.items.length, 0);
-  const [malayFirst, ...otherPlans] = PLANNED;
-  const partners = otherPlans.find((p) => p.title.en.startsWith("Rewards"));
-  const restPlans = otherPlans.filter((p) => p !== partners);
+  const partners = PLANNED.find((p) => p.title.en.startsWith("Rewards"));
+  const restPlans = PLANNED.filter((p) => p !== partners);
   return (
     <div className="shell land">
       <TopBar title={<span className="brand">Baca Kuat</span>} end={<LangToggle />} />
@@ -616,35 +585,11 @@ export function Landing() {
           </div>
         </section>
 
-        {/* How it helps: a centred icon row */}
-        <section className="sec">
-          <div className="inner">
-            <Head center strong={{ ms: "Bagaimana ia membantu.", en: "How it helps." }} soft={{ ms: "Latihan kecil, setiap hari, dengan maklum balas yang jelas.", en: "Small practice, every day, with clear feedback." }} />
-            <div className="icon-row">
-              {HELP_ICONS.map((x) => (
-                <div key={x.title.en}>
-                  <span className="ir-art"><Glyph name={x.art} size={48} stroke={1.6} /></span>
-                  <h3>{L(x.title)}</h3>
-                  <p>{L(x.body)}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* Planned: a big statement tile, the partners tile, then the rest */}
+        {/* Planned: the partners tile with placeholder rewards, then the other ideas */}
         <section className="sec">
           <div className="inner">
             <Head strong={{ ms: "Dirancang.", en: "Planned." }} soft={{ ms: "Ke mana Baca Kuat boleh pergi. Idea sahaja; tiada satu pun di bawah dibina lagi.", en: "Where Baca Kuat could go. Ideas only; none of this is built yet." }} />
-            <div className="bento">
-              <Tile cls="span-2 feature" eyebrow={L(malayFirst.title)} title={L({ ms: "Tiada Bahasa Melayu di Duolingo.", en: "There is no Malay on Duolingo." })} body={L(malayFirst.body)}>
-                <div className="bm-art" aria-hidden="true">
-                  <span className="bm-label">Duolingo</span>
-                  <span className="bm-row off">Bahasa Indonesia</span>
-                  <span className="bm-label">Baca Kuat</span>
-                  <span className="bm-row on">Bahasa Melayu</span>
-                </div>
-              </Tile>
+            <div className="plan-feature">
               {partners && (
                 <Tile eyebrow={L({ ms: "Dirancang", en: "Planned" })} title={L(partners.title)} body={L(partners.body)}>
                   <div className="vouchers" aria-label={tr("Placeholder rewards", "Contoh ganjaran")}>

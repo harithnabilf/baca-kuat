@@ -387,7 +387,7 @@ input.text:focus, select.text:focus { outline: none; border-color: var(--accent)
 .panel .cost .bs-value { font-size: 48px; }
 .rule-grid { display: grid; grid-template-columns: 1fr; gap: 28px 40px; margin-top: 40px; }
 @media (min-width: 640px) { .rule-grid { grid-template-columns: repeat(2, 1fr); } }
-@media (min-width: 1000px) { .rule-grid { grid-template-columns: repeat(3, 1fr); } }
+
 .rule-grid h3 { margin: 0 0 6px; font-size: 19px; font-weight: 600; }
 .rule-grid p { margin: 0; font-size: 15px; line-height: 1.5; color: var(--text-2); }
 .plan-list { display: grid; grid-template-columns: 1fr; gap: 28px 40px; margin-top: 40px; }
@@ -518,3 +518,5 @@ input.text:focus, select.text:focus { outline: none; border-color: var(--accent)
   .topbar .side.end .icon-btn { width: 36px; height: 36px; flex: none; }
 }
 @media (max-width: 370px) { .topbar .title { font-size: 15px; } .lang-btn { font-size: 12px; } .topbar .side.end .icon-btn { width: 32px; } }
+.plan-feature .vouchers { grid-template-columns: repeat(2, 1fr); }
+@media (min-width: 720px) { .plan-feature .vouchers { grid-template-columns: repeat(4, 1fr); } }

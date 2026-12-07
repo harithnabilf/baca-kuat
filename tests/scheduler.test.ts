@@ -4,18 +4,37 @@ import { type Boxes, addDays, applyOutcome, isDue, neededToPass, placementNext, 
 
 const D = "2026-12-08";
 
-describe("boxes", () => {
-  it("right first time moves up one box, back after 1/3/7 days", () => {
+describe("boxes (Anki-style gaps)", () => {
+  it("right first time: gaps of 1, 3, 8, then 20 days at the starting ease; boxes 1, 2, 3", () => {
     const a = applyOutcome(undefined, "first", D);
-    expect(a.box).toBe(1);
-    expect(a.due).toBe(addDays(D, 1));
+    expect([a.box, a.ivl, a.due]).toEqual([1, 1, addDays(D, 1)]);
     const b = applyOutcome(a, "first", addDays(D, 1));
-    expect(b.box).toBe(2);
-    expect(b.due).toBe(addDays(D, 4));
+    expect([b.box, b.ivl, b.due]).toEqual([2, 3, addDays(D, 4)]);
     const c = applyOutcome(b, "first", addDays(D, 4));
-    expect(c.box).toBe(3);
-    expect(c.due).toBe(addDays(D, 11));
-    expect(applyOutcome(c, "first", addDays(D, 11)).box).toBe(3);
+    expect([c.box, c.ivl, c.due]).toEqual([3, 8, addDays(D, 12)]);
+    const d = applyOutcome(c, "first", addDays(D, 12));
+    expect([d.box, d.ivl]).toEqual([3, 20]);
+    expect(d.ease).toBe(2.5);
+  });
+  it("right only after help (Hard): gap grows by 1.2 and the ease drops", () => {
+    const s = applyOutcome({ box: 3, due: D, seen: 4, ease: 2.5, ivl: 10 }, "retry", D);
+    expect(s.ivl).toBe(12);
+    expect(s.ease).toBe(2.35);
+  });
+  it("missed (Again): ease drops, never below 1.3, gap kept, back tomorrow, counted as a lapse", () => {
+    const s = applyOutcome({ box: 2, due: D, seen: 3, ease: 2.5, ivl: 5 }, "missed", D);
+    expect([s.ivl, s.box, s.due, s.ease, s.lapses]).toEqual([5, 2, addDays(D, 1), 2.3, 1]);
+    let low = { box: 2 as const, due: D, seen: 3, ease: 1.35, ivl: 5 };
+    expect(applyOutcome(low, "missed", D).ease).toBe(1.3);
+    // A lower ease means slower growth afterwards.
+    expect(applyOutcome(s, "first", addDays(D, 1)).ivl).toBe(12); // 5 x 2.3 = 11.5, rounded
+  });
+  it("progress saved before the Anki scheduler (boxes only) carries on", () => {
+    const s = applyOutcome({ box: 2, due: D, seen: 2 }, "first", D);
+    expect([s.ivl, s.box]).toEqual([8, 3]); // box 2 stood for a 3-day gap: 3 x 2.5 = 7.5, rounded
+  });
+  it("gaps are capped at 60 days", () => {
+    expect(applyOutcome({ box: 3, due: D, seen: 9, ease: 2.5, ivl: 50 }, "first", D).ivl).toBe(60);
   });
   it("at most one box up per item per day", () => {
     const a = applyOutcome(undefined, "first", D);
