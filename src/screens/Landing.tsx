@@ -52,7 +52,7 @@ export function Landing() {
                   </span>
                 ))}
               </div>
-              <p className="small muted">{L({ ms: "Hijau: didengar betul. Oren: cuba lagi.", en: "Green: heard right. Orange: try again." })}</p>
+              <p className="small muted">{L({ ms: "Hijau: AI dengar dengan jelas. Oren: AI tidak dengar dengan jelas, cuba lagi. Ibu bapa yang memutuskan.", en: "Green: the AI heard it clearly. Orange: the AI did not hear it clearly, so try again. The parent decides." })}</p>
             </div>
           </div>
         </section>

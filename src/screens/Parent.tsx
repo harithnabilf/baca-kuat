@@ -1,4 +1,410 @@
-import { TopBar } from "../ui";
+// Parent area, behind a press-and-hold gate. Calm lists, plain sentences, no charts.
+import { useState } from "react";
+import { findConfusion, loc, rungs } from "../../shared/curriculum";
+import { withName } from "../../shared/line";
+import { canReadCount } from "../../shared/scheduler";
+import { t, uiLang } from "../i18n";
+import {
+  VOUCHERS,
+  avatarEmoji,
+  daysThisWeek,
+  rungIdxOf,
+  setState,
+  streak,
+  testDateActive,
+  today,
+  updateProfile,
+  useStore,
+  weekDays,
+  weekNumber,
+  weekStart,
+  wipeAll,
+  type Profile,
+} from "../store";
+import { Footer, HoldButton, Icon, Link, Seg, Toggle, TopBar, navigate } from "../ui";
+
+const GATE_KEY = "bk:parent-ok";
+
+function gateOpen(): boolean {
+  const v = Number(sessionStorage.getItem(GATE_KEY) ?? "0");
+  return Date.now() - v < 15 * 60_000;
+}
+
 export function ParentArea() {
-  return (<div className="shell"><TopBar back="/app" title="Ibu bapa" /><main className="main"><p className="muted">Sedang dibina.</p></main></div>);
+  const [open, setOpen] = useState(gateOpen());
+  useStore((s) => s.settings.ui);
+  if (!open) {
+    return (
+      <div className="shell">
+        <TopBar back="/app" title={t("parentArea")} />
+        <main className="main">
+          <div className="gate">
+            <h1 className="headline">{t("parentArea")}</h1>
+            <HoldButton
+              label={t("holdToEnter")}
+              onDone={() => {
+                sessionStorage.setItem(GATE_KEY, String(Date.now()));
+                setOpen(true);
+              }}
+            />
+            <p className="muted">{t("holdToEnter")}</p>
+          </div>
+        </main>
+      </div>
+    );
+  }
+  return <ParentHome />;
+}
+
+const DAY_LETTERS: Record<string, string[]> = {
+  ms: ["Isn", "Sel", "Rab", "Kha", "Jum", "Sab", "Ahd"],
+  en: ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"],
+};
+
+function ParentHome() {
+  const profiles = useStore((s) => s.profiles);
+  const settings = useStore((s) => s.settings);
+  const lang = uiLang();
+  const day = today();
+  const testDate = testDateActive();
+
+  // Family rewards: days in this week when any child finished a session.
+  const familyDays = [...new Set(profiles.flatMap((p) => p.days))];
+  const weekCount = daysThisWeek(familyDays, day);
+  const unlocked = weekCount >= 5;
+  const voucher = VOUCHERS[weekNumber(day) % VOUCHERS.length];
+  const pastWeeks = [...new Set(familyDays.map((d) => weekStart(d)))]
+    .filter((w) => w !== weekStart(day) && daysThisWeek(familyDays, w) >= 5)
+    .sort()
+    .reverse();
+
+  return (
+    <div className="shell">
+      <TopBar back="/app" title={t("parentArea")} />
+      <main className="main stack-lg">
+        {testDate && (
+          <p className="pill" style={{ alignSelf: "flex-start" }}>
+            {lang === "en" ? "Test date" : "Tarikh ujian"}: {testDate} · <a href="?today=clear">{lang === "en" ? "clear" : "padam"}</a>
+          </p>
+        )}
+
+        {profiles.length === 0 && (
+          <div className="card stack">
+            <p>{t("noSessions")}</p>
+            <Link to="/app/baru" className="btn">{t("addChild")}</Link>
+          </div>
+        )}
+
+        {profiles.map((p) => (
+          <ChildCard key={p.id} p={p} />
+        ))}
+
+        {profiles.length > 0 && profiles.length < 4 && (
+          <Link to="/app/baru" className="btn secondary" >＋ {t("addChild")}</Link>
+        )}
+
+        <section className="stack">
+          <h2 className="title">{t("rewards")}</h2>
+          <p className="muted body-text">{t("vouchersIntro")}</p>
+          <div className="card stack">
+            <div className="row between">
+              <span style={{ fontWeight: 600 }}>{t("thisWeek")}</span>
+              <span className="pill">{Math.min(weekCount, 5)} / 5 {t("daysThisWeek")}</span>
+            </div>
+            <div className={`voucher ${unlocked ? "unlocked" : ""}`}>
+              <span className="v-emoji" aria-hidden="true">{unlocked ? voucher.emoji : "🔒"}</span>
+              <span className="stack grow" style={{ gap: 4 }}>
+                <span className="tag-planned" style={{ alignSelf: "flex-start" }}>Contoh</span>
+                <span style={{ fontWeight: 600 }}>{lang === "en" ? voucher.en : voucher.ms}</span>
+                <span className="small muted">
+                  {unlocked ? `${t("unlocked")} · ${lang === "en" ? "made-up example, not a real offer" : "contoh rekaan, bukan tawaran sebenar"}` : `${5 - weekCount} ${t("daysToGo")}`}
+                </span>
+              </span>
+            </div>
+            {pastWeeks.length > 0 && (
+              <p className="small muted">
+                {lang === "en" ? "Earlier weeks unlocked" : "Minggu lepas yang dibuka"}: {pastWeeks.length}
+              </p>
+            )}
+          </div>
+          <p className="small muted body-text">{t("vouchersIdea")}</p>
+        </section>
+
+        <section className="stack">
+          <h2 className="title">{t("settings")}</h2>
+          <div className="list">
+            <div className="list-row" style={{ flexWrap: "wrap", cursor: "default" }}>
+              <span className="grow">{t("theme")}</span>
+              <Seg
+                label={t("theme")}
+                value={settings.theme}
+                options={[
+                  { v: "system", label: t("themeSystem") },
+                  { v: "light", label: t("themeLight") },
+                  { v: "dark", label: t("themeDark") },
+                ]}
+                onChange={(v) => setState((s) => void (s.settings.theme = v))}
+              />
+            </div>
+            <div className="list-row" style={{ cursor: "default" }}>
+              <span className="grow">{t("uiLanguage")}</span>
+              <Seg
+                label={t("uiLanguage")}
+                value={settings.ui}
+                options={[
+                  { v: "ms", label: "BM" },
+                  { v: "en", label: "English" },
+                ]}
+                onChange={(v) => setState((s) => void (s.settings.ui = v))}
+              />
+            </div>
+            <div className="list-row" style={{ flexWrap: "wrap", cursor: "default" }}>
+              <span className="grow">{t("lineLanguage")}</span>
+              <Seg
+                label={t("lineLanguage")}
+                value={settings.lineLang}
+                options={[
+                  { v: "ms", label: "BM" },
+                  { v: "en", label: "EN" },
+                  { v: "zh", label: "中文" },
+                  { v: "ta", label: "தமிழ்" },
+                ]}
+                onChange={(v) => setState((s) => void (s.settings.lineLang = v))}
+              />
+            </div>
+            <div className="list-row" style={{ cursor: "default" }}>
+              <span className="grow stack" style={{ gap: 2 }}>
+                <span>{t("learningMalay")}</span>
+                <span className="small muted">{t("learningMalayHint")}</span>
+              </span>
+              <Toggle label={t("learningMalay")} checked={settings.learningMalay} onChange={(v) => setState((s) => void (s.settings.learningMalay = v))} />
+            </div>
+          </div>
+          {settings.learningMalay && (
+            <p className="small muted">{lang === "en" ? "In this mode there are no stickers; stars and the ladder stay." : "Dalam mod ini tiada pelekat; bintang dan anak tangga kekal."}</p>
+          )}
+        </section>
+
+        <section className="stack">
+          <button
+            className="btn plain"
+            style={{ color: "var(--try)" }}
+            onClick={async () => {
+              if (!window.confirm(t("deleteConfirm"))) return;
+              await Promise.all(
+                profiles
+                  .filter((p) => p.classCode)
+                  .map((p) =>
+                    fetch(`/api/class/${encodeURIComponent(p.classCode!)}/progress`, {
+                      method: "POST",
+                      headers: { "content-type": "application/json" },
+                      body: JSON.stringify({ childId: p.id, delete: true }),
+                    }).catch(() => {}),
+                  ),
+              );
+              wipeAll();
+              sessionStorage.removeItem(GATE_KEY);
+              navigate("/", true);
+            }}
+          >
+            {t("deleteAll")}
+          </button>
+          <p className="tiny">{lang === "en" ? "No audio is ever stored. This removes nicknames, progress and class records." : "Tiada rakaman suara pernah disimpan. Ini memadam nama panggilan, kemajuan dan rekod kelas."}</p>
+        </section>
+      </main>
+      <Footer />
+    </div>
+  );
+}
+
+function ChildCard({ p }: { p: Profile }) {
+  const lang = uiLang();
+  const day = today();
+  const week = weekDays(day);
+  const st = streak(p.days, day);
+  const cur = rungIdxOf(p);
+  const rung = rungs[cur];
+  const weekMinutes = p.sessions.filter((s) => week.includes(s.day)).reduce((n, s) => n + s.minutes, 0);
+  const recent = p.sessions.slice(-7);
+  const conf: Record<string, number> = {};
+  for (const s of recent) if (s.confusion) conf[s.confusion] = (conf[s.confusion] ?? 0) + 1;
+  const topId = Object.entries(conf).sort((a, b) => b[1] - a[1])[0]?.[0];
+  const top = topId ? findConfusion(topId) : undefined;
+  const marked = !!p.parentMarked?.[rung.id];
+  const [code, setCode] = useState("");
+  const [msg, setMsg] = useState("");
+
+  const join = async () => {
+    const c = code.trim().toUpperCase().replace(/[^A-Z0-9]/g, "");
+    if (c.length !== 6) {
+      setMsg(lang === "en" ? "The code has 6 characters." : "Kod ada 6 aksara.");
+      return;
+    }
+    try {
+      const r = await fetch(`/api/class/${c}`);
+      if (!r.ok) {
+        setMsg(lang === "en" ? "No class with that code." : "Tiada kelas dengan kod itu.");
+        return;
+      }
+      const j = (await r.json()) as { name?: string };
+      updateProfile(p.id, (x) => {
+        x.classCode = c;
+        x.className = j.name;
+      });
+      await fetch(`/api/class/${c}/progress`, {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({
+          childId: p.id,
+          nick: p.nick,
+          avatar: p.avatar,
+          rung: p.rungId,
+          minutes: p.minutes,
+          sessions: p.sessions.length,
+          mastered: canReadCount(p.boxes),
+          confusions: p.confusions,
+          lastDay: p.days[p.days.length - 1] ?? "",
+        }),
+      });
+      setMsg("");
+      setCode("");
+    } catch {
+      setMsg(t("networkError"));
+    }
+  };
+
+  const leave = async () => {
+    if (!p.classCode) return;
+    await fetch(`/api/class/${encodeURIComponent(p.classCode)}/progress`, {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ childId: p.id, delete: true }),
+    }).catch(() => {});
+    updateProfile(p.id, (x) => {
+      delete x.classCode;
+      delete x.className;
+    });
+  };
+
+  return (
+    <section className="card stack" aria-label={p.nick}>
+      <div className="row">
+        <span className="avatar">{avatarEmoji(p.avatar)}</span>
+        <div className="grow stack" style={{ gap: 2 }}>
+          <span className="title">{p.nick}</span>
+          <span className="small muted">
+            🔥 {st.count} {t("streakDays")} · {weekMinutes} {t("minutes")} · {lang === "en" ? "words I can read" : "perkataan boleh dibaca"}: {canReadCount(p.boxes)}
+          </span>
+        </div>
+        <button className="btn ghost" onClick={() => navigate(`/app/c/${p.id}`)} aria-label={`${t("readNow")} ${p.nick}`}>
+          {t("read")}
+        </button>
+      </div>
+
+      <div className="week" aria-label={t("thisWeek")}>
+        {week.map((d, i) => {
+          const on = p.days.includes(d);
+          const rest = st.restDays.includes(d);
+          return (
+            <span key={d} className={`d ${d === day ? "today" : ""}`}>
+              <i className={on ? "on" : rest ? "rest" : ""} aria-label={on ? "✓" : rest ? t("restDay") : ""}>{on ? "✓" : ""}</i>
+              {(DAY_LETTERS[lang] ?? DAY_LETTERS.ms)[i]}
+            </span>
+          );
+        })}
+      </div>
+      <p className="tiny">{t("streakNote")}</p>
+
+      <div className="list" style={{ background: "var(--bg)" }}>
+        <div className="list-row" style={{ cursor: "default" }}>
+          <span className="grow stack" style={{ gap: 2 }}>
+            <span className="small muted">{t("rungNow")}</span>
+            <span style={{ fontWeight: 600 }}>{cur + 1}. {loc(rung.name, lang)}</span>
+          </span>
+          <button className="icon-btn filled" aria-label={t("moveDown")} disabled={cur === 0} onClick={() => updateProfile(p.id, (x) => void (x.rungId = rungs[Math.max(0, cur - 1)].id))}>
+            −
+          </button>
+          <button className="icon-btn filled" aria-label={t("moveUp")} disabled={cur === rungs.length - 1} onClick={() => updateProfile(p.id, (x) => void (x.rungId = rungs[Math.min(rungs.length - 1, cur + 1)].id))}>
+            ＋
+          </button>
+        </div>
+        {rung.mode === "listen" && (
+          <div className="list-row" style={{ cursor: "default" }}>
+            <span className="grow stack" style={{ gap: 2 }}>
+              <span>{lang === "en" ? "Let the parent mark this rung" : "Biar ibu bapa yang tanda anak tangga ini"}</span>
+              <span className="small muted">{lang === "en" ? "The AI does not listen; you tap right or try again." : "AI tidak mendengar; anda tekan betul atau cuba lagi."}</span>
+            </span>
+            <Toggle
+              label="parent marks"
+              checked={marked}
+              onChange={(v) => updateProfile(p.id, (x) => void (x.parentMarked = { ...(x.parentMarked ?? {}), [rung.id]: v }))}
+            />
+          </div>
+        )}
+        {top && (
+          <div className="list-row" style={{ cursor: "default" }}>
+            <span className="grow stack" style={{ gap: 2 }}>
+              <span className="small muted">{t("topConfusion")}</span>
+              <span style={{ fontWeight: 600 }}>{loc(top.label, lang)}</span>
+              {top.tip && <span className="small">{loc(top.tip, lang)}</span>}
+            </span>
+          </div>
+        )}
+        {p.lastLine && (
+          <div className="list-row" style={{ cursor: "default" }}>
+            <span className="grow stack" style={{ gap: 2 }}>
+              <span className="small muted">{t("lastLine")} · {p.lastLine.day}</span>
+              <span lang={p.lastLine.lang}>{withName(p.lastLine.text, p.nick)}</span>
+            </span>
+          </div>
+        )}
+      </div>
+
+      <div className="stack" style={{ gap: 8 }}>
+        <span style={{ fontWeight: 600, fontSize: 15 }}>{t("classCode")}</span>
+        {p.classCode ? (
+          <div className="row wrap">
+            <span className="pill">{t("joined")}: {p.className ?? ""} · {p.classCode}</span>
+            <button className="btn ghost" onClick={() => void leave()}>{t("leave")}</button>
+          </div>
+        ) : (
+          <>
+            <div className="row">
+              <input
+                className="text grow"
+                style={{ minWidth: 0, textTransform: "uppercase", letterSpacing: "0.12em" }}
+                value={code}
+                maxLength={6}
+                placeholder="ABC234"
+                aria-label={t("classCode")}
+                autoCapitalize="characters"
+                autoComplete="off"
+                onChange={(e) => setCode(e.target.value)}
+              />
+              <button className="btn" onClick={() => void join()}>{t("join")}</button>
+            </div>
+            <span className="tiny">{t("classCodeHint")}</span>
+          </>
+        )}
+        {msg && <span className="small" style={{ color: "var(--try)" }}>{msg}</span>}
+      </div>
+
+      <button
+        className="btn ghost"
+        style={{ alignSelf: "flex-start", color: "var(--text-2)" }}
+        onClick={() => {
+          if (!window.confirm(`${t("removeProfile")}: ${p.nick}?`)) return;
+          if (p.classCode)
+            void fetch(`/api/class/${encodeURIComponent(p.classCode)}/progress`, {
+              method: "POST",
+              headers: { "content-type": "application/json" },
+              body: JSON.stringify({ childId: p.id, delete: true }),
+            }).catch(() => {});
+          setState((s) => void (s.profiles = s.profiles.filter((x) => x.id !== p.id)));
+        }}
+      >
+        <span style={{ width: 18, height: 18, display: "inline-flex" }}><Icon.close /></span> {t("removeProfile")}
+      </button>
+    </section>
+  );
 }
