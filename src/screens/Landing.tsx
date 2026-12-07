@@ -123,6 +123,13 @@ const PLANNED: { title: Two; body: Two }[] = [
     },
   },
   {
+    title: { ms: "Membina di atas kajian ALIM", en: "Building on ALIM's research" },
+    body: {
+      ms: "Cadangan: ALIM, projek 2026 di UTHM, menguji aplikasi membaca Bahasa Melayu yang mendengar bersama kanak-kanak prasekolah dan guru, dan melaporkan sambutan yang baik. Baca Kuat boleh belajar daripada dapatan mereka dan berkongsi data latihan tanpa nama untuk kajian bersama. Ini hanya cadangan: belum ada hubungan dengan pasukan ALIM.",
+      en: "Proposal: ALIM, a 2026 project at UTHM, tested a Malay reading app that listens with preschool children and teachers, and reports a strong welcome. Baca Kuat could learn from their findings and share anonymised practice data for joint research. This is a proposal only: there has been no contact with the ALIM team.",
+    },
+  },
+  {
     title: { ms: "Bersama platform pembelajaran Malaysia", en: "With Malaysian learning platforms" },
     body: {
       ms: "Cadangan: bekerjasama dengan platform seperti Pandai, yang melayani murid berumur 7 hingga 17 tahun. Baca Kuat merangkumi tahun-tahun anak masih belajar membaca, jadi satu pautan boleh membawa anak dari latihan membaca ke mata pelajaran sekolah. Ini hanya cadangan: belum ada hubungan atau perjanjian dengan Pandai.",
@@ -223,6 +230,11 @@ function Mock({ children }: { children: React.ReactNode }) {
 
 const RESEARCH: { what: Two; cite: string; url?: string }[] = [
   {
+    what: { ms: "Kanak-kanak dan guru menyambut baik aplikasi membaca Bahasa Melayu yang mendengar", en: "Children and teachers welcome a Malay reading app that listens" },
+    cite: "ALIM (AI Literasi Interaktif Bahasa Melayu), UTHM, 2026: 90.0% of children and 93.3% of teachers agreed it helped reading (abstract)",
+    url: "https://periodical.uthm.edu.my/index.php/mari/article/view/21606",
+  },
+  {
     what: { ms: "Membaca Bahasa Melayu bermula dengan suku kata", en: "Reading Malay starts from syllables" },
     cite: "Lee, Low, Lee et al., An Early Reading Assessment Battery for Multilingual Learners in Malaysia, Frontiers in Psychology, 2020",
     url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC7365852",
@@ -261,7 +273,6 @@ const RESEARCH: { what: Two; cite: string; url?: string }[] = [
 
 const COMPARE: { name: string; note?: Two; listens: Two; malay: Two; parent: Two; url?: string }[] = [
   { name: "Baca Kuat", note: { ms: "Boleh digunakan sekarang di pautan ini, tanpa log masuk", en: "Live now at this link, no sign-in" }, listens: { ms: "Ya", en: "Yes" }, malay: { ms: "Ya", en: "Yes" }, parent: { ms: "Ya, dalam 4 bahasa", en: "Yes, in 4 languages" } },
-  { name: "ALIM", note: { ms: "Pusat Pengajian Diploma UTHM, 2026: aplikasi Android dalam satu kertas kajian. Kami tidak menemui aplikasi awam.", en: "UTHM Diploma Studies Centre, 2026: an Android app described in a research paper. We found no public app." }, listens: { ms: "Ya", en: "Yes" }, malay: { ms: "Ya", en: "Yes" }, parent: { ms: "Laporan guru", en: "Teacher report" }, url: "https://periodical.uthm.edu.my/index.php/mari/article/view/21606" },
   { name: "Google Read Along", listens: { ms: "Ya", en: "Yes" }, malay: { ms: "Tidak", en: "No" }, parent: { ms: "Tidak", en: "No" }, url: "https://support.google.com/readalong/answer/12281788?hl=en" },
   { name: "Microsoft Reading Coach", listens: { ms: "Ya", en: "Yes" }, malay: { ms: "Teks boleh ditampal", en: "Text can be pasted in" }, parent: { ms: "Tidak", en: "No" }, url: "https://support.microsoft.com/en-us/education/learning-accelerators/reading-coach-language-settings" },
   { name: "Cikgu ILMU", note: { ms: "YTL", en: "YTL" }, listens: { ms: "Tidak", en: "No" }, malay: { ms: "Ya", en: "Yes" }, parent: { ms: "Menerangkan kerja rumah", en: "Explains homework" }, url: "https://www.ilmu.ai/cikguilmu" },
@@ -518,7 +529,7 @@ export function Landing() {
         {/* How it compares: one plain table, sourced rows only */}
         <section className="sec">
           <div className="inner">
-            <Head strong={{ ms: "Bagaimana ia berbeza.", en: "How it compares." }} soft={{ ms: "Ada aplikasi yang mendengar, ada yang berbahasa Melayu. Baca Kuat melakukan kedua-duanya, dan memberitahu ibu bapa apa yang perlu dilatih esok.", en: "Some apps listen, some speak Malay. Baca Kuat does both, and tells the parent what to practise tomorrow." }} />
+            <Head strong={{ ms: "Bagaimana ia berbeza.", en: "How it compares." }} soft={{ ms: "Ada aplikasi yang mendengar, ada yang berbahasa Melayu. Baca Kuat melakukan kedua-duanya, dan memberitahu ibu bapa apa yang perlu dilatih esok.", en: "Some apps listen, some speak Malay. Baca Kuat does both, is live today, and tells the parent what to practise tomorrow." }} />
             <div className="panel compare-wrap">
               <table className="compare">
                 <thead>
@@ -549,7 +560,7 @@ export function Landing() {
               </table>
             </div>
             <p className="tiny shelf-note" style={{ marginTop: 12 }}>
-              {L({ ms: "Daripada halaman setiap produk dan kertas kajian ALIM, Disember 2026. Nama produk lain hanya untuk perbandingan; tiada kaitan dengan Baca Kuat.", en: "From each product's own pages and the ALIM paper, December 2026. Other products are named only to compare; none is connected with Baca Kuat." })}
+              {L({ ms: "Daripada halaman setiap produk, Disember 2026. Nama produk lain hanya untuk perbandingan; tiada kaitan dengan Baca Kuat.", en: "From each product's own pages, December 2026. Other products are named only to compare; none is connected with Baca Kuat." })}
             </p>
           </div>
         </section>
