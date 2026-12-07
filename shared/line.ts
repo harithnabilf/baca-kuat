@@ -100,7 +100,7 @@ export function templateLine(input: LineInput): string {
       parts.push(items.length ? `Latih ${list}.` : "Esok, baca satu kad lagi bersama-sama.");
       if (tip) parts.push(tip);
   }
-  return parts.join(" ");
+  return parts.join(lang === "zh" ? "" : " ");
 }
 
 export const MAX_LINE = 450;

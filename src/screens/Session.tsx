@@ -212,6 +212,12 @@ function ItemPlayer({
     if (alive.current) setHi(null);
   };
 
+  // The child asked to hear it: on reading rungs that is help, so it no longer counts as right on the first try.
+  const hearHelp = (w?: number) => {
+    if (mode !== "echo") firstTryRef.current = false;
+    void playSlow(w);
+  };
+
   // Echo: the voice speaks first ("Dengar dulu"), then the parent marks.
   useEffect(() => {
     if (step !== "intro") return;
@@ -381,7 +387,7 @@ function ItemPlayer({
   const flip = (w: number) => {
     if (step !== "askParent" && step !== "result") {
       // Before or during reading, a tap on a word plays it slowly.
-      if (step === "ready" || step === "again" || step === "mark") void playSlow(isSentence ? w : undefined);
+      if (step === "ready" || step === "again" || step === "mark") hearHelp(isSentence ? w : undefined);
       return;
     }
     const m = [...marks];
@@ -484,7 +490,7 @@ function ItemPlayer({
           </button>
           <p className="muted" style={{ fontWeight: 600 }}>{caption}</p>
           {step !== "rec" && (
-            <button className="btn ghost" onClick={() => void playSlow(isSentence ? undefined : 0)}>
+            <button className="btn ghost" onClick={() => hearHelp(isSentence ? undefined : 0)}>
               <span style={{ width: 22, height: 22, display: "inline-flex" }}><Icon.turtle /></span> {t("listenSlow")}
             </button>
           )}
@@ -508,7 +514,7 @@ function ItemPlayer({
               <span style={{ width: 22, height: 22, display: "inline-flex" }}><Icon.loop /></span> {t("tryAgain")}
             </button>
           </div>
-          <button className="btn ghost" onClick={() => void playSlow(isSentence ? undefined : 0)}>
+          <button className="btn ghost" onClick={() => hearHelp(isSentence ? undefined : 0)}>
             <span style={{ width: 22, height: 22, display: "inline-flex" }}><Icon.speaker /></span> {t("listen")}
           </button>
         </div>
