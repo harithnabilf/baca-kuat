@@ -8,6 +8,8 @@
 
 Built by Claude Opus from the planning session's brief (`spec/NEXT_BUILD.md`, now committed). **All seven slices (0 to 6) and your two cuts are live**, each shipped on its own with typecheck, tests (89 at the end) and build passing at its commit, pushed, deployed and looked at on the live site at phone size. Nothing was skipped: the story and the path were started at about 4.00am and 4.10am, well before their 8.30am and 9.30am gates. In order below.
 
+**At 8am: the drill in [`DRILL.md`](DRILL.md)** (about 30 minutes, with a table to fill in: letters, words, hard sounds, sentences, the story, stress tests, each with a test-date link). Send me the ⚠️ and ❌ rows with their "Didengar" text by about 10:00, so fixes can ship before 11:00.
+
 **What nobody has checked, so please do (5 minutes):**
 1. **Say "ayam" on Huruf vokal** (the say screen, "Sebut: ayam"). That is the only real-voice test of slice 0 there is. Also say a wrong word: it should go orange, say "Cuba lagi", play "ayam" and give one more try.
 2. **Listen to a few key words** on Huruf vokal and Suku kata terbuka ("ayam", "emak", "baju"). Every letter screen now plays the key word alone; nobody has listened to all 42 clips.
@@ -253,7 +255,7 @@ End on the live link.
 >
 > **Limits, plainly:** no child has used it yet; the listener mishears, more so on single words; it cannot promise that a child will learn to read.
 >
-> Real user: _(fill in: who tried it, how many sessions, one sentence from them)_
+> Real user: _(fill in from the drill: "Tested by the builder (an adult) on [phone], 8 Dec: [N] checks, [✅] as expected; [one finding]. No child has used it yet." Then, as related evidence and clearly not ours: "ALIM (UTHM, 2026), a different Malay reading app that listens, reports 90.0% of children and 93.3% of teachers agreed it helped reading." Wording in `DRILL.md`.)_
 >
 > Live: https://baca-kuat.harithnabilf.workers.dev · Code: https://github.com/harithnabilf/baca-kuat
 
