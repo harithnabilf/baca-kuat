@@ -58,8 +58,8 @@ export function TeacherHome() {
           <h1 className="headline">{t("forTeachers")}</h1>
           <p className="muted body-text">
             {lang === "en"
-              ? "Create a class and give the 6-character code to parents. When a child finishes a session at home, their nickname, rung, minutes and most frequent confusions appear here. No audio and no full names are ever sent."
-              : "Buat kelas dan beri kod 6 aksara kepada ibu bapa. Apabila anak habis satu sesi di rumah, nama panggilan, anak tangga, minit dan kekeliruan yang paling kerap muncul di sini. Tiada rakaman suara dan tiada nama penuh dihantar."}
+              ? "Create a class and give the 6-character code to parents. When a child finishes a session at home, their nickname, level, minutes and most frequent confusions appear here. No audio and no full names are ever sent."
+              : "Buat kelas dan beri kod 6 aksara kepada ibu bapa. Apabila anak habis satu sesi di rumah, nama panggilan, tahap, minit dan kekeliruan yang paling kerap muncul di sini. Tiada rakaman suara dan tiada nama penuh dihantar."}
           </p>
         </div>
 
@@ -272,8 +272,8 @@ export function ClassView({ code: raw }: { code: string }) {
                 </div>
                 <p className="tiny">
                   {lang === "en"
-                    ? "K = the ministry's Year One screening construct number for that rung, from the rung's description. Practice only: this is not an assessment."
-                    : "K = nombor konstruk saringan Tahun 1 untuk anak tangga itu, daripada keterangan anak tangga. Amalan sahaja: ini bukan penilaian."}
+                    ? "K = the skill number in that level's description. Practice only: this is not an assessment."
+                    : "K = nombor kemahiran dalam keterangan tahap itu. Latihan sahaja: ini bukan penilaian."}
                 </p>
               </section>
             )}

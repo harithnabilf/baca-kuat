@@ -111,6 +111,12 @@ export function sayText(item: Item, w?: number): string {
   return word ? word.replace(/[^\p{L}\p{N}'-]/gu, "") : full;
 }
 
+/** A level's skill line in plain words: the "Konstruk 1:" / "Construct 1:" prefix means nothing to a parent. */
+export function plainSkill(text: string): string {
+  const s = text.replace(/^\s*(Konstruk|Construct)\s*\d+\s*:\s*/i, "");
+  return s ? s[0].toUpperCase() + s.slice(1) : s;
+}
+
 export function wordCount(item: Item): number {
   return splitWords(item.text).length;
 }

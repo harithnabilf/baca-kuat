@@ -8,6 +8,7 @@ import {
   findItem,
   findRung,
   loc,
+  plainSkill,
   rungs,
   segmentsOf,
   splitWords,
@@ -945,7 +946,7 @@ export function Session({ pid, kind }: { pid: string; kind: "session" | "placeme
           <div className="celebrate">
             <div className="sticker-big">🪜</div>
             <h1 className="headline">{t("placedAt")}: {loc(r?.name, lang)}</h1>
-            <p className="muted">{loc(r?.skill, lang)}</p>
+            <p className="muted">{plainSkill(loc(r?.skill, lang))}</p>
             <button className="btn big" onClick={() => navigate(`/app/c/${pid}/baca`, true)}>{t("readNow")}</button>
             <button className="btn ghost" onClick={() => navigate(`/app/c/${pid}`)}>{t("home")}</button>
           </div>
@@ -1043,7 +1044,7 @@ function Finish({ pid, done, header }: { pid: string; done: Done; header: React.
           <h1 className="headline">{t("wellDone")}, {profile.nick}</h1>
           {passed && (
             <p className="lead" style={{ color: "var(--good)" }}>
-              {lang === "en" ? "New rung open" : "Anak tangga baharu dibuka"}: {loc(rungs[rungs.indexOf(passed) + 1]?.name, lang)}
+              {lang === "en" ? "New level open" : "Tahap baharu dibuka"}: {loc(rungs[rungs.indexOf(passed) + 1]?.name, lang)}
             </p>
           )}
           {done.canRead > 0 && (
@@ -1066,8 +1067,8 @@ function Finish({ pid, done, header }: { pid: string; done: Done; header: React.
           <section className="card stack">
             <p style={{ fontWeight: 600 }}>
               {lang === "en"
-                ? "You changed many of the AI's marks today. Mark this rung yourself instead?"
-                : "Anda banyak menukar tanda AI hari ini. Biar ibu bapa yang tanda untuk anak tangga ini?"}
+                ? "You changed many of the AI's marks today. Mark this level yourself instead?"
+                : "Anda banyak menukar tanda AI hari ini. Biar ibu bapa yang tanda untuk tahap ini?"}
             </p>
             <div className="row wrap">
               <button

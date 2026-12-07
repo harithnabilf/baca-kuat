@@ -65,15 +65,15 @@ const RULES_TEXT: { title: Two; body: Two }[] = [
   {
     title: { ms: "Bantuan langkah demi langkah", en: "Help in small steps" },
     body: {
-      ms: "Jika perkataan tidak didengar dengan jelas: tunggu, tunjuk suku kata, sebut perlahan, cuba lagi. Selepas dua cubaan, aplikasi bertanya ibu bapa, dan jawapan ibu bapa adalah muktamad.",
-      en: "If a word is not heard clearly: wait, show the syllables, say it slowly, try again. After two tries the app asks the parent, and the parent's answer is final.",
+      ms: "Jika perkataan tidak didengar dengan jelas: tunggu, tunjuk suku kata, sebut perlahan, cuba lagi. Selepas dua cubaan, aplikasi terus ke perkataan seterusnya dan perkataan itu kembali esok. Ibu bapa boleh betulkan mana-mana tanda bila-bila masa.",
+      en: "If a word is not heard clearly: wait, show the syllables, say it slowly, try again. After two tries the app moves on by itself and the word comes back tomorrow. A parent can correct any mark at any time.",
     },
   },
   {
     title: { ms: "Ulang kaji berjarak", en: "Spaced review" },
     body: {
-      ms: "Perkataan yang betul pada cubaan pertama naik satu kotak dan kembali selepas 1, 3, kemudian 7 hari. Yang tersilap turun dan kembali lebih cepat. Satu anak tangga lulus apabila 80% perkataannya kukuh, tidak sekali-kali dalam satu duduk.",
-      en: "A word read right the first time moves up a box and comes back after 1, 3, then 7 days. A missed word moves down and comes back sooner. A rung is passed when 80% of its words are secure, never in one sitting.",
+      ms: "Perkataan yang betul pada cubaan pertama naik satu kotak dan kembali selepas 1, 3, kemudian 7 hari. Yang belum didengar dengan jelas kekal dalam kotaknya dan kembali esok, jadi kesilapan AI tidak menghapus kemajuan anak. Satu tahap lulus apabila 80% perkataannya kukuh, tidak sekali-kali dalam satu duduk.",
+      en: "A word read right the first time moves up a box and comes back after 1, 3, then 7 days. A word not yet heard clearly stays in its box and comes back tomorrow, so a listening mistake never undoes a child's progress. A level is passed when 80% of its words are secure, never in one sitting.",
     },
   },
   {
@@ -86,8 +86,8 @@ const RULES_TEXT: { title: Two; body: Two }[] = [
   {
     title: { ms: "Semakan penempatan 2 minit", en: "A 2-minute placement check" },
     body: {
-      ms: "Semakan ringkas bermula pada perkataan dua suku kata, kemudian naik atau turun anak tangga untuk mencari tempat anak patut bermula. Ibu bapa boleh mengalihkan anak tangga pada bila-bila masa.",
-      en: "A short check starts at two-syllable words, then moves up or down the ladder to find where the child should begin. The parent can move the rung at any time.",
+      ms: "Semakan ringkas bermula pada perkataan dua suku kata, kemudian naik atau turun tahap untuk mencari tempat anak patut bermula. Ibu bapa boleh mengalihkan tahap pada bila-bila masa.",
+      en: "A short check starts at two-syllable words, then moves up or down the ladder to find where the child should begin. The parent can change the level at any time.",
     },
   },
 ];
@@ -374,7 +374,7 @@ export function Landing() {
               {[
                 { ms: "Sesi membaca: mod dengar-dan-sebut dan mod AI mendengar", en: "Reading sessions: listen-and-say mode and AI listening mode" },
                 { ms: "Nota ibu bapa dalam BM, Inggeris, Cina dan Tamil, dengan butang bacakan", en: "Parent note in BM, English, Chinese and Tamil, with read aloud" },
-                { ms: "Anak tangga, semakan penempatan dan ulang kaji berjadual", en: "Ladder, placement check and spaced review" },
+                { ms: "Tahap, semakan penempatan dan ulang kaji berjadual", en: "Ladder, placement check and spaced review" },
                 { ms: "Bintang, album pelekat dan rangkaian hari", en: "Stars, sticker album and day streak" },
                 { ms: "Profil tanpa e-mel (hingga 4 anak), mod cerah dan gelap", en: "Profiles with no email (up to 4 children), light and dark mode" },
                 { ms: "Kod kelas dan paparan guru", en: "Class code and teacher view" },
@@ -445,7 +445,7 @@ function PrivacyText() {
       {[
         { ms: "Tiada rakaman suara disimpan, di telefon atau di pelayan. Klip dihantar ke ILMU untuk ditukar kepada teks, kemudian dibuang.", en: "No audio is stored, on the phone or on the server. Clips go to ILMU to be turned into text, then dropped." },
         { ms: "Profil disimpan di telefon ini sahaja: nama panggilan dan gambar haiwan. Tiada e-mel, tiada nama penuh.", en: "Profiles stay on this phone: a nickname and an animal picture. No email, no full name." },
-        { ms: "Jika anda sertai kelas, pelayan hanya menyimpan kod kelas, nama panggilan, gambar, anak tangga, minit, kiraan kad dan kekeliruan.", en: "If you join a class, the server keeps only the class code, nickname, picture, rung, minutes, card counts and confusions." },
+        { ms: "Jika anda sertai kelas, pelayan hanya menyimpan kod kelas, nama panggilan, gambar, tahap, minit, kiraan kad dan kekeliruan.", en: "If you join a class, the server keeps only the class code, nickname, picture, level, minutes, card counts and confusions." },
         { ms: "Butang \"Padam semua data\" dalam ruang ibu bapa memadam telefon dan rekod kelas anak.", en: "The \"Delete all data\" button in the parent area wipes the phone and the child's class record." },
         { ms: "Tiada analitik, tiada skrip pihak ketiga, tiada kuki.", en: "No analytics, no third-party scripts, no cookies." },
       ].map((x) => (

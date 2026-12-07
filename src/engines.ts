@@ -119,6 +119,7 @@ export function unlockAudio() {
 export function stopAudio() {
   const a = el();
   a.pause();
+  settleCurrent?.();
   try {
     window.speechSynthesis?.cancel();
   } catch {
@@ -126,7 +127,11 @@ export function stopAudio() {
   }
 }
 
+/** Settles the clip that is playing now, if any, so an interrupted clip never leaves a caller waiting. */
+let settleCurrent: (() => void) | null = null;
+
 function playUrl(url: string, onProgress?: (frac: number) => void): Promise<void> {
+  settleCurrent?.();
   return new Promise((resolve, reject) => {
     const a = el();
     a.pause();
@@ -140,16 +145,32 @@ function playUrl(url: string, onProgress?: (frac: number) => void): Promise<void
       a.removeEventListener("ended", done);
       a.removeEventListener("error", fail);
       clearInterval(iv);
+      clearTimeout(guard);
+      if (settleCurrent === done) settleCurrent = null;
     };
+    let settled = false;
     const done = () => {
+      if (settled) return;
+      settled = true;
       cleanup();
       onProgress?.(1);
       resolve();
     };
     const fail = () => {
+      if (settled) return;
+      settled = true;
       cleanup();
       reject(new Error("audio failed"));
     };
+    settleCurrent = done;
+    // Never wait for ever: a clip that stalls counts as finished after its length plus a margin (15 s if unknown).
+    const guard = setTimeout(done, 15_000);
+    a.addEventListener("loadedmetadata", () => {
+      if (a.duration > 0 && isFinite(a.duration)) {
+        clearTimeout(guard);
+        setTimeout(done, a.duration * 1000 + 2500);
+      }
+    }, { once: true });
     const iv = setInterval(tick, 60);
     a.addEventListener("timeupdate", tick);
     a.addEventListener("ended", done);

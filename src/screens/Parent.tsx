@@ -181,7 +181,7 @@ function ParentHome() {
             </div>
           </div>
           {settings.learningMalay && (
-            <p className="small muted">{lang === "en" ? "In this mode there are no stickers; stars and the ladder stay." : "Dalam mod ini tiada pelekat; bintang dan anak tangga kekal."}</p>
+            <p className="small muted">{lang === "en" ? "In this mode there are no stickers; stars and the ladder stay." : "Dalam mod ini tiada pelekat; bintang dan tahap kekal."}</p>
           )}
         </section>
 
@@ -331,7 +331,7 @@ function ChildCard({ p }: { p: Profile }) {
         {rung.mode === "listen" && (
           <div className="list-row" style={{ cursor: "default" }}>
             <span className="grow stack" style={{ gap: 2 }}>
-              <span>{lang === "en" ? "Let the parent mark this rung" : "Biar ibu bapa yang tanda anak tangga ini"}</span>
+              <span>{lang === "en" ? "Let the parent mark this level" : "Biar ibu bapa yang tanda tahap ini"}</span>
               <span className="small muted">{lang === "en" ? "The AI does not listen; you tap right or try again." : "AI tidak mendengar; anda tekan betul atau cuba lagi."}</span>
             </span>
             <Toggle

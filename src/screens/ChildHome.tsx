@@ -1,4 +1,4 @@
-import { loc, rungs } from "../../shared/curriculum";
+import { loc, plainSkill, rungs } from "../../shared/curriculum";
 import { rungPassed, rungProgress } from "../../shared/scheduler";
 import { t, uiLang } from "../i18n";
 import { STICKERS, avatarEmoji, rungIdxOf, streak, today, updateProfile, useStore } from "../store";
@@ -44,11 +44,11 @@ export function ChildHome({ pid }: { pid: string }) {
           <div className="stats">
             <span className="stat" aria-label={`${p.stars} ${t("stars")}`}>
               <span style={{ color: "#ff9f0a", width: 22, height: 22, display: "inline-flex" }}><Icon.star /></span>
-              {p.stars}
+              {p.stars} <span className="stat-l">{t("stars")}</span>
             </span>
-            <span className="stat" aria-label={`${st.count} ${t("streakDays")}`}>🔥 {st.count}</span>
+            <span className="stat" aria-label={`${st.count} ${t("streakDays")}`}>🔥 {st.count} <span className="stat-l">{t("streakDays")}</span></span>
             <Link to={`/app/c/${pid}/album`} className="stat" aria-label={t("album")}>
-              📒 {p.stickers.length}
+              📒 {p.stickers.length} <span className="stat-l">{lang === "en" ? "stickers" : "pelekat"}</span>
             </Link>
           </div>
           <button className="btn big" style={{ minWidth: 220, minHeight: 72, fontSize: 24 }} onClick={() => navigate(`/app/c/${pid}/baca`)}>
@@ -120,10 +120,9 @@ export function StartChoice({ pid }: { pid: string }) {
                   navigate(`/app/c/${pid}`, true);
                 }}
               >
-                <span className="pill">{i + 1}</span>
                 <span className="grow stack" style={{ gap: 2 }}>
                   <span style={{ fontWeight: 600 }}>{loc(r.name, lang)}</span>
-                  <span className="small muted">{loc(r.skill, lang)}</span>
+                  <span className="small muted">{plainSkill(loc(r.skill, lang))}</span>
                 </span>
                 <span className="chev"><Icon.chev /></span>
               </button>
