@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { align, aliasesFromTranscript, riskyAlias } from "../shared/align";
+import { align, aliasesFromTranscript, riskyAlias, saidWord } from "../shared/align";
 import { aliasesFor } from "../shared/curriculum";
 import heardAs from "../content/heard-as.json";
 
@@ -86,5 +86,35 @@ describe("calibrated aliases cannot hide a misreading", () => {
     expect(align(t("r8-kacang", "kacang"), "kaca").matched).toEqual([false]);
     expect(align(t("r8-kucing", "kucing"), "kuching").matched).toEqual([true]);
     expect(align(t("r4-buku", "buku"), "buka").matched).toEqual([false]);
+  });
+});
+
+describe("saidWord: the say-the-key-word practice step on letter and syllable levels", () => {
+  it("'I am' counts for 'ayam', however the listener writes it", () => {
+    expect(saidWord("ayam", "I am")).toBe(true);
+    expect(saidWord("ayam", "i, am")).toBe(true);
+    expect(saidWord("ayam", "A, I am.")).toBe(true);
+    expect(saidWord("ayam", "Iam", ["iam"])).toBe(true);
+    expect(saidWord("ayam", "a ayam")).toBe(true);
+    expect(saidWord("ayam", "ayam")).toBe(true);
+  });
+  it("English spellings of the same sounds count", () => {
+    expect(saidWord("wau", "wow")).toBe(true);
+    expect(saidWord("emak", "a mark")).toBe(true);
+    expect(saidWord("ekor", "e co")).toBe(true);
+    expect(saidWord("dada", "dadah")).toBe(true);
+    expect(saidWord("yoyo", "耶，yoyo")).toBe(true);
+    expect(saidWord("lori", "lorry")).toBe(true);
+  });
+  it("a different word, a bare letter or silence does not count", () => {
+    expect(saidWord("ayam", "ikan")).toBe(false);
+    expect(saidWord("ayam", "a")).toBe(false);
+    expect(saidWord("ayam", "")).toBe(false);
+    expect(saidWord("ubi", "abu")).toBe(false);
+    expect(saidWord("bola", "mata")).toBe(false);
+  });
+  it("reading levels stay strict: align has no sounds-like matching", () => {
+    expect(align(T("ayam"), "I am").matched).toEqual([false]);
+    expect(align(T("buku"), "buka").matched).toEqual([false]);
   });
 });

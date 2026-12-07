@@ -1,6 +1,6 @@
 // The reading session: the core of the product (BUILD_SPEC 2 P0, LEARNING_SYSTEM 3, 4 and 8).
 import { useEffect, useMemo, useRef, useState } from "react";
-import { align } from "../../shared/align";
+import { align, saidWord } from "../../shared/align";
 import { choicesFor, keyWordOf } from "../../shared/choices";
 import {
   aliasesFor,
@@ -8,6 +8,7 @@ import {
   findConfusion,
   findItem,
   findRung,
+  keyAliasesFor,
   loc,
   plainSkill,
   rungs,
@@ -699,7 +700,8 @@ function EchoPlayer({
       if (e instanceof ListenError) markListenDown();
     }
     if (!alive.current) return;
-    const ok = align([{ text: keyWord, aliases: aliasesFor(item.id, keyWord) }], text).matched[0];
+    // Forgiving on purpose: saying the key word is practice and never moves a review gap ("I am" counts for "ayam").
+    const ok = saidWord(keyWord, text, keyAliasesFor(keyWord));
     setEchoHeard(text.trim());
     if (ok) {
       setKeyOk(true);
@@ -795,7 +797,7 @@ function EchoPlayer({
               {keyOk && <span className="mark-inline" aria-hidden="true"><Icon.tick /></span>}
               {keyMiss && <span className="mark-inline" aria-hidden="true"><Icon.loop /></span>}
             </span>
-            {echoHeard !== null && (step === "missed" || step === "moveOn" || step === "heardOk" || (step === "repeat" && sayTries > 0)) && (
+            {echoHeard !== null && (step === "missed" || step === "moveOn" || (step === "repeat" && sayTries > 0)) && (
               <p className="heard">
                 {echoHeard ? `${t("heard")}: “${echoHeard}”` : tr("No voice heard. Hold the phone closer and speak a little louder.", "Tiada suara didengar. Dekatkan telefon dan bercakap lebih kuat sedikit.")}
               </p>

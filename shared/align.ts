@@ -41,7 +41,7 @@ export function levenshtein(a: string, b: string): number {
 
 export function tokenize(text: string): string[] {
   return text
-    .split(/[\s,.;:!?"“”()[\]{}…/]+/)
+    .split(/[\s,.;:!?"“”()[\]{}…/，。！？、；：]+/)
     .map((t) => keyOf(t))
     .filter((t) => t.length > 0);
 }
@@ -196,5 +196,49 @@ export function riskyAlias(target: string, alias: string): boolean {
   if (a.length === t.length && a.slice(1) === t.slice(1) && SWAPPABLE.includes(a[0]) && SWAPPABLE.includes(t[0])) return true;
   // The rung's sound is missing ("banku" for "bangku", "yani" for "nyanyi").
   for (const dg of ["ng", "ny"]) if (t.includes(dg) && !a.includes(dg)) return true;
+  return false;
+}
+
+// ---------- say the key word (letter and syllable levels) ----------
+// The child hears a key word ("ayam") and says it. This step is practice: it never moves a review gap, so it
+// can be forgiving where reading cannot. The listener often writes a Malay word the English way ("I am" for
+// "ayam", "wow" for "wau"), so besides the exact word and its calibrated heard forms (content/heard-key.json)
+// a word also counts when it sounds the same or is one sound away. Never use this for reading levels: there a
+// one-letter neighbour ("buka" for "buku") is a real misreading (rule 2 above).
+
+/** A rough sound key: English and Malay spellings of the same sounds fold together. */
+export function soundKey(tokens: string[]): string {
+  return tokens
+    .map((t) => (t === "i" ? "ai" : t)) // the English word "I"
+    .join("")
+    .replace(/[^a-z]/g, "")
+    .replace(/ph/g, "f")
+    .replace(/ck/g, "k")
+    .replace(/ch/g, "c")
+    .replace(/c(?=[aou]|$)/g, "k") // the English hard c ("co"); folded on both sides, so "cawan" still equals itself
+    .replace(/ee|ea|ie/g, "i")
+    .replace(/oo/g, "u")
+    .replace(/ow/g, "au")
+    .replace(/[ae]y/g, "ai")
+    .replace(/y/g, "i")
+    .replace(/w/g, "u")
+    .replace(/r(?![aeiou])/g, "")
+    .replace(/h(?![aeiou])/g, "")
+    .replace(/(.)\1+/g, "$1");
+}
+
+/** true if the transcript holds `word`: exactly, as a calibrated heard form, or sounding the same. */
+export function saidWord(word: string, transcript: string, aliases: string[] = []): boolean {
+  if (align([{ text: word, aliases }], transcript).matched[0]) return true;
+  const heard = tokenize(transcript);
+  const target = soundKey([keyOf(word)]);
+  if (!target) return false;
+  const slack = target.length >= 7 ? 2 : target.length >= 4 ? 1 : 0;
+  for (let s = 0; s < heard.length; s++) {
+    for (let k = 1; k <= MAX_JOIN && s + k <= heard.length; k++) {
+      const key = soundKey(heard.slice(s, s + k));
+      if (key === target || (slack > 0 && Math.abs(key.length - target.length) <= slack && levenshtein(key, target) <= slack)) return true;
+    }
+  }
   return false;
 }

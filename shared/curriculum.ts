@@ -168,6 +168,19 @@ export function aliasesFor(itemId: string, word: string): string[] {
   return [];
 }
 
+// ---------- heard forms of the key words on letter and syllable levels (content/heard-key.json, made by scripts/hear-keywords.ts) ----------
+import heardKeyRaw from "../content/heard-key.json";
+
+const heardKey = heardKeyRaw as unknown as Record<string, string[]>;
+
+/** What the listener writes when this key word is said, from both calibration files. Used only for the say-the-word practice step. */
+export function keyAliasesFor(word: string): string[] {
+  const k = keyOf(word);
+  const out = new Set<string>(heardKey[k] ?? []);
+  for (const forItem of Object.values(heardAs)) for (const [w, list] of Object.entries(forItem)) if (keyOf(w) === k) for (const a of list) out.add(a);
+  return [...out];
+}
+
 /** Sentences of a passage (split at full stops), as lists of word indices into splitWords(text). */
 export function segmentsOf(item: Item, unit: Unit): number[][] {
   const words = splitWords(item.text);

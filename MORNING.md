@@ -4,6 +4,12 @@
 - **Repo:** https://github.com/harithnabilf/baca-kuat (every commit pushed; the live site matches the last commit)
 - **Demo class (no sign-in):** https://baca-kuat.harithnabilf.workers.dev/guru/demo
 
+## This morning's build (8 Dec, from `spec/NEXT_BUILD.md`)
+
+Built by Claude Opus from the planning session's brief. Each slice was shipped on its own; this list says which are live.
+
+- **Slice 0, live (about 3.35am): "ayam" counts.** On the say-it-back step for letters and syllables, the check is now `saidWord` (drafted by the planning session): the exact key word, its heard forms from `content/heard-key.json` (your own "I am" is in there), or a word that sounds the same, such as "I am", "i, am" or "A, I am.". When the word was heard, the screen no longer prints what the listener wrote. Reading levels are unchanged and stay strict. Checked: 57 unit tests (four new for this), typecheck, build, and the live page loads the new script. Not checked: a real voice. You are the test: say "ayam" on **Huruf vokal**.
+
 ## Check this first (10 minutes, on your own phones)
 
 Nobody has read into the live app with a real child's voice yet. The listening was tested with ILMU's own synthetic voice played through a stand-in microphone. Do this before anything else, ideally on one Android phone with Chrome **and** one iPhone with Safari:
