@@ -26,9 +26,9 @@ const jobs = [
   ["icon-192.png", 192, svg],
   ["icon-512.png", 512, svg],
   // Maskable: full-bleed colour, glyph inside the central 70% safe zone.
-  ["icon-maskable-512.png", 512, `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" fill="#0071e3"/><g transform="translate(9.6 9.6) scale(0.7)">${glyph}</g></svg>`],
+  ["icon-maskable-512.png", 512, `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" fill="url(#g)"/><g transform="translate(9.6 9.6) scale(0.7)">${glyph}</g></svg>`],
   // Apple touch icon: full-bleed, iOS adds the rounded corners.
-  ["apple-touch-icon.png", 180, `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" fill="#0071e3"/><g transform="translate(4.8 4.8) scale(0.85)">${glyph}</g></svg>`],
+  ["apple-touch-icon.png", 180, `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" fill="url(#g)"/><g transform="translate(4.8 4.8) scale(0.85)">${glyph}</g></svg>`],
 ];
 
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "bk-icons-"));
