@@ -1,0 +1,48 @@
+import { useEffect } from "react";
+import { setUiLang } from "./i18n";
+import { useStore } from "./store";
+import { usePath, useTheme } from "./ui";
+import { Landing, Planned, Privacy } from "./screens/Landing";
+import { Profiles, NewProfile } from "./screens/Profiles";
+import { ChildHome, Album, StartChoice } from "./screens/ChildHome";
+import { Session } from "./screens/Session";
+import { ParentArea } from "./screens/Parent";
+import { TeacherHome, ClassView } from "./screens/Teacher";
+import { unlockAudio } from "./engines";
+
+export default function App() {
+  const settings = useStore((s) => s.settings);
+  setUiLang(settings.ui);
+  useTheme(settings.theme);
+  const path = usePath();
+
+  useEffect(() => {
+    const f = () => unlockAudio();
+    window.addEventListener("pointerdown", f, { once: true });
+    return () => window.removeEventListener("pointerdown", f);
+  }, []);
+
+  const seg = path.replace(/\/+$/, "").split("/").filter(Boolean);
+  const [a, b, c, d] = seg;
+
+  if (!a) return <Landing />;
+  if (a === "privasi") return <Privacy />;
+  if (a === "rancangan") return <Planned />;
+  if (a === "ibubapa") return <ParentArea />;
+  if (a === "guru") {
+    if (!b) return <TeacherHome />;
+    return <ClassView code={b} />;
+  }
+  if (a === "app") {
+    if (!b) return <Profiles />;
+    if (b === "baru") return <NewProfile />;
+    if (b === "c" && c) {
+      if (!d) return <ChildHome pid={c} />;
+      if (d === "mula") return <StartChoice pid={c} />;
+      if (d === "baca") return <Session key={"s" + location.search} pid={c} kind="session" />;
+      if (d === "semak") return <Session key="placement" pid={c} kind="placement" />;
+      if (d === "album") return <Album pid={c} />;
+    }
+  }
+  return <Landing />;
+}

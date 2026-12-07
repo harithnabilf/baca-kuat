@@ -1,0 +1,168 @@
+import { loc, rungs } from "../../shared/curriculum";
+import { rungPassed, rungProgress } from "../../shared/scheduler";
+import { t, uiLang } from "../i18n";
+import { STICKERS, avatarEmoji, rungIdxOf, streak, today, updateProfile, useStore } from "../store";
+import { Footer, Icon, Link, TopBar, navigate } from "../ui";
+
+function useProfile(pid: string) {
+  return useStore((s) => s.profiles.find((p) => p.id === pid));
+}
+
+export function Missing() {
+  return (
+    <div className="shell">
+      <TopBar title={t("appName")} back="/app" />
+      <main className="main stack center" style={{ alignItems: "center", marginTop: 48 }}>
+        <p className="muted">—</p>
+        <Link to="/app" className="btn">{t("whoReads")}</Link>
+      </main>
+    </div>
+  );
+}
+
+export function ChildHome({ pid }: { pid: string }) {
+  const p = useProfile(pid);
+  useStore((s) => s.settings.ui);
+  if (!p) return <Missing />;
+  const cur = rungIdxOf(p);
+  const st = streak(p.days, today());
+  const lang = uiLang();
+  return (
+    <div className="shell">
+      <TopBar
+        back="/app"
+        title={p.nick}
+        end={
+          <Link to="/ibubapa" className="icon-btn" aria-label={t("parentArea")}>
+            <Icon.people />
+          </Link>
+        }
+      />
+      <main className="main stack-lg">
+        <div className="hero-child">
+          <span className="avatar lg">{avatarEmoji(p.avatar)}</span>
+          <div className="stats">
+            <span className="stat" aria-label={`${p.stars} ${t("stars")}`}>
+              <span style={{ color: "#ff9f0a", width: 22, height: 22, display: "inline-flex" }}><Icon.star /></span>
+              {p.stars}
+            </span>
+            <span className="stat" aria-label={`${st.count} ${t("streakDays")}`}>🔥 {st.count}</span>
+            <Link to={`/app/c/${pid}/album`} className="stat" aria-label={t("album")}>
+              📒 {p.stickers.length}
+            </Link>
+          </div>
+          <button className="btn big" style={{ minWidth: 220, minHeight: 72, fontSize: 24 }} onClick={() => navigate(`/app/c/${pid}/baca`)}>
+            {t("readNow")}
+          </button>
+          <p className="tiny">{loc(rungs[cur].name, lang)}</p>
+        </div>
+
+        <section className="stack">
+          <h2 className="title">{t("ladder")}</h2>
+          <div className="ladder">
+            {rungs.map((r, i) => {
+              const done = rungPassed(r, p.boxes);
+              const locked = i > cur;
+              const prog = rungProgress(r, p.boxes);
+              return (
+                <button
+                  key={r.id}
+                  className={`rung ${i === cur ? "current" : ""} ${locked ? "locked" : ""} ${done ? "done" : ""}`}
+                  disabled={locked}
+                  aria-label={`${loc(r.name, lang)}${locked ? `, ${t("locked")}` : ""}`}
+                  onClick={() => navigate(`/app/c/${pid}/baca?rung=${encodeURIComponent(r.id)}`)}
+                >
+                  <span className="num">{done ? "✓" : locked ? <span style={{ width: 18, height: 18, display: "inline-flex" }}><Icon.lock /></span> : i + 1}</span>
+                  <span className="grow stack" style={{ gap: 6 }}>
+                    <span style={{ fontWeight: 600 }}>{loc(r.name, lang)}</span>
+                    {!locked && (
+                      <span className="bar" aria-hidden="true"><i style={{ width: `${Math.round(prog * 100)}%` }} /></span>
+                    )}
+                  </span>
+                  {!locked && <span className="muted"><Icon.chev /></span>}
+                </button>
+              );
+            })}
+          </div>
+        </section>
+      </main>
+      <Footer />
+    </div>
+  );
+}
+
+export function StartChoice({ pid }: { pid: string }) {
+  const p = useProfile(pid);
+  useStore((s) => s.settings.ui);
+  if (!p) return <Missing />;
+  const lang = uiLang();
+  return (
+    <div className="shell">
+      <TopBar back={`/app/c/${pid}`} title={p.nick} />
+      <main className="main stack-lg">
+        <h1 className="headline" style={{ marginTop: 8 }}>{t("howStart")}</h1>
+        <button className="card white stack" style={{ textAlign: "left", cursor: "pointer", border: "2px solid var(--accent)" }} onClick={() => navigate(`/app/c/${pid}/semak`)}>
+          <span className="title">{t("placementTitle")}</span>
+          <span className="muted">{t("placementBody")}</span>
+        </button>
+        <div className="stack">
+          <h2 className="title">{t("pickMyself")}</h2>
+          <div className="list">
+            {rungs.map((r, i) => (
+              <button
+                key={r.id}
+                className="list-row"
+                onClick={() => {
+                  updateProfile(pid, (x) => {
+                    x.rungId = r.id;
+                    x.placed = true;
+                  });
+                  navigate(`/app/c/${pid}`, true);
+                }}
+              >
+                <span className="pill">{i + 1}</span>
+                <span className="grow stack" style={{ gap: 2 }}>
+                  <span style={{ fontWeight: 600 }}>{loc(r.name, lang)}</span>
+                  <span className="small muted">{loc(r.skill, lang)}</span>
+                </span>
+                <span className="chev"><Icon.chev /></span>
+              </button>
+            ))}
+          </div>
+        </div>
+      </main>
+      <Footer />
+    </div>
+  );
+}
+
+export function Album({ pid }: { pid: string }) {
+  const p = useProfile(pid);
+  useStore((s) => s.settings.ui);
+  if (!p) return <Missing />;
+  const lang = uiLang();
+  const counts = new Map<string, number>();
+  p.stickers.forEach((s) => counts.set(s.id, (counts.get(s.id) ?? 0) + 1));
+  return (
+    <div className="shell">
+      <TopBar back={`/app/c/${pid}`} title={t("stickerAlbum")} />
+      <main className="main stack-lg">
+        {p.stickers.length === 0 && <p className="muted" style={{ textAlign: "center" }}>{t("emptyAlbum")}</p>}
+        <div className="album">
+          {STICKERS.map((s) => {
+            const n = counts.get(s.id) ?? 0;
+            return n ? (
+              <div key={s.id} className="slot" title={lang === "en" ? s.en : s.ms}>
+                <span>{s.emoji}</span>
+                <small>{lang === "en" ? s.en : s.ms}{n > 1 ? ` ×${n}` : ""}</small>
+              </div>
+            ) : (
+              <div key={s.id} className="slot empty" aria-label="?">?</div>
+            );
+          })}
+        </div>
+      </main>
+      <Footer />
+    </div>
+  );
+}
