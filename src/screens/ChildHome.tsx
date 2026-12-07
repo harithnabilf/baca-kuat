@@ -149,6 +149,7 @@ export function Album({ pid }: { pid: string }) {
       <TopBar back={`/app/c/${pid}`} title={t("stickerAlbum")} />
       <main className="main stack-lg">
         {p.stickers.length === 0 && <p className="muted" style={{ textAlign: "center" }}>{t("emptyAlbum")}</p>}
+        <p className="small muted" style={{ textAlign: "center" }}>{uiLang() === "en" ? "One new sticker for the first session each day, and a big one for each level passed." : "Satu pelekat baharu untuk sesi pertama setiap hari, dan pelekat besar untuk setiap tahap yang lulus."}</p>
         <div className="album">
           {STICKERS.map((s) => {
             const n = counts.get(s.id) ?? 0;

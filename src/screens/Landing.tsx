@@ -163,7 +163,13 @@ export function LangToggle() {
       <button
         className="btn ghost"
         aria-label={ui === "ms" ? "Switch to English" : "Tukar ke Bahasa Melayu"}
-        onClick={() => setState((s) => void (s.settings.ui = ui === "ms" ? "en" : "ms"))}
+        onClick={() =>
+          setState((s) => {
+            const next = ui === "ms" ? "en" : "ms";
+            s.settings.ui = next;
+            if (s.settings.lineLang === "ms" || s.settings.lineLang === "en") s.settings.lineLang = next;
+          })
+        }
       >
         {ui === "ms" ? "EN" : "BM"}
       </button>

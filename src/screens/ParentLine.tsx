@@ -99,7 +99,7 @@ export function ParentLine({ pid, input }: { pid: string; input: LineData }) {
         onChange={(v) => setState((s) => void (s.settings.lineLang = v))}
       />
       <p className="line-box" lang={res?.lang ?? lineLang} aria-live="polite">
-        {res ? text : "…"}
+        {res ? text : <span className="muted">{uiLang() === "en" ? "Writing the note…" : "Menulis nota…"}</span>}
       </p>
       {res && (
         <p className="tiny">

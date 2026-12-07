@@ -231,6 +231,7 @@ export function ClassView({ code: raw }: { code: string }) {
             {children && children.length > 0 && (
               <section className="stack">
                 <h2 className="title">{t("pupils")} · {children.length}</h2>
+                <p className="tiny scroll-hint">{lang === "en" ? "Swipe the table sideways to see every column →" : "Leret jadual ke tepi untuk melihat semua lajur →"}</p>
                 <div style={{ overflowX: "auto" }}>
                   <table className="table">
                     <thead>

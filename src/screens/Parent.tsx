@@ -305,7 +305,7 @@ function ChildCard({ p }: { p: Profile }) {
         <div className="grow stack" style={{ gap: 2 }}>
           <span className="title">{p.nick}</span>
           <span className="small muted">
-            🔥 {st.count} {t("streakDays")} · {weekMinutes} {t("minutes")} · {lang === "en" ? "words I can read" : "perkataan boleh dibaca"}: {canReadCount(p.boxes)}
+            🔥 {st.count} {t("streakDays")} · {weekMinutes} {lang === "en" ? (weekMinutes === 1 ? "minute" : "minutes") : "minit"} · {lang === "en" ? "words your child can read" : "perkataan yang anak boleh baca"}: {canReadCount(p.boxes)}
           </span>
         </div>
         <button className="btn ghost" onClick={() => navigate(`/app/c/${p.id}`)} aria-label={`${t("readNow")} ${p.nick}`}>
