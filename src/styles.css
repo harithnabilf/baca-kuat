@@ -279,9 +279,6 @@ input.text:focus, select.text:focus { outline: none; border-color: var(--accent)
 .week .d i.rest { background: transparent; border: 2px dashed var(--line); }
 .week .d.today { color: var(--text); font-weight: 600; }
 .line-box { font-size: 19px; line-height: 1.45; }
-.voucher { border-radius: 22px; padding: 18px; background: var(--bg); border: 1.5px dashed var(--line); display: flex; gap: 14px; align-items: center; }
-.voucher.unlocked { border-style: solid; border-color: var(--good-line); }
-.voucher .v-emoji { font-size: 36px; }
 .gate { display: flex; flex-direction: column; align-items: center; gap: 18px; padding: 48px 0; text-align: center; }
 .hold {
   position: relative; width: 132px; height: 132px; border-radius: 50%; border: 0; background: var(--bg-2); color: var(--text);
@@ -445,11 +442,6 @@ input.text:focus, select.text:focus { outline: none; border-color: var(--accent)
 @media (min-width: 960px) { .works { grid-template-columns: repeat(3, 1fr); } }
 .works li { display: flex; gap: 16px; align-items: center; background: var(--tile-bg); border-radius: 18px; padding: 20px 22px; box-shadow: var(--tile-shadow); font-size: 17px; line-height: 1.35; font-weight: 600; }
 .shell:not(.land) .works li { background: var(--bg-2); box-shadow: none; }
-.vouchers { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
-.voucher-chip { display: flex; flex-direction: column; gap: 2px; border: 1.5px dashed var(--line); border-radius: 12px; padding: 10px 12px; }
-.voucher-chip b { font-size: 26px; line-height: 1.1; }
-.voucher-chip span { font-size: 13px; line-height: 1.3; color: var(--text-2); }
-.voucher-chip em { font-style: normal; font-size: 11px; font-weight: 600; letter-spacing: 0.02em; text-transform: uppercase; color: var(--try); }
 
 /* ---------- session feedback, Duolingo style: chunky buttons, a strip that slides up, lesson-complete tiles ---------- */
 .feedback {
@@ -563,5 +555,3 @@ input.text:focus, select.text:focus { outline: none; border-color: var(--accent)
   .topbar .side.end .icon-btn { width: 36px; height: 36px; flex: none; }
 }
 @media (max-width: 370px) { .topbar .title { font-size: 15px; } .lang-btn { font-size: 12px; } .topbar .side.end .icon-btn { width: 32px; } }
-.plan-feature .vouchers { grid-template-columns: repeat(2, 1fr); }
-@media (min-width: 720px) { .plan-feature .vouchers { grid-template-columns: repeat(4, 1fr); } }

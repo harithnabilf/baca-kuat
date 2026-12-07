@@ -72,6 +72,7 @@ const GLOSSARY = [
   "Contoh",
   "Data contoh",
   "Dirancang",
+  "Ulang kaji",
   "perkataan yang saya boleh baca",
   "Prototaip pelajar untuk ILMUcode: Jom Bina. Bukan alat rasmi KPM dan bukan diagnosis.",
   "AI dengar bacaan dan tandakan perkataan yang ia tidak dengar dengan jelas. Ibu bapa boleh betulkan bila-bila masa.",

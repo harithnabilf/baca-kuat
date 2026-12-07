@@ -268,7 +268,7 @@ function ChildCard({ p }: { p: Profile }) {
       </div>
 
       <p className="small">
-        {trf("Today: {fresh} new, {due} due for review (spaced like Anki). Words your child can read: {read}.", "Hari ini: {fresh} baharu, {due} perlu diulang (dijarakkan seperti Anki). Perkataan yang anak boleh baca: {read}.", { fresh: newToday(p.boxes, day), due: dueCount(p.boxes, day), read: canReadCount(p.boxes) })}
+        {trf("Today: {fresh} new, {due} due for review (spaced like Anki). Words your child can read: {read}.", "Hari ini: {fresh} baharu, {due} untuk ulang kaji (dijarakkan seperti Anki). Perkataan yang anak boleh baca: {read}.", { fresh: newToday(p.boxes, day), due: dueCount(p.boxes, day), read: canReadCount(p.boxes) })}
       </p>
 
       <div className="week" aria-label={t("thisWeek")}>

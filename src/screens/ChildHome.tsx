@@ -74,7 +74,7 @@ export function ChildHome({ pid }: { pid: string }) {
           )}
           <p className="tiny" style={{ marginTop: -8 }}>
             {due > 0
-              ? tr("Due today. Like Anki, a card read right comes back after a longer gap each time.", "Perlu diulang hari ini. Seperti Anki, kad yang dibaca betul kembali selepas jarak yang lebih panjang setiap kali.")
+              ? tr("Due today. Like Anki, a card read right comes back after a longer gap each time.", "Untuk ulang kaji hari ini. Seperti Anki, kad yang dibaca betul kembali selepas jarak yang lebih panjang setiap kali.")
               : tr("Nothing to review today. Cards come back on the day they are due.", "Tiada ulang kaji hari ini. Kad akan kembali pada hari ia perlu diulang.")}
           </p>
           <p className="small muted" style={{ maxWidth: 320 }}>{tr("Parents and teachers: sit nearby and keep your child focused. The AI does the listening.", "Ibu bapa dan guru: duduk berdekatan dan pastikan anak fokus. AI yang mendengar.")}</p>

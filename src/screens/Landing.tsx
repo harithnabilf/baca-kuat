@@ -272,7 +272,7 @@ const WORKS: { art: string; tone: string; text: Two }[] = [
 
 const STAT_KEYS: Two[] = [
   { ms: "Tahun Satu, 2025", en: "Year One, 2025" },
-  { ms: "Penurunan, 2025", en: "The fall, 2025" },
+  { ms: "Penurunan tahunan, 2025", en: "The yearly drop, 2025" },
   { ms: "Pendaftaran awal, 2027", en: "Early entry, 2027" },
   { ms: "Bank Dunia, 2024", en: "World Bank, 2024" },
 ];
@@ -596,7 +596,7 @@ export function Landing() {
           <div className="inner">
             <Head
               strong={{ ms: "Sistem pembelajaran.", en: "The learning system." }}
-              soft={{ ms: trf("{levels} levels and {cards} fixed, checked cards. The AI never makes up what a child reads.", "{levels} tahap dan {cards} kad tetap yang disemak. AI tidak mereka apa yang anak baca.", { levels: rungs.length, cards }), en: trf("{levels} levels and {cards} fixed, checked cards. The AI never makes up what a child reads.", "", { levels: rungs.length, cards }) }}
+              soft={{ ms: trf("{levels} levels and {cards} fixed cards. A story by ILMU uses only words from those cards.", "{levels} tahap dan {cards} kad tetap. Cerita oleh ILMU hanya guna perkataan daripada kad itu.", { levels: rungs.length, cards }), en: trf("{levels} levels and {cards} fixed cards. A story by ILMU uses only words from those cards.", "", { levels: rungs.length, cards }) }}
             />
             <div className="panel levels">
               {LADDER_GROUPS.map((g) => {
