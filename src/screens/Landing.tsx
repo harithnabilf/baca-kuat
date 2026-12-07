@@ -168,7 +168,7 @@ export function LangToggle() {
         {dark ? <Icon.sun /> : <Icon.moon />}
       </button>
       <button
-        className="btn ghost"
+        className="btn ghost lang-btn"
         aria-label={ui === "ms" ? "Switch to English" : "Tukar ke Bahasa Melayu"}
         onClick={() =>
           setState((s) => {

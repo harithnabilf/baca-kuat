@@ -509,3 +509,6 @@ input.text:focus, select.text:focus { outline: none; border-color: var(--accent)
   .compare thead th { font-size: 12px; }
   .compare-wrap { overflow-x: visible; padding: 4px 10px; }
 }
+/* Same width for "English" and "Bahasa Melayu", so the switch and the moon do not move when pressed. */
+.lang-btn { width: 8.4em; justify-content: flex-end; padding-left: 4px; padding-right: 8px; white-space: nowrap; }
+@media (max-width: 380px) { .lang-btn { width: 7.6em; font-size: 15px; } }
