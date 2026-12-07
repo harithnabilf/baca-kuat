@@ -1,0 +1,141 @@
+{
+  "version": 1,
+  "note": "SEED SET. The format is frozen. The full researched set will replace this file during the night.",
+  "rungs": [
+    {
+      "id": "r1",
+      "order": 1,
+      "name": { "ms": "Huruf vokal", "en": "Vowels" },
+      "skill": { "ms": "Mengenal dan membunyikan huruf vokal", "en": "Naming and sounding the vowels" },
+      "mode": "echo",
+      "unit": "letter",
+      "passMark": 0.8,
+      "items": [
+        { "id": "r1-a", "text": "a", "say": "a", "syllables": ["a"], "focus": ["vokal"] },
+        { "id": "r1-i", "text": "i", "say": "i", "syllables": ["i"], "focus": ["vokal"] },
+        { "id": "r1-u", "text": "u", "say": "u", "syllables": ["u"], "focus": ["vokal"] },
+        { "id": "r1-e", "text": "e", "say": "e", "syllables": ["e"], "focus": ["vokal", "e"] },
+        { "id": "r1-o", "text": "o", "say": "o", "syllables": ["o"], "focus": ["vokal"] }
+      ]
+    },
+    {
+      "id": "r2",
+      "order": 2,
+      "name": { "ms": "Suku kata terbuka", "en": "Open syllables" },
+      "skill": { "ms": "Membunyikan suku kata konsonan + vokal", "en": "Sounding consonant + vowel syllables" },
+      "mode": "echo",
+      "unit": "syllable",
+      "passMark": 0.8,
+      "items": [
+        { "id": "r2-ba", "text": "ba", "say": "ba", "syllables": ["ba"], "focus": ["kv", "b-d"] },
+        { "id": "r2-bu", "text": "bu", "say": "bu", "syllables": ["bu"], "focus": ["kv", "b-d"] },
+        { "id": "r2-da", "text": "da", "say": "da", "syllables": ["da"], "focus": ["kv", "b-d"] },
+        { "id": "r2-ku", "text": "ku", "say": "ku", "syllables": ["ku"], "focus": ["kv"] },
+        { "id": "r2-ma", "text": "ma", "say": "ma", "syllables": ["ma"], "focus": ["kv"] },
+        { "id": "r2-ta", "text": "ta", "say": "ta", "syllables": ["ta"], "focus": ["kv"] },
+        { "id": "r2-si", "text": "si", "say": "si", "syllables": ["si"], "focus": ["kv"] },
+        { "id": "r2-lo", "text": "lo", "say": "lo", "syllables": ["lo"], "focus": ["kv"] }
+      ]
+    },
+    {
+      "id": "r3",
+      "order": 3,
+      "name": { "ms": "Perkataan KV+KV", "en": "Two-syllable words" },
+      "skill": { "ms": "Membaca perkataan suku kata terbuka", "en": "Reading open-syllable words" },
+      "mode": "listen",
+      "unit": "word",
+      "passMark": 0.8,
+      "items": [
+        { "id": "r3-buku", "text": "buku", "say": "buku", "syllables": ["bu", "ku"], "gloss": { "en": "book" }, "emoji": "📖", "focus": ["kv", "b-d"] },
+        { "id": "r3-bola", "text": "bola", "say": "bola", "syllables": ["bo", "la"], "gloss": { "en": "ball" }, "emoji": "⚽", "focus": ["kv", "b-d"] },
+        { "id": "r3-mata", "text": "mata", "say": "mata", "syllables": ["ma", "ta"], "gloss": { "en": "eye" }, "emoji": "👁️", "focus": ["kv"] },
+        { "id": "r3-susu", "text": "susu", "say": "susu", "syllables": ["su", "su"], "gloss": { "en": "milk" }, "emoji": "🥛", "focus": ["kv"] },
+        { "id": "r3-kaki", "text": "kaki", "say": "kaki", "syllables": ["ka", "ki"], "gloss": { "en": "foot" }, "emoji": "🦶", "focus": ["kv"] },
+        { "id": "r3-roti", "text": "roti", "say": "roti", "syllables": ["ro", "ti"], "gloss": { "en": "bread" }, "emoji": "🍞", "focus": ["kv"] },
+        { "id": "r3-dadu", "text": "dadu", "say": "dadu", "syllables": ["da", "du"], "gloss": { "en": "dice" }, "emoji": "🎲", "focus": ["kv", "b-d"] },
+        { "id": "r3-nasi", "text": "nasi", "say": "nasi", "syllables": ["na", "si"], "gloss": { "en": "rice" }, "emoji": "🍚", "focus": ["kv"] }
+      ]
+    },
+    {
+      "id": "r4",
+      "order": 4,
+      "name": { "ms": "Perkataan suku kata tertutup", "en": "Closed-syllable words" },
+      "skill": { "ms": "Membaca perkataan yang ada suku kata tertutup", "en": "Reading words with closed syllables" },
+      "mode": "listen",
+      "unit": "word",
+      "passMark": 0.8,
+      "items": [
+        { "id": "r4-makan", "text": "makan", "say": "makan", "syllables": ["ma", "kan"], "gloss": { "en": "eat" }, "emoji": "🍽️", "focus": ["kvk"] },
+        { "id": "r4-kasut", "text": "kasut", "say": "kasut", "syllables": ["ka", "sut"], "gloss": { "en": "shoe" }, "emoji": "👟", "focus": ["kvk"] },
+        { "id": "r4-pintu", "text": "pintu", "say": "pintu", "syllables": ["pin", "tu"], "gloss": { "en": "door" }, "emoji": "🚪", "focus": ["kvk"] },
+        { "id": "r4-bantal", "text": "bantal", "say": "bantal", "syllables": ["ban", "tal"], "gloss": { "en": "pillow" }, "emoji": "🛏️", "focus": ["kvk", "b-d"] },
+        { "id": "r4-ayam", "text": "ayam", "say": "ayam", "syllables": ["a", "yam"], "gloss": { "en": "chicken" }, "emoji": "🐔", "focus": ["kvk"] },
+        { "id": "r4-ikan", "text": "ikan", "say": "ikan", "syllables": ["i", "kan"], "gloss": { "en": "fish" }, "emoji": "🐟", "focus": ["kvk"] }
+      ]
+    },
+    {
+      "id": "r5",
+      "order": 5,
+      "name": { "ms": "Bunyi ng dan ny", "en": "The ng and ny sounds" },
+      "skill": { "ms": "Membaca perkataan dengan ng dan ny", "en": "Reading words with ng and ny" },
+      "mode": "listen",
+      "unit": "word",
+      "passMark": 0.8,
+      "items": [
+        { "id": "r5-bunga", "text": "bunga", "say": "bunga", "syllables": ["bu", "nga"], "gloss": { "en": "flower" }, "emoji": "🌸", "focus": ["ng"] },
+        { "id": "r5-pisang", "text": "pisang", "say": "pisang", "syllables": ["pi", "sang"], "gloss": { "en": "banana" }, "emoji": "🍌", "focus": ["ng"] },
+        { "id": "r5-goreng", "text": "goreng", "say": "goreng", "syllables": ["go", "reng"], "gloss": { "en": "fried" }, "emoji": "🍳", "focus": ["ng"] },
+        { "id": "r5-dengan", "text": "dengan", "say": "dengan", "syllables": ["de", "ngan"], "gloss": { "en": "with" }, "focus": ["ng", "e"] },
+        { "id": "r5-nyamuk", "text": "nyamuk", "say": "nyamuk", "syllables": ["nya", "muk"], "gloss": { "en": "mosquito" }, "emoji": "🦟", "focus": ["ny"] },
+        { "id": "r5-nyanyi", "text": "nyanyi", "say": "nyanyi", "syllables": ["nya", "nyi"], "gloss": { "en": "sing" }, "emoji": "🎤", "focus": ["ny"] }
+      ]
+    },
+    {
+      "id": "r6",
+      "order": 6,
+      "name": { "ms": "Ayat pendek", "en": "Short sentences" },
+      "skill": { "ms": "Membaca ayat mudah dan faham maksudnya", "en": "Reading simple sentences and understanding them" },
+      "mode": "listen",
+      "unit": "sentence",
+      "passMark": 0.8,
+      "items": [
+        {
+          "id": "r6-ali-makan",
+          "text": "Ali suka makan nasi goreng dengan ayam.",
+          "say": "Ali suka makan nasi goreng dengan ayam.",
+          "syllables": [["A", "li"], ["su", "ka"], ["ma", "kan"], ["na", "si"], ["go", "reng"], ["de", "ngan"], ["a", "yam"]],
+          "gloss": { "en": "Ali likes to eat fried rice with chicken." },
+          "focus": ["ng", "kvk"],
+          "question": { "prompt": { "ms": "Ali suka makan apa?", "en": "What does Ali like to eat?" }, "options": ["nasi goreng", "roti", "ikan"], "answer": 0 }
+        },
+        {
+          "id": "r6-ibu-beli",
+          "text": "Ibu beli buku baru.",
+          "say": "Ibu beli buku baru.",
+          "syllables": [["I", "bu"], ["be", "li"], ["bu", "ku"], ["ba", "ru"]],
+          "gloss": { "en": "Mother buys a new book." },
+          "focus": ["kv", "e"],
+          "question": { "prompt": { "ms": "Siapa beli buku?", "en": "Who buys a book?" }, "options": ["Ibu", "Ali", "Adik"], "answer": 0 }
+        },
+        {
+          "id": "r6-adik-main",
+          "text": "Adik main bola di padang.",
+          "say": "Adik main bola di padang.",
+          "syllables": [["A", "dik"], ["ma", "in"], ["bo", "la"], ["di"], ["pa", "dang"]],
+          "gloss": { "en": "Little brother plays ball on the field." },
+          "focus": ["ng", "kvk", "b-d"],
+          "question": { "prompt": { "ms": "Adik main apa?", "en": "What does little brother play?" }, "options": ["bola", "dadu", "buku"], "answer": 0 }
+        }
+      ]
+    }
+  ],
+  "confusions": [
+    { "id": "vokal", "label": { "ms": "huruf vokal", "en": "the vowels" }, "tip": { "ms": "Bunyikan a, i, u, e, o sambil tunjuk huruf satu demi satu.", "en": "Say a, i, u, e, o while pointing at each letter." } },
+    { "id": "kv", "label": { "ms": "suku kata terbuka", "en": "open syllables" }, "tip": { "ms": "Tutup separuh perkataan dan baca satu suku kata dahulu.", "en": "Cover half the word and read one syllable first." } },
+    { "id": "kvk", "label": { "ms": "suku kata tertutup", "en": "closed syllables" }, "tip": { "ms": "Minta anak sebut bunyi huruf terakhir dengan jelas.", "en": "Ask your child to sound the last letter clearly." } },
+    { "id": "ng", "label": { "ms": "bunyi \"ng\"", "en": "the \"ng\" sound" }, "tip": { "ms": "\"ng\" ialah satu bunyi, bukan n dan g. Cuba \"nga, ngi, ngu\".", "en": "\"ng\" is one sound, not n then g. Try \"nga, ngi, ngu\"." } },
+    { "id": "ny", "label": { "ms": "bunyi \"ny\"", "en": "the \"ny\" sound" }, "tip": { "ms": "\"ny\" ialah satu bunyi. Cuba \"nya, nyi, nyu\".", "en": "\"ny\" is one sound. Try \"nya, nyi, nyu\"." } },
+    { "id": "b-d", "label": { "ms": "huruf b dan d", "en": "the letters b and d" }, "tip": { "ms": "Tulis b dan d besar-besar dan minta anak tunjuk yang mana satu.", "en": "Write a big b and d and ask your child to point to each." } },
+    { "id": "e", "label": { "ms": "dua bunyi huruf e", "en": "the two sounds of e" }, "tip": { "ms": "Huruf e ada dua bunyi: \"e\" dalam \"emak\" dan \"e\" dalam \"ekor\". Sebut kedua-duanya.", "en": "The letter e has two sounds: as in \"emak\" and as in \"ekor\". Say both." } }
+  ]
+}
