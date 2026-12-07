@@ -517,3 +517,4 @@ input.text:focus, select.text:focus { outline: none; border-color: var(--accent)
   .lang-btn { font-size: 13px; min-height: 40px; padding: 0 2px 0 0; }
   .topbar .side.end .icon-btn { width: 36px; height: 36px; flex: none; }
 }
+@media (max-width: 370px) { .topbar .title { font-size: 15px; } .lang-btn { font-size: 12px; } .topbar .side.end .icon-btn { width: 32px; } }
