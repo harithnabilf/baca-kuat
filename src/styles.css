@@ -421,6 +421,13 @@ input.text:focus, select.text:focus { outline: none; border-color: var(--accent)
 @media (min-width: 820px) { .panel { grid-template-columns: repeat(3, 1fr); padding: 44px 40px; gap: 40px; } }
 .panel > div { display: flex; flex-direction: column; gap: 8px; }
 .levels ul { list-style: none; margin: 8px 0 0; padding: 0; }
+/* Three columns: eyebrow, title, text and list share rows, so the three lists start on one line. */
+@media (min-width: 820px) {
+  .panel.levels { grid-template-rows: auto auto auto 1fr; row-gap: 0; }
+  .panel.levels > .lv { display: grid; grid-row: span 4; grid-template-rows: subgrid; gap: 0; }
+  .panel.levels > .lv > .tile-title { margin-top: 8px; }
+  .panel.levels > .lv > .tile-body { margin-top: 8px; }
+}
 .levels li { padding: 7px 0; font-size: 16px; border-top: 1px solid var(--line); }
 @media (min-width: 820px) { .panel.ilmu { grid-template-columns: repeat(4, 1fr); } }
 .panel .cost .bs-value { font-size: 48px; }
