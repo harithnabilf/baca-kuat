@@ -148,3 +148,54 @@ describe("outcomeFor: one result per item from its answers", () => {
     expect(outcomeFor("y", [a("hear", true)])).toBeNull();
   });
 });
+
+describe("exercisesFor on word levels (slice 4): read first, then once more another way", () => {
+  const wordRungs = rungs.filter((r) => r.unit === "word");
+  const newCards = wordRungs.flatMap((r) => cardsFor(r.id));
+
+  it("every word is read aloud before any tap on it, and gets at most one tap", () => {
+    for (const card of newCards)
+      for (const s of SEEDS) {
+        const ex = plan(card, () => true, true, s);
+        for (const id of card.itemIds) {
+          const mine = ex.filter((e) => e.itemId === id);
+          expect(mine[0].kind).toBe("read");
+          expect(mine.filter((e) => e.kind === "read")).toHaveLength(1);
+          expect(mine.length).toBeLessThanOrEqual(2);
+        }
+        expect(ex.some((e) => e.kind === "meet" || e.kind === "say" || e.kind === "hear" || e.kind === "pick")).toBe(false);
+      }
+  });
+
+  it("tap choices are three different words with the right one among them; build tiles hold the syllables and one extra", () => {
+    for (const card of newCards)
+      for (const s of SEEDS)
+        for (const e of plan(card, () => true, true, s)) {
+          const it = findItem(e.itemId)!.item;
+          if (e.kind === "picture" || e.kind === "hearWord") {
+            expect(e.options).toHaveLength(3);
+            expect(new Set(e.options).size).toBe(3);
+            expect(e.options).toContain(it.text);
+          }
+          if (e.kind === "picture") expect(it.emoji).toBeTruthy();
+          if (e.kind === "build") {
+            const tiles = e.tiles!;
+            expect(tiles.length).toBeGreaterThanOrEqual(2);
+            // A word like "kuku" has the same syllable twice, so tiles may repeat.
+            // Some order of all but one tile spells the word, and the tiles are not already in that order.
+            expect(tiles.join("").length).toBeGreaterThan(it.text.length);
+            expect(tiles.slice(0, tiles.length - 1).join("")).not.toBe(it.text.toLowerCase());
+          }
+        }
+  });
+
+  it("review, placement and read-again cards, sentences and passages are read only", () => {
+    const r4 = rungs.find((r) => r.id === "r4")!;
+    const ids = r4.items.slice(0, 4).map((i) => i.id);
+    for (const kind of ["review", "placement", "reread"] as const) expect(plan({ kind, rungId: "r4", itemIds: ids }, () => true, true).every((e) => e.kind === "read")).toBe(true);
+    for (const r of rungs.filter((x) => x.unit === "sentence" || x.unit === "passage")) {
+      const c: Card = { kind: "new", rungId: r.id, itemIds: r.items.slice(0, 2).map((i) => i.id) };
+      expect(plan(c, () => true, true).every((e) => e.kind === "read")).toBe(true);
+    }
+  });
+});

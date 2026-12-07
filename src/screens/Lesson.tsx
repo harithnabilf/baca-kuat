@@ -1,11 +1,11 @@
 // Letter and syllable levels as short exercises, one action each (NEXT_BUILD slice 1, LEARNING_SYSTEM 4):
 // meet (see and hear the key word), hear (tap what it starts with), pick (tap the picture word that starts
 // with this letter), say (say the key word: practice only). The plan comes from shared/lesson.ts.
-import { useEffect, useMemo, useRef, useState } from "react";
+import { Fragment, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { saidWord } from "../../shared/align";
 import { keyWordOf } from "../../shared/choices";
-import { findItem, keyAliasesFor, type Item, type Rung } from "../../shared/curriculum";
-import { exercisesFor, isTap, outcomeFor, type Answer, type Exercise } from "../../shared/lesson";
+import { findItem, keyAliasesFor, syllablesFor, type Item, type Rung } from "../../shared/curriculum";
+import { buildRight, exercisesFor, isTap, outcomeFor, type Answer, type Exercise } from "../../shared/lesson";
 import type { Card } from "../../shared/scheduler";
 import { BrowserListener, ListenError, Recorder, markListenDown, sayItem, sayPrompt, stopAudio, transcribe, type ListenEngine } from "../engines";
 import { t, tr, trf } from "../i18n";
@@ -86,18 +86,27 @@ function Tap({ ex, item, rung, coach, onAnswer }: { ex: Exercise; item: Item; ru
   const [picked, setPicked] = useState<string | null>(null);
   const alive = useRef(true);
   const options = ex.options ?? [];
-  const isHear = ex.kind === "hear";
-  const rightOption = isHear ? item.text : item.id;
+  const kind = ex.kind;
+  const isPick = kind === "pick";
+  const isWord = kind === "picture" || kind === "hearWord";
+  const rightOption = isPick ? item.id : item.text;
   const syl = rung.unit !== "letter";
-  const prompt = isHear ? (syl ? "startSyl" : "start") : syl ? "whichSyl" : "which";
-  const cue = () => (isHear ? sayItem(item.id, { key: true }) : sayPrompt(prompt));
+  const prompt =
+    kind === "hear" ? (syl ? "startSyl" : "start") :
+    kind === "pick" ? (syl ? "whichSyl" : "which") :
+    kind === "picture" ? "picture" :
+    "hearWord";
+  // What the voice says: the key word (hear), the word itself (hearWord), or the instruction (pick, picture).
+  const sayIt = () => (kind === "hear" ? sayItem(item.id, { key: true }) : sayItem(item.id));
+  const cue = () => (kind === "hear" || kind === "hearWord" ? sayIt() : sayPrompt(prompt));
 
   useEffect(() => {
     alive.current = true;
     (async () => {
       await sleep(250);
-      if (coach || !isHear) await sayPrompt(prompt);
-      if (alive.current && isHear) await sayItem(item.id, { key: true });
+      const speaks = kind === "hear" || kind === "hearWord";
+      if (coach || !speaks) await sayPrompt(prompt);
+      if (alive.current && speaks) await sayIt();
     })();
     return () => {
       alive.current = false;
@@ -117,7 +126,7 @@ function Tap({ ex, item, rung, coach, onAnswer }: { ex: Exercise; item: Item; ru
     } else {
       // Show the right one and say its word. The exercise comes back once at the end of the card.
       await sleep(300);
-      if (alive.current) await sayItem(item.id, { key: true });
+      if (alive.current) await (kind === "hear" || kind === "pick" ? sayItem(item.id, { key: true }) : sayItem(item.id));
       await sleep(900);
     }
     if (alive.current) onAnswer(right);
@@ -127,27 +136,32 @@ function Tap({ ex, item, rung, coach, onAnswer }: { ex: Exercise; item: Item; ru
     prompt === "start" ? tr("What letter does it start with?", "Ia bermula dengan huruf apa?") :
     prompt === "startSyl" ? tr("What syllable does it start with?", "Ia bermula dengan suku kata apa?") :
     prompt === "which" ? tr("Which picture starts with this letter?", "Gambar mana yang bermula dengan huruf ini?") :
-    tr("Which picture starts with this syllable?", "Gambar mana yang bermula dengan suku kata ini?");
+    prompt === "whichSyl" ? tr("Which picture starts with this syllable?", "Gambar mana yang bermula dengan suku kata ini?") :
+    prompt === "picture" ? tr("Tap the word for this picture.", "Tekan perkataan untuk gambar ini.") :
+    tr("Tap the word you hear.", "Tekan perkataan yang kamu dengar.");
+  const feedback = isWord
+    ? trf("This is {word}.", "Ini {word}.", { word: item.text })
+    : syl
+      ? trf("{word} starts with the syllable {start}.", "{word} bermula dengan suku kata {start}.", { word: keyWordOf(item), start: item.text })
+      : trf("{word} starts with the letter {start}.", "{word} bermula dengan huruf {start}.", { word: keyWordOf(item), start: item.text });
   return (
     <div className="stack" style={{ gap: 20 }}>
       <div className="read-card">
-        {isHear ? (
-          <div className="echo-item">
-            {item.emoji && <span className="ex-pic" aria-hidden="true">{item.emoji}</span>}
-          </div>
-        ) : (
-          <div className="echo-item">
+        <div className="echo-item">
+          {kind === "pick" ? (
             <span className="echo-text">{item.text}</span>
-          </div>
-        )}
+          ) : kind === "hearWord" ? null : (
+            item.emoji && <span className="ex-pic" aria-hidden="true">{item.emoji}</span>
+          )}
+        </div>
         <HearAgain onTap={() => void cue()} disabled={!!picked} />
-        <div className={`choices ${isHear && rung.unit === "letter" ? "letters" : ""} ${isHear ? "" : "pics"}`} role="group" aria-label={label}>
+        <div className={`choices ${kind === "hear" && rung.unit === "letter" ? "letters" : ""} ${isPick ? "pics" : ""} ${isWord ? "wordset" : ""}`} role="group" aria-label={label}>
           {options.map((o) => {
-            const it = isHear ? null : findItem(o)?.item;
+            const it = isPick ? findItem(o)?.item : null;
             return (
               <button
                 key={o}
-                className={`choice ${isHear ? "" : "pic"} ${picked && o === rightOption ? "good" : picked === o ? "dim" : ""}`}
+                className={`choice ${isPick ? "pic" : ""} ${picked && o === rightOption ? "good" : picked === o ? "dim" : ""}`}
                 onClick={() => void pick(o)}
                 disabled={!!picked}
                 aria-label={it ? keyWordOf(it) : o}
@@ -166,16 +180,82 @@ function Tap({ ex, item, rung, coach, onAnswer }: { ex: Exercise; item: Item; ru
         </div>
       </div>
       {!picked && <p className="notice ex-caption">{label}</p>}
-      {picked && (
-        <FeedbackStrip
-          good={picked === rightOption}
-          text={
-            syl
-              ? trf("{word} starts with the syllable {start}.", "{word} bermula dengan suku kata {start}.", { word: keyWordOf(item), start: item.text })
-              : trf("{word} starts with the letter {start}.", "{word} bermula dengan huruf {start}.", { word: keyWordOf(item), start: item.text })
-          }
-        />
-      )}
+      {picked && <FeedbackStrip good={picked === rightOption} text={feedback} />}
+    </div>
+  );
+}
+
+// ---------- build: hear the word, tap its syllables in order ----------
+
+function Build({ ex, item, coach, onAnswer }: { ex: Exercise; item: Item; coach: boolean; onAnswer: (right: boolean) => void }) {
+  const tiles = ex.tiles ?? [];
+  const need = syllablesFor(item, 0).length;
+  const [chosen, setChosen] = useState<number[]>([]);
+  const [result, setResult] = useState<boolean | null>(null);
+  const alive = useRef(true);
+
+  useEffect(() => {
+    alive.current = true;
+    (async () => {
+      await sleep(250);
+      if (coach) await sayPrompt("build");
+      if (alive.current) await sayItem(item.id);
+    })();
+    return () => {
+      alive.current = false;
+      stopAudio();
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  const tap = async (i: number) => {
+    if (result !== null || chosen.includes(i)) return;
+    const next = [...chosen, i];
+    setChosen(next);
+    if (next.length < need) return;
+    const right = buildRight(item, next.map((j) => tiles[j]));
+    setResult(right);
+    stopAudio();
+    if (right) {
+      await sayPrompt("good");
+      await sleep(500);
+    } else {
+      await sleep(300);
+      if (alive.current) await sayItem(item.id);
+      await sleep(900);
+    }
+    if (alive.current) onAnswer(right);
+  };
+
+  const label = tr("Put the syllables in order.", "Susun suku kata mengikut urutan.");
+  const shown = result === false ? syllablesFor(item, 0).map((x) => x.toLowerCase()) : chosen.map((j) => tiles[j]);
+  return (
+    <div className="stack" style={{ gap: 20 }}>
+      <div className="read-card">
+        <div className="build-slots" aria-live="polite">
+          {Array.from({ length: need }, (_, k) => (
+            <button
+              key={k}
+              className={`slot-tile ${shown[k] ? "on" : ""} ${result === true ? "good" : result === false ? "try" : ""}`}
+              onClick={() => result === null && setChosen((c) => c.slice(0, k))}
+              disabled={result !== null || !shown[k]}
+              aria-label={shown[k] ?? "_"}
+            >
+              {shown[k] ?? ""}
+            </button>
+          ))}
+        </div>
+        <HearAgain onTap={() => void sayItem(item.id)} disabled={result !== null} />
+        <div className="choices wordset" role="group" aria-label={label}>
+          {tiles.map((x, i) => (
+            <button key={i} className={`choice ${chosen.includes(i) ? "dim" : ""}`} onClick={() => void tap(i)} disabled={result !== null || chosen.includes(i)}>
+              {x}
+            </button>
+          ))}
+        </div>
+      </div>
+      {result === null && <p className="notice ex-caption">{label}</p>}
+      {result !== null && <FeedbackStrip good={result} text={trf("This is {word}.", "Ini {word}.", { word: item.text })} />}
     </div>
   );
 }
@@ -353,6 +433,7 @@ export function Lesson({
   rung,
   engine,
   isNew,
+  renderRead,
   onDone,
   onListenFail,
 }: {
@@ -361,12 +442,15 @@ export function Lesson({
   engine: ListenEngine;
   /** Not read before this card: it is met first. Read once, when the card starts. */
   isNew: (itemId: string) => boolean;
+  /** Word levels: the reading screen (ItemPlayer) for a "read" exercise. */
+  renderRead?: (item: Item, coach: boolean, done: (r: ItemResult) => void) => ReactNode;
   onDone: (results: ItemResult[]) => void;
   onListenFail: (why: "unavailable" | "mic") => void;
 }) {
   const [queue, setQueue] = useState<Exercise[]>(() => exercisesFor(card, { isNew, canListen: engine !== "none" }));
   const [idx, setIdx] = useState(0);
   const answers = useRef<Answer[]>([]);
+  const reads = useRef(new Map<string, ItemResult>());
   const finished = useRef(false);
   const ex = queue[idx] as Exercise | undefined;
 
@@ -389,7 +473,9 @@ export function Lesson({
     for (const id of card.itemIds) {
       const o = outcomeFor(id, answers.current);
       if (!o) continue;
-      results.push({ itemId: id, rungId: rung.id, good: o.good, firstTry: o.firstTry, aiWords: 0, overrides: 0, questionWrong: false, mode: "echo" });
+      // Word levels: the reading result (listener's marks, mode) with "first time" taken away by a wrong tap.
+      const read = reads.current.get(id);
+      results.push(read ? { ...read, good: o.good, firstTry: o.firstTry } : { itemId: id, rungId: rung.id, good: o.good, firstTry: o.firstTry, aiWords: 0, overrides: 0, questionWrong: false, mode: "echo" });
     }
     onDone(results);
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -425,7 +511,17 @@ export function Lesson({
       <div className="progress-bar" role="progressbar" aria-valuemin={0} aria-valuemax={queue.length} aria-valuenow={idx} aria-label={`${idx + 1} / ${queue.length}`}>
         <i style={{ width: `${Math.max(4, Math.round((idx / queue.length) * 100))}%` }} />
       </div>
-      {ex.kind === "meet" ? (
+      {ex.kind === "read" && renderRead ? (
+        <Fragment key={k}>
+          {renderRead(found.item, coach, (r) => {
+            reads.current.set(ex.itemId, r);
+            answers.current.push({ kind: "read", itemId: ex.itemId, right: r.good, firstTry: r.firstTry });
+            setIdx(nextIdx(idx, queue));
+          })}
+        </Fragment>
+      ) : ex.kind === "build" ? (
+        <Build key={k} ex={ex} item={found.item} coach={coach} onAnswer={answer} />
+      ) : ex.kind === "meet" ? (
         <Meet key={k} item={found.item} coach={coach} onNext={() => answer(null)} />
       ) : ex.kind === "say" ? (
         skipSay ? null : <Say key={k} item={found.item} rung={rung} engine={engine} coach={coach} onAnswer={answer} onListenFail={onListenFail} />

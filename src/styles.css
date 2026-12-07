@@ -329,6 +329,12 @@ input.text:focus, select.text:focus { outline: none; border-color: var(--accent)
 .ex-caption { font-size: 19px; font-weight: 600; color: var(--text); }
 .btn.go { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 72px; font-size: 22px; }
 .btn.go svg { width: 26px; height: 26px; }
+.choices.wordset .choice { font-size: 26px; min-height: 80px; padding: 8px 4px; }
+.build-slots { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+.slot-tile { min-width: 84px; min-height: 72px; border-radius: 16px; border: 2px dashed var(--line); background: var(--bg-2); color: var(--text); font-size: 30px; font-weight: 600; cursor: pointer; }
+.slot-tile.on { border-style: solid; background: var(--bg); }
+.slot-tile.good { border-color: var(--good-line); background: var(--good-bg); color: var(--good); }
+.slot-tile.try { border-color: var(--try-line); background: var(--try-bg); color: var(--try); }
 .choice.pic { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; min-height: 120px; padding: 8px 4px; }
 .choice-pic { font-size: 52px; line-height: 1.1; }
 .choice-word { font-size: 17px; font-weight: 600; color: var(--text-2); }

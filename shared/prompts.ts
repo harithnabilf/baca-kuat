@@ -14,6 +14,9 @@ const SOURCES = {
   which: { en: "Which picture starts with this letter?", ms: "Gambar mana yang bermula dengan huruf ini?" },
   whichSyl: { en: "Which picture starts with this syllable?", ms: "Gambar mana yang bermula dengan suku kata ini?" },
   say: { en: "Say the word.", ms: "Sebut perkataan ini." },
+  picture: { en: "Tap the word for this picture.", ms: "Tekan perkataan untuk gambar ini." },
+  hearWord: { en: "Tap the word you hear.", ms: "Tekan perkataan yang kamu dengar." },
+  build: { en: "Put the syllables in order.", ms: "Susun suku kata mengikut urutan." },
   enough: { en: "That is enough for today. See you tomorrow.", ms: "Cukup untuk hari ini. Jumpa esok." },
 } as const;
 

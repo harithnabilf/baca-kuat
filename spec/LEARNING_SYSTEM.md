@@ -97,6 +97,19 @@ Changed 8 Dec, about 3.40am, at the owner's request (`spec/NEXT_BUILD.md` D1 to 
 4. **Pairs.** Items come two at a time: each is met (if new) and tapped once, then both come back another way (the other tap, or say). Placement and "read again" cards on these rungs are `hear` only.
 5. Every instruction is spoken the first time its kind appears in a card ("Huruf apa permulaannya?", "Gambar mana yang bermula dengan huruf ini?", "Sebut perkataan itu."), and every exercise has a speaker button to hear it again.
 
+### Word levels: new-word cards (added 8 Dec, slice 4)
+
+A new-word card reads each word aloud first, so "right first time" still means unprompted, then meets each word once more another way (`exercisesFor`):
+
+| Exercise | The child |
+| - | - |
+| `read` | Reads the word aloud; the listener marks it, with the help steps above. This is what moves the review gap. |
+| `build` | Hears the word, taps its syllables into order (the word's syllables and one extra tile). |
+| `picture` | Sees the picture, taps the word that names it, out of three. |
+| `hearWord` | Hears the word, taps it among near neighbours (buku, buka, bulu). |
+
+Reading aloud decides the outcome. A wrong tap on the same word makes it "right after help" instead of "right first time" (`outcomeFor`), so its gap grows more slowly; it never makes a word read right count as missed. A wrong tap shows the right answer, says the word, and comes back once at the end of the card. Review cards, placement, "read again", sentences and passages stay read only.
+
 Pick the wrong choices so that at least one differs by a single letter from the target when the rung allows it (b and d, a and u). That is where the learning is.
 
 For sentence items with a `question`: after the sentence is read, show the question with its three options as large buttons. The parent may read the question aloud. A wrong choice shows the sentence again with the answer words highlighted; it is not marked as a reading error. It counts toward the `faham` confusion.

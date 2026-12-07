@@ -586,14 +586,19 @@ function CardPlayer({
   const rung = findRung(card.rungId)!;
   const mode = modeFor(rung, engine, parentMarked);
 
-  // Letters and syllables: short exercises, one action each (components in Lesson.tsx).
-  if (mode === "echo" && !lessonDone) {
+  // Letters and syllables, and new-word cards: short exercises, one action each (components in Lesson.tsx).
+  // A new-word card reads each word aloud first (the reading screen below), then meets it once more another way.
+  const lesson = mode === "echo" || (rung.unit === "word" && card.kind === "new");
+  if (lesson && !lessonDone) {
     return (
       <Lesson
         card={card}
         rung={rung}
         engine={engine}
         isNew={isNew}
+        renderRead={(item, coach, done) => (
+          <ItemPlayer item={item} rung={rung} mode={mode} engine={engine} coach={coach} onListenFail={onListenFail} onDone={done} />
+        )}
         onListenFail={onListenFail}
         onDone={(rs) => {
           setResults(rs);
@@ -603,7 +608,7 @@ function CardPlayer({
     );
   }
 
-  if (mode !== "echo" && idx < queue.length) {
+  if (!lesson && idx < queue.length) {
     const id = queue[idx];
     const found = findItem(id);
     if (!found) {
