@@ -1,6 +1,7 @@
 // Baca Kuat Worker: serves the app and a small API in front of ILMU.
 // The ILMU key stays here. Audio is never stored. Caps protect the RM20 of credit (BUILD_SPEC 4.2).
-import { ALLOWED_SPEEDS, findItem, findRung, rungWordList, sayText, shortHash, rungs } from "../shared/curriculum";
+import { ALLOWED_SPEEDS, findItem, findRung, keyOf, rungWordList, sayText, shortHash, splitWords, rungs } from "../shared/curriculum";
+import { STORY, checkStory, childWords, fallbackStory, storySystemPrompt, storyUserPrompt, storyWordList } from "../shared/story";
 import { MAX_LINE, sanitizeLineInput, systemPrompt, templateLine, userPrompt, validateRewrite, withName } from "../shared/line";
 import { demoClass } from "../shared/demo";
 import { PROMPTS, isPromptKey } from "../shared/prompts";
@@ -264,7 +265,15 @@ async function say(req: Request, env: Env, ctx: ExecutionContext): Promise<Respo
   if (!(ALLOWED_SPEEDS as readonly number[]).includes(speed)) return json({ error: "speed must be 0.8 or 1" }, 400);
   let text: string;
   const p = url.searchParams.get("p");
-  if (p !== null) {
+  const wordParam = url.searchParams.get("word");
+  if (wordParam !== null) {
+    // A story word or sentence (Cerita saya): only words from the app's own cards can be spoken.
+    // Full stops and commas are kept so the voice pauses between sentences; every word must be a card word.
+    const ws = splitWords(wordParam).map((w) => w.replace(/[^\p{L}.,-]/gu, "")).filter((w) => keyOf(w));
+    if (!ws.length || ws.length > 24 || wordParam.length > 200) return json({ error: "bad word" }, 400);
+    if (!ws.every((w) => storyWordList.has(keyOf(w)))) return json({ error: "only words from the app's cards" }, 403);
+    text = ws.join(" ");
+  } else if (p !== null) {
     // One of the fixed spoken prompts. Nothing else can be spoken through this route.
     if (!isPromptKey(p)) return json({ error: "unknown prompt" }, 404);
     text = PROMPTS[p];
@@ -338,6 +347,69 @@ async function sayLine(req: Request, env: Env, ctx: ExecutionContext): Promise<R
   const res = new Response(audio, { headers: { "content-type": "audio/mpeg", "cache-control": "public, max-age=86400" } });
   ctx.waitUntil(cache.put(cacheReq, res.clone()));
   return res;
+}
+
+// ---------- Cerita saya: a short story from words this child has read (NEXT_BUILD slice 5) ----------
+// Takes item ids only, never free text. The model's answer is checked word by word (shared/story.ts); one retry,
+// then a level-12 sentence holding one of the child's words, which is never called AI-written.
+async function story(req: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
+  const body = (await req.json().catch(() => null)) as { ids?: unknown } | null;
+  const ids = Array.isArray(body?.ids) ? body!.ids.slice(0, 200) : [];
+  const words = childWords(ids);
+  if (words.length < STORY.minUsed) return json({ error: "too few words" }, 400);
+  const fallback = (why: string) => json({ ...fallbackStory(words), ai: false, why });
+  const ip = ipCounts(ipOf(req));
+  const t = await loadTotals(env);
+  if (ip.lines >= PER_IP.lines || t.lines >= GLOBAL.lines || Date.now() < mem.downUntil.text) return fallback("cap");
+  ip.lines++;
+  mem.delta.lines++;
+  ctx.waitUntil(flush(env));
+  // A different handful of the child's words each time, so the stories vary.
+  const pick = [...words].sort(() => Math.random() - 0.5).slice(0, STORY.maxPrompt);
+  let lastWhy = "";
+  let refused: string[] = [];
+  for (let attempt = 0; attempt < 2; attempt++) {
+    try {
+      const r = await fetch(`${ILMU}/chat/completions`, {
+        method: "POST",
+        headers: { authorization: `Bearer ${env.ILMU_API_KEY}`, "content-type": "application/json" },
+        body: JSON.stringify({
+          model: "ilmu-mini-v3.3",
+          messages: [
+            { role: "system", content: storySystemPrompt() },
+            { role: "user", content: storyUserPrompt(pick, refused) },
+          ],
+          response_format: { type: "json_object" },
+          temperature: 0.4,
+          max_tokens: 300,
+        }),
+        signal: AbortSignal.timeout(12_000),
+      });
+      if (!r.ok) {
+        markDown("text", r.status);
+        return fallback(`ilmu-${r.status}`);
+      }
+      noteBalance(r);
+      ctx.waitUntil(flush(env));
+      const data = (await r.json()) as { choices?: { message?: { content?: string } }[] };
+      const content = data.choices?.[0]?.message?.content ?? "";
+      let parsed: unknown = null;
+      try {
+        parsed = JSON.parse(content.replace(/^```(?:json)?\s*|\s*```$/g, ""));
+      } catch {
+        lastWhy = "not json";
+        continue;
+      }
+      const c = checkStory(parsed, pick);
+      if (c.ok) return json({ sentences: c.sentences, used: c.used, ai: true });
+      lastWhy = c.why;
+      refused = c.refused;
+    } catch {
+      markDown("text", 0);
+      return fallback("timeout");
+    }
+  }
+  return fallback(`check: ${lastWhy}`);
 }
 
 async function line(req: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
@@ -515,6 +587,7 @@ export default {
       if (p === "/api/say" && req.method === "GET") return await say(req, env, ctx);
       if (p === "/api/say-line" && req.method === "POST") return await sayLine(req, env, ctx);
       if (p === "/api/line" && req.method === "POST") return await line(req, env, ctx);
+      if (p === "/api/story" && req.method === "POST") return await story(req, env, ctx);
       if (p === "/api/class" && req.method === "POST") return await createClass(req, env);
       const m = /^\/api\/class\/([A-Za-z0-9]{4,8})(\/progress)?$/.exec(p);
       if (m) {

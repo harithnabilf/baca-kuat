@@ -6,6 +6,7 @@ import { Landing, Planned, Privacy, Terms } from "./screens/Landing";
 import { Profiles, NewProfile } from "./screens/Profiles";
 import { ChildHome, Album, StartChoice } from "./screens/ChildHome";
 import { Session } from "./screens/Session";
+import { Story } from "./screens/Story";
 import { ParentArea } from "./screens/Parent";
 import { TeacherHome, ClassView } from "./screens/Teacher";
 import { setPromptsMuted, unlockAudio } from "./engines";
@@ -44,6 +45,7 @@ export default function App() {
       if (d === "baca") return <Session key={"s" + location.search} pid={c} kind="session" />;
       if (d === "semak") return <Session key="placement" pid={c} kind="placement" />;
       if (d === "album") return <Album pid={c} />;
+      if (d === "cerita") return <Story pid={c} />;
     }
   }
   return <Landing />;

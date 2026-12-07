@@ -21,6 +21,7 @@ The child runs it. The app speaks its instructions aloud in Malay ("Tekan dan ba
 1. The child picks their avatar. No account, no email.
 2. **Letters and syllables (levels 1 to 3): one action per screen.** A new letter is met first (the letter, its picture and its key word, "a 🐔 ayam", with the voice saying "ayam"). Then short exercises: hear "ayam" and tap the letter it starts with; see "a" and tap the picture that starts with it; see "Sebut: ayam" and say it. **The taps are what count.** Saying the word is practice: it never marks anything wrong, and "I am" counts for "ayam". A wrong tap shows the right answer, says the word, and comes back once at the end of the card. The voice says only the key word, never a bare letter.
 3. **Words, sentences and short passages (levels 4 to 14):** the child taps the microphone and reads; recording stops by itself after a short silence. ILMU speech-to-text listens. Words it heard clearly turn green; words it did not hear clearly turn orange. Orange means "not heard clearly", not "wrong". On a new-word card each word is read first, then met once more another way, one action per screen: tap its syllables into order, tap the word for its picture, or tap the word you hear among near neighbours (buku, buka, bulu). Reading decides; a wrong tap only takes away "right first time".
+4. **Cerita saya (my story):** once a child has read six different words, ILMU's text model writes two or three short sentences from those words. The phone sends only card ids; the Worker (`POST /api/story`) checks every word against the app's own word list, 2 to 6 words a sentence, at least three of the child's words, one retry, and otherwise shows a sentence from level 12 that it does not call AI-written. The child reads it aloud and the listener marks it sentence by sentence. It earns a star and never moves a review gap. The check is word by word, not meaning.
 4. Help comes in steps: wait, show the syllables, say it slowly, try again. **After the second try the app moves on by itself.** It never stops to ask a parent anything. A parent may tap any word's mark to flip it at any time, and on the card summary.
 5. Each item ends with a short green "Bagus!" or a gentle orange "Kita baca lagi esok" strip, and a bar at the top shows progress through the card.
 6. A session is a short review, one new card, sometimes a second, then the orange items again. New items stop after about 8 minutes.
@@ -111,7 +112,7 @@ npx wrangler dev                  # app and API on http://localhost:8787
 Tests:
 
 ```sh
-npm test                 # unit tests (76): matching, the lesson planner, scheduler, tap choices, curriculum, parent note
+npm test                 # unit tests (85): matching, the lesson planner, scheduler, tap choices, curriculum, parent note
 npm run typecheck
 npm run test:roundtrip   # speak, listen and match through the live site (uses a little ILMU credit)
 npx tsx scripts/filter-aliases.ts   # re-apply the alias safety rule to content/heard-as.json (no ILMU calls)

@@ -233,6 +233,8 @@ function spokenText(item: Item, w?: number, key?: boolean): string {
 export function sayUrl(itemId: string, w?: number, speed = 0.8, key = false): string {
   const found = findItem(itemId);
   const text = found ? spokenText(found.item, w, key) : "";
+  // A "Cerita saya" story is not a card: its words are spoken by text, and the Worker speaks card words only.
+  if (itemId.startsWith("story-")) return `/api/say?${new URLSearchParams({ word: text, speed: String(speed), v: shortHash(text) })}`;
   const q = new URLSearchParams({ item: itemId, speed: String(speed), v: shortHash(text) });
   if (key) q.set("part", "key");
   else if (w !== undefined) q.set("w", String(w));

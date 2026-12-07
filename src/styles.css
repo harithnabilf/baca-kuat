@@ -330,6 +330,7 @@ input.text:focus, select.text:focus { outline: none; border-color: var(--accent)
 .btn.go { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 72px; font-size: 22px; }
 .btn.go svg { width: 26px; height: 26px; }
 .choices.wordset .choice { font-size: 26px; min-height: 80px; padding: 8px 4px; }
+.story-text { font-size: 30px; line-height: 1.5; font-weight: 600; text-align: center; margin: 0; }
 .build-slots { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
 .slot-tile { min-width: 84px; min-height: 72px; border-radius: 16px; border: 2px dashed var(--line); background: var(--bg-2); color: var(--text); font-size: 30px; font-weight: 600; cursor: pointer; }
 .slot-tile.on { border-style: solid; background: var(--bg); }

@@ -49,6 +49,11 @@ export function findItem(id: string): { item: Item; rung: Rung } | undefined {
   return itemIndex.get(id);
 }
 
+/** In the app only: make a made-up item (a "Cerita saya" story, id "story-...") findable while it is read. */
+export function registerItem(item: Item, rung: Rung): void {
+  itemIndex.set(item.id, { item, rung });
+}
+
 export function findRung(id: string): Rung | undefined {
   return rungs.find((r) => r.id === id);
 }
@@ -162,10 +167,18 @@ const heardAs = heardAsRaw as unknown as Record<string, Record<string, string[]>
 /** What the listener returns when this word of this item is read correctly, if it is not the word itself. */
 export function aliasesFor(itemId: string, word: string): string[] {
   const forItem = heardAs[itemId];
-  if (!forItem) return [];
+  if (!forItem) return itemId.startsWith("story-") ? aliasesForWord(word) : [];
   const k = keyOf(word);
   for (const [w, list] of Object.entries(forItem)) if (keyOf(w) === k) return list;
   return [];
+}
+
+/** A story word's calibrated heard forms, from any card that holds the same word. */
+export function aliasesForWord(word: string): string[] {
+  const k = keyOf(word);
+  const out = new Set<string>();
+  for (const forItem of Object.values(heardAs)) for (const [w, list] of Object.entries(forItem)) if (keyOf(w) === k) for (const a of list) out.add(a);
+  return [...out];
 }
 
 // ---------- heard forms of the key words on letter and syllable levels (content/heard-key.json, made by scripts/hear-keywords.ts) ----------

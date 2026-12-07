@@ -78,7 +78,7 @@ const RULES_TEXT: { title: Two; body: Two }[] = [
 const MODELS: { id: string; body: Two }[] = [
   { id: "ilmu-asr-v4.2", body: { ms: "Mendengar. Menukar bacaan anak kepada teks, satu perkataan atau satu ayat setiap klip. Rakaman tidak disimpan.", en: "Listens. Turns the child's reading into text, one word or one sentence per clip. Audio is not stored." } },
   { id: "ilmu-tts-v2.1", body: { ms: "Bercakap. Suara Bahasa Melayu yang perlahan (0.8×) untuk setiap huruf, perkataan dan ayat, dibuat sekali dan disimpan dalam cache.", en: "Speaks. A slow Bahasa Melayu voice (0.8×) for every letter, word and sentence, made once and cached." } },
-  { id: "ilmu-mini-v3.3", body: { ms: "Menulis. Menulis semula nota ibu bapa dalam Bahasa Melayu, Inggeris atau Cina daripada nombor sahaja, dan disemak sebelum dipaparkan. Nama anak tidak pernah meninggalkan telefon.", en: "Writes. Rewords the parent's note in Bahasa Melayu, English or Chinese from numbers only, and it is checked before it is shown. The child's name never leaves the phone." } },
+  { id: "ilmu-mini-v3.3", body: { ms: "Menulis. Menulis semula nota ibu bapa dalam Bahasa Melayu, Inggeris atau Cina daripada nombor sahaja, dan disemak sebelum dipaparkan. Nama anak tidak pernah meninggalkan telefon.", en: "Writes. Rewords the parent's note in Bahasa Melayu, English or Chinese from numbers only, and writes a short story from words the child has already read; both are checked before they are shown. The child's name never leaves the phone." } },
 ];
 
 const PLANNED: { title: Two; body: Two }[] = [
@@ -775,6 +775,15 @@ const POLICY: { h: Two; p: Two[] }[] = [
       {
         ms: "Model teks ILMU hanya menerima nombor dan nombor kad, contohnya 5 dibaca, 4 betul, dan kekeliruan b dan d. Nama anak ditambah di telefon selepas itu dan tidak pernah dihantar.",
         en: "ILMU's text model receives only numbers and card numbers, for example 5 read, 4 right, and a b and d confusion. The child's name is added on the phone afterwards and is never sent.",
+      },
+    ],
+  },
+  {
+    h: { ms: "Cerita saya", en: "My story" },
+    p: [
+      {
+        ms: "Untuk \"Cerita saya\", telefon hanya menghantar nombor kad perkataan yang sudah dibaca. Pelayan mencari perkataan itu sendiri dan menghantarnya kepada model teks ILMU. Tiada nama, nama panggilan atau teks bebas dihantar, dan cerita tidak disimpan.",
+        en: "For \"My story\", the phone sends only the card numbers of words already read. The server looks the words up itself and sends them to ILMU's text model. No name, nickname or free text is sent, and the story is not stored.",
       },
     ],
   },

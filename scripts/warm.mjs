@@ -23,7 +23,7 @@ for (const r of cur.rungs) if (r.mode === "echo") for (const it of r.items) keys
 urls.push(...keys);
 
 // The fixed spoken prompts (shared/prompts.ts), at normal speed.
-const PROMPT_KEYS = ["read", "good", "again", "listen", "start", "startSyl", "which", "whichSyl", "say", "enough"];
+const PROMPT_KEYS = ["read", "good", "again", "listen", "start", "startSyl", "which", "whichSyl", "say", "picture", "hearWord", "build", "enough"];
 for (const k of PROMPT_KEYS) urls.push(`${base}/api/say?p=${k}&speed=1`);
 if (process.argv.includes("--prompts-only")) urls.splice(0, urls.length - PROMPT_KEYS.length);
 else if (process.argv.includes("--keys")) urls.splice(0, urls.length - PROMPT_KEYS.length - keys.length);

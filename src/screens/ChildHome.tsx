@@ -1,5 +1,6 @@
 import { loc, plainSkill, rungs } from "../../shared/curriculum";
 import { dueCount, rungPassed, rungProgress } from "../../shared/scheduler";
+import { storyReady } from "../../shared/story";
 import { t, uiLang, tr, trf } from "../i18n";
 import { STICKERS, avatarEmoji, rungIdxOf, streak, today, updateProfile, useStore } from "../store";
 import { Footer, Icon, Link, TopBar, navigate } from "../ui";
@@ -65,6 +66,11 @@ export function ChildHome({ pid }: { pid: string }) {
           >
             <Icon.loop /> {trf("Review: {n}", "Ulang kaji: {n}", { n: due })}
           </button>
+          {storyReady(p.boxes) && (
+            <button className="btn review-btn" onClick={() => navigate(`/app/c/${pid}/cerita`)} aria-label={tr("My story", "Cerita saya")}>
+              📖 {tr("My story", "Cerita saya")}
+            </button>
+          )}
           <p className="tiny" style={{ marginTop: -8 }}>
             {due > 0
               ? tr("Due today. Like Anki, a card read right comes back after a longer gap each time.", "Perlu diulang hari ini. Seperti Anki, kad yang dibaca betul kembali selepas jarak yang lebih panjang setiap kali.")

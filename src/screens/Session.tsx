@@ -53,6 +53,7 @@ import { STICKERS, avatarEmoji, getState, rungIdxOf, stickerById, streak, today,
 import { Icon, TopBar, navigate } from "../ui";
 import { Missing } from "./ChildHome";
 import { FeedbackStrip, Lesson } from "./Lesson";
+import { storyReady } from "../../shared/story";
 import { ParentLine } from "./ParentLine";
 
 type PlayMode = "echo" | "listen" | "parent";
@@ -147,7 +148,7 @@ function sylIndex(syls: string[], frac: number): number {
 
 type Step = "intro" | "ready" | "rec" | "check" | "result" | "help" | "again" | "mark" | "question" | "qDone" | "done";
 
-function ItemPlayer({
+export function ItemPlayer({
   item,
   rung,
   mode,
@@ -1083,6 +1084,9 @@ function Finish({ pid, done, header }: { pid: string; done: Done; header: React.
           />
         </section>
 
+        {storyReady(getState().profiles.find((x) => x.id === pid)?.boxes ?? {}) && (
+          <button className="btn big block secondary" onClick={() => navigate(`/app/c/${pid}/cerita`)}>📖 {tr("My story", "Cerita saya")}</button>
+        )}
         <button className="btn big block" onClick={() => navigate(`/app/c/${pid}`)}>{t("finish")}</button>
       </main>
     </div>
