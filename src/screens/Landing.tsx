@@ -272,9 +272,9 @@ const RESEARCH: { what: Two; cite: string; url?: string }[] = [
 ];
 
 const COMPARE: { name: string; note?: Two; listens: Two; malay: Two; parent: Two; url?: string }[] = [
-  { name: "Baca Kuat", note: { ms: "Boleh digunakan sekarang di pautan ini, tanpa log masuk", en: "Ready to use now at this link, no sign-in" }, listens: { ms: "Ya", en: "Yes" }, malay: { ms: "Ya", en: "Yes" }, parent: { ms: "Ya, dalam 4 bahasa", en: "Yes, in 4 languages" } },
+  { name: "Baca Kuat", note: { ms: "Boleh digunakan sekarang di pautan ini, tanpa log masuk", en: "Ready to use now at this link, no sign-in" }, listens: { ms: "Ya", en: "Yes" }, malay: { ms: "Ya", en: "Yes" }, parent: { ms: "Ya, untuk ibu bapa, penjaga, guru dan pelajar Bahasa Melayu", en: "Yes, for parents, carers, teachers and learners of Malay" } },
   { name: "Google Read Along", listens: { ms: "Ya", en: "Yes" }, malay: { ms: "Tidak", en: "No" }, parent: { ms: "Tidak", en: "No" }, url: "https://support.google.com/readalong/answer/12281788?hl=en" },
-  { name: "Microsoft Reading Coach", listens: { ms: "Ya", en: "Yes" }, malay: { ms: "Teks boleh ditampal", en: "Text can be pasted in" }, parent: { ms: "Tidak", en: "No" }, url: "https://support.microsoft.com/en-us/education/learning-accelerators/reading-coach-language-settings" },
+  { name: "Microsoft Reading Coach", listens: { ms: "Ya", en: "Yes" }, malay: { ms: "Teks boleh ditampal", en: "Text can be pasted in" }, parent: { ms: "Latihan perkataan", en: "Word practice" }, url: "https://support.microsoft.com/en-us/education/learning-accelerators/reading-coach-language-settings" },
   { name: "Cikgu ILMU", note: { ms: "YTL", en: "YTL" }, listens: { ms: "Tidak", en: "No" }, malay: { ms: "Ya", en: "Yes" }, parent: { ms: "Menerangkan kerja rumah", en: "Explains homework" }, url: "https://www.ilmu.ai/cikguilmu" },
 ];
 
@@ -529,7 +529,7 @@ export function Landing() {
         {/* How it compares: one plain table, sourced rows only */}
         <section className="sec">
           <div className="inner">
-            <Head strong={{ ms: "Bagaimana ia berbeza.", en: "How it compares." }} soft={{ ms: "Ada aplikasi yang mendengar, ada yang berbahasa Melayu. Baca Kuat melakukan kedua-duanya, dan memberitahu ibu bapa apa yang perlu dilatih esok.", en: "Some apps listen, some speak Malay. Baca Kuat does both, is live today, and tells the parent what to practise tomorrow." }} />
+            <Head strong={{ ms: "Bagaimana ia berbeza.", en: "How it compares." }} soft={{ ms: "Ada aplikasi yang mendengar, ada yang berbahasa Melayu. Baca Kuat melakukan kedua-duanya, boleh digunakan hari ini, dan menunjukkan kepada ibu bapa, penjaga, guru dan pelajar apa yang perlu dilatih seterusnya.", en: "Some apps listen, some speak Malay. Baca Kuat does both, is ready to use today, and shows parents, carers, teachers and learners what to practise next." }} />
             <div className="panel compare-wrap">
               <table className="compare">
                 <thead>
@@ -537,7 +537,7 @@ export function Landing() {
                     <th scope="col"></th>
                     <th scope="col">{L({ ms: "Mendengar bacaan", en: "Listens to reading" })}</th>
                     <th scope="col">Bahasa Melayu</th>
-                    <th scope="col">{L({ ms: "Memberitahu ibu bapa langkah seterusnya", en: "Tells the parent what to do next" })}</th>
+                    <th scope="col">{L({ ms: "Menunjukkan apa yang perlu dilatih seterusnya", en: "Shows what to practise next" })}</th>
                   </tr>
                 </thead>
                 <tbody>

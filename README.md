@@ -53,11 +53,11 @@ English is the source of every interface string. `scripts/translate-ui.mjs` coll
 
 ## How it compares
 
-| | Listens to reading | Bahasa Melayu | Tells the parent what to do next |
+| | Listens to reading | Bahasa Melayu | Shows what to practise next |
 | - | - | - | - |
-| Baca Kuat (live now, no sign-in) | Yes | Yes | Yes, in 4 languages |
+| Baca Kuat (ready to use now, no sign-in) | Yes | Yes | Yes, for parents and carers (a note in 4 languages), teachers (a class view) and learners of Malay (English meanings) |
 | [Google Read Along](https://support.google.com/readalong/answer/12281788?hl=en) | Yes | No | No |
-| [Microsoft Reading Coach](https://support.microsoft.com/en-us/education/learning-accelerators/reading-coach-language-settings) | Yes | Text can be pasted in | No |
+| [Microsoft Reading Coach](https://support.microsoft.com/en-us/education/learning-accelerators/reading-coach-language-settings) | Yes | Text can be pasted in | Word practice |
 | [Cikgu ILMU](https://www.ilmu.ai/cikguilmu) (YTL) | No | Yes | Explains homework |
 
 Duolingo's course list has Indonesian but no Malay (checked 8 December 2026). From each product's own pages; none is connected with Baca Kuat.
@@ -133,7 +133,7 @@ Details at [/privasi](https://baca-kuat.harithnabilf.workers.dev/privasi).
 - **Code:** written by **Claude Opus** (Anthropic), working overnight from the build spec in a Claude Code session.
 - **Planning, research, the build spec, the learning rules and the reading content:** Claude, in a separate planning session.
 - **The product runs on the ILMU API** (YTL AI Labs): `ilmu-asr-v4.2` listens, `ilmu-tts-v2.1` speaks, `ilmu-mini-v3.3` rewrites the parent note.
-- **The Bahasa Melayu interface text was written by `ilmu-v3.1`** from the English source, through `scripts/translate-ui.mjs`, with a glossary of fixed phrases from the specs: all 415 interface strings and the spoken prompts. The reading content in `content/curriculum.json` was written in the planning session and reviewed by ILMU there; the parent note is rewritten by `ilmu-mini-v3.3` at runtime.
+- **The Bahasa Melayu interface text was written by `ilmu-v3.1`** from the English source, through `scripts/translate-ui.mjs`, with a glossary of fixed phrases from the specs: all 416 interface strings and the spoken prompts. The reading content in `content/curriculum.json` was written in the planning session and reviewed by ILMU there; the parent note is rewritten by `ilmu-mini-v3.3` at runtime.
 - **Work done in ILMUcode:** _(none recorded yet; the owner adds a line here for anything ILMUcode actually does)_
 
 The commit history is the real, unedited history of the build.
