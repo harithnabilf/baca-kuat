@@ -157,16 +157,9 @@ export function LangToggle() {
   const ui = useStore((s) => s.settings.ui);
   const theme = useStore((s) => s.settings.theme);
   const dark = theme === "dark" || (theme === "system" && typeof matchMedia !== "undefined" && matchMedia("(prefers-color-scheme: dark)").matches);
+  // Language first, then the moon at the edge: the moon never moves, and the label ends right next to it.
   return (
     <>
-      <button
-        className="icon-btn"
-        aria-label={dark ? (tr("Switch to light mode", "Tukar ke mod cerah")) : tr("Switch to dark mode", "Tukar ke mod gelap")}
-        title={dark ? (tr("Light mode", "Mod cerah")) : tr("Dark mode", "Mod gelap")}
-        onClick={() => setState((s) => void (s.settings.theme = dark ? "light" : "dark"))}
-      >
-        {dark ? <Icon.sun /> : <Icon.moon />}
-      </button>
       <button
         className="btn ghost lang-btn"
         aria-label={ui === "ms" ? "Switch to English" : "Tukar ke Bahasa Melayu"}
@@ -179,6 +172,14 @@ export function LangToggle() {
         }
       >
         {ui === "ms" ? "English" : "Bahasa Melayu"}
+      </button>
+      <button
+        className="icon-btn"
+        aria-label={dark ? tr("Switch to light mode", "Tukar ke mod cerah") : tr("Switch to dark mode", "Tukar ke mod gelap")}
+        title={dark ? tr("Light mode", "Mod cerah") : tr("Dark mode", "Mod gelap")}
+        onClick={() => setState((s) => void (s.settings.theme = dark ? "light" : "dark"))}
+      >
+        {dark ? <Icon.sun /> : <Icon.moon />}
       </button>
     </>
   );

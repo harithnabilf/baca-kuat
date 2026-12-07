@@ -510,10 +510,10 @@ input.text:focus, select.text:focus { outline: none; border-color: var(--accent)
   .compare-wrap { overflow-x: visible; padding: 4px 10px; }
 }
 /* Same width for "English" and "Bahasa Melayu", so the switch and the moon do not move when pressed. */
-.lang-btn { width: 8.2em; flex: none; justify-content: flex-start; padding-left: 2px; padding-right: 0; white-space: nowrap; }
+.lang-btn { flex: none; justify-content: flex-end; padding-left: 0; padding-right: 2px; white-space: nowrap; }
 @media (max-width: 480px) {
   .topbar { padding-left: 8px; padding-right: 6px; gap: 4px; }
   .topbar .title { font-size: 16px; }
-  .lang-btn { width: 7.4em; font-size: 13px; min-height: 40px; padding: 0 0 0 2px; }
+  .lang-btn { font-size: 13px; min-height: 40px; padding: 0 2px 0 0; }
   .topbar .side.end .icon-btn { width: 36px; height: 36px; flex: none; }
 }
