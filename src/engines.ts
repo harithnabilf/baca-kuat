@@ -385,6 +385,8 @@ export class BrowserListener {
   private parts: string[] = [];
   private finished: Promise<string> | null = null;
   private timer: ReturnType<typeof setTimeout> | null = null;
+  /** Set when the browser refused or could not listen at all (not just "heard nothing"). */
+  failure: "mic" | "unavailable" | null = null;
 
   start(onAutoStop?: () => void, maxMs = MAX_CLIP_MS, continuous = true): void {
     const C = SpeechRec();
@@ -402,7 +404,12 @@ export class BrowserListener {
         for (let i = 0; i < e.results.length; i++) out.push(e.results[i][0].transcript);
         this.parts = out;
       };
-      sr.onerror = () => resolve(this.parts.join(" "));
+      sr.onerror = (e) => {
+        const code = e.error ?? "";
+        if (code === "not-allowed" || code === "audio-capture") this.failure = "mic";
+        else if (code === "network" || code === "service-not-allowed" || code === "language-not-supported" || code === "bad-grammar") this.failure = "unavailable";
+        resolve(this.parts.join(" "));
+      };
       sr.onend = () => resolve(this.parts.join(" "));
     });
     sr.start();

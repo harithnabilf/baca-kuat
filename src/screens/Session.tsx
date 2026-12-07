@@ -322,6 +322,11 @@ function ItemPlayer({
         text = blob.size > 1000 ? await transcribe(blob, rung.id) : "";
       } else if (brRef.current) {
         text = await brRef.current.stop();
+        // The browser could not listen at all: hand over to the parent instead of marking the child amber.
+        if (brRef.current.failure) {
+          onListenFail(brRef.current.failure);
+          return;
+        }
       }
     } catch (e) {
       if (e instanceof ListenError) {
@@ -1035,9 +1040,11 @@ function Finish({ pid, done, header }: { pid: string; done: Done; header: React.
               {lang === "en" ? "New rung open" : "Anak tangga baharu dibuka"}: {loc(rungs[rungs.indexOf(passed) + 1]?.name, lang)}
             </p>
           )}
-          <p className="lead">
-            {lang === "en" ? "Words I can read" : "Perkataan yang saya boleh baca"}: <b>{done.canRead}</b>
-          </p>
+          {done.canRead > 0 && (
+            <p className="lead">
+              {lang === "en" ? "Words I can read" : "Perkataan yang saya boleh baca"}: <b>{done.canRead}</b>
+            </p>
+          )}
           {done.enough && <p className="muted">{t("enoughToday")} {lang === "en" ? "See you tomorrow." : "Jumpa esok."}</p>}
         </div>
 

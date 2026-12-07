@@ -2,7 +2,7 @@
 import { useEffect, useState } from "react";
 import { findItem, type Lang, type Unit } from "../../shared/curriculum";
 import { sanitizeLineInput, templateLine, withName } from "../../shared/line";
-import { browserCanSpeak, playBlob, sayItem, speakBrowser, speakEngine } from "../engines";
+import { browserCanSpeak, ilmuForcedOff, playBlob, sayItem, speakBrowser, speakEngine } from "../engines";
 import { t, uiLang } from "../i18n";
 import { setState, today, updateProfile, useStore } from "../store";
 import { Icon, Seg } from "../ui";
@@ -38,6 +38,7 @@ export function ParentLine({ pid, input }: { pid: string; input: LineData }) {
       const body = { ...input, lang: lineLang };
       let out: { line: string; source: string; sig?: string; lang: Lang };
       try {
+        if (ilmuForcedOff()) throw new Error("ilmu off");
         const r = await fetch("/api/line", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
         if (!r.ok) throw new Error(String(r.status));
         out = (await r.json()) as typeof out;
