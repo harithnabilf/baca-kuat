@@ -55,6 +55,7 @@ export function ChildHome({ pid }: { pid: string }) {
             {t("readNow")}
           </button>
           <p className="tiny">{loc(rungs[cur].name, lang)}</p>
+          <p className="small muted" style={{ maxWidth: 320 }}>{lang === "en" ? "Parents and teachers: sit nearby and keep your child focused. The AI does the listening." : "Ibu bapa dan guru: duduk berdekatan dan pastikan anak fokus. AI yang mendengar."}</p>
         </div>
 
         <section className="stack">

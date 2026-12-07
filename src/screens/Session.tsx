@@ -540,11 +540,7 @@ function ItemPlayer({
       )}
 
       {step === "result" && marks.every((m) => m === true) && <p className="notice" style={{ fontSize: 21, fontWeight: 600, color: "var(--good)" }}>Bagus</p>}
-      {step === "done" && (
-        <p className="notice" style={{ fontSize: 21, fontWeight: 600, color: marks.every((m) => m) ? "var(--good)" : "var(--try)" }}>
-          {marks.every((m) => m) ? "Bagus" : lang === "en" ? "We will read it again tomorrow" : "Kita baca lagi esok"}
-        </p>
-      )}
+      {step === "done" && <FeedbackStrip good={marks.every((m) => m)} />}
 
       {(step === "question" || step === "qDone") && item.question && (
         <div className="question">
@@ -567,6 +563,20 @@ function ItemPlayer({
           )}
         </div>
       )}
+    </div>
+  );
+}
+
+/** Green "Bagus!" or a gentle orange line, sliding up from the bottom for about a second (LEARNING_SYSTEM 2a). */
+function FeedbackStrip({ good, text }: { good: boolean; text?: string }) {
+  const en = uiLang() === "en";
+  return (
+    <div className={`feedback ${good ? "good" : "try"}`} role="status">
+      <span className="feedback-ico" aria-hidden="true">{good ? <Icon.tick /> : <Icon.loop />}</span>
+      <span>
+        <b>{good ? "Bagus!" : en ? "Not yet" : "Belum lagi"}</b>
+        <span className="feedback-sub">{text ?? (good ? (en ? "Well read." : "Bacaan yang baik.") : en ? "We will read it again tomorrow." : "Kita baca lagi esok.")}</span>
+      </span>
     </div>
   );
 }
@@ -780,9 +790,10 @@ function EchoPlayer({
           )}
         </div>
       )}
-      {step !== "repeat" && step !== "rec" && (
-        <p className="notice" style={{ fontSize: 19, fontWeight: 600, color: picked === item.text || step === "heardOk" ? "var(--good)" : "var(--text)" }}>{caption}</p>
+      {step !== "repeat" && step !== "rec" && !picked && (
+        <p className="notice" style={{ fontSize: 19, fontWeight: 600, color: step === "heardOk" ? "var(--good)" : "var(--text)" }}>{caption}</p>
       )}
+      {picked && <FeedbackStrip good={picked === item.text} text={picked === item.text ? undefined : en ? `This one: ${item.text}. It comes back in a moment.` : `Yang ini: ${item.text}. Ia datang lagi sekejap lagi.`} />}
     </div>
   );
 }
@@ -821,10 +832,8 @@ function CardPlayer({
     const retry = cameBack.current.has(id);
     return (
       <div className="stack" style={{ gap: 16 }}>
-        <div className="progress-dots" aria-label={`${idx + 1} / ${queue.length}`}>
-          {queue.map((q, i) => (
-            <i key={q + i} className={i < idx ? "done" : i === idx ? "on" : ""} />
-          ))}
+        <div className="progress-bar" role="progressbar" aria-valuemin={0} aria-valuemax={queue.length} aria-valuenow={idx} aria-label={`${idx + 1} / ${queue.length}`}>
+          <i style={{ width: `${Math.max(4, Math.round((idx / queue.length) * 100))}%` }} />
         </div>
         {mode === "echo" ? (
           <EchoPlayer
@@ -1280,10 +1289,22 @@ function Finish({ pid, done, header }: { pid: string; done: Done; header: React.
               {lang === "en" ? "New level open" : "Tahap baharu dibuka"}: {loc(rungs[rungs.indexOf(passed) + 1]?.name, lang)}
             </p>
           )}
-          {done.canRead > 0 && (
-            <p className="lead">
-              {lang === "en" ? "Words I can read" : "Perkataan yang saya boleh baca"}: <b>{done.canRead}</b>
-            </p>
+          <div className="done-tiles">
+            <div className="done-tile gold">
+              <span className="dt-head">{lang === "en" ? "Stars" : "Bintang"}</span>
+              <span className="dt-val">⭐ {done.stars}</span>
+            </div>
+            <div className="done-tile orange">
+              <span className="dt-head">{lang === "en" ? "Days in a row" : "Hari berturut"}</span>
+              <span className="dt-val">🔥 {done.streak}</span>
+            </div>
+            <div className="done-tile green">
+              <span className="dt-head">{lang === "en" ? "Words I can read" : "Perkataan yang saya boleh baca"}</span>
+              <span className="dt-val">📖 {done.canRead}</span>
+            </div>
+          </div>
+          {done.canRead === 0 && (
+            <p className="small muted">{lang === "en" ? "A word joins this list once it is read right on two different days." : "Perkataan masuk ke senarai ini selepas dibaca betul pada dua hari yang berbeza."}</p>
           )}
           {done.enough && <p className="muted">{t("enoughToday")} {lang === "en" ? "See you tomorrow." : "Jumpa esok."}</p>}
         </div>
