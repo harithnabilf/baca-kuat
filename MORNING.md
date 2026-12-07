@@ -84,15 +84,14 @@ Nobody has listened to these clips yet. I sent each cached clip (exactly what th
 
 ### What you asked for overnight (all live)
 
-- **The Malay on the website comes from ILMU (`ilmu-v3.1`), not from me.** English is the source of every interface string. `scripts/translate-ui.mjs` sends the English (only the English) in batches of 40, with a glossary of fixed phrases from the specs ("Bagus", "Cuba lagi", "Dengar dulu", "Tekan dan baca", "Tekan yang kamu dengar", "perkataan yang saya boleh baca", the footer line and the allowed claims), checks every answer (same keys, numbers, quoted Malay words, no "salah", no new exclamation marks, glossary kept, not much longer) and writes `shared/ms-ui.json`. The app shows ILMU's Malay; my draft is only the fallback. The spoken prompts come from the same file. See "Kept drafts" below for any string that failed the checks twice.
+- **The Malay on the website comes from ILMU (`ilmu-v3.1`), not from me.** English is the source of every interface string. `scripts/translate-ui.mjs` sends the English (only the English) in batches of 40, with a glossary of fixed phrases from the specs ("Bagus", "Cuba lagi", "Dengar dulu", "Tekan dan baca", "Tekan yang kamu dengar", "perkataan yang saya boleh baca", the footer line and the allowed claims), checks every answer (same keys, numbers, quoted Malay words, no "salah", no new exclamation marks, glossary kept, not much longer) and writes `shared/ms-ui.json`. Strings with numbers use `{placeholders}` so they go through ILMU too, and the reward examples and sticker names are included. **Result: all 414 interface strings and the 7 spoken prompts are ILMU's; none kept a hand-written draft.** I changed the English of two strings that were ambiguous ("Well read." became "You read it well.", "Now you say it" became "Now say it back") and told ILMU who is spoken to ("kamu" for the child, "anda" for parents), which tap word to use ("tekan") and which spec phrases are fixed; I did not edit its Malay. Not covered: the reading content in `content/curriculum.json` (the planning session had ILMU review it), the parent note's written template (ILMU rewrites the note itself at runtime), and a few fixed glossary words such as "Bagus". Some of ILMU's choices differ from what I wrote, for example the hero now reads "Baca kuat dalam Bahasa Melayu. AI akan dengar."; job 3 in `ILMUCODE_TASKS.md` is a read-through with the screens in view.
 - **No "BM" anywhere:** it is "Bahasa Melayu" in the language switch, the note's tabs and all copy.
 - **Comparison with ALIM** (an Android app in a 2026 paper from UTHM's Diploma Studies Centre; I found no public release), Google Read Along, Microsoft Reading Coach and Cikgu ILMU, as one plain table, from sourced rows only. Baca Kuat's row says it is live now with no sign-in. **Pandai** appears in Planned as a clearly labelled proposal: no contact, no agreement.
 - **"Research behind it"** under the learning system: the seven studies the levels and rules draw on, with links.
 
-- **Landing, Apple style:**
-  - A dark band of sourced numbers straight after the hero.
-  - Bento tiles with small mock-ups of the real screens.
-  - A centred icon row, one large panel for the 14 levels, and compact tiles for what works today.
+- **Landing, Apple style, ordered for a judge:** why it matters (a band of sourced numbers, plain dark grey, visible on the first screen), who it is for, how it works (four equal steps in reading order, each with a framed example screen that does not look clickable), what works today, built on ILMU (cost shown as RM 0.06), how it compares, the learning system with its research, how it helps, planned, privacy.
+  - Plain blue line icons, one large panel for the 14 levels, compact tiles for what works today, and a centred top bar whose language switch does not move when pressed.
+  - **New logo:** a lowercase "b" with two sound waves (read aloud), white on a blue gradient; favicon and home-screen icons regenerated.
   - A "Planned" section with more of the potential: Duolingo has no Malay, all three Rs, schools and districts, sponsors with placeholder rewards (RM5, RM3, 50%, 2 kuih, all marked *Contoh*), pricing, and an app-store app.
   - No sideways scrolling, no number or tick badges, and no emoji on the landing: icons are drawn in code.
 - **Footer like apple.com:** fine print, then Privacy Policy, Terms of Use and Source Code. The landing no longer repeats links to things already on the page.
@@ -127,7 +126,7 @@ Nobody has listened to these clips yet. I sent each cached clip (exactly what th
 | Spoken prompts cached; unknown prompt keys refused | `/api/say?p=tap` 200 audio, `?p=hello` 404 |
 | Spending caps before any ILMU call | `/api/health` |
 | Unit tests | 49 pass (`npm test`) |
-| Round trip through the live listener | 13/13 (`npm run test:roundtrip`, run before midnight; the matcher has not changed since) |
+| Round trip through the live listener | 13/13 (`npm run test:roundtrip`), re-run at about 2.10am on the final Worker |
 | Cold-user checks by a cheaper model | Two runs; the first run's findings were fixed (labels, wording, the hold button, the two "e" cards now show their key words); see the final report for the second |
 
 ## Cut or not done
@@ -151,14 +150,14 @@ Nobody has listened to these clips yet. I sent each cached clip (exactly what th
 10. **Duolingo claim:** the site says only what I could check, that Duolingo's own course list has Indonesian but no Malay (8 Dec 2026). I found no statement either way about plans to add Malay, so the site does not claim any.
 11. Parent note: up to 450 characters. Sentences are quoted without their full stop. Chinese and Tamil templates were machine-written; job 1 in `ILMUCODE_TASKS.md` checks them. Tamil always uses the template and the phone's own voice.
 12. The demo class's numbers are made up but consistent with each pupil's level.
-13. **"The ILMU-written Malay text"** in the planning session's work order is not defined anywhere I could find. I took it to mean the Malay the ILMU text model writes for the parent note, which was already live and checked tonight. ILMUcode job 3 covers the Malay the child hears and reads.
+13. **"The ILMU-written Malay text"** turned out to be the planning session's instruction that the website's Bahasa Melayu comes from `ilmu-v3.1`. It is done: see "What you asked for overnight" above.
 
 ## Things to know
 
 - **After any deploy, wait about a minute before testing.** For about 60 seconds Cloudflare can serve the new page with the old script. The page retries itself up to three times, but don't demo in the minute after a deploy.
 - Per-visitor limits are now 1,500 clips and 150 notes a day, because judges in one office may share an address. The site-wide daily caps below still bound the spend.
 - Daily caps reset at midnight Malaysia time: 4,000 seconds of listening, 20,000 characters of speech, 300 notes. Usage an isolate has not flushed (up to a minute's worth) can be lost, so the counter can drift slightly low. Your real limit is the ILMU credit.
-- **ILMU spend overnight, my estimate: about RM1** (speech cache, calibration, two round-trip runs, a few dozen notes, 7 prompts, a few test sentences). Please check the balance in the ILMU console; I could not read it.
+- **ILMU spend overnight, my estimate: about RM1 to RM2** (speech cache, calibration, three round-trip runs, a few dozen notes, the spoken prompts, a few test sentences, 42 letter clips through the listener, and about 45 calls to `ilmu-v3.1` for the interface text, whose price I do not know). Please check the balance in the ILMU console; I could not read it.
 - A test class **"Ujian malam" (43KPSK)** is left on the server with no pupils. Harmless.
 - The demo class table shows "K" numbers taken from the level descriptions in the curriculum. The learning spec says to confirm the eight constructs with a Year One teacher.
 

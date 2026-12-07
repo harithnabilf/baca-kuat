@@ -133,7 +133,7 @@ Details at [/privasi](https://baca-kuat.harithnabilf.workers.dev/privasi).
 - **Code:** written by **Claude Opus** (Anthropic), working overnight from the build spec in a Claude Code session.
 - **Planning, research, the build spec, the learning rules and the reading content:** Claude, in a separate planning session.
 - **The product runs on the ILMU API** (YTL AI Labs): `ilmu-asr-v4.2` listens, `ilmu-tts-v2.1` speaks, `ilmu-mini-v3.3` rewrites the parent note.
-- **The Bahasa Melayu interface text was written by `ilmu-v3.1`** from the English source, through `scripts/translate-ui.mjs`, with a glossary of fixed phrases from the specs. Any string it did not pass is listed in `MORNING.md` and keeps a hand-written draft.
+- **The Bahasa Melayu interface text was written by `ilmu-v3.1`** from the English source, through `scripts/translate-ui.mjs`, with a glossary of fixed phrases from the specs: all 414 interface strings and the spoken prompts. The reading content in `content/curriculum.json` was written in the planning session and reviewed by ILMU there; the parent note is rewritten by `ilmu-mini-v3.3` at runtime.
 - **Work done in ILMUcode:** _(none recorded yet; the owner adds a line here for anything ILMUcode actually does)_
 
 The commit history is the real, unedited history of the build.
