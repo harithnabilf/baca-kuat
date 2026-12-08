@@ -6,10 +6,10 @@ You are the tester: an adult reading into the live app on your own phone, saying
 - Phone and browser: ____________________ (one Android with Chrome; an iPhone with Safari too if you have one)
 - Where: quiet room / some noise: ____________________
 - Start time: ________
-- Open https://bacakuat.vercel.app in a private tab, so you start as a new visitor. Tap **Cuba sekarang** (the only button): a profile called Aina is made and the first letters lesson starts at once. That is part A. Allow the microphone when asked.
+- Open https://bacakuat.pages.dev in a private tab, so you start as a new visitor. Tap **Cuba sekarang** (the only button): a profile called Aina is made and the first letters lesson starts at once. That is part A. Allow the microphone when asked.
 - After part A, finish the session, go to the child's home, and tap **Pilih tahap** in the small line under the buttons ("Sudah boleh baca? … · Pilih tahap"). Choose **Ayat dan kefahaman**. That opens every level below it on the home path: tap a level's line to open it, then tap one of its round nodes to start that level.
 - **One test date per part from B on.** A child gets new cards only in the first session of a day, so each part after A starts with a link that sets a test date (`?today=…`) and opens the profiles screen; tap Aina. From part B on, a short review card ("Ulang kaji") may come first: that is the spaced review working. Read it or tap through.
-- When you finish, open https://bacakuat.vercel.app/?today=clear to remove the test date.
+- When you finish, open https://bacakuat.pages.dev/?today=clear to remove the test date.
 
 Marks: ✅ as expected · ⚠️ worked, but something was odd (write what) · ❌ did not work.
 
@@ -32,7 +32,7 @@ It starts by itself when you tap **Cuba sekarang** on the landing (no link, no t
 
 ## B. Words: Perkataan dua suku kata
 
-Open https://bacakuat.vercel.app/app?today=2026-12-10 → Aina → open **Perkataan dua suku kata** → tap a node. The first card is usually buku, bola, mata, susu. Each word is read first, then comes back once as a tap game.
+Open https://bacakuat.pages.dev/app?today=2026-12-10 → Aina → open **Perkataan dua suku kata** → tap a node. The first card is usually buku, bola, mata, susu. Each word is read first, then comes back once as a tap game.
 
 | # | Do this | Expected | Got |
 |---|---|---|---|
@@ -52,10 +52,10 @@ One date per level: open the link, tap Aina, open the level on the path, tap a n
 
 | Level | Link |
 |---|---|
-| Bunyi ng | https://bacakuat.vercel.app/app?today=2026-12-11 |
-| Suku kata tertutup | https://bacakuat.vercel.app/app?today=2026-12-12 |
-| Dua suku kata tertutup | https://bacakuat.vercel.app/app?today=2026-12-13 |
-| Digraf dan konsonan bergabung | https://bacakuat.vercel.app/app?today=2026-12-14 |
+| Bunyi ng | https://bacakuat.pages.dev/app?today=2026-12-11 |
+| Suku kata tertutup | https://bacakuat.pages.dev/app?today=2026-12-12 |
+| Dua suku kata tertutup | https://bacakuat.pages.dev/app?today=2026-12-13 |
+| Digraf dan konsonan bergabung | https://bacakuat.pages.dev/app?today=2026-12-14 |
 
 | # | Level | Do this | Expected | Got |
 |---|---|---|---|---|
@@ -67,7 +67,7 @@ One date per level: open the link, tap Aina, open the level on the path, tap a n
 
 ## D. Sentences
 
-Ayat mudah: https://bacakuat.vercel.app/app?today=2026-12-15 · Ayat dan kefahaman (the "Mula" level): https://bacakuat.vercel.app/app?today=2026-12-16
+Ayat mudah: https://bacakuat.pages.dev/app?today=2026-12-15 · Ayat dan kefahaman (the "Mula" level): https://bacakuat.pages.dev/app?today=2026-12-16
 
 | # | Do this | Expected | Got |
 |---|---|---|---|
@@ -81,7 +81,7 @@ Ayat mudah: https://bacakuat.vercel.app/app?today=2026-12-15 · Ayat dan kefaham
 |---|---|---|---|
 | E1 | After six different words have been read, go home | **📖 Cerita saya** appears | |
 | E2 | Open Cerita saya, read the story aloud sentence by sentence | Each sentence is marked; then "Bagus" and a star. **Does the story make sense?** Write it down | |
-| E3 | Open https://bacakuat.vercel.app/app?today=2026-12-20 → Aina: **Ulang kaji: N** | N > 0 (earlier cards are now due); tapping it runs a review-only session across levels | |
+| E3 | Open https://bacakuat.pages.dev/app?today=2026-12-20 → Aina: **Ulang kaji: N** | N > 0 (earlier cards are now due); tapping it runs a review-only session across levels | |
 | E4 | Finish screen → parent note; switch it to English and 中文; tap **Bacakan** | The note reads aloud | |
 | E5 | **Ibu bapa** → hold the lock 2 s | Week, today's counts, level, top confusion and tip | |
 

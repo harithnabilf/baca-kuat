@@ -1,8 +1,8 @@
 # Good morning: Baca Kuat
 
-- **Live:** https://bacakuat.vercel.app
+- **Live:** https://bacakuat.pages.dev
 - **Repo:** https://github.com/harithnabilf/baca-kuat (every commit pushed; the live site matches the last commit)
-- **Demo class (no sign-in):** https://bacakuat.vercel.app/guru/demo
+- **Demo class (no sign-in):** https://bacakuat.pages.dev/guru/demo
 
 **Overnight voice stress run (05:25 to 05:57, measurement only, nothing deployed): read [`spec/VOICE_STRESS.md`](spec/VOICE_STRESS.md).**
 - **What ran:** ILMU's listener heard all 248 of the app's own clips (233 as the card) plus a second ILMU voice and a few Gemini clips, 500 clips in all, for about RM 0.19.
@@ -10,13 +10,14 @@
 - **Please listen to 15 clips** (links in the page); nine cards were heard right in neither ILMU voice.
 - **The ILMU balance fell RM 1.89 in one step at 5:34 to 5:35am, and it was not this run or the live site.** Did you use the account then? Only the ILMU console can say.
 
-## Moved to Vercel, English first (8 Dec, about 9.40am)
+## Live link: https://bacakuat.pages.dev, English first (8 Dec, about 10.05am)
 
-- **The live link is now https://bacakuat.vercel.app.** Vercel serves the site and passes every `/api/*` request to the Cloudflare Worker, which still holds the ILMU key, KV, the caches and the spending caps. The old link, https://baca-kuat.harithnabilf.workers.dev, serves the same build and keeps working. **Put the Vercel link on the submission form.**
-- **Your three requests, live on both links (commit `6fd77c9`, written by a Claude Opus subagent):** a first visit opens in English (Bahasa Melayu is one tap away; the reading cards and the parent note stay Malay); the four pills under the hero are gone; the big numbers in "Why this matters" sit on one line at every width ("1 dalam 4" no longer breaks), at the cost of being about a third smaller on a laptop.
-- **Checked on the Vercel link, from a browser not signed in to Vercel:** English on first load, no pills, all four numbers one line in English and Malay at 375px and 1280px, `/guru/demo` and `/privasi` open directly, `/api/health` answers, and a real round trip (the app's own "batu" clip fetched through Vercel and sent to `/api/listen` through Vercel came back as "batu"). Try it now starts the first letters lesson in English at phone size. **Not checked:** your own voice through the Vercel link, and an iPhone.
-- **One trade-off:** the Worker's per-visitor limits count the address that connects to it, which is now Vercel's, so visitors through Vercel share them (1,500 clips and 150 notes a day per Worker instance). The site-wide daily caps still bound the spend.
-- Deploys: `npx vercel deploy --prod` from a clean clone of the pushed commit (Vercel project `bacakuat`, not connected to GitHub, so a push does not deploy by itself), and `npx wrangler deploy` for the Worker.
+- **Put https://bacakuat.pages.dev on the submission form.** Cloudflare Pages serves the site; a small Pages Function (`pages/functions/api/[[path]].ts`) passes every `/api/*` request to the `baca-kuat` Worker through a service binding. The Worker still holds the ILMU key, KV, the caches and the spending caps, and still serves the same build at https://baca-kuat.harithnabilf.workers.dev.
+- **Vercel is gone.** It hosted the site for about 30 minutes this morning (bacakuat.vercel.app); at your request ("just delete vercel", confirmed "Yes, delete it") the Vercel project was deleted after pages.dev passed its checks, `vercel.json` was removed and this PC was signed out of the Vercel CLI. bacakuat.vercel.app now returns 404.
+- **Your three requests from about 9.10am, live (commit `6fd77c9`, written by a Claude Opus subagent):** a first visit opens in English (Bahasa Melayu is one tap away; the reading cards and the parent note stay Malay); the four pills under the hero are gone; the big numbers in "Why this matters" sit on one line at every width ("1 dalam 4" no longer breaks), at the cost of being about a third smaller on a laptop.
+- **Checked on pages.dev:** `/`, `/guru/demo`, `/privasi`, `/terma`, the manifest and icon load; `/api/health` returns JSON with all three engines on (so the Function reaches the real Worker, not a fallback page); a real round trip (the app's own "batu" clip fetched through pages.dev and sent to `/api/listen` through pages.dev) came back as "batu"; English on first load, no pills, all four numbers on one line at phone size; Try it now starts the first letters lesson with no console errors. **Not checked:** your own voice through pages.dev, an iPhone, and whether the Worker now sees each visitor's own address (expected with a service binding; nothing measured it).
+- **A slip, fixed:** the first `wrangler pages project create` (run in the repo root) went to Cloudflare's newer "Pages on Workers" route and deployed a stray Worker named `bacakuat` (no ILMU key, never linked anywhere); it was deleted a few minutes later and `baca-kuat` was checked before and after. The Pages project was then created with `--force`, which wrangler calls the previous version of Cloudflare Pages.
+- Deploys: Pages with `npx wrangler pages deploy --project-name bacakuat --branch main` from inside `pages/` of a clean clone after `npm ci && npm run build`; the Worker with `npx wrangler deploy` from the repo root. Pages is not connected to GitHub, so a push does not deploy by itself.
 
 ## This morning's build (8 Dec, from `spec/NEXT_BUILD.md`)
 
@@ -278,7 +279,7 @@ End on the live link.
 >
 > Real user: _(fill in from the drill: "Tested by the builder (an adult) on [phone], 8 Dec: [N] checks, [✅] as expected; [one finding]. No child has used it yet." Then, as related evidence and clearly not ours: "ALIM (UTHM, 2026), a different Malay reading app that listens, reports 90.0% of children and 93.3% of teachers agreed it helped reading." Wording in `DRILL.md`.)_
 >
-> Live: https://bacakuat.vercel.app · Code: https://github.com/harithnabilf/baca-kuat
+> Live: https://bacakuat.pages.dev · Code: https://github.com/harithnabilf/baca-kuat
 
 **How it was built (honest version, for any field that asks):**
 
