@@ -35,7 +35,7 @@ export function ChildHome({ pid }: { pid: string }) {
   return (
     <div className="shell">
       <TopBar
-        back="/app"
+        back="/"
         title={p.nick}
         end={
           <Link to="/ibubapa" className="btn ghost parent-link" aria-label={t("parentArea")}>
@@ -74,18 +74,20 @@ export function ChildHome({ pid }: { pid: string }) {
               📖 {tr("My story", "Cerita saya")}
             </button>
           )}
-          <p className="tiny" style={{ marginTop: -8 }}>
-            {due > 0
-              ? tr("Due today. Like Anki, a card read right comes back after a longer gap each time.", "Untuk ulang kaji hari ini. Seperti Anki, kad yang dibaca betul kembali selepas jarak yang lebih panjang setiap kali.")
-              : tr("Nothing to review today. Cards come back on the day they are due.", "Tiada ulang kaji hari ini. Kad akan kembali pada hari ia perlu diulang.")}
-          </p>
-          <p className="small muted" style={{ maxWidth: 320 }}>{tr("Parents and teachers: sit nearby and keep your child focused. The AI does the listening.", "Ibu bapa dan guru: duduk berdekatan dan pastikan anak fokus. AI yang mendengar.")}</p>
-          {/* For the parent, out of the child's way: the 2-minute check and the level chooser are no longer shown first. */}
-          <p className="small muted way-back">
-            {tr("Can already read?", "Sudah boleh membaca?")}{" "}
-            <Link to={`/app/c/${pid}/semak`}>{tr("Quick check (2 minutes)", "Semakan ringkas (2 minit)")}</Link> ·{" "}
-            <Link to={`/app/c/${pid}/mula`}>{tr("Pick a level", "Pilih tahap")}</Link>
-          </p>
+          {due > 0 && (
+            <p className="tiny" style={{ marginTop: -8 }}>
+              {tr("Due today. Like Anki, a card read right comes back after a longer gap each time.", "Untuk ulang kaji hari ini. Seperti Anki, kad yang dibaca betul kembali selepas jarak yang lebih panjang setiap kali.")}
+            </p>
+          )}
+          {/* For the parent, out of the child's way, in one quiet note. */}
+          <div className="home-note">
+            <p>{tr("Parents and teachers: sit nearby and keep your child focused. The AI does the listening.", "Ibu bapa dan guru: duduk berdekatan dan pastikan anak fokus. AI yang mendengar.")}</p>
+            <p>
+              {tr("Can already read?", "Sudah boleh membaca?")}{" "}
+              <Link to={`/app/c/${pid}/semak`}>{tr("Quick check (2 minutes)", "Semakan ringkas (2 minit)")}</Link> ·{" "}
+              <Link to={`/app/c/${pid}/mula`}>{tr("Pick a level", "Pilih tahap")}</Link>
+            </p>
+          </div>
         </div>
 
         <section className="stack">
@@ -173,6 +175,25 @@ function Path({ pid }: { pid: string }) {
   );
 }
 
+/** All the levels in order, as one list. `mark` is the level the check found, shown as the place to start. */
+export function LevelList({ mark, onPick }: { mark?: string; onPick: (rungId: string) => void }) {
+  const lang = uiLang();
+  return (
+    <div className="list">
+      {rungs.map((r, i) => (
+        <button key={r.id} className={`list-row ${r.id === mark ? "level-mark" : ""}`} onClick={() => onPick(r.id)}>
+          <span className="path-num">{i + 1}</span>
+          <span className="grow stack" style={{ gap: 2 }}>
+            <span style={{ fontWeight: 800 }}>{loc(r.name, lang)}</span>
+            <span className="small muted">{plainSkill(loc(r.skill, lang))}</span>
+          </span>
+          {r.id === mark ? <span className="level-start">{tr("Start", "Mula")}</span> : <span className="chev"><Icon.chev /></span>}
+        </button>
+      ))}
+    </div>
+  );
+}
+
 export function StartChoice({ pid }: { pid: string }) {
   const p = useProfile(pid);
   useStore((s) => s.settings.ui);
@@ -189,27 +210,15 @@ export function StartChoice({ pid }: { pid: string }) {
         </button>
         <div className="stack">
           <h2 className="title">{t("pickMyself")}</h2>
-          <div className="list">
-            {rungs.map((r, i) => (
-              <button
-                key={r.id}
-                className="list-row"
-                onClick={() => {
-                  updateProfile(pid, (x) => {
-                    x.rungId = r.id;
-                    x.placed = true;
-                  });
-                  navigate(`/app/c/${pid}`, true);
-                }}
-              >
-                <span className="grow stack" style={{ gap: 2 }}>
-                  <span style={{ fontWeight: 600 }}>{loc(r.name, lang)}</span>
-                  <span className="small muted">{plainSkill(loc(r.skill, lang))}</span>
-                </span>
-                <span className="chev"><Icon.chev /></span>
-              </button>
-            ))}
-          </div>
+          <LevelList
+            onPick={(id) => {
+              updateProfile(pid, (x) => {
+                x.rungId = id;
+                x.placed = true;
+              });
+              navigate(`/app/c/${pid}`, true);
+            }}
+          />
         </div>
       </main>
       <Footer />

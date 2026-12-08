@@ -152,7 +152,7 @@ export function ClassView({ code: raw }: { code: string }) {
 
   return (
     <div className="shell">
-      <TopBar back="/guru" title={data?.name ?? code} end={<LangToggle />} />
+      <TopBar back="/" title={data?.name ?? code} end={<LangToggle />} />
       <main className="main wide stack-lg">
         {err && <p className="muted">{err}</p>}
         {data && (

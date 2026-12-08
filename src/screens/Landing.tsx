@@ -448,9 +448,10 @@ function IlmuLive() {
  * /app); a phone with one child saved goes to that child's home; several go to the picker.
  */
 function TryNow() {
+  // No child yet: the name + picture form. Not checked yet: the speaking check. Checked: today's reading.
   const go = () => {
-    const ps = getState().profiles;
-    navigate(ps.length === 1 ? `/app/c/${ps[0].id}` : "/app");
+    const p = getState().profiles[0];
+    navigate(!p ? "/app" : !p.placed ? `/app/c/${p.id}/semak` : `/app/c/${p.id}/baca`);
   };
   return (
     <a

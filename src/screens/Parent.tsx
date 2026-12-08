@@ -7,6 +7,7 @@ import { t, uiLang, tr, trf } from "../i18n";
 import {
   AVATARS,
   avatarEmoji,
+  getState,
   rungIdxOf,
   setState,
   streak,
@@ -27,6 +28,12 @@ function gateOpen(): boolean {
   return Date.now() - v < 15 * 60_000;
 }
 
+/** Where the parent area's back arrow goes: the child's home, or the landing when there is no child yet. */
+function homeOf(): string {
+  const p = getState().profiles[0];
+  return p ? `/app/c/${p.id}` : "/";
+}
+
 export function ParentArea() {
   const [nudge, setNudge] = useState(false);
   const [open, setOpen] = useState(gateOpen());
@@ -34,7 +41,7 @@ export function ParentArea() {
   if (!open) {
     return (
       <div className="shell">
-        <TopBar back="/app" title={t("parentArea")} />
+        <TopBar back={homeOf()} title={t("parentArea")} />
         <main className="main">
           <div className="gate">
             <h1 className="headline">{t("parentArea")}</h1>
@@ -74,7 +81,7 @@ function ParentHome() {
 
   return (
     <div className="shell">
-      <TopBar back="/app" title={t("parentArea")} />
+      <TopBar back={homeOf()} title={t("parentArea")} />
       <main className="main stack-lg">
         {testDate && (
           <p className="pill" style={{ alignSelf: "flex-start" }}>
@@ -85,7 +92,6 @@ function ParentHome() {
         {profiles.length === 0 && (
           <div className="card stack">
             <p>{t("noSessions")}</p>
-            <Link to="/app/baru" className="btn">{t("addChild")}</Link>
           </div>
         )}
 
@@ -93,9 +99,6 @@ function ParentHome() {
           <ChildCard key={p.id} p={p} />
         ))}
 
-        {profiles.length > 0 && profiles.length < 4 && (
-          <Link to="/app/baru" className="btn secondary" >＋ {t("addChild")}</Link>
-        )}
 
         <section className="stack">
           <h2 className="title">{t("settings")}</h2>

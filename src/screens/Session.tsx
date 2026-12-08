@@ -51,7 +51,7 @@ import {
 import { t, uiLang, tr, trf } from "../i18n";
 import { STICKERS, avatarEmoji, getState, rungIdxOf, stickerById, streak, today, updateProfile, useStore, type Profile } from "../store";
 import { Icon, Link, TopBar, navigate } from "../ui";
-import { Missing } from "./ChildHome";
+import { LevelList, Missing } from "./ChildHome";
 import { FeedbackStrip, Lesson } from "./Lesson";
 import { storyReady } from "../../shared/story";
 import { ParentLine } from "./ParentLine";
@@ -949,18 +949,26 @@ export function Session({ pid, kind }: { pid: string; kind: "session" | "placeme
   );
 
   if (placed) {
+    // The result of the speaking check: the score, the level it found, then every level (owner, 8 Dec).
     const r = findRung(placed);
+    const res = all.current.flatMap((c) => c.results);
+    const right = res.filter((x) => x.good).length;
     return (
       <div className="shell">
         {header}
-        <main className="main">
+        <main className="main stack-lg">
           <div className="celebrate">
-            <div className="sticker-big">🪜</div>
+            <Mascot mood="cheer" size={140} />
+            <p className="score-line">{trf("You read {right} of {total} words right", "Kamu baca betul {right} daripada {total} perkataan", { right, total: res.length })}</p>
             <h1 className="headline">{t("placedAt")}: {loc(r?.name, lang)}</h1>
             <p className="muted">{plainSkill(loc(r?.skill, lang))}</p>
-            <button className="btn big" onClick={() => navigate(`/app/c/${pid}/baca`, true)}>{t("readNow")}</button>
-            <button className="btn ghost" onClick={() => navigate(`/app/c/${pid}`)}>{t("home")}</button>
           </div>
+          <section className="stack">
+            <h2 className="title">{t("ladder")}</h2>
+            <LevelList mark={placed} onPick={(id) => navigate(`/app/c/${pid}/baca?rung=${encodeURIComponent(id)}`, true)} />
+          </section>
+          <button className="btn big block" onClick={() => navigate(`/app/c/${pid}/baca`, true)}>{t("readNow")}</button>
+          <button className="btn ghost" onClick={() => navigate(`/app/c/${pid}`)}>{t("home")}</button>
         </main>
       </div>
     );
@@ -1068,6 +1076,9 @@ function Finish({ pid, done, header }: { pid: string; done: Done; header: React.
             </>
           )}
           <h1 className="headline">{t("wellDone")}, {profile.nick}</h1>
+          {done.read > 0 && (
+            <p className="score-line">{trf("You read {right} of {total} words right", "Kamu baca betul {right} daripada {total} perkataan", { right: done.firstTry, total: done.read })}</p>
+          )}
           {passed && (
             <p className="lead" style={{ color: "var(--good)" }}>
               {tr("New level open", "Tahap baharu dibuka")}: {loc(rungs[rungs.indexOf(passed) + 1]?.name, lang)}

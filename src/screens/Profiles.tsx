@@ -4,62 +4,18 @@ import { t, uiLang, tr } from "../i18n";
 import { AVATARS, avatarEmoji, getState, newId, setState, today, useStore } from "../store";
 import { Footer, Icon, Link, TopBar, navigate } from "../ui";
 import { LangToggle } from "./Landing";
+import { ChildHome } from "./ChildHome";
 import { Mascot } from "../mascot";
 
+/**
+ * One child per phone (owner, 8 Dec): /app is the name + picture form on a first visit, and that child's home after.
+ * A browser that already holds several profiles uses the first one; nothing saved is deleted.
+ */
 export function Profiles() {
   const profiles = useStore((s) => s.profiles);
   useStore((s) => s.settings.ui);
-  // "Cuba sekarang" goes straight in (owner, 8 Dec): the first visit gets a ready-made profile, no form.
-  if (!profiles.length) return <QuickStart />;
-  return (
-    <div className="shell">
-      <TopBar
-        title={t("appName")}
-        end={
-          <>
-            <LangToggle />
-            <Link to="/ibubapa" className="btn ghost parent-link" aria-label={t("parentArea")}>
-            <Icon.people />
-            <span>{tr("Parents", "Ibu bapa")}</span>
-            </Link>
-          </>
-        }
-      />
-      <main className="main stack-lg">
-        <Mascot mood="happy" size={88} className="profiles-cil" />
-        <h1 className="headline" style={{ textAlign: "center", marginTop: -16 }}>{t("whoReads")}</h1>
-        <div className="profile-grid">
-          {profiles.map((p) => (
-            <button key={p.id} className="profile-tile" onClick={() => navigate(`/app/c/${p.id}`)}>
-              <span className="avatar lg">{avatarEmoji(p.avatar)}</span>
-              {p.nick}
-            </button>
-          ))}
-          {profiles.length < 4 && (
-            <button className="profile-tile add" onClick={() => navigate("/app/baru")}>
-              <span className="avatar lg" style={{ fontSize: 44 }}>＋</span>
-              {t("addChild")}
-            </button>
-          )}
-        </div>
-      </main>
-      <Footer />
-    </div>
-  );
-}
-
-/**
- * A first visit: make a profile called "Aina" with the cat picture and go straight into the first lesson of
- * level 1 (letters: taps and one forgiving "Sebut: ayam"). The parent can rename it; the 2-minute check and the
- * level chooser are linked from the child's home.
- */
-function QuickStart() {
-  useEffect(() => {
-    if (getState().profiles.length) return navigate("/app", true);
-    const id = addProfile("Aina", AVATARS[0].id);
-    navigate(`/app/c/${id}/baca`, true);
-  }, []);
-  return null;
+  if (!profiles.length) return <NewProfile first />;
+  return <ChildHome pid={profiles[0].id} />;
 }
 
 function addProfile(nick: string, avatar: string): string {
@@ -94,14 +50,16 @@ export function NewProfile({ first }: { first?: boolean }) {
   const create = () => {
     if (!clean || full) return;
     const id = addProfile(clean, avatar);
-    navigate(`/app/c/${id}/mula`, true);
+    // Straight into the speaking check: the child reads words aloud and ILMU marks each one.
+    navigate(`/app/c/${id}/semak`, true);
   };
   return (
     <div className="shell">
-      <TopBar title={t("newProfile")} back={first ? "/" : "/app"} end={<LangToggle />} />
+      <TopBar title={t("newProfile")} back="/" end={<LangToggle />} />
       <main className="main stack-lg">
         {first && (
           <div className="stack center" style={{ alignItems: "center", textAlign: "center", marginTop: 8 }}>
+            <Mascot mood="happy" size={96} />
             <h1 className="headline">{t("newProfile")}</h1>
             <p className="muted body-text">{t("tagline")}</p>
           </div>
@@ -137,9 +95,8 @@ export function NewProfile({ first }: { first?: boolean }) {
               </div>
             </div>
             <button className="btn big block" disabled={!clean} onClick={create}>
-              {t("create")}
+              {t("start")}
             </button>
-            <p className="tiny" style={{ textAlign: "center" }}>{t("maxProfiles")}</p>
           </>
         )}
       </main>

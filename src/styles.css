@@ -829,3 +829,11 @@ input.text, select.text { border: 2px solid var(--card-line); border-radius: 14p
 /* the hero headline is a little smaller, so the longer Malay line does not run to six lines on a phone */
 .display { font-size: clamp(34px, 8.6vw, 56px); line-height: 1.08; }
 .btn.parent-link, .btn.lang-btn { font-weight: 700; }
+
+/* ---------- Try it now flow (spec/QUICKSTART.md): the check's score, the level list, a quieter home note ---------- */
+.score-line { font-size: 19px; font-weight: 800; color: var(--good); }
+.list-row .path-num { width: 32px; height: 32px; }
+.list-row.level-mark { background: color-mix(in srgb, var(--accent) 10%, transparent); box-shadow: inset 4px 0 0 var(--accent); }
+.level-start { flex: none; padding: 4px 12px; border-radius: 12px; background: var(--accent); color: #fff; font-weight: 900; font-size: 15px; box-shadow: 0 3px 0 var(--accent-edge); }
+.home-note { max-width: 360px; display: flex; flex-direction: column; gap: 8px; padding: 14px 18px; border-radius: 16px; background: var(--bg-2); color: var(--text-2); font-size: 14px; line-height: 1.45; text-align: center; }
+.home-note a { white-space: nowrap; font-weight: 800; color: var(--accent-text); }
