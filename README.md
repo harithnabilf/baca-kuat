@@ -2,7 +2,7 @@
 
 For Year One children learning to read Bahasa Melayu. A child reads aloud for about five minutes a day; ILMU's speech model, built for Malaysian speech, listens and marks the words it did not hear clearly, and the session moves on by itself. A parent or teacher just sits nearby and keeps the child focused, and gets one short note on what to practise tomorrow, in Bahasa Melayu, English, Chinese or Tamil.
 
-**Live:** https://baca-kuat.harithnabilf.workers.dev
+**Live:** https://bacakuat.vercel.app
 
 Student prototype for ILMUcode: Jom Bina (YTL AI Labs), December 2026. **Not a Ministry of Education tool, not an assessment and not a diagnosis.** It is home practice.
 
@@ -10,7 +10,7 @@ Student prototype for ILMUcode: Jom Bina (YTL AI Labs), December 2026. **Not a M
 
 - **Children aged 5 to 8** who are learning to read Bahasa Melayu, especially before and during Year One.
 - **Parents** who want to help for a few minutes a day. Young children lose focus quickly, so the parent's job is to keep the child going, not to check every word. Many parents are more at home in English, Chinese or Tamil than in Malay, so the note comes in their language.
-- **Teachers**: a sample class at [/guru/demo](https://baca-kuat.harithnabilf.workers.dev/guru/demo) shows what a teacher would see (each child's level, minutes and most frequent confusions). Creating and joining classes with a 6-character code is built but switched off on the site and listed as planned, because a judge could not test it alone.
+- **Teachers**: a sample class at [/guru/demo](https://bacakuat.vercel.app/guru/demo) shows what a teacher would see (each child's level, minutes and most frequent confusions). Creating and joining classes with a 6-character code is built but switched off on the site and listed as planned, because a judge could not test it alone.
 
 Why it matters: in 2025, 48,636 Year One pupils had still not mastered reading, writing and counting, and the yearly fall had slowed to 1,041 (Deputy Education Minister, Dewan Rakyat, 28 Oct 2026, reported by [The Star](https://www.thestar.com.my/news/nation/2026/10/28/progress-in-tackling-year-one-pupils039-basic-skills-issues-has-slowed-dewan-rakyat-told)). School starts again on 4 January 2027, so December is practice time at home. Duolingo's course list has Indonesian but no Malay (checked 8 December 2026).
 
@@ -39,14 +39,14 @@ The learning rules (boxes, review days, placement, when a level is passed, the p
 - A slow Malay voice for every item and every word of every sentence, and the spoken prompts (`ilmu-tts-v2.1`), cached so each text is made once.
 - Parent note in Bahasa Melayu, English, Chinese and Tamil: built from numbers and card ids only, rewritten by `ilmu-mini-v3.3` for Bahasa Melayu, English and Chinese, checked, and read aloud. The child's nickname is added on the phone and never sent to the model. Tamil uses the written template and the phone's own voice.
 - Parent area behind a 2-second hold: week view with one rest day a week, minutes, words the child can read, top confusion with a tip, level − / ＋, an optional parent-marked mode (off by default), spoken prompts on or off, theme, languages, how to add the app to the home screen, and delete everything.
-- Teacher view: a sample class with made-up pupils at [/guru/demo](https://baca-kuat.harithnabilf.workers.dev/guru/demo) (and at /guru). Creating a class and joining it from the parent area are planned; the Worker routes for them remain.
+- Teacher view: a sample class with made-up pupils at [/guru/demo](https://bacakuat.vercel.app/guru/demo) (and at /guru). Creating a class and joining it from the parent area are planned; the Worker routes for them remain.
 - "Cuba sekarang", the landing's one button, goes straight in: the first visit gets a ready-made profile ("Aina", the cat, renamable in the parent area) and starts the first letters lesson. The child's home links the 2-minute check and the level chooser for a child who can already read; more children can be added from the profiles screen.
 - **Add to home screen** on Android and iPhone: a web app manifest, PNG icons and an apple-touch-icon. No service worker and no offline mode: the listening runs on ILMU's servers, so the app needs the internet.
 - Works when ILMU does not: the browser's own speech recognition and voice. If there is no listener at all (or the microphone is refused), letters and syllables still work by tapping, and the reading levels switch to parent-marked for that session, with one line saying why. The parent note falls back to the written template.
 - Light by default with a dark-mode button, phone and laptop, Bahasa Melayu and English interface. **The Bahasa Melayu interface text is written by ILMU** (see below).
-- [Privacy Policy](https://baca-kuat.harithnabilf.workers.dev/privasi) and [Terms of Use](https://baca-kuat.harithnabilf.workers.dev/terma) pages.
+- [Privacy Policy](https://bacakuat.vercel.app/privasi) and [Terms of Use](https://bacakuat.vercel.app/terma) pages.
 
-What is planned and not built is on the home page and at [/rancangan](https://baca-kuat.harithnabilf.workers.dev/rancangan), each item labelled *Dirancang / Planned*.
+What is planned and not built is on the home page and at [/rancangan](https://bacakuat.vercel.app/rancangan), each item labelled *Dirancang / Planned*.
 
 ## The Bahasa Melayu interface text comes from ILMU
 
@@ -126,11 +126,11 @@ npx tsx scripts/hear-keywords.ts       # what the listener writes for each key w
 
 Test flags, for demos: `?ilmu=off` makes the app act as if ILMU were down for that tab (`?ilmu=on` undoes it). `?today=2026-12-11` sets a test date on that device (`?today=clear` removes it).
 
-Deploy: `npx wrangler deploy` with a Cloudflare token in the environment. The Worker needs the secret `ILMU_API_KEY` and the KV namespace in `wrangler.jsonc`.
+Deploy: the site is on Vercel (project `bacakuat`, https://bacakuat.vercel.app): `npx vercel deploy --prod` builds the Vite app and `vercel.json` passes `/api/*` to the Cloudflare Worker. The Worker is deployed with `npx wrangler deploy` and a Cloudflare token in the environment; it needs the secret `ILMU_API_KEY` and the KV namespace in `wrangler.jsonc`, and it also serves the same build at https://baca-kuat.harithnabilf.workers.dev.
 
 ## Spending limits
 
-The ILMU key has a small amount of credit, so the Worker enforces daily caps before calling ILMU: 4,000 seconds of listening, 20,000 characters of speech and 300 parent notes a day for the whole site, plus per-visitor limits of 1,500 clips and 150 notes a day (generous, because judges in one office may share an address). When a cap is reached or ILMU is down, the app moves to the fallbacks above. The key never reaches the browser. `/api/health` shows today's allowance left under these caps and the ILMU account's pay-as-you-go balance as ILMU last reported it: ILMU has no balance endpoint, but it sends the balance in the `x-ilmu-payg-balance-myr` header on audio and chat answers ([docs](https://docs.ilmu.ai/docs/platform/rate-limits)), and the Worker keeps the last value it saw. The landing page shows today's allowance, live; the balance is not shown on the site. The speech route only speaks curriculum items (`/api/say?item=<id>`, or `&part=key` for a letter's key word alone), the fixed prompt list, and (`?word=`) up to 24 words that are all in the app's own card word list, for reading a story slowly; anything else is refused.
+The ILMU key has a small amount of credit, so the Worker enforces daily caps before calling ILMU: 4,000 seconds of listening, 20,000 characters of speech and 300 parent notes a day for the whole site, plus per-visitor limits of 1,500 clips and 150 notes a day (generous, because judges in one office may share an address; through the Vercel link the Worker sees Vercel's addresses, so those visitors share them). When a cap is reached or ILMU is down, the app moves to the fallbacks above. The key never reaches the browser. `/api/health` shows today's allowance left under these caps and the ILMU account's pay-as-you-go balance as ILMU last reported it: ILMU has no balance endpoint, but it sends the balance in the `x-ilmu-payg-balance-myr` header on audio and chat answers ([docs](https://docs.ilmu.ai/docs/platform/rate-limits)), and the Worker keeps the last value it saw. The landing page shows today's allowance, live; the balance is not shown on the site. The speech route only speaks curriculum items (`/api/say?item=<id>`, or `&part=key` for a letter's key word alone), the fixed prompt list, and (`?word=`) up to 24 words that are all in the app's own card word list, for reading a story slowly; anything else is refused.
 
 ## Privacy
 
@@ -139,7 +139,7 @@ The ILMU key has a small amount of credit, so the Worker enforces daily caps bef
 - No accounts, no email, no full names, no analytics, no ads, no cookies.
 - *Delete everything* in the parent area removes the profiles on the phone and their class records on the server.
 
-Details at [/privasi](https://baca-kuat.harithnabilf.workers.dev/privasi).
+Details at [/privasi](https://bacakuat.vercel.app/privasi).
 
 ## How it was built
 
@@ -159,7 +159,7 @@ The commit history is the real, unedited history of the build.
 - [Vitest](https://vitest.dev) (MIT)
 - [tsx](https://github.com/privatenumber/tsx) (MIT)
 - [Wrangler](https://github.com/cloudflare/workers-sdk) and [@cloudflare/workers-types](https://github.com/cloudflare/workerd) (MIT OR Apache-2.0)
-- Hosted on [Cloudflare Workers](https://workers.cloudflare.com) with Workers KV, free tier.
+- Site hosted on [Vercel](https://vercel.com), free tier; the API runs on [Cloudflare Workers](https://workers.cloudflare.com) with Workers KV, free tier.
 - Speech and text: [ILMU API](https://ilmu.ai) by YTL AI Labs.
 - Design notes from Apple's public website and Human Interface Guidelines, written up in [`spec/DESIGN.md`](spec/DESIGN.md); the session's feedback pattern (progress bar, feedback strip, chunky buttons) follows common language-learning apps. No Apple or Duolingo assets are used. Icons and graphics are drawn in code; the children's avatars and stickers are the phone's own emoji.
 
