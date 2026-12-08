@@ -1,5 +1,7 @@
 # Design notes
 
+> Superseded for colour, type and buttons by `spec/REDESIGN.md` (8 Dec, about 10am). Contrast, no-red, motion and target-size rules still apply.
+
 Written 8 Dec 2026, about 12.45am, before any CSS. Measured in the browser from apple.com (home page and the AirPods Pro product page, at 1024 px wide) and read from the Human Interface Guidelines pages on typography, colour, dark mode, layout and accessibility. We take the discipline. No Apple fonts, logos, images or copy are used.
 
 ## What was measured
