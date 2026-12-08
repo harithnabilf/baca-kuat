@@ -5,6 +5,7 @@ import { bm, uiLang, t, tr, trf } from "../i18n";
 import { getState, setState, useStore } from "../store";
 import { Footer, Icon, Link, TopBar, navigate } from "../ui";
 import { Glyph } from "../art";
+import { Mascot } from "../mascot";
 
 type Two = { ms: string; en: string };
 const L = (x: Two) => (uiLang() === "en" ? x.en : bm(x.en, x.ms));
@@ -486,6 +487,7 @@ export function Landing() {
       <main>
         <section className="hero">
           <div className="inner stack center" style={{ alignItems: "center" }}>
+            <Mascot mood="cheer" size={176} className="hero-cil" />
             <p className="eyebrow">{L({ ms: "Untuk kanak-kanak Tahun Satu yang belajar membaca Bahasa Melayu", en: "For Year One children learning to read Bahasa Melayu" })}</p>
             <h1 className="display">
               {L({ ms: "Anak Tahun Satu membaca dengan kuat.", en: "A Year One child reads aloud." })}

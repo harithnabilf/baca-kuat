@@ -4,6 +4,7 @@ import { t, uiLang, tr } from "../i18n";
 import { AVATARS, avatarEmoji, getState, newId, setState, today, useStore } from "../store";
 import { Footer, Icon, Link, TopBar, navigate } from "../ui";
 import { LangToggle } from "./Landing";
+import { Mascot } from "../mascot";
 
 export function Profiles() {
   const profiles = useStore((s) => s.profiles);
@@ -25,7 +26,8 @@ export function Profiles() {
         }
       />
       <main className="main stack-lg">
-        <h1 className="headline" style={{ textAlign: "center", marginTop: 16 }}>{t("whoReads")}</h1>
+        <Mascot mood="happy" size={88} className="profiles-cil" />
+        <h1 className="headline" style={{ textAlign: "center", marginTop: -16 }}>{t("whoReads")}</h1>
         <div className="profile-grid">
           {profiles.map((p) => (
             <button key={p.id} className="profile-tile" onClick={() => navigate(`/app/c/${p.id}`)}>

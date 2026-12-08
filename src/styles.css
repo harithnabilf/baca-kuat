@@ -592,3 +592,19 @@ input.text:focus, select.text:focus { outline: none; border-color: var(--accent)
   .topbar .side.end .icon-btn { width: 36px; height: 36px; flex: none; }
 }
 @media (max-width: 370px) { .topbar .title { font-size: 15px; } .lang-btn { font-size: 12px; } .topbar .side.end .icon-btn { width: 32px; } }
+
+/* ---------- Cil the kancil (src/mascot.tsx): blink, bounce and twinkle; all off under Reduce Motion (rule above) ---------- */
+.cil { display: block; overflow: visible; flex: none; }
+.cil-idle .cil-eyes, .cil-listen .cil-eyes { transform-box: fill-box; transform-origin: center; animation: cil-blink 5s ease-in-out infinite; }
+@keyframes cil-blink { 0%, 93%, 100% { transform: scaleY(1); } 96% { transform: scaleY(0.12); } }
+.cil-cheer .cil-body { animation: cil-bounce 0.7s ease-in-out 3; }
+@keyframes cil-bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-9px); } }
+.cil-cheer .cil-sparkles { animation: cil-twinkle 1.4s ease-in-out 3; }
+@keyframes cil-twinkle { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+.hero-cil { margin: 0 auto -4px; }
+.profiles-cil { margin: 8px auto 0; }
+.path-node .path-cil { position: absolute; top: 50%; transform: translateY(-50%); pointer-events: none; }
+.path-node .path-cil.left { right: calc(100% + 10px); }
+.path-node .path-cil.right { left: calc(100% + 10px); }
+.path-node .path-cil svg { width: 64px; height: 64px; }
+@media (prefers-reduced-motion: reduce) { .cil * { animation: none !important; } }

@@ -6,6 +6,7 @@ import { storyReady } from "../../shared/story";
 import { t, uiLang, tr, trf } from "../i18n";
 import { STICKERS, avatarEmoji, rungIdxOf, streak, today, updateProfile, useStore } from "../store";
 import { Footer, Icon, Link, TopBar, navigate } from "../ui";
+import { Mascot } from "../mascot";
 
 function useProfile(pid: string) {
   return useStore((s) => s.profiles.find((p) => p.id === pid));
@@ -156,6 +157,11 @@ function Path({ pid }: { pid: string }) {
                   >
                     {st === "done" ? <Icon.star /> : st === "current" ? <Icon.star /> : st === "locked" ? <Icon.lock /> : k + 1}
                     {st === "current" && <span className="path-start">{tr("Start", "Mula")}</span>}
+                    {st === "current" && (
+                      <span className={`path-cil ${ZIG[k % ZIG.length] > 0 ? "left" : "right"}`}>
+                        <Mascot mood="idle" size={64} decorative />
+                      </span>
+                    )}
                   </button>
                 ))}
               </div>

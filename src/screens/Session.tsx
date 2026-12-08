@@ -55,6 +55,7 @@ import { Missing } from "./ChildHome";
 import { FeedbackStrip, Lesson } from "./Lesson";
 import { storyReady } from "../../shared/story";
 import { ParentLine } from "./ParentLine";
+import { Mascot } from "../mascot";
 
 type PlayMode = "echo" | "listen" | "parent";
 
@@ -1046,6 +1047,7 @@ function Finish({ pid, done, header }: { pid: string; done: Done; header: React.
       {header}
       <main className="main stack-lg">
         <div className="celebrate">
+          <Mascot mood="cheer" size={168} />
           <p className="stars-row" aria-label={`${done.stars} ${t("stars")}`}>{"⭐".repeat(Math.min(done.stars, 6))}</p>
           {st && (
             <>
