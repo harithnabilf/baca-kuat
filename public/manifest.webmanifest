@@ -1,8 +1,8 @@
 {
   "name": "Baca Kuat",
   "short_name": "Baca Kuat",
-  "description": "Untuk kanak-kanak Tahun Satu yang belajar membaca Bahasa Melayu. ILMU mendengar.",
-  "lang": "ms",
+  "description": "For Year One children learning to read Bahasa Melayu. ILMU listens.",
+  "lang": "en",
   "id": "/",
   "start_url": "/",
   "scope": "/",

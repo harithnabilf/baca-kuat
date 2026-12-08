@@ -498,12 +498,6 @@ export function Landing() {
                 en: "Five minutes a day at home. Your child reads short Bahasa Melayu cards aloud. ILMU's speech model, built for Malaysian speech, listens to every word and helps on the spot. You get one short note on what to practise tomorrow.",
               })}
             </p>
-            <ul className="hero-points">
-              <li>{L({ ms: "Satu tindakan setiap skrin", en: "One action per screen" })}</li>
-              <li>{L({ ms: "Ulang kaji berjarak seperti Anki", en: "Spaced review like Anki" })}</li>
-              <li>{L({ ms: "Nota ibu bapa dalam 4 bahasa", en: "A parent note in 4 languages" })}</li>
-              <li>{L({ ms: "Kelas contoh untuk guru", en: "A sample class for teachers" })}</li>
-            </ul>
             <TryNow />
             <p className="tiny">{L({ ms: "Tiada log masuk. Tiada e-mel. Tiada pemasangan.", en: "No login. No email. Nothing to install." })}</p>
           </div>

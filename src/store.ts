@@ -53,7 +53,7 @@ export interface State {
 }
 
 const KEY = "bk:v1";
-const defaults: State = { v: 1, profiles: [], settings: { theme: "light", ui: "ms", lineLang: "ms" } };
+const defaults: State = { v: 1, profiles: [], settings: { theme: "light", ui: "en", lineLang: "ms" } };
 
 function load(): State {
   try {

@@ -1,4 +1,4 @@
-// Interface words. Bahasa Melayu by default, English as a switch. Sentence case, no exclamation marks.
+// Interface words. English by default, Bahasa Melayu as a switch. Sentence case, no exclamation marks.
 // English is the source of truth. The Malay shown to people comes from ILMU (ilmu-v3.1) through
 // scripts/translate-ui.mjs, written to shared/ms-ui.json; the Malay below is only the draft it was given,
 // and the fallback for a string ILMU did not pass.
@@ -280,7 +280,7 @@ const en: Record<Key, string> = {
 
 const dicts: Record<UiLang, Record<Key, string>> = { ms, en };
 
-let current: UiLang = "ms";
+let current: UiLang = "en";
 export function setUiLang(l: UiLang) {
   current = l;
   document.documentElement.lang = l;
