@@ -528,7 +528,7 @@ export function Landing() {
                 <div key={x.title.en}>
                   <span className="ir-art"><Glyph name={x.art} size={44} stroke={1.6} /></span>
                   <h3 className="tile-title">{L(x.title)}</h3>
-                  <p className="tile-body">{x.art === "family" ? cut(L(x.body), 1) : cut(L(x.body), 0, 1)}</p>
+                  <p className="tile-body">{x.art === "family" ? L(x.body) : cut(L(x.body), 0, 1)}</p>
                   {x.art === "teacher" && (
                     <Link to="/guru/demo" className="tile-link">{tr("See the demo class", "Lihat kelas contoh")} →</Link>
                   )}

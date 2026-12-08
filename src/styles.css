@@ -826,3 +826,6 @@ input.text, select.text { border: 2px solid var(--card-line); border-radius: 14p
 .land section.sec.last { padding-bottom: 8px; }
 .land section.sec.cta-end { padding-top: 32px; padding-bottom: 64px; }
 @media (min-width: 768px) { .land section.sec.last { padding-bottom: 8px; } .land section.sec.cta-end { padding-top: 40px; padding-bottom: 96px; } }
+/* the hero headline is a little smaller, so the longer Malay line does not run to six lines on a phone */
+.display { font-size: clamp(34px, 8.6vw, 56px); line-height: 1.08; }
+.btn.parent-link, .btn.lang-btn { font-weight: 700; }
