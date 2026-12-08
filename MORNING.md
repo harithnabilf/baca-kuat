@@ -4,6 +4,26 @@
 - **Repo:** https://github.com/harithnabilf/baca-kuat (every commit pushed; the live site matches the last commit)
 - **Demo class (no sign-in):** https://bacakuat.pages.dev/guru/demo
 
+## Playful restyle, Cil the kancil, shorter landing, banner, and the new Try it now (8 Dec, about 10.20am)
+
+Built by Claude Opus from the planning session's briefs `spec/REDESIGN.md` and `spec/QUICKSTART.md`, plus your own messages during the build. **Everything below is live on both links** (https://bacakuat.pages.dev and the workers.dev link serve the same bundle), each part shipped on its own: typecheck, `npm test` (92 tests, green), build, commit, push, Pages and Worker deploy from a fresh clone. **Nothing was dropped.**
+
+- **Banner for the submission:** `C:\Users\User\Documents\Claude\IlmuHack\submission\baca-kuat-banner-1920x1080.png` and `baca-kuat-og-1200x630.png` (also at https://bacakuat.pages.dev/banner.png and /og.png). Drawn from Cil's own SVG by `scripts/banner/make-banner.tsx` and headless Edge; no logos; the text says bacakuat.pages.dev, since Vercel is gone. Link previews (og/twitter tags) use og.png.
+- **Cil the kancil** (slice 1, `376eafb`): one inline SVG mascot with five moods, on the landing hero, the name screen, beside the current node on the path, and cheering on the finish and check-result screens.
+- **Landing** (slice 3, `55cde04`, then your follow-ups `621ea4f` and `f262707`): 1,528 visible words this morning, 624 after the cut, now **748** at 375px in English, because you asked for a short description back under every tile ("I think you remove too much already"). The comparison table now has the same parts in every column (name, maker, source) and a mark plus a short phrase in every cell; the "Parents" tile says which parents; the big gap above the last Try it now is gone. Longer detail on the learning system is in one fold-out. Cuts kept ILMU's Malay word for word; the new comparison phrases and the score line are new short Malay drafts.
+- **The look** (slice 4, `abf2a58`): Nunito (bundled, no CDN) for the interface; the words a child reads keep the phone's font. Our own palette, chunky 3D buttons, bordered cards, a thick progress bar, round 3D path nodes, chips for stars, streak and stickers, coloured finish tiles and a short CSS confetti. Never red; Reduce Motion turns every new animation off; dark mode is a deep navy.
+- **Cil in lessons** (slice 5, `7d3bc6a`): happy in the green banner, encouraging in the amber one, and listening beside the mic while it records.
+- **Try it now, from `spec/QUICKSTART.md` and your message** (`3ee4822`): one child per phone. A first visit types a name, picks a picture, presses Start and goes **straight into the 2-minute speaking check**; the result shows "You read N of M words right", the level found and all 14 levels. Try it now later goes straight to reading. The demo class back arrow now goes to the landing, and no back arrow loops. The child home's loose notes are one quiet card.
+
+**Please know before you record or submit:**
+- **Any screenshot or video recorded before about 10am now shows the old look** (and the old "Aina" quick start).
+- **The check is all speaking only while the child reads well.** After two or three misses it steps down to the syllable and letter levels, and those show tap screens ("What syllable does it start with?"). That comes from `shared/lesson.ts`, which this build was not allowed to change; the brief said to tell you rather than redesign the check. A judge who reads the words right never sees them.
+- **Your browser's existing "Aina"** has not done the check, so your next Try it now opens the check for Aina, as the brief intended.
+
+**Checked on the live site at 375px:** the landing in light and dark, English and Malay (Cil, Nunito loading from our own host, the four big numbers on one line at 320, 375 and 1280px in Malay, the fold-out, the table at 1280px); the first-visit flow on a deploy's own empty preview address (form → Start → spoken words with parent taps → result with score and levels; every back arrow; a second Try it now going straight to reading); the child home path and chips, a word card with the Bagus / Try again parent buttons, the build and pick steps, the green and amber banners with Cil, and the finish screen with Cil, tiles and confetti (dark, English, on the workers.dev link with its "Uji" test profile and a `?today=` test date, cleared after).
+
+**Not checked:** a real voice (the checking browser blocks the microphone, so everything went through parent taps, and Cil's listening pose was never on screen); an iPhone or Safari; the finish screen in light mode; the lesson screens in Malay; Reduce Motion with the setting actually on (the CSS turns the animations off, but nobody switched it on to look).
+
 **Overnight voice stress run (05:25 to 05:57, measurement only, nothing deployed): read [`spec/VOICE_STRESS.md`](spec/VOICE_STRESS.md).**
 - **What ran:** ILMU's listener heard all 248 of the app's own clips (233 as the card) plus a second ILMU voice and a few Gemini clips, 500 clips in all, for about RM 0.19.
 - **Worth acting on before 11:00:** `content/heard-as.json` lets "buku" mark the *pokok* card green (alias "book") and "ikan" the *kasut* card (alias "can"). Tonight's own pokok and kasut clips needed neither alias. That is a one-line fix each, your call.
