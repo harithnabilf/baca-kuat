@@ -10,7 +10,8 @@ import { Mascot } from "../mascot";
 type Two = { ms: string; en: string };
 const L = (x: Two) => (uiLang() === "en" ? x.en : bm(x.en, x.ms));
 /** Sentences [from, to) of a translated string: the landing is cut, not rewritten, so the Malay stays ILMU's own. */
-const cut = (s: string, from: number, to?: number) => s.split(/(?<=[.!?])\s+/).slice(from, to).join(" ");
+// No lookbehind in the pattern: older iPhone Safari cannot parse one, and the whole app would fail to load.
+const cut = (s: string, from: number, to?: number) => s.replace(/([.!?])\s+/g, "$1\n").split("\n").slice(from, to).join(" ");
 
 const STATS: { value: Two; label: Two }[] = [
   { value: { ms: "48,636", en: "48,636" }, label: { ms: "murid Tahun Satu belum menguasai membaca, menulis dan mengira pada 2025", en: "Year One pupils had not mastered reading, writing and counting in 2025" } },
@@ -448,10 +449,10 @@ function IlmuLive() {
  * /app); a phone with one child saved goes to that child's home; several go to the picker.
  */
 function TryNow() {
-  // No child yet: the name + picture form. Not checked yet: the speaking check. Checked: today's reading.
+  // No child yet: say "ayam" first, then the name + picture form. Not checked yet: the speaking check. Checked: today's reading.
   const go = () => {
     const p = getState().profiles[0];
-    navigate(!p ? "/app" : !p.placed ? `/app/c/${p.id}/semak` : `/app/c/${p.id}/baca`);
+    navigate(!p ? "/app/cuba" : !p.placed ? `/app/c/${p.id}/semak` : `/app/c/${p.id}/baca`);
   };
   return (
     <a

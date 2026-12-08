@@ -86,8 +86,8 @@ export function NewProfile({ first }: { first?: boolean }) {
             </label>
             <div className="stack">
               <span style={{ fontWeight: 600, fontSize: 15 }}>{t("pickAvatar")}</span>
-              <div className="avatar-grid">
-                {AVATARS.map((a) => (
+              <div className="avatar-grid one-row">
+                {AVATARS.slice(0, 5).map((a) => (
                   <button key={a.id} className="avatar-pick" aria-pressed={avatar === a.id} aria-label={a.ms} onClick={() => setAvatar(a.id)}>
                     <span className="avatar">{a.emoji}</span>
                   </button>

@@ -846,3 +846,9 @@ input.text, select.text { border: 2px solid var(--card-line); border-radius: 14p
 .record-wrap { position: relative; }
 .rec-cil { position: absolute; top: 12px; left: calc(50% + 58px); pointer-events: none; }
 @media (max-width: 360px) { .feedback .feedback-cil { display: none; } }
+
+/* the name form: one row of five pictures (owner, 8 Dec); the green finish tile keeps dark text for contrast */
+.avatar-grid.one-row { grid-template-columns: repeat(5, 1fr); gap: 8px; }
+.avatar-grid.one-row .avatar-pick { width: 100%; max-width: 76px; }
+.avatar-grid.one-row .avatar { width: 100%; height: auto; aspect-ratio: 1; font-size: clamp(26px, 8vw, 36px); }
+.done-tile.green .dt-head { color: #06300f; }

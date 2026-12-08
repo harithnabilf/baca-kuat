@@ -4,6 +4,7 @@ import { useStore } from "./store";
 import { usePath, useTheme } from "./ui";
 import { Landing, Planned, Privacy, Terms } from "./screens/Landing";
 import { Profiles } from "./screens/Profiles";
+import { FirstTry } from "./screens/FirstTry";
 import { ChildHome, Album, StartChoice } from "./screens/ChildHome";
 import { Session } from "./screens/Session";
 import { Story } from "./screens/Story";
@@ -40,6 +41,7 @@ export default function App() {
   if (a === "app") {
     if (!b) return <Profiles />;
     if (b === "baru") return <Profiles />;
+    if (b === "cuba") return <FirstTry />;
     if (b === "c" && c) {
       if (!d) return <ChildHome pid={c} />;
       if (d === "mula") return <StartChoice pid={c} />;

@@ -267,7 +267,7 @@ function Build({ ex, item, coach, onAnswer }: { ex: Exercise; item: Item; coach:
 
 type SayStep = "intro" | "ready" | "rec" | "check" | "heard" | "missed" | "moveOn";
 
-function Say({
+export function Say({
   item,
   rung,
   engine,
