@@ -258,69 +258,69 @@ const RESEARCH: { what: Two; cite: string; url?: string }[] = [
 type Mark = "yes" | "part" | "no";
 type Cell = [Mark, Two];
 
-/** "How it compares", Apple-style: Baca Kuat first, then products the reader picks. Sourced from each product's own pages. */
-const PRODUCTS: { id: string; name: string; short: string; url?: string; note?: Two; who: Two; listens: Cell; malay: Cell; next: Cell }[] = [
+/**
+ * "How it compares", Apple-style: Baca Kuat first, then five products. Every column has the same parts in the same
+ * order (name, maker, source link) and every cell a mark and a short phrase, from each product's own pages.
+ */
+const PRODUCTS: { id: string; name: string; maker: Two; url: string; who: Two; listens: Cell; malay: Cell; next: Cell }[] = [
   {
     id: "bacakuat",
     name: "Baca Kuat",
-    short: "Baca Kuat",
-    note: { ms: "Boleh digunakan sekarang di pautan ini, tanpa log masuk", en: "Ready to use now at this link, no sign-in" },
-    who: { ms: "Kanak-kanak Tahun Satu yang belajar membaca Bahasa Melayu", en: "Year One children learning to read Bahasa Melayu" },
-    listens: ["yes", { ms: "Model pertuturan ILMU, yang dibina untuk pertuturan Malaysia, mendengar setiap perkataan", en: "ILMU's speech model, built for Malaysian speech, listens to every word" }],
-    malay: ["yes", { ms: "14 tahap, daripada huruf hingga petikan pendek", en: "14 levels, from letters to short passages" }],
-    next: ["yes", { ms: "Nota untuk ibu bapa dalam 4 bahasa, dan ulang kaji berjarak", en: "A note for parents in 4 languages, and spaced review" }],
+    maker: { ms: "Aplikasi ini", en: "This app" },
+    url: "https://github.com/harithnabilf/baca-kuat",
+    who: { ms: "Kanak-kanak Tahun Satu yang belajar membaca", en: "Year One children learning to read" },
+    listens: ["yes", { ms: "ILMU mendengar setiap perkataan", en: "ILMU listens to every word" }],
+    malay: ["yes", { ms: "14 tahap, huruf hingga petikan", en: "14 levels, letters to passages" }],
+    next: ["yes", { ms: "Nota ibu bapa dan ulang kaji", en: "A parent note and spaced review" }],
   },
   {
     id: "bnr",
-    name: "Learn Malay (Beginners), BNR Languages",
-    short: "Learn Malay (BNR)",
+    name: "Learn Malay (Beginners)",
+    maker: { ms: "BNR Languages", en: "BNR Languages" },
     url: "https://apps.apple.com/my/app/id6473058602",
-    note: { ms: "App Store: 4.7 daripada 106 penilaian di Malaysia (8 Disember 2026)", en: "App Store: 4.7 from 106 ratings in Malaysia (8 December 2026)" },
-    who: { ms: "Orang yang belajar Bahasa Melayu sebagai bahasa baharu, untuk melancong, belajar dan bekerja", en: "People learning Malay as a new language, for travel, study and work" },
-    listens: ["no", { ms: "Tidak disebut dalam senarainya", en: "Not in its listing" }],
-    malay: ["part", { ms: "Sebagai bahasa baharu, untuk orang yang sudah boleh membaca", en: "As a new language, for people who can already read" }],
-    next: ["no", { ms: "Tidak disebut dalam senarainya", en: "Not in its listing" }],
+    who: { ms: "Orang yang belajar Bahasa Melayu sebagai bahasa baharu", en: "People learning Malay as a new language" },
+    listens: ["no", { ms: "Tidak disebut di halamannya", en: "Not on its page" }],
+    malay: ["part", { ms: "Sebagai bahasa baharu", en: "As a new language" }],
+    next: ["no", { ms: "Tidak disebut di halamannya", en: "Not on its page" }],
   },
   {
     id: "duolingo",
     name: "Duolingo",
-    short: "Duolingo",
+    maker: { ms: "Duolingo", en: "Duolingo" },
     url: "https://www.duolingo.com/courses/all",
-    note: { ms: "Disemak 8 Disember 2026", en: "Checked 8 December 2026" },
     who: { ms: "Pelajar kursus bahasanya", en: "Learners of its language courses" },
     listens: ["part", { ms: "Latihan bertutur", en: "Speaking exercises" }],
-    malay: ["no", { ms: "Tiada kursus Bahasa Melayu; ada Bahasa Indonesia", en: "No Malay course; it has Indonesian" }],
-    next: ["part", { ms: "Untuk pelajar kursusnya", en: "For learners of its courses" }],
+    malay: ["no", { ms: "Bahasa Indonesia, bukan Melayu", en: "Indonesian, not Malay" }],
+    next: ["part", { ms: "Untuk kursusnya sendiri", en: "For its own courses" }],
   },
   {
     id: "readalong",
-    name: "Google Read Along",
-    short: "Google Read Along",
+    name: "Read Along",
+    maker: { ms: "Google", en: "Google" },
     url: "https://support.google.com/readalong/answer/12281788?hl=en",
     who: { ms: "Kanak-kanak yang belajar membaca", en: "Children learning to read" },
-    listens: ["yes", { ms: "Ya", en: "Yes" }],
-    malay: ["no", { ms: "Tidak", en: "No" }],
-    next: ["no", { ms: "Tidak", en: "No" }],
+    listens: ["yes", { ms: "Mendengar anak membaca", en: "Listens as a child reads" }],
+    malay: ["no", { ms: "Tiada dalam senarai bahasanya", en: "Not among its languages" }],
+    next: ["no", { ms: "Tidak disebut di halamannya", en: "Not on its page" }],
   },
   {
     id: "readingcoach",
-    name: "Microsoft Reading Coach",
-    short: "Microsoft Reading Coach",
+    name: "Reading Coach",
+    maker: { ms: "Microsoft", en: "Microsoft" },
     url: "https://support.microsoft.com/en-us/education/learning-accelerators/reading-coach-language-settings",
     who: { ms: "Murid yang berlatih membaca", en: "Students practising reading" },
-    listens: ["yes", { ms: "Ya", en: "Yes" }],
+    listens: ["yes", { ms: "Mendengar murid membaca", en: "Listens as a student reads" }],
     malay: ["part", { ms: "Teks boleh ditampal", en: "Text can be pasted in" }],
     next: ["part", { ms: "Latihan perkataan", en: "Word practice" }],
   },
   {
     id: "cikguilmu",
     name: "Cikgu ILMU",
-    short: "Cikgu ILMU",
+    maker: { ms: "YTL AI Labs", en: "YTL AI Labs" },
     url: "https://www.ilmu.ai/cikguilmu",
-    note: { ms: "YTL", en: "YTL" },
     who: { ms: "Murid yang perlukan penerangan kerja rumah", en: "Students who need homework explained" },
-    listens: ["no", { ms: "Tidak", en: "No" }],
-    malay: ["yes", { ms: "Ya", en: "Yes" }],
+    listens: ["no", { ms: "Tidak disebut di halamannya", en: "Not on its page" }],
+    malay: ["yes", { ms: "Dalam Bahasa Melayu", en: "In Bahasa Melayu" }],
     next: ["part", { ms: "Menerangkan kerja rumah", en: "Explains homework" }],
   },
 ];
@@ -357,14 +357,11 @@ function Compare() {
               {PRODUCTS.map((p, i) => (
                 <th key={p.id} scope="col" className={us(i)}>
                   <div className="cmp-head">
-                    <p className="cmp-name">{p.short}</p>
-                    {p.short !== p.name && <p className="cmp-full">{p.name}</p>}
-                    {p.note && <p className="cmp-note">{L(p.note)}</p>}
-                    {p.url && (
-                      <a className="cmp-src" href={p.url} target="_blank" rel="noopener noreferrer">
-                        {tr("Source", "Sumber")} ↗
-                      </a>
-                    )}
+                    <p className="cmp-name">{p.name}</p>
+                    <p className="cmp-full">{L(p.maker)}</p>
+                    <a className="cmp-src" href={p.url} target="_blank" rel="noopener noreferrer">
+                      {i === 0 ? tr("Source code", "Kod sumber") : tr("Source", "Sumber")} ↗
+                    </a>
                   </div>
                 </th>
               ))}
@@ -531,7 +528,7 @@ export function Landing() {
                 <div key={x.title.en}>
                   <span className="ir-art"><Glyph name={x.art} size={44} stroke={1.6} /></span>
                   <h3 className="tile-title">{L(x.title)}</h3>
-                  {x.art !== "teacher" && <p className="tile-body">{x.art === "family" ? cut(L(x.body), 1) : cut(L(x.body), 0, 1)}</p>}
+                  <p className="tile-body">{x.art === "family" ? cut(L(x.body), 1) : cut(L(x.body), 0, 1)}</p>
                   {x.art === "teacher" && (
                     <Link to="/guru/demo" className="tile-link">{tr("See the demo class", "Lihat kelas contoh")} →</Link>
                   )}
@@ -549,6 +546,7 @@ export function Landing() {
               <Tile
                 eyebrow={L({ ms: "Langkah 1 · Huruf dan suku kata", en: "Step 1 · Letters and syllables" })}
                 title={L({ ms: "Satu perkara setiap skrin.", en: "One thing per screen." })}
+                body={cut(L({ ms: "Latihan pendek: dengar \"baju\" dan tekan suku kata permulaannya, tekan gambar yang bermula dengan \"ba\", kemudian sebut perkataan itu. Suara ILMU menyebut perkataan kunci, bukan huruf sahaja.", en: "Short exercises: hear \"baju\" and tap the syllable it starts with, tap the picture that starts with \"ba\", then say the word. The ILMU voice says the key word, never a bare letter." }), 0, 1)}
               >
                 <Mock>
                   <div className="demo-choices">
@@ -561,6 +559,7 @@ export function Landing() {
               <Tile
                 eyebrow={L({ ms: "Langkah 2 · Perkataan dan ayat", en: "Step 2 · Words and sentences" })}
                 title={L({ ms: "Baca dengan kuat. AI mendengar.", en: "Read aloud. The AI listens." })}
+                body={cut(L({ ms: "Perkataan yang didengar dengan jelas jadi hijau. Yang lain jadi oren, menunjukkan suku katanya, disebut perlahan dan dicuba sekali lagi. Kemudian aplikasi terus sendiri.", en: "Words heard clearly turn green. The rest turn orange, show their syllables, are said slowly and tried once more. Then the app moves on by itself." }), 0, 2)}
               >
                 <Mock>
                   <div className="demo-words">
@@ -576,6 +575,7 @@ export function Landing() {
               <Tile
                 eyebrow={L({ ms: "Langkah 3 · Ulang kaji", en: "Step 3 · Review" })}
                 title={L({ ms: "Ulang kaji berjarak, seperti Anki.", en: "Spaced review, like Anki." })}
+                body={cut(L({ ms: "Kad yang dibaca betul kembali selepas jarak yang makin panjang: 1 hari, 3, 8, 20. Butang \"Ulang kaji\" di skrin anak menunjukkan berapa kad perlu diulang hari ini.", en: "A card read right comes back after a longer gap each time: 1 day, 3, 8, 20. The \"Ulang kaji\" button on the child's screen shows how many cards are due today." }), 0, 1)}
               >
                 <Mock>
                   <div className="demo-coach">
@@ -588,6 +588,7 @@ export function Landing() {
               <Tile
                 eyebrow={L({ ms: "Langkah 4 · Selepas setiap sesi", en: "Step 4 · After each session" })}
                 title={L({ ms: "Satu nota untuk esok, dalam bahasa ibu bapa.", en: "One note for tomorrow, in the parent's language." })}
+                body={cut(L({ ms: "Apa yang dibaca, bunyi yang paling mengelirukan, dan 3 hingga 5 perkataan untuk dilatih. Boleh dibacakan. Kelas contoh menunjukkan apa yang guru akan lihat.", en: "What was read, the sound that confused most, and 3 to 5 words to practise. It can be read aloud. A sample class shows what a teacher would see." }), 0, 1)}
               >
                 <Mock>
                   <p className="demo-note">
@@ -617,6 +618,7 @@ export function Landing() {
                 <div key={x.id}>
                   <p className="tile-eyebrow">{x.id}</p>
                   <h3 className="tile-title">{L(x.body).split(". ")[0]}.</h3>
+                  <p className="tile-body">{cut(L(x.body), 1, 2).split(";")[0].replace(/\.?$/, ".")}</p>
                 </div>
               ))}
               <div className="cost">

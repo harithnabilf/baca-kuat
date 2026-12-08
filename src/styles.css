@@ -814,3 +814,15 @@ input.text, select.text { border: 2px solid var(--card-line); border-radius: 14p
 @media (max-width: 370px) { .btn.lang-btn { font-size: 12px; } }
 /* the three chips stay on one row on a phone: icon and number (each chip's aria-label still names it) */
 @media (max-width: 480px) { .stats { flex-wrap: nowrap; } .stats .stat-l { display: none; } .stat { padding: 6px 14px; font-size: 18px; } }
+
+/* landing follow-up (owner, 8 Dec): the comparison columns line up, and less space before the last button */
+.cmp-head { gap: 4px; }
+.cmp th:not(.us) .cmp-head { padding-top: 9px; }
+.cmp-name, .cmp th.us .cmp-name { font-size: 18px; font-weight: 900; line-height: 1.2; min-height: 2.4em; }
+.cmp-full { font-size: 14px; font-weight: 700; }
+.cmp-src { font-size: 14px; font-weight: 800; margin-top: 2px; }
+.cmp-cell { font-size: 15px; font-weight: 700; }
+.cmp-cell.who { font-weight: 800; }
+.land section.sec.last { padding-bottom: 8px; }
+.land section.sec.cta-end { padding-top: 32px; padding-bottom: 64px; }
+@media (min-width: 768px) { .land section.sec.last { padding-bottom: 8px; } .land section.sec.cta-end { padding-top: 40px; padding-bottom: 96px; } }
