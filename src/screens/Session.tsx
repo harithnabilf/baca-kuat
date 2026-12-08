@@ -497,6 +497,7 @@ export function ItemPlayer({
       {/* Actions: one primary action at a time */}
       {(step === "ready" || step === "again" || step === "rec") && (
         <div className="record-wrap">
+          {step === "rec" && <Mascot mood="listen" size={64} decorative className="rec-cil" />}
           <button
             className={`record ${step === "rec" ? "on" : ""}`}
             aria-label={step === "rec" ? t("recording") : t("tapToRecord")}

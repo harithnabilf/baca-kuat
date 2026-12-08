@@ -837,3 +837,12 @@ input.text, select.text { border: 2px solid var(--card-line); border-radius: 14p
 .level-start { flex: none; padding: 4px 12px; border-radius: 12px; background: var(--accent); color: #fff; font-weight: 900; font-size: 15px; box-shadow: 0 3px 0 var(--accent-edge); }
 .home-note { max-width: 360px; display: flex; flex-direction: column; gap: 8px; padding: 14px 18px; border-radius: 16px; background: var(--bg-2); color: var(--text-2); font-size: 14px; line-height: 1.45; text-align: center; }
 .home-note a { white-space: nowrap; font-weight: 800; color: var(--accent-text); }
+
+/* ---------- Cil in lessons (slice 5): in the feedback banner, and listening beside the mic while it records ---------- */
+.feedback { gap: 12px; padding-left: 16px; }
+.feedback .feedback-cil { margin: -18px 0 -6px; }
+.feedback .feedback-ico { width: 40px; height: 40px; }
+.feedback .feedback-ico svg { width: 22px; height: 22px; }
+.record-wrap { position: relative; }
+.rec-cil { position: absolute; top: 12px; left: calc(50% + 58px); pointer-events: none; }
+@media (max-width: 360px) { .feedback .feedback-cil { display: none; } }

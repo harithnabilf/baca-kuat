@@ -10,6 +10,7 @@ import type { Card } from "../../shared/scheduler";
 import { BrowserListener, ListenError, Recorder, markListenDown, sayItem, sayPrompt, stopAudio, transcribe, type ListenEngine } from "../engines";
 import { t, tr, trf } from "../i18n";
 import { Icon } from "../ui";
+import { Mascot } from "../mascot";
 import type { ItemResult } from "./Session";
 
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
@@ -17,6 +18,8 @@ const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 export function FeedbackStrip({ good, text }: { good: boolean; text?: string }) {
   return (
     <div className={`feedback ${good ? "good" : "try"}`} role="status">
+      {/* Cil reacts: happy on green, encouraging on amber. Picture only; the words and timing are as before. */}
+      <Mascot mood={good ? "happy" : "encourage"} size={64} decorative className="feedback-cil" />
       <span className="feedback-ico" aria-hidden="true">{good ? <Icon.tick /> : <Icon.loop />}</span>
       <span>
         <b>{good ? "Bagus!" : tr("Not yet", "Belum lagi")}</b>
@@ -407,6 +410,7 @@ function Say({
 
       {(step === "intro" || step === "ready" || step === "rec") && (
         <div className="record-wrap">
+          {step === "rec" && <Mascot mood="listen" size={64} decorative className="rec-cil" />}
           <button
             className={`record ${step === "rec" ? "on" : ""}`}
             aria-label={step === "rec" ? t("recording") : trf("Say: {word}", "Sebut: {word}", { word: keyWord })}
