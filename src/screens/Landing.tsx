@@ -710,6 +710,21 @@ export function Landing() {
           </div>
         </section>
 
+        {/* Where it could go: the same ideas as /dirancang, in full so each "no contact, no agreement" line stays; none is built */}
+        <section className="sec" id="planned">
+          <div className="inner">
+            <Head strong={{ ms: "Dirancang.", en: "Planned." }} soft={{ ms: "Ke mana Baca Kuat boleh pergi. Idea sahaja; tiada satu pun di bawah dibina lagi.", en: "Where Baca Kuat could go. Ideas only; none of this is built yet." }} />
+            <div className="plan-list">
+              {PLANNED.map((b) => (
+                <div key={b.title.en}>
+                  <h3>{L(b.title)}</h3>
+                  <p>{L(b.body)}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
         <section className="sec last">
           <div className="inner">
             <Head strong={{ ms: "Privasi.", en: "Privacy." }} />

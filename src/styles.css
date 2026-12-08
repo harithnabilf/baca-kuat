@@ -652,10 +652,10 @@ input.text:focus, select.text:focus { outline: none; border-color: var(--accent)
 .demo-words, .demo-choices, .bm-row, .syl, .reading { font-family: var(--font-read); }
 
 /* ---------- type ---------- */
-.display, .headline, .title, .sec-h, .tile-title, .doc-title, .cmp-name { font-weight: 800; letter-spacing: -0.005em; }
+.display, .headline, .title, .sec-h, .tile-title, .doc-title, .cmp-name, .plan-list h3 { font-weight: 800; letter-spacing: -0.005em; }
 .display { font-weight: 900; }
 .sec-h .soft { font-weight: 700; }
-.lead, .tile-body, .bs-label, .doc-sec p, .doc-lead, .policy p, .cmp-cell, .research ol { font-weight: 600; }
+.lead, .tile-body, .bs-label, .doc-sec p, .doc-lead, .policy p, .cmp-cell, .research ol, .plan-list p { font-weight: 600; }
 .eyebrow, .tile-eyebrow, .bs-key { font-weight: 800; }
 .topbar .title { font-weight: 800; }
 .brand { font-weight: 800; }
