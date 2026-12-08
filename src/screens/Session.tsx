@@ -960,7 +960,7 @@ export function Session({ pid, kind }: { pid: string; kind: "session" | "placeme
         <main className="main stack-lg">
           <div className="celebrate">
             <Mascot mood="cheer" size={140} />
-            <p className="score-line">{trf("You read {right} of {total} words right", "Kamu baca betul {right} daripada {total} perkataan", { right, total: res.length })}</p>
+            <p className="score-line">{trf("You read {right} of {total} right", "Kamu baca betul {right} daripada {total}", { right, total: res.length })}</p>
             <h1 className="headline">{t("placedAt")}: {loc(r?.name, lang)}</h1>
             <p className="muted">{plainSkill(loc(r?.skill, lang))}</p>
           </div>
@@ -1078,7 +1078,7 @@ function Finish({ pid, done, header }: { pid: string; done: Done; header: React.
           )}
           <h1 className="headline">{t("wellDone")}, {profile.nick}</h1>
           {done.read > 0 && (
-            <p className="score-line">{trf("You read {right} of {total} words right", "Kamu baca betul {right} daripada {total} perkataan", { right: done.firstTry, total: done.read })}</p>
+            <p className="score-line">{trf("You read {right} of {total} right", "Kamu baca betul {right} daripada {total}", { right: done.firstTry, total: done.read })}</p>
           )}
           {passed && (
             <p className="lead" style={{ color: "var(--good)" }}>

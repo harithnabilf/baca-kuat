@@ -85,7 +85,7 @@ function Meet({ item, coach, onNext }: { item: Item; coach: boolean; onNext: () 
 
 // ---------- hear and pick: one tap ----------
 
-function Tap({ ex, item, rung, coach, onAnswer }: { ex: Exercise; item: Item; rung: Rung; coach: boolean; onAnswer: (right: boolean) => void }) {
+export function Tap({ ex, item, rung, coach, onAnswer }: { ex: Exercise; item: Item; rung: Rung; coach: boolean; onAnswer: (right: boolean) => void }) {
   const [picked, setPicked] = useState<string | null>(null);
   const alive = useRef(true);
   const options = ex.options ?? [];
