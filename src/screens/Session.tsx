@@ -1034,6 +1034,13 @@ function syncClass(p: Profile) {
   }).catch(() => {});
 }
 
+// A short burst of confetti on the finish screen: [left %, delay ms, sideways px, turn deg]. CSS only, off under Reduce Motion.
+const CONFETTI: [number, number, number, number][] = [
+  [8, 0, -30, 220], [16, 120, 24, 300], [24, 60, -18, 180], [32, 200, 30, 260], [40, 40, -26, 320], [48, 160, 20, 200],
+  [56, 80, -22, 280], [64, 220, 28, 240], [72, 20, -32, 300], [80, 140, 18, 190], [88, 100, -20, 330], [94, 180, 26, 210],
+  [20, 260, 34, 250], [60, 300, -34, 270], [36, 340, 12, 230], [76, 280, -14, 310],
+];
+
 function Finish({ pid, done, header }: { pid: string; done: Done; header: React.ReactNode }) {
   const profile = useStore((s) => s.profiles.find((p) => p.id === pid))!;
   const lang = uiLang();
@@ -1047,6 +1054,11 @@ function Finish({ pid, done, header }: { pid: string; done: Done; header: React.
       {header}
       <main className="main stack-lg">
         <div className="celebrate">
+          <div className="confetti" aria-hidden="true">
+            {CONFETTI.map(([left, delay, dx, r], i) => (
+              <i key={i} style={{ left: `${left}%`, animationDelay: `${delay}ms`, "--dx": `${dx}px`, "--r": `${r}deg` } as React.CSSProperties} />
+            ))}
+          </div>
           <Mascot mood="cheer" size={168} />
           <p className="stars-row" aria-label={`${done.stars} ${t("stars")}`}>{"⭐".repeat(Math.min(done.stars, 6))}</p>
           {st && (

@@ -46,17 +46,17 @@ export function ChildHome({ pid }: { pid: string }) {
       />
       <main className="main stack-lg">
         <div className="hero-child">
-          <span className="avatar lg">{avatarEmoji(p.avatar)}</span>
           <div className="stats">
             <span className="stat" aria-label={`${p.stars} ${t("stars")}`}>
-              <span style={{ color: "#ff9f0a", width: 22, height: 22, display: "inline-flex" }}><Icon.star /></span>
+              <span className="star-ico"><Icon.star /></span>
               {p.stars} <span className="stat-l">{t("stars")}</span>
             </span>
-            <span className="stat" aria-label={`${st.count} ${t("streakDays")}`}>🔥 {st.count} <span className="stat-l">{t("streakDays")}</span></span>
+            <span className="stat" aria-label={`${st.count} ${t("streakDays")}`}><span className="flame" aria-hidden="true">🔥</span> {st.count} <span className="stat-l">{t("streakDays")}</span></span>
             <Link to={`/app/c/${pid}/album`} className="stat" aria-label={t("album")}>
               📒 {p.stickers.length} <span className="stat-l">{tr("stickers", "pelekat")}</span>
             </Link>
           </div>
+          <span className="avatar lg">{avatarEmoji(p.avatar)}</span>
           <button className="btn big" style={{ minWidth: 220, minHeight: 72, fontSize: 24 }} onClick={() => navigate(`/app/c/${pid}/baca`)}>
             {t("readNow")}
           </button>

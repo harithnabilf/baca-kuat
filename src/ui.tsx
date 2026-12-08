@@ -224,7 +224,7 @@ export function useTheme(theme: "system" | "light" | "dark") {
       const dark = theme === "dark" || (theme === "system" && mq.matches);
       document.documentElement.dataset.theme = dark ? "dark" : "light";
       const meta = document.querySelector('meta[name="theme-color"]');
-      if (meta) meta.setAttribute("content", dark ? "#000000" : "#ffffff");
+      if (meta) meta.setAttribute("content", dark ? "#0f1522" : "#ffffff");
     };
     apply();
     mq.addEventListener("change", apply);
