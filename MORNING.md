@@ -4,6 +4,10 @@
 - **Repo:** https://github.com/harithnabilf/baca-kuat (every commit pushed; the live site matches the last commit)
 - **Demo class (no sign-in):** https://bacakuat.pages.dev/guru/demo
 
+## The Planned section is back on the landing (8 Dec, about 11.55am)
+
+Your request: "add back the plan or like the potential in future". The landing again has **Planned. Where Baca Kuat could go. Ideas only; none of this is built yet.** between The learning system and Privacy. It shows the same eight ideas as /dirancang in full, so the "no contact" and "no agreement" lines for ALIM, Pandai and the ministry stay, and no new Malay was written. The limits section and its Next list stay off, as you asked at 4.40am. The landing is now about 1,100 visible words at 375px in English (the section is about 350). Commit `ff7b8ac` was pushed at 11:56 and is live on both links at 11:58 (checked: 8 ideas on pages.dev and workers.dev, /api/health answers). Written by Claude Opus in the planning session, since it restores lines that had already shipped.
+
 ## Playful restyle, Cil the kancil, shorter landing, banner, and the new Try it now (8 Dec, about 10.20am)
 
 Built by Claude Opus from the planning session's briefs `spec/REDESIGN.md` and `spec/QUICKSTART.md`, plus your own messages during the build. **Everything below is live on both links** (https://bacakuat.pages.dev and the workers.dev link serve the same bundle), each part shipped on its own: typecheck, `npm test` (92 tests, green), build, commit, push, Pages and Worker deploy from a fresh clone. **Nothing was dropped.**
