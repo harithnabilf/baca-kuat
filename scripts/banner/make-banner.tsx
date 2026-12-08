@@ -13,6 +13,8 @@ import { pathToFileURL } from "node:url";
 const { Mascot } = await import("../../src/mascot");
 
 const root = resolve(import.meta.dirname, "../..");
+// The live link printed on the banner. If the host changes, edit it here and the og:url / og:image tags in index.html.
+const SITE = "bacakuat.pages.dev";
 const font = readFileSync(resolve(root, "node_modules/@fontsource-variable/nunito/files/nunito-latin-wght-normal.woff2")).toString("base64");
 const cil = renderToStaticMarkup(React.createElement(Mascot, { mood: "cheer", size: 600, decorative: true }));
 
@@ -63,7 +65,7 @@ ${
   <p class="tag" style="font-size:44px;margin-top:34px">A Year One child reads aloud. ILMU listens.</p>
   <p class="ms" style="font-size:27px;margin-top:16px">Anak Tahun Satu membaca dengan kuat.<br>ILMU mendengar.</p>
 </div>
-<div class="foot" style="left:530px;bottom:62px;font-size:26px">bacakuat.pages.dev <i></i> Built on the ILMU API</div>`
+<div class="foot" style="left:530px;bottom:62px;font-size:26px">${SITE} <i></i> Built on the ILMU API</div>`
     : `
 <div class="blob" style="left:-140px;top:-160px;width:620px;height:620px;background:#D6E4FF;opacity:.7"></div>
 <div class="blob" style="left:1180px;top:-220px;width:520px;height:520px;background:#FFE7A8;opacity:.6"></div>
@@ -84,7 +86,7 @@ ${
   <div style="flex:1"></div>
   <div class="micb">${mic}</div>
 </div>
-<div class="foot" style="left:150px;bottom:120px;font-size:34px">bacakuat.pages.dev <i></i> Built on the ILMU API</div>`
+<div class="foot" style="left:150px;bottom:120px;font-size:34px">${SITE} <i></i> Built on the ILMU API</div>`
 }
 </body></html>`;
 
