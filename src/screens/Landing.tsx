@@ -875,8 +875,8 @@ const POLICY: { h: Two; p: Two[] }[] = [
         en: "For the daily spending limits, the server counts requests per IP address in memory only; this is not written to storage. Daily totals (seconds of listening, characters of speech and number of notes) are kept without IP addresses for three days.",
       },
       {
-        ms: "Vercel, yang menyajikan laman ini, dan Cloudflare, yang menjalankan bahagian yang berhubung dengan ILMU, menyimpan log teknikal permintaan untuk beberapa hari bagi menjalankan dan membaiki perkhidmatan.",
-        en: "Vercel, which serves the site, and Cloudflare, which runs the part that talks to ILMU, keep technical request logs for a few days to run and fix the service.",
+        ms: "Cloudflare, yang menjadi hos laman ini, menyimpan log teknikal permintaan untuk beberapa hari bagi menjalankan dan membaiki perkhidmatan.",
+        en: "Cloudflare, which hosts the site, keeps technical request logs for a few days to run and fix the service.",
       },
     ],
   },
