@@ -608,3 +608,16 @@ input.text:focus, select.text:focus { outline: none; border-color: var(--accent)
 .path-node .path-cil.right { left: calc(100% + 10px); }
 .path-node .path-cil svg { width: 64px; height: 64px; }
 @media (prefers-reduced-motion: reduce) { .cil * { animation: none !important; } }
+
+/* ---------- landing: longer detail folded away (one <details> in "The learning system") ---------- */
+.more { margin-top: 28px; }
+.more > summary {
+  display: flex; align-items: center; gap: 10px; min-height: 56px; padding: 12px 20px; border-radius: 16px; cursor: pointer;
+  background: var(--tile-bg); border: 2px solid var(--line); font-weight: 700; font-size: 17px; color: var(--accent-text); list-style: none;
+}
+.more > summary::-webkit-details-marker { display: none; }
+.more > summary::after { content: "+"; margin-left: auto; font-size: 24px; line-height: 1; }
+.more[open] > summary::after { content: "−"; }
+.more[open] > summary { margin-bottom: 20px; }
+.panel.levels-list .levels { display: flex; flex-direction: column; gap: 4px; }
+@media (min-width: 820px) { .panel.levels-list { grid-template-columns: repeat(3, 1fr); } }
