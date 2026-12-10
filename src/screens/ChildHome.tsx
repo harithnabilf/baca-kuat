@@ -105,8 +105,8 @@ const ZIG = [0, 44, 64, 44, 0, -44, -64, -44];
 
 /**
  * The levels as a path. The child's level shows one node per lesson (a new card): done ones ticked, "Mula" on
- * the next, later ones locked. Levels below fold to one line each and open to show their nodes when tapped
- * (owner, 8 Dec); a node starts that level. Levels above are locked.
+ * the next. Every other level folds to one line and opens to show its nodes when tapped (owner, 8 Dec); a node
+ * starts that level. Nothing is locked (owner, 10 Dec).
  */
 function Path({ pid }: { pid: string }) {
   const p = useProfile(pid)!;
@@ -131,10 +131,10 @@ function Path({ pid }: { pid: string }) {
         const doneCount = u.nodes.filter((n) => n === "done").length;
         const head = (
           <>
-            <span className="path-num">{u.passed ? "✓" : u.locked ? <Icon.lock /> : u.index + 1}</span>
+            <span className="path-num">{u.passed ? "✓" : u.index + 1}</span>
             <span className="grow">{loc(u.rung.name, lang)}</span>
-            {!u.locked && !current && <span className="small muted">{doneCount}/{u.nodes.length}</span>}
-            {!u.locked && !current && <span className={`path-chev ${open ? "up" : ""}`} aria-hidden="true"><Icon.chev /></span>}
+            {!current && <span className="small muted">{doneCount}/{u.nodes.length}</span>}
+            {!current && <span className={`path-chev ${open ? "up" : ""}`} aria-hidden="true"><Icon.chev /></span>}
           </>
         );
         return (
@@ -142,7 +142,7 @@ function Path({ pid }: { pid: string }) {
             {current ? (
               <p className="path-head">{head}</p>
             ) : (
-              <button className={`path-line ${u.locked ? "locked" : ""}`} disabled={u.locked} aria-expanded={open} onClick={() => toggle(u.rung.id)}>
+              <button className="path-line" aria-expanded={open} onClick={() => toggle(u.rung.id)}>
                 {head}
               </button>
             )}
@@ -153,11 +153,10 @@ function Path({ pid }: { pid: string }) {
                     key={k}
                     className={`path-node ${st}`}
                     style={{ "--x": `${ZIG[k % ZIG.length]}px` } as React.CSSProperties}
-                    disabled={st === "locked"}
                     onClick={() => start(u.rung.id)}
                     aria-label={`${loc(u.rung.name, lang)} ${k + 1}${st === "done" ? " ✓" : st === "current" ? `, ${tr("Start", "Mula")}` : ""}`}
                   >
-                    {st === "done" ? <Icon.star /> : st === "current" ? <Icon.star /> : st === "locked" ? <Icon.lock /> : k + 1}
+                    {st === "done" || st === "current" ? <Icon.star /> : k + 1}
                     {st === "current" && <span className="path-start">{tr("Start", "Mula")}</span>}
                     {st === "current" && (
                       <span className={`path-cil ${ZIG[k % ZIG.length] > 0 ? "left" : "right"}`}>

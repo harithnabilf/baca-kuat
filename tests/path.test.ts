@@ -12,20 +12,19 @@ describe("the home path (slice 6)", () => {
     expect(p[0].nodes).toHaveLength(lessonsIn(rungs[0]));
     expect(lessonsIn(rungs.find((r) => r.id === "r4")!)).toBe(7); // 28 words, 4 a card
   });
-  it("a new child: the first lesson of the first level is current, later lessons and levels are locked", () => {
+  it("a new child: the first lesson of the first level is current, and every other lesson and level is open (10 Dec)", () => {
     const p = pathFor({}, 0);
     expect(p[0].nodes[0]).toBe("current");
-    expect(p[0].nodes.slice(1).every((n) => n === "locked")).toBe(true);
-    expect(p.slice(1).every((u) => u.locked && u.nodes.every((n) => n === "locked"))).toBe(true);
+    expect(p[0].nodes.slice(1).every((n) => n === "open")).toBe(true);
+    expect(p.slice(1).every((u) => u.nodes.every((n) => n === "open"))).toBe(true);
   });
   it("lessons are done as their items are read, and the next one becomes current", () => {
     const r4 = rungs.find((r) => r.id === "r4")!;
     const idx = rungs.indexOf(r4);
     const p = pathFor(seen(r4.items.slice(0, 9).map((i) => i.id)), idx);
-    expect(p[idx].nodes.slice(0, 4)).toEqual(["done", "done", "current", "locked"]);
+    expect(p[idx].nodes.slice(0, 4)).toEqual(["done", "done", "current", "open"]);
     expect(p[0].nodes.every((n) => n === "open")).toBe(true); // a level below, not read yet: open to practise
-    expect(p[idx + 1].locked).toBe(true);
-    expect(p[0].locked).toBe(false);
+    expect(p[idx + 1].nodes.every((n) => n === "open")).toBe(true); // a level above: open too
   });
   it("a level read to the end is all done, even when its last lesson is short", () => {
     const r1 = rungs[0];

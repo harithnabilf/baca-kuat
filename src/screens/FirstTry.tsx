@@ -1,7 +1,9 @@
-// Try it now on a first visit (owner, 8 Dec): the main feature first, before any profile exists. Five quick screens
-// on the vowels, like a short lesson: say "ayam", hear a word and tap the letter it starts with, say that word, hear
-// another, say it (three spoken, two heard). ILMU checks each spoken word. Nothing is saved from these screens.
-// Then the name + picture form, then the 2-minute speaking check, then the score and the levels.
+// Try it now on a first visit: the main feature first, before any profile exists. Five quick screens on the vowels:
+// say "ayam", hear "ikan" and tap the letter it starts with, say "ikan", then hear "ubi" and "oren" and tap their
+// letters. Two spoken, three heard (owner, 10 Dec: "only 2 time that they need to speak ... make sure it's easy").
+// ayam and ikan are the two key words with heard forms in content/heard-key.json ("i am", "i can"), and ikan is
+// heard on the screen just before it is said. ILMU checks each spoken word. Nothing is saved from these screens.
+// Then the name + picture form, then the child's home with every level open; the 2-minute check is optional there.
 import { useEffect, useMemo, useState } from "react";
 import { rungs } from "../../shared/curriculum";
 import { exercisesFor, type Exercise } from "../../shared/lesson";
@@ -16,13 +18,13 @@ export function FirstTry() {
   const [noMic, setNoMic] = useState(false);
   const [idx, setIdx] = useState(0);
   const rung = rungs[0];
-  const [a, i, u] = rung.items; // ayam, ikan, ubi
+  const [a, i, u, o] = rung.items; // ayam, ikan, ubi, oren
   const steps = useMemo<Exercise[]>(() => {
     // The "hear" screens come from the lesson planner itself (a placement card on the vowels gives hear-and-tap only).
-    const [hearI, hearU] = exercisesFor({ kind: "placement", rungId: rung.id, itemIds: [i.id, u.id] }, { isNew: () => false, canListen: true });
-    return [{ kind: "say", itemId: a.id }, hearI, { kind: "say", itemId: i.id }, hearU, { kind: "say", itemId: u.id }];
-  }, [rung, a, i, u]);
-  // Without a microphone the spoken screens are skipped; the two tap screens still run.
+    const [hearI, hearU, hearO] = exercisesFor({ kind: "placement", rungId: rung.id, itemIds: [i.id, u.id, o.id] }, { isNew: () => false, canListen: true });
+    return [{ kind: "say", itemId: a.id }, hearI, { kind: "say", itemId: i.id }, hearU, hearO];
+  }, [rung, a, i, u, o]);
+  // Without a microphone the spoken screens are skipped; the three tap screens still run.
   const shown = noMic ? steps.filter((s) => s.kind !== "say") : steps;
   const toForm = () => navigate("/app", true);
 

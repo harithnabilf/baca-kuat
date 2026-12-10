@@ -2,7 +2,7 @@ import { Fragment, useEffect, useState } from "react";
 import { loc, rungs } from "../../shared/curriculum";
 import { getHealth, type Health } from "../engines";
 import { bm, uiLang, t, tr, trf } from "../i18n";
-import { getState, setState, useStore } from "../store";
+import { getState, setState, updateProfile, useStore } from "../store";
 import { Footer, Icon, Link, TopBar, navigate } from "../ui";
 import { Glyph } from "../art";
 import { Mascot } from "../mascot";
@@ -445,14 +445,21 @@ function IlmuLive() {
 }
 
 /**
- * The landing's one action, big. A first visit goes straight into the first lesson of level 1 (the quick start on
- * /app); a phone with one child saved goes to that child's home; several go to the picker.
+ * The landing's one action, big. No child yet: the five Try it now screens, then the name + picture form.
+ * A child saved before 10 Dec that never did the check: its home, with every level open (the check is optional now).
+ * Otherwise: today's reading.
  */
 function TryNow() {
-  // No child yet: say "ayam" first, then the name + picture form. Not checked yet: the speaking check. Checked: today's reading.
   const go = () => {
     const p = getState().profiles[0];
-    navigate(!p ? "/app/cuba" : !p.placed ? `/app/c/${p.id}/semak` : `/app/c/${p.id}/baca`);
+    if (!p) return navigate("/app/cuba");
+    if (!p.placed) {
+      updateProfile(p.id, (x) => {
+        x.placed = true;
+      });
+      return navigate(`/app/c/${p.id}`);
+    }
+    navigate(`/app/c/${p.id}/baca`);
   };
   return (
     <a

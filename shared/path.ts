@@ -3,13 +3,12 @@
 import { rungs as allRungs, type Rung } from "./curriculum";
 import { RULES, rungPassed, type Boxes } from "./scheduler";
 
-export type NodeState = "done" | "current" | "open" | "locked";
+export type NodeState = "done" | "current" | "open";
 
 export interface PathUnit {
   rung: Rung;
   index: number;
   passed: boolean;
-  locked: boolean;
   nodes: NodeState[];
 }
 
@@ -20,23 +19,22 @@ export function lessonsIn(rung: Rung): number {
 }
 
 /**
- * One unit per level. Levels above the child's current one are locked. A lesson is done when as many of the
- * level's items have been read as that lesson and the ones before it hold. On the current level the first lesson
- * not done is "current" ("Mula") and the ones after it are locked; on levels below, lessons not done are open.
+ * One unit per level. Nothing is locked: every level and every lesson can be started (owner, 10 Dec: "unlock all
+ * the other levels also, don't lock anything"). A lesson is done when as many of the level's items have been read
+ * as that lesson and the ones before it hold. On the current level the first lesson not done is "current" ("Mula");
+ * every other lesson not done is open.
  */
 export function pathFor(boxes: Boxes, currentIdx: number, list: Rung[] = allRungs): PathUnit[] {
   return list.map((rung, index) => {
-    const locked = index > currentIdx;
     const size = RULES.newCardSize[rung.unit] ?? 4;
     const n = lessonsIn(rung);
     const seen = rung.items.filter((it) => (boxes[it.id]?.seen ?? 0) > 0).length;
     const done = Math.min(n, Math.floor(seen / size) + (seen === rung.items.length && seen > 0 ? 1 : 0));
     const nodes: NodeState[] = Array.from({ length: n }, (_, k) => {
-      if (locked) return "locked";
       if (k < done) return "done";
-      if (index === currentIdx) return k === done ? "current" : "locked";
+      if (index === currentIdx && k === done) return "current";
       return "open";
     });
-    return { rung, index, passed: rungPassed(rung, boxes), locked, nodes };
+    return { rung, index, passed: rungPassed(rung, boxes), nodes };
   });
 }

@@ -4,6 +4,16 @@
 - **Repo:** https://github.com/harithnabilf/baca-kuat (every commit pushed; the live site matches the last commit)
 - **Demo class (no sign-in):** https://bacakuat.pages.dev/guru/demo
 
+## A shorter Try it now, and every level open (10 Dec, branch `quick-try`, NOT live)
+
+Your request on 10 Dec, during judging: Try it now is too long for the judges; make it five rounds with only two spoken, both easy, then open the levels, and lock nothing. Built by Claude Opus in the planning session, on branch `quick-try` cut from `main` (`beff329`, the submitted version), so it can ship without the `syllables` work.
+
+- **Five screens, two spoken:** say "ayam", hear "ikan" and tap i, say "ikan", hear "ubi" and tap u, hear "oren" and tap o. ayam and ikan are the two key words with heard forms in `content/heard-key.json` ("i am", "i can"), and ikan is heard just before it is said. Without a microphone the three tap screens still run.
+- **No check before the levels:** after the name and picture, the child's home opens straight away. The 2-minute check is still the "Semakan ringkas" link on the home. A phone that saved a child before this and never did the check goes to that home too.
+- **Nothing locked:** every level and every lesson on the home path can be started (`shared/path.ts`).
+- Checked: typecheck, 92 tests, build, and the flow in a local preview with a fresh browser. **Not checked:** a real voice (the preview browser has no microphone), a phone.
+- **Not live and not on GitHub.** bacakuat.pages.dev and the repo are as submitted until you choose how to ship it.
+
 ## The Planned section is back on the landing (8 Dec, about 11.55am)
 
 Your request: "add back the plan or like the potential in future". The landing again has **Planned. Where Baca Kuat could go. Ideas only; none of this is built yet.** between The learning system and Privacy. It shows the same eight ideas as /dirancang in full, so the "no contact" and "no agreement" lines for ALIM, Pandai and the ministry stay, and no new Malay was written. The limits section and its Next list stay off, as you asked at 4.40am. The landing is now about 1,100 visible words at 375px in English (the section is about 350). Commit `ff7b8ac` was pushed at 11:56 and is live on both links at 11:58 (checked: 8 ideas on pages.dev and workers.dev, /api/health answers). Written by Claude Opus in the planning session, since it restores lines that had already shipped.

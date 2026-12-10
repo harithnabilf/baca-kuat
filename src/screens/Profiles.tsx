@@ -27,7 +27,8 @@ function addProfile(nick: string, avatar: string): string {
       avatar,
       created: today(),
       rungId: rungs[0].id,
-      placed: false,
+      // Every level is open and the 2-minute check is optional (owner, 10 Dec), so a new child starts at level 1.
+      placed: true,
       boxes: {},
       stars: 0,
       stickers: [],
@@ -50,8 +51,8 @@ export function NewProfile({ first }: { first?: boolean }) {
   const create = () => {
     if (!clean || full) return;
     const id = addProfile(clean, avatar);
-    // Straight into the speaking check: the child reads words aloud and ILMU marks each one.
-    navigate(`/app/c/${id}/semak`, true);
+    // Straight to the child's home and the levels, all open (owner, 10 Dec). The check stays one tap away there.
+    navigate(`/app/c/${id}`, true);
   };
   return (
     <div className="shell">
