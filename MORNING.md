@@ -13,7 +13,7 @@ Your request on 10 Dec, during judging: Try it now is too long for the judges; m
 - **Nothing locked:** every level and every lesson on the home path can be started (`shared/path.ts`).
 - **A tapped level always starts** (a change to a learning rule): before, a second session on the same day gave no new items, so a level not read yet showed "That is enough for today". A level tapped on the home (`?rung=`) now always gets a new card, past the daily limit too (`firstCardAllowance` in `shared/scheduler.ts`). **Jom baca** with no level keeps the old rule: a second session the same day is review only, and can still end on "That is enough for today".
 - Checked: typecheck, 94 tests, build, and in a local preview with a fresh browser: the five screens, the form, the home with no locked level, level 12 starting from a new child, level 5 starting on a second session the same day, and Try it now from a child saved before the change. **Not checked:** a real voice (the preview browser has no microphone), a phone.
-- **Live on both links** (bacakuat.pages.dev and the workers.dev link), pushed to `main` on GitHub.
+- **Live on both links since about 11.10pm, 10 Dec** (bacakuat.pages.dev and the workers.dev link serve the same bundle, `index-CETPHMzN.js`), pushed to `main` on GitHub (`5d155f9`), deployed from a fresh clone. Checked on bacakuat.pages.dev at 375px with a fresh browser: the five screens, the name form, the home with all 14 levels and no lock, and level 8 starting a lesson. A real voice was not tried.
 
 ## The Planned section is back on the landing (8 Dec, about 11.55am)
 
