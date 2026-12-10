@@ -83,7 +83,7 @@ Ayat mudah: https://bacakuat.pages.dev/app?today=2026-12-15 · Ayat dan kefahama
 | E2 | Open Cerita saya, read the story aloud sentence by sentence | Each sentence is marked; then "Bagus" and a star. **Does the story make sense?** Write it down | |
 | E3 | Open https://bacakuat.pages.dev/app?today=2026-12-20 (Aina's home): **Ulang kaji: N** | N > 0 (earlier cards are now due); tapping it runs a review-only session across levels | |
 | E4 | Finish screen → parent note; switch it to English and 中文; tap **Bacakan** | The note reads aloud | |
-| E5 | **Ibu bapa** → hold the lock 2 s | Week, today's counts, level, top confusion and tip | |
+| E5 | **Ibu bapa** (opens at once since 10 Dec) | Week, today's counts, level, top confusion and tip | |
 
 ## F. Stress
 

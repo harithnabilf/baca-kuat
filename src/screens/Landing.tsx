@@ -878,8 +878,8 @@ const POLICY: { h: Two; p: Two[] }[] = [
     h: { ms: "Kanak-kanak", en: "Children" },
     p: [
       {
-        ms: "Tiada akaun, tiada e-mel dan tiada log masuk. Ibu bapa mengawal semuanya dalam ruang ibu bapa, yang dikunci dengan butang tekan dan tahan. Tiada iklan, tiada analitik dan tiada kuki.",
-        en: "No accounts, no email and no login. Parents control everything in the parent area, which is locked with a press-and-hold button. No ads, no analytics and no cookies.",
+        ms: "Tiada akaun, tiada e-mel dan tiada log masuk. Ibu bapa mengawal semuanya dalam ruang ibu bapa. Tiada iklan, tiada analitik dan tiada kuki.",
+        en: "No accounts, no email and no login. Parents control everything in the parent area. No ads, no analytics and no cookies.",
       },
     ],
   },

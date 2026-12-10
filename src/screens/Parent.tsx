@@ -1,4 +1,4 @@
-// Parent area, behind a press-and-hold gate. Calm lists, plain sentences, no charts.
+// Parent area, one tap from the child's home (no gate since 10 Dec). Calm lists, plain sentences, no charts.
 import { useState } from "react";
 import { findConfusion, loc, rungs } from "../../shared/curriculum";
 import { withName } from "../../shared/line";
@@ -19,14 +19,7 @@ import {
   wipeAll,
   type Profile,
 } from "../store";
-import { Footer, HoldButton, Icon, Link, Seg, Toggle, TopBar, navigate } from "../ui";
-
-const GATE_KEY = "bk:parent-ok";
-
-function gateOpen(): boolean {
-  const v = Number(sessionStorage.getItem(GATE_KEY) ?? "0");
-  return Date.now() - v < 15 * 60_000;
-}
+import { Footer, Icon, Link, Seg, Toggle, TopBar, navigate } from "../ui";
 
 /** Where the parent area's back arrow goes: the child's home, or the landing when there is no child yet. */
 function homeOf(): string {
@@ -34,36 +27,8 @@ function homeOf(): string {
   return p ? `/app/c/${p.id}` : "/";
 }
 
+// No gate: Parents opens the parent area with one tap (owner, 10 Dec: "for the parents, no need to hold 2 seconds").
 export function ParentArea() {
-  const [nudge, setNudge] = useState(false);
-  const [open, setOpen] = useState(gateOpen());
-  useStore((s) => s.settings.ui);
-  if (!open) {
-    return (
-      <div className="shell">
-        <TopBar back={homeOf()} title={t("parentArea")} />
-        <main className="main">
-          <div className="gate">
-            <h1 className="headline">{t("parentArea")}</h1>
-            <HoldButton
-              label={t("holdToEnter")}
-              onNudge={() => {
-                setNudge(false);
-                setTimeout(() => setNudge(true), 30);
-              }}
-              onDone={() => {
-                sessionStorage.setItem(GATE_KEY, String(Date.now()));
-                setOpen(true);
-              }}
-            />
-            <p className={`muted hold-hint ${nudge ? "nudge" : ""}`} aria-live="polite">
-              {nudge ? (tr("Keep your finger on the lock until the ring is full.", "Tahan jari pada kunci sehingga bulatan penuh.")) : t("holdToEnter")}
-            </p>
-          </div>
-        </main>
-      </div>
-    );
-  }
   return <ParentHome />;
 }
 
@@ -173,7 +138,6 @@ function ParentHome() {
                   ),
               );
               wipeAll();
-              sessionStorage.removeItem(GATE_KEY);
               navigate("/", true);
             }}
           >

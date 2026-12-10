@@ -160,63 +160,6 @@ export function Toggle({ checked, onChange, label }: { checked: boolean; onChang
   );
 }
 
-/** Parent gate: press and hold for 2 seconds. Keeps a young child out without asking for a password. */
-export function HoldButton({ onDone, label, onNudge }: { onDone: () => void; label: string; onNudge?: () => void }) {
-  const [p, setP] = useState(0);
-  const raf = useRef<number | null>(null);
-  const start = useRef(0);
-  const stop = () => {
-    // Let go too early (or just tapped): say how to open it.
-    if (raf.current && performance.now() - start.current < 2000) onNudge?.();
-    if (raf.current) cancelAnimationFrame(raf.current);
-    raf.current = null;
-    setP(0);
-  };
-  const begin = (e: React.PointerEvent) => {
-    e.preventDefault();
-    // Keep the pointer while the finger wobbles a little, so a long press on a phone is not cut short.
-    try {
-      (e.currentTarget as Element).setPointerCapture(e.pointerId);
-    } catch {
-      /* older browsers */
-    }
-    start.current = performance.now();
-    const step = () => {
-      const f = Math.min(1, (performance.now() - start.current) / 2000);
-      setP(f);
-      if (f >= 1) {
-        raf.current = null;
-        onDone();
-        return;
-      }
-      raf.current = requestAnimationFrame(step);
-    };
-    raf.current = requestAnimationFrame(step);
-  };
-  useEffect(() => () => stop(), []);
-  const c = 2 * Math.PI * 60;
-  return (
-    <button
-      className="hold"
-      onPointerDown={begin}
-      onPointerUp={stop}
-      onPointerLeave={stop}
-      onPointerCancel={stop}
-      onContextMenu={(e) => e.preventDefault()}
-      onKeyDown={(e) => {
-        if (e.key === "Enter" || e.key === " ") onDone();
-      }}
-      aria-label={label}
-    >
-      <svg className="ring" viewBox="0 0 132 132" aria-hidden="true">
-        <circle cx="66" cy="66" r="60" fill="none" stroke="var(--bg-3)" strokeWidth="6" />
-        <circle cx="66" cy="66" r="60" fill="none" stroke="var(--accent)" strokeWidth="6" strokeDasharray={c} strokeDashoffset={c * (1 - p)} strokeLinecap="round" />
-      </svg>
-      <Icon.lock />
-    </button>
-  );
-}
-
 export function useTheme(theme: "system" | "light" | "dark") {
   useEffect(() => {
     const mq = window.matchMedia("(prefers-color-scheme: dark)");
