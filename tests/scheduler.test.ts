@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { rungs, type Rung } from "../shared/curriculum";
-import { type Boxes, RULES, addDays, applyOutcome, dueCount, isDue, neededToPass, placementNext, placementRung, rungPassed, startPlacement, newCard, rereadCard, reviewSessionCard } from "../shared/scheduler";
+import { type Boxes, RULES, addDays, applyOutcome, dueCount, isDue, neededToPass, placementNext, placementRung, rungPassed, startPlacement, newCard, rereadCard, reviewSessionCard, firstCardAllowance } from "../shared/scheduler";
 
 const D = "2026-12-08";
 
@@ -180,5 +180,20 @@ describe("review session (NEXT_BUILD slice 2: Anki made visible)", () => {
       }
     }
     expect(used.size).toBe(RULES.reviewSessionMax);
+  });
+});
+
+describe("a level tapped on the home always starts (10 Dec)", () => {
+  const r5 = rungs.find((r) => r.id === "r5")!;
+  it("a second session the same day, on a level not read yet: a new card, not 'enough for today'", () => {
+    const n = firstCardAllowance({ picked: true, secondToday: true, allowNew: 0 });
+    const c = newCard(r5, {}, D, new Set(), n);
+    expect(c?.itemIds).toHaveLength(RULES.newCardSize[r5.unit] ?? 4);
+    expect(c?.practiceOnly).toBeUndefined();
+  });
+  it("'Jom baca' without a level keeps the rule: a second session the same day gets no new items", () => {
+    expect(firstCardAllowance({ picked: false, secondToday: true, allowNew: 8 })).toBe(0);
+    expect(newCard(r5, {}, D, new Set(), 0)).toBeNull();
+    expect(firstCardAllowance({ picked: false, secondToday: false, allowNew: 5 })).toBe(5);
   });
 });

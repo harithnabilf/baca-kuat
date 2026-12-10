@@ -20,6 +20,7 @@ import {
   RULES,
   applyOutcome,
   canReadCount,
+  firstCardAllowance,
   isDue,
   newCard,
   newToday,
@@ -712,7 +713,7 @@ export function Session({ pid, kind }: { pid: string; kind: "session" | "placeme
   const started = useRef(Date.now());
   const all = useRef<{ card: Card; results: ItemResult[] }[]>([]);
   const placement = useRef<PlacementState | null>(null);
-  const plan = useRef({ rungId: "", secondToday: false, firstDay: false, usedNew: 0, newCards: 0, didReread: false, wasDay: false, review: false });
+  const plan = useRef({ rungId: "", picked: false, secondToday: false, firstDay: false, usedNew: 0, newCards: 0, didReread: false, wasDay: false, review: false });
   const lang = uiLang();
 
   useEffect(() => {
@@ -734,6 +735,8 @@ export function Session({ pid, kind }: { pid: string; kind: "session" | "placeme
       const rung = (q && findRung(q)) || rungs[rungIdxOf(profile)];
       plan.current = {
         rungId: rung.id,
+        // A level tapped on the home (?rung=) always starts, even in a second session the same day (10 Dec).
+        picked: !!(q && findRung(q)),
         secondToday: profile.days.includes(day),
         firstDay: profile.days.length === 0,
         usedNew: 0,
@@ -773,7 +776,7 @@ export function Session({ pid, kind }: { pid: string; kind: "session" | "placeme
     const newCount = kinds.filter((k) => k === "new").length;
     if (minutes < RULES.stopNewAfterMin && !plan.current.review) {
       if (newCount === 0) {
-        const nc = newCard(rung, p.boxes, day, usedIds, plan.current.secondToday ? 0 : allowNew);
+        const nc = newCard(rung, p.boxes, day, usedIds, firstCardAllowance({ picked: plan.current.picked, secondToday: plan.current.secondToday, allowNew }));
         if (nc) return nc;
       } else if (newCount === 1 && !plan.current.secondToday && prev?.card.kind === "new") {
         const firstRight = prev.results.filter((r) => r.good && r.firstTry).length;

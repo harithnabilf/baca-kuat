@@ -139,6 +139,16 @@ export function newToday(boxes: Boxes, today: string): number {
   return Object.values(boxes).filter((s) => s.first === today).length;
 }
 
+/**
+ * New items the first new card of a session may take. A level the child tapped on the home always starts
+ * (owner, 10 Dec: "unlock all the other levels also, don't lock anything"), even in a second session the same
+ * day or past the daily limit. "Jom baca" without a level keeps the rules: a second session is review only.
+ */
+export function firstCardAllowance(o: { picked: boolean; secondToday: boolean; allowNew: number }): number {
+  if (o.picked) return Infinity;
+  return o.secondToday ? 0 : o.allowNew;
+}
+
 export interface Card {
   kind: "review" | "new" | "reread" | "placement";
   rungId: string;

@@ -1,7 +1,7 @@
 # Good morning: Baca Kuat
 
 - **Live:** https://bacakuat.pages.dev
-- **Repo:** https://github.com/harithnabilf/baca-kuat (every commit pushed; the live site matches the last commit)
+- **Repo:** https://github.com/harithnabilf/baca-kuat (`main` is pushed and live at `beff329`, the submitted version. This branch, `quick-try`, is local: not pushed, not deployed.)
 - **Demo class (no sign-in):** https://bacakuat.pages.dev/guru/demo
 
 ## A shorter Try it now, and every level open (10 Dec, branch `quick-try`, NOT live)
@@ -11,7 +11,8 @@ Your request on 10 Dec, during judging: Try it now is too long for the judges; m
 - **Five screens, two spoken:** say "ayam", hear "ikan" and tap i, say "ikan", hear "ubi" and tap u, hear "oren" and tap o. ayam and ikan are the two key words with heard forms in `content/heard-key.json` ("i am", "i can"), and ikan is heard just before it is said. Without a microphone the three tap screens still run.
 - **No check before the levels:** after the name and picture, the child's home opens straight away. The 2-minute check is still the "Semakan ringkas" link on the home. A phone that saved a child before this and never did the check goes to that home too.
 - **Nothing locked:** every level and every lesson on the home path can be started (`shared/path.ts`).
-- Checked: typecheck, 92 tests, build, and the flow in a local preview with a fresh browser. **Not checked:** a real voice (the preview browser has no microphone), a phone.
+- **A tapped level always starts** (a change to a learning rule): before, a second session on the same day gave no new items, so a level not read yet showed "That is enough for today". A level tapped on the home (`?rung=`) now always gets a new card, past the daily limit too (`firstCardAllowance` in `shared/scheduler.ts`). **Jom baca** with no level keeps the old rule: a second session the same day is review only, and can still end on "That is enough for today".
+- Checked: typecheck, 94 tests, build, and in a local preview with a fresh browser: the five screens, the form, the home with no locked level, level 12 starting from a new child, level 5 starting on a second session the same day, and Try it now from a child saved before the change. **Not checked:** a real voice (the preview browser has no microphone), a phone.
 - **Not live and not on GitHub.** bacakuat.pages.dev and the repo are as submitted until you choose how to ship it.
 
 ## The Planned section is back on the landing (8 Dec, about 11.55am)
